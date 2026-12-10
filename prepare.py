@@ -99,7 +99,19 @@ CALIBRATION_PAIRS = [
                   "Write a CLI tool that resizes every image in a folder to 512 pixels wide."),
 ]
 SANDBOX_ROOT = os.environ.get("AUTORESEARCH_SANDBOX_ROOT", "/tmp/sandboxes")
-NUM_WORKERS = os.cpu_count() or 4
+def _usable_cpus():
+    """CPUs this process may really use: affinity, capped by a cgroup CPU quota (containers such as RunPod
+    pods report the host's CPU count, e.g. 160, while the quota allows 17)."""
+    n = len(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else (os.cpu_count() or 4)
+    try:
+        quota, period = open("/sys/fs/cgroup/cpu.max").read().split()[:2]
+        if quota != "max":
+            n = min(n, max(1, int(int(quota) // int(period))))
+    except (OSError, ValueError):
+        pass
+    return n
+
+NUM_WORKERS = _usable_cpus()
 
 # Appended to every prompt so the answer format is the same everywhere.
 FORMAT_SUFFIX = "\n\nReturn the complete contents of app.py in a single ```python code block."
