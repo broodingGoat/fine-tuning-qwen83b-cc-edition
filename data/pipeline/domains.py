@@ -6,6 +6,7 @@ model never trains on the same kind of app it is evaluated on.
 """
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 import yaml
@@ -94,11 +95,47 @@ def load_exclusions(path: Path | None = None) -> list[str]:
     return [str(x).strip().lower() for x in items]
 
 
+# Near-synonym keywords per excluded bucket. shared/domain_exclusions.yaml says near-synonyms
+# count and "when unsure, treat a domain as excluded", so these are deliberately broad.
+# Keys are matched against the first words of each exclusion entry.
+EXCLUSION_KEYWORDS: dict[str, list[str]] = {
+    "k-12": [r"k ?12", r"schools?", r"students?", r"pupils?", r"grades?", r"gradebook", r"guardians?",
+             r"iep", r"classrooms?", r"teachers?", r"tutor\w*", r"kindergarten", r"daycare",
+             r"homeroom", r"report cards?"],
+    "public librar": [r"librar\w*", r"patrons?", r"book loans?", r"borrowing", r"circulation desk"],
+    "veterinar": [r"vets?", r"veterinar\w*", r"pets?", r"microchip\w*", r"animals?", r"kennels?",
+                  r"groom\w*"],
+    "insurance": [r"insur\w*", r"policyholders?", r"policy ids?", r"policy_id", r"claims?",
+                  r"beneficiar\w*", r"underwrit\w*"],
+}
+
+
+def _patterns_for(exclusion: str) -> list[str]:
+    for key, pats in EXCLUSION_KEYWORDS.items():
+        if exclusion.startswith(key):
+            return pats
+    # Unknown entry: fall back to its head words (text before any parenthesis).
+    head = re.sub(r"[_\-]", " ", exclusion.split("(")[0]).strip()
+    return [re.escape(head)] + [re.escape(w) + r"\w*" for w in head.split() if len(w) > 3]
+
+
+def excluded_hits(text: str, exclusions: list[str]) -> list[str]:
+    """Whole-word near-synonyms of the excluded buckets found in free text (ids, prompts, tests, refs).
+    Underscores and hyphens count as word breaks, so owner_pet_name and vet-clinic both match."""
+    hay = re.sub(r"[_\-]", " ", text.lower())
+    hits = set()
+    for ex in exclusions:
+        for pat in _patterns_for(ex):
+            m = re.search(rf"\b(?:{pat})\b", hay)
+            if m:
+                hits.add(m.group(0))
+    return sorted(hits)
+
+
 def is_excluded(domain_id: str, exclusions: list[str]) -> bool:
-    """Exact id match, or any exclusion keyword appearing in the id/description."""
-    desc = DOMAINS.get(domain_id, ("", ""))[0].lower()
-    hay = f"{domain_id} {desc}"
-    return any(ex == domain_id or ex in hay for ex in exclusions)
+    """Excluded if the id, description or typical data fields hit any bucket's near-synonyms."""
+    desc, pii = DOMAINS.get(domain_id, ("", ""))
+    return bool(excluded_hits(f"{domain_id} {desc} {pii}", exclusions))
 
 
 def allowed_domains(exclusions: list[str] | None = None) -> list[str]:

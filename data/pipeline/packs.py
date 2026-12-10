@@ -55,6 +55,12 @@ def spec_problems(spec: dict) -> list[str]:
         p.append(f"no mutant for rules {missing}")
     if not spec["rules"]:
         p.append("needs at least one rule (scoring divides by rule count)")
+    from .domains import excluded_hits, load_exclusions
+    ex = load_exclusions()
+    text = " ".join([spec.get("domain") or "", *[v for v in spec["prompts"].values() if v], spec["tests"]])
+    hits = excluded_hits(text, ex)
+    if hits:
+        p.append(f"touches an excluded (eval-holdout) domain: {hits}")
     return p
 
 

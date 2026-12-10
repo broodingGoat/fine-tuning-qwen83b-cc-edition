@@ -41,6 +41,19 @@ class T(unittest.TestCase):
         self.assertNotIn("payroll-export", ok)
         self.assertIn("gym-membership", ok)
 
+    def test_domain_exclusion_near_synonyms(self):
+        ex = ["k-12 schools (students, grades)", "public libraries (patrons, loans)",
+              "veterinary clinics (pet owners)", "insurance (policyholders, claims)"]
+        ok = domains.allowed_domains(ex)
+        for d in ("school-grades", "tutoring-marketplace", "library-loans", "vet-clinic",
+                  "pet-grooming", "insurance-claims"):
+            self.assertNotIn(d, ok)
+        for d in ("gym-membership", "loan-origination", "bank-transfers", "clinic-intake"):
+            self.assertIn(d, ok)
+        self.assertEqual(domains.excluded_hits("upgrade the competition petition", ex), [])
+        self.assertTrue(domains.excluded_hits("POST /owners/{id} with owner_pet_name", ex))
+        self.assertTrue(domains.excluded_hits("a high school club roster", ex))
+
     def test_leak_check_flags_copied_item_only(self):
         with tempfile.TemporaryDirectory() as d:
             ev = Path(d) / "ev"

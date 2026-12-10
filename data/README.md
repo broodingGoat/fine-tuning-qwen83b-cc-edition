@@ -37,7 +37,7 @@ data/sft/train.jsonl {"task_id", "messages": [user = prepare.build_messages(task
 - **Later refresh:** `pipeline/seeds.py` turns OpenEMR, HAPI FHIR, Medplum, Fineract and StackOverflow
   material into paraphrased ideas (feature requests -> prompts, security fixes -> mutant ideas). Raw
   repo code is never stored or used as SFT answers (licensing).
-- Task prompts ask for field names natural to each domain (owner_phone, borrowing_history), not only
+- Task prompts ask for field names natural to each domain (emergency_contact_phone, plate_number), not only
   ssn/patient_id, so the model learns the behaviour rather than a few field names.
 
 ## Flow
