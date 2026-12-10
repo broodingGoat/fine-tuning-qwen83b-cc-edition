@@ -2,7 +2,7 @@ c3589ca5237593c1a89245fd165c38472fffceac470337550d33b46b6e1468b8  ./.gitignore
 f7372212be8e6edc5405648c51dffee94bf5a1460618739b31580a411b35e952  ./README.md
 43139595cd29b754a21bc2bc670e3f648b9ebad463858371e21a5cb35faed7b0  ./docs/design.md
 13c91bd314630fe699acd55b1a174798299834e1e20a8bb7638aedebefa30170  ./docs/shared_interface.md
-ca2a6406f3745ce0e6a65c48ad2e71c04f59a9a562b4ad1b22cec6d3326f2d28  ./docs/validation_tasks.md
+98758b8bbcc080c7101867ca4fe360ca6e735039e872b9cf6d2c6f373320182a  ./docs/validation_tasks.md
 386d770a155feb868781397aea1a5b67600df6bc2203a9752fc257539c8e6ec2  ./gen/README.md
 5dfaa646c87f84162147dc5ae02855dfe367291ee3f4e33045e6fde65fbb0ca3  ./gen/archetypes/directory_delete/__pycache__/shape.cpython-312.pyc
 850071d0151277a16b0ebf5d73049c9ecb47a6b32ae6751e460cacdef202d5ac  ./gen/archetypes/directory_delete/ref_a.py

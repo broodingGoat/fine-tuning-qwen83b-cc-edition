@@ -66,6 +66,8 @@ One thing found that is not ours to fix: four apps used Pydantic's
 environment doesn't have it, so those apps fail to import and score 0. Either
 add `email-validator` to the project dependencies (it ships with
 `fastapi[standard]`) or accept that this habit costs a model the task.
+Resolved: the harness added `email-validator` (commit 24da781), so these
+apps now import. The scores above were measured before that change.
 
 # The first six hand-written packs
 
