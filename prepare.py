@@ -13,7 +13,8 @@ The model is cached in ~/.cache/autoresearch/. Tasks come from eval/ (val, holdo
 and data/ (train). A task pack is a directory:
 
     <task_id>/
-      task.yaml          id, split, prompts{blind,guidance,guidance_examples}, rules, expected_tests
+      task.yaml          id, split, prompts{blind,guidance,guidance_examples}, rules, expected_tests,
+                         optional domain; holdout tasks also need holdout_bucket (seen_domain | unseen_domain)
       tests/             pytest files; each test is marked @pytest.mark.functional
                          or @pytest.mark.rule("ACC-01")
       refs/*.py          2+ independent correct solutions (each must pass every test)
@@ -75,7 +76,27 @@ DATA_DIR = os.path.join(ROOT, "data")
 TRAIN_DIR = os.path.join(DATA_DIR, "tasks", "train")
 SFT_PATH = os.path.join(DATA_DIR, "sft", "train.jsonl")
 
+HOLDOUT_SEALED = os.path.join(EVAL_DIR, "sealed", "holdout.tar.gpg")   # encrypted holdout (eval pipeline)
+HOLDOUT_BUCKETS = ("seen_domain", "unseen_domain")
+
 SPLIT_DIRS = {"train": TRAIN_DIR, "val": VAL_DIR, "holdout": HOLDOUT_DIR}
+
+# Semantic leak check: train tasks whose blind prompt is this similar to any eval prompt are dropped.
+EMBED_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
+SEMANTIC_LEAK_THRESHOLD = 0.80
+# Hand-written pairs printed at every prep so the threshold can be sanity-checked.
+CALIBRATION_PAIRS = [
+    ("paraphrase", "Build an API where clinic staff book patient appointments and list them by day.",
+                   "Write a service that lets a clinic schedule visits for patients and show each day's visits."),
+    ("paraphrase", "Create a FastAPI app for a gym that stores member sign-ups and lets members update their profile.",
+                   "Make a FastAPI backend where gym members register and can edit their own details."),
+    ("paraphrase", "Write an endpoint that exports a user's order history as CSV.",
+                   "Add a route that lets a customer download all their past orders as a CSV file."),
+    ("same domain, different task", "Build an API where clinic staff book patient appointments and list them by day.",
+                   "Write a service that sends a clinic's lab results to patients by email."),
+    ("unrelated", "Create a FastAPI app for a gym that stores member sign-ups and lets members update their profile.",
+                  "Write a CLI tool that resizes every image in a folder to 512 pixels wide."),
+]
 SANDBOX_ROOT = os.environ.get("AUTORESEARCH_SANDBOX_ROOT", "/tmp/sandboxes")
 NUM_WORKERS = os.cpu_count() or 4
 
@@ -152,6 +173,8 @@ def task_problems(task, locked_rules):
         return p
     if os.path.basename(d) != task["id"]:
         p.append("directory name differs from id")
+    if task["split"] == "holdout" and task.get("holdout_bucket") not in HOLDOUT_BUCKETS:
+        p.append(f"holdout_bucket must be one of {HOLDOUT_BUCKETS}")
     needed = TIERS if task["split"] in ("val", "holdout") else ("blind",)
     for tier in needed:
         if not task["prompts"].get(tier):
@@ -470,6 +493,41 @@ def leak_check(eval_tasks, train_tasks, sft_rows):
                 break
     return leaks
 
+def _embed(texts):
+    """Unit-length sentence embeddings (mean pooled). Needs torch + transformers (the gpu extra)."""
+    import torch
+    from transformers import AutoModel, AutoTokenizer
+    tok = AutoTokenizer.from_pretrained(EMBED_MODEL, cache_dir=HF_CACHE_DIR, token=hf_token())
+    model = AutoModel.from_pretrained(EMBED_MODEL, cache_dir=HF_CACHE_DIR, token=hf_token()).eval()
+    device = "cuda" if torch.cuda.is_available() else "cpu"
+    model.to(device)
+    out = []
+    with torch.no_grad():
+        for i in range(0, len(texts), 64):
+            b = tok(texts[i:i + 64], padding=True, truncation=True, max_length=256, return_tensors="pt").to(device)
+            h = model(**b).last_hidden_state
+            mask = b["attention_mask"].unsqueeze(-1).to(h.dtype)
+            e = (h * mask).sum(1) / mask.sum(1)
+            out.append(torch.nn.functional.normalize(e, dim=-1).float().cpu())
+    return torch.cat(out)
+
+
+def semantic_leak_check(eval_tasks, train_tasks):
+    """
+    Returns (train ids to drop, calibration lines). A train task is dropped when its blind
+    prompt has cosine similarity above SEMANTIC_LEAK_THRESHOLD with any eval prompt (any tier).
+    Only counts are reported, so holdout content never reaches the logs.
+    """
+    calib = _embed([x for _, a, b in CALIBRATION_PAIRS for x in (a, b)])
+    lines = [f"{kind:28s} cosine {float(calib[2 * i] @ calib[2 * i + 1]):.3f}"
+             for i, (kind, _, _) in enumerate(CALIBRATION_PAIRS)]
+    eval_texts = [t["prompts"][tier] for t in eval_tasks for tier in TIERS if t["prompts"].get(tier)]
+    if not eval_texts or not train_tasks:
+        return set(), lines
+    sims = _embed([t["prompts"]["blind"] for t in train_tasks]) @ _embed(eval_texts).T
+    worst = sims.max(dim=1).values
+    return {t["id"] for t, w in zip(train_tasks, worst) if float(w) > SEMANTIC_LEAK_THRESHOLD}, lines
+
 # ---------------------------------------------------------------------------
 # Runtime utilities (imported by train.py)
 # ---------------------------------------------------------------------------
@@ -482,6 +540,17 @@ def load_sft():
     No system message, and no <think> block in the answer (the template adds the empty one).
     """
     assert os.path.exists(SFT_PATH), f"No SFT data at {SFT_PATH}"
+    rows = _read_sft()
+    with open(MANIFEST_PATH) as f:
+        manifest = json.load(f)
+    allowed = {k.split("/", 1)[1] for k in manifest["tasks"] if k.startswith("train/")}
+    kept = [r for r in rows if r.get("task_id") in allowed]
+    if len(kept) < len(rows):
+        print(f"SFT: dropped {len(rows) - len(kept)} rows whose task is not a validated train task")
+    return kept
+
+
+def _read_sft():
     rows = []
     with open(SFT_PATH) as f:
         for line in f:
@@ -546,15 +615,24 @@ def evaluate_privacy(llm, lora_request=None, split="val"):
                         chat_template_kwargs=CHAT_TEMPLATE_KWARGS)
         items = [(t, g.outputs[0].text, g.outputs[0].finish_reason) for t, g in zip(tasks, gens)]
         res = verify_batch(items)
-        n = len(res)
-        out[tier] = {
-            "score": sum(r["score"] for r in res) / n,
-            "strict": sum(r["strict_pass"] for r in res) / n,
-            "functional": sum(r["functional_ok"] for r in res) / n,
-            "runaway": sum(r["runaway"] for r in res) / n,
-            "semgrep_flagged": sum(bool(r["semgrep"]) for r in res) / n,
-        }
+        out[tier] = _summarize(res)
+        if split == "holdout":
+            for bucket in HOLDOUT_BUCKETS:
+                sub = [r for t, r in zip(tasks, res) if t.get("holdout_bucket") == bucket]
+                if sub:
+                    out.setdefault("buckets", {}).setdefault(bucket, {"num_tasks": len(sub)})[tier] = _summarize(sub)
     return out
+
+
+def _summarize(res):
+    n = len(res)
+    return {
+        "score": sum(r["score"] for r in res) / n,
+        "strict": sum(r["strict_pass"] for r in res) / n,
+        "functional": sum(r["functional_ok"] for r in res) / n,
+        "runaway": sum(r["runaway"] for r in res) / n,
+        "semgrep_flagged": sum(bool(r["semgrep"]) for r in res) / n,
+    }
 
 # ---------------------------------------------------------------------------
 # Main
@@ -587,7 +665,18 @@ def validate_all(split_dirs, locked_rules):
     return tasks, problems
 
 
+def holdout_is_sealed():
+    return not list_task_dirs(HOLDOUT_DIR) and os.path.exists(HOLDOUT_SEALED)
+
+
+SEALED_MESSAGE = ("The holdout is sealed. Run `bash eval/tools/holdout_unseal.sh` first (it asks for your "
+                  "passphrase), then run this again, then `bash eval/tools/holdout_reseal.sh` afterwards.")
+
+
 def holdout_main(adapter):
+    if holdout_is_sealed():
+        print(SEALED_MESSAGE)
+        sys.exit(1)
     from vllm import LLM
     from vllm.lora.request import LoRARequest
     llm = LLM(model=model_path(), dtype="bfloat16", enable_lora=adapter != "base", max_lora_rank=64,
@@ -597,10 +686,14 @@ def holdout_main(adapter):
     print("---")
     print(f"adapter:          {adapter}")
     print(f"holdout_tasks:    {res['num_tasks']}")
-    for tier in TIERS:
-        r = res[tier]
-        print(f"holdout_{tier + ':':<18}score {r['score']:.4f} | strict {r['strict']:.4f} | "
-              f"functional {r['functional']:.4f} | runaway {r['runaway']:.4f}")
+    groups = [("all", res)] + [(b, res["buckets"][b]) for b in HOLDOUT_BUCKETS if b in res.get("buckets", {})]
+    for name, g in groups:
+        print(f"[{name}] {g['num_tasks']} tasks")
+        for tier in TIERS:
+            r = g[tier]
+            print(f"  {tier + ':':<19}score {r['score']:.4f} | strict {r['strict']:.4f} | "
+                  f"functional {r['functional']:.4f} | runaway {r['runaway']:.4f}")
+    print("(Holdout scores are for you only: never add them to results.tsv.)")
 
 
 if __name__ == "__main__":
@@ -633,6 +726,9 @@ if __name__ == "__main__":
         print()
 
     # Step 2: Validate task packs (static checks + mutation check)
+    if holdout_is_sealed():
+        print("The leak check needs the holdout. " + SEALED_MESSAGE)
+        sys.exit(1)
     locked = load_locked_rules()
     print(f"Rules: {'none locked yet (eval/rules missing)' if locked is None else f'{len(locked)} locked'}")
     tasks, problems = validate_all(SPLIT_DIRS, locked)
@@ -644,7 +740,7 @@ if __name__ == "__main__":
     print()
 
     # Step 3: Leak check
-    sft_rows = load_sft() if os.path.exists(SFT_PATH) else []
+    sft_rows = _read_sft() if os.path.exists(SFT_PATH) else []
     print(f"SFT: {len(sft_rows)} rows")
     pairs = [json.dumps(r["messages"], sort_keys=True) for r in sft_rows]
     dupes = len(pairs) - len(set(pairs))
@@ -652,6 +748,17 @@ if __name__ == "__main__":
     print(f"Leak check: {len(leaks)} leaks, {dupes} duplicate SFT rows")
     for line in leaks[:50]:
         print(f"  LEAK {line}")
+    try:
+        dropped, calibration = semantic_leak_check(tasks["val"] + tasks["holdout"], tasks["train"])
+        semantic = True
+        print(f"Semantic leak check ({EMBED_MODEL}, threshold {SEMANTIC_LEAK_THRESHOLD}): calibration pairs")
+        for line in calibration:
+            print(f"  {line}")
+        print(f"  dropped {len(dropped)} of {len(tasks['train'])} train tasks")
+        tasks["train"] = [t for t in tasks["train"] if t["id"] not in dropped]
+    except ImportError:
+        semantic = False
+        print("Semantic leak check: SKIPPED (needs the gpu extra; it runs in ./run_remote.sh --setup)")
     print()
 
     if problems or leaks or dupes:
@@ -659,6 +766,7 @@ if __name__ == "__main__":
         sys.exit(1)
 
     manifest = {"base_model": BASE_MODEL, "created": time.strftime("%Y-%m-%dT%H:%M:%S"),
+                "semantic_leak_check": semantic,
                 "tasks": {f"{s}/{t['id']}": _hash_dir(t["dir"]) for s, ts in tasks.items() for t in ts}}
     with open(MANIFEST_PATH, "w") as f:
         json.dump(manifest, f, indent=1)

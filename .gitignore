@@ -26,3 +26,4 @@ results.tsv
 remote.env
 run.log
 prepare.log
+adapters/

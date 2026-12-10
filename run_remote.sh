@@ -15,6 +15,10 @@
 #   RUNPOD_KEY=~/.ssh/id_ed25519
 #   RUNPOD_USER=root
 #   REMOTE_DIR=/workspace/autoresearch
+#   HF_REPO=<namespace>/<repo>      private Hugging Face repo that keeps every trained adapter
+#
+# After each run the adapter is uploaded from the GPU machine to HF_REPO under <commit>/
+# (the canonical copy) and downloaded to ./adapters/<commit>/ (gitignored, never pushed).
 # HF_TOKEN (or HUGGINGFACE_TOKEN) is forwarded from this shell over ssh stdin, never on a command line.
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -54,7 +58,7 @@ COMMIT="$(git rev-parse --short=7 HEAD)"
 SSH=(ssh -p "$RUNPOD_PORT" -i "$RUNPOD_KEY" -o StrictHostKeyChecking=accept-new -o ServerAliveInterval=30
      "$RUNPOD_USER@$RUNPOD_HOST")
 RSYNC=(rsync -az --delete -e "ssh -p $RUNPOD_PORT -i $RUNPOD_KEY -o StrictHostKeyChecking=accept-new"
-       --exclude .git --exclude .venv --exclude dev/ --exclude __pycache__ --exclude remote.env
+       --exclude .git --exclude .venv --exclude dev/ --exclude adapters/ --exclude __pycache__ --exclude remote.env
        --exclude results.tsv --exclude run.log --exclude '*.ipynb' --exclude progress.png
        ./ "$RUNPOD_USER@$RUNPOD_HOST:$REMOTE_DIR/")
 
@@ -65,7 +69,20 @@ uv sync --extra gpu
 command -v semgrep >/dev/null || uv tool install semgrep==1.187.0
 uv run prepare.py' ;;
   check) STEPS='uv run python -c "import os, prepare; prepare.model_path(); assert os.path.exists(prepare.MANIFEST_PATH), \"no manifest\"; print(\"remote ready\")"' ;;
-  run) STEPS='timeout 1500 uv run train.py' ;;
+  run) STEPS='timeout 1500 uv run train.py
+ADAPTER="$HOME/.cache/autoresearch/adapters/$AUTORESEARCH_COMMIT/final"
+if [ -d "$ADAPTER" ] && [ -n "$HF_REPO" ]; then
+  uv run python -c "
+import os
+from huggingface_hub import HfApi
+api, repo, c = HfApi(token=os.environ[\"HF_TOKEN\"]), os.environ[\"HF_REPO\"], os.environ[\"AUTORESEARCH_COMMIT\"]
+api.create_repo(repo, private=True, exist_ok=True)
+api.upload_folder(folder_path=os.environ[\"ADAPTER\"], repo_id=repo, path_in_repo=c, commit_message=f\"adapter {c}\")
+print(f\"hf_upload:        {repo}/{c}\")
+" || echo "hf_upload:        FAILED"
+elif [ -d "$ADAPTER" ]; then
+  echo "hf_upload:        skipped (set HF_REPO in remote.env)"
+fi' ;;
   holdout) STEPS="uv run prepare.py --holdout $(printf %q "$ADAPTER")" ;;
 esac
 
@@ -75,6 +92,8 @@ remote_script() {
 set -euo pipefail
 export HF_TOKEN=$token
 export AUTORESEARCH_COMMIT=$COMMIT
+export HF_REPO=$(printf %q "${HF_REPO:-}")
+export ADAPTER="\$HOME/.cache/autoresearch/adapters/$COMMIT/final"
 export PATH="\$HOME/.local/bin:\$PATH"
 cd $(printf %q "$REMOTE_DIR")
 $STEPS
@@ -94,3 +113,11 @@ fi
 "${RSYNC[@]}"
 TOKEN="$(printf %q "${HF_TOKEN:-${HUGGINGFACE_TOKEN:-}}")"
 remote_script "$TOKEN" | "${SSH[@]}" bash -s
+
+# Bring the trained adapter home (gitignored); the canonical copy is on Hugging Face.
+if [ "$MODE" = run ]; then
+  mkdir -p "adapters/$COMMIT"
+  rsync -az -e "ssh -p $RUNPOD_PORT -i $RUNPOD_KEY -o StrictHostKeyChecking=accept-new" \
+    "$RUNPOD_USER@$RUNPOD_HOST:.cache/autoresearch/adapters/$COMMIT/final/" "adapters/$COMMIT/" \
+    && echo "local_adapter:    adapters/$COMMIT" || echo "local_adapter:    FAILED"
+fi
