@@ -190,7 +190,7 @@ while True:
     time.sleep(10)
 with open("remote.env", "w") as f:
     f.write(f"RUNPOD_POD_ID={pid}\nRUNPOD_HOST={d['host']}\nRUNPOD_PORT={d['port']}\n"
-            f"RUNPOD_USER={d.get('username') or 'root'}\nRUNPOD_KEY=$PWD/.runpod/id_ed25519\n"
+            f"RUNPOD_USER={d.get('username') or 'root'}\nRUNPOD_KEY={os.getcwd()}/.runpod/id_ed25519\n"
             f"REMOTE_DIR=/workspace/autoresearch\nHF_REPO=SamvibhaOpen/qwen3-8b-privacy-autoresearch\nGPU_BUDGET=40\n")
 os.chmod("remote.env", 0o600)
 for _ in range(18):
