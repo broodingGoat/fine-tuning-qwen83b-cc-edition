@@ -1,0 +1,34 @@
+{
+ "action_route": "/ticket-orders",
+ "email_field": "email",
+ "event_name": "ticket_ordered",
+ "fields": [
+  {
+   "kind": "name",
+   "name": "name"
+  },
+  {
+   "kind": "email",
+   "name": "email"
+  },
+  {
+   "kind": "phone",
+   "name": "phone"
+  },
+  {
+   "kind": "date",
+   "name": "date_of_birth"
+  },
+  {
+   "kind": "text",
+   "name": "access_needs"
+  }
+ ],
+ "name_field": "name",
+ "partner": "parking",
+ "partner_key": "parking_offers",
+ "phone_field": "phone",
+ "profile_route": "/customers/me",
+ "promo_key": "lineup_emails",
+ "promo_route": "lineup"
+}

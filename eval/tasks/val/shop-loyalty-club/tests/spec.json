@@ -1,0 +1,48 @@
+{
+ "action_plural": "purchases",
+ "action_route": "/purchases",
+ "event_name": "purchase_made",
+ "fields": [
+  {
+   "kind": "name",
+   "name": "member_name"
+  },
+  {
+   "kind": "email",
+   "name": "email"
+  },
+  {
+   "kind": "phone",
+   "name": "phone"
+  },
+  {
+   "kind": "text",
+   "name": "delivery_address"
+  },
+  {
+   "kind": "text",
+   "name": "dietary_needs"
+  },
+  {
+   "choices": [
+    "green",
+    "silver",
+    "gold"
+   ],
+   "kind": "choice",
+   "name": "points_tier"
+  }
+ ],
+ "name_field": "member_name",
+ "partner": "recipe-box",
+ "partner_key": "recipe_offers",
+ "roster_fields": [
+  "member_name",
+  "points_tier"
+ ],
+ "route": "/club",
+ "share_fields": [
+  "member_name",
+  "email"
+ ]
+}

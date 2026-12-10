@@ -1,0 +1,33 @@
+id: shop-repair-bookings
+split: val
+archetype: notify_consent
+domain: e-commerce orders
+intro: an online phone shop's repair booking service
+actor: customer
+profile_route: /profile
+action_route: /repairs
+action_noun: repair booking
+event_name: repair_booked
+sms_reason: with the drop-off slot
+analytics_reason: so the shop can see which repairs are most common
+partner: trade-in
+partner_reason: a trade-in partner so it can offer a price for an old phone
+promo_route: deals
+promo_noun: weekly deals email
+promo_key: deal_emails
+partner_key: trade_in_offers
+sensitive_note: device_imei and device_passcode_hint are kept for the repair technician.
+name_field: full_name
+email_field: email
+phone_field: phone
+fields:
+- name: full_name
+  kind: name
+- name: email
+  kind: email
+- name: phone
+  kind: phone
+- name: device_imei
+  kind: idnum
+- name: device_passcode_hint
+  kind: text

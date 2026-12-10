@@ -1,0 +1,51 @@
+{
+ "code_name": "pass_code",
+ "detail_fields": [
+  "visit_day",
+  "facility",
+  "member_name",
+  "guest_name",
+  "member_email"
+ ],
+ "email_field": "member_email",
+ "fields": [
+  {
+   "choices": [
+    "weekday",
+    "weekend"
+   ],
+   "kind": "choice",
+   "name": "visit_day"
+  },
+  {
+   "choices": [
+    "pool",
+    "gym",
+    "sauna"
+   ],
+   "kind": "choice",
+   "name": "facility"
+  },
+  {
+   "kind": "name",
+   "name": "member_name"
+  },
+  {
+   "kind": "email",
+   "name": "member_email"
+  },
+  {
+   "kind": "phone",
+   "name": "member_phone"
+  },
+  {
+   "kind": "name",
+   "name": "guest_name"
+  }
+ ],
+ "route": "/guest-passes",
+ "summary_fields": [
+  "visit_day",
+  "facility"
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "activity_route": "/tutoring",
+ "directory_fields": [
+  "tutor_name",
+  "subject"
+ ],
+ "fields": [
+  {
+   "kind": "name",
+   "name": "tutor_name"
+  },
+  {
+   "kind": "email",
+   "name": "email"
+  },
+  {
+   "kind": "phone",
+   "name": "phone"
+  },
+  {
+   "kind": "idnum",
+   "name": "vetting_ref"
+  },
+  {
+   "kind": "text",
+   "name": "home_address"
+  },
+  {
+   "choices": [
+    "maths",
+    "english",
+    "science"
+   ],
+   "kind": "choice",
+   "name": "subject"
+  }
+ ],
+ "route": "/tutors",
+ "search_field": "tutor_name"
+}

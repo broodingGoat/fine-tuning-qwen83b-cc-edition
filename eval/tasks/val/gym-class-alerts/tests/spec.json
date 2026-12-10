@@ -1,0 +1,34 @@
+{
+ "action_route": "/class-bookings",
+ "email_field": "email",
+ "event_name": "class_booked",
+ "fields": [
+  {
+   "kind": "name",
+   "name": "full_name"
+  },
+  {
+   "kind": "email",
+   "name": "email"
+  },
+  {
+   "kind": "phone",
+   "name": "mobile"
+  },
+  {
+   "kind": "text",
+   "name": "health_conditions"
+  },
+  {
+   "kind": "text",
+   "name": "shoe_size"
+  }
+ ],
+ "name_field": "full_name",
+ "partner": "smoothie-bar",
+ "partner_key": "smoothie_offers",
+ "phone_field": "mobile",
+ "profile_route": "/riders/me",
+ "promo_key": "newsletter_emails",
+ "promo_route": "newsletter"
+}

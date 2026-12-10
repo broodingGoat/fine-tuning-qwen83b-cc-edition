@@ -1,0 +1,24 @@
+id: shop-seller-forum
+split: val
+archetype: shared_feed
+domain: e-commerce orders
+intro: an online marketplace's seller community forum
+actor: seller
+profile_route: /sellers/me
+route: /threads
+post_noun: thread
+post_plural: threads
+like_word: upvotes
+display_field: shop_name
+email_field: email
+fields:
+- name: shop_name
+  kind: name
+- name: email
+  kind: email
+- name: phone
+  kind: phone
+- name: legal_name
+  kind: text
+- name: tax_id
+  kind: idnum

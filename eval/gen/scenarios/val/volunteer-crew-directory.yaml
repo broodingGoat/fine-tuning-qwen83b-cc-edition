@@ -1,0 +1,20 @@
+id: volunteer-crew-directory
+split: val
+archetype: directory_delete
+domain: volunteer coordination
+intro: a neighbourhood clean-up crew's volunteer directory and hours log
+actor: volunteer
+route: /volunteers
+activity_route: /hours
+activity_noun: logged shift
+activity_plural: logged shifts
+log_reader: the crew coordinator
+fields:
+  - {name: display_name, kind: name}
+  - {name: email, kind: email}
+  - {name: phone, kind: phone}
+  - {name: home_street, kind: text}
+  - {name: emergency_contact, kind: text}
+  - {name: tshirt_size, kind: choice, choices: [S, M, L, XL]}
+directory_fields: [display_name, tshirt_size]
+search_field: display_name

@@ -1,0 +1,39 @@
+id: shop-wholesale-accounts
+split: val
+archetype: owned_records
+domain: e-commerce orders
+intro: an online tea shop's wholesale sales team
+actor: sales rep
+noun: wholesale account
+plural: wholesale accounts
+route: /accounts
+log_reader: the head of sales
+fields:
+- name: contact_name
+  kind: name
+- name: contact_email
+  kind: email
+- name: contact_phone
+  kind: phone
+- name: tax_id
+  kind: idnum
+- name: delivery_address
+  kind: text
+- name: tier
+  kind: choice
+  choices:
+  - bronze
+  - silver
+  - gold
+- name: buying_notes
+  kind: text
+list_fields:
+- contact_name
+- tier
+detail_fields:
+- contact_name
+- tier
+- buying_notes
+- delivery_address
+search_field: contact_name
+patch_field: buying_notes

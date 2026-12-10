@@ -1,0 +1,50 @@
+{
+ "detail_fields": [
+  "rider_name",
+  "day",
+  "pickup_notes"
+ ],
+ "fields": [
+  {
+   "kind": "name",
+   "name": "rider_name"
+  },
+  {
+   "kind": "phone",
+   "name": "rider_phone"
+  },
+  {
+   "kind": "text",
+   "name": "home_address"
+  },
+  {
+   "kind": "text",
+   "name": "mobility_notes"
+  },
+  {
+   "kind": "text",
+   "name": "next_of_kin"
+  },
+  {
+   "choices": [
+    "mon",
+    "wed",
+    "fri"
+   ],
+   "kind": "choice",
+   "name": "day"
+  },
+  {
+   "kind": "text",
+   "name": "pickup_notes"
+  }
+ ],
+ "list_fields": [
+  "rider_name",
+  "day"
+ ],
+ "noun": "rider",
+ "patch_field": "pickup_notes",
+ "route": "/riders",
+ "search_field": "rider_name"
+}

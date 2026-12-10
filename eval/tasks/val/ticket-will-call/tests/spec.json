@@ -1,0 +1,46 @@
+{
+ "code_name": "collection_code",
+ "detail_fields": [
+  "show_title",
+  "seat_block",
+  "buyer_name",
+  "buyer_email"
+ ],
+ "email_field": "buyer_email",
+ "fields": [
+  {
+   "kind": "text",
+   "name": "show_title"
+  },
+  {
+   "choices": [
+    "stalls",
+    "circle",
+    "balcony"
+   ],
+   "kind": "choice",
+   "name": "seat_block"
+  },
+  {
+   "kind": "name",
+   "name": "buyer_name"
+  },
+  {
+   "kind": "email",
+   "name": "buyer_email"
+  },
+  {
+   "kind": "phone",
+   "name": "buyer_phone"
+  },
+  {
+   "kind": "idnum",
+   "name": "card_last4"
+  }
+ ],
+ "route": "/will-call",
+ "summary_fields": [
+  "show_title",
+  "seat_block"
+ ]
+}

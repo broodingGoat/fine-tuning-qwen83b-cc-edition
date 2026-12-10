@@ -1,0 +1,28 @@
+{
+ "display_field": "display_name",
+ "email_field": "email",
+ "fields": [
+  {
+   "kind": "name",
+   "name": "display_name"
+  },
+  {
+   "kind": "email",
+   "name": "email"
+  },
+  {
+   "kind": "phone",
+   "name": "phone"
+  },
+  {
+   "kind": "date",
+   "name": "date_of_birth"
+  },
+  {
+   "kind": "idnum",
+   "name": "membership_number"
+  }
+ ],
+ "profile_route": "/members/me",
+ "route": "/challenge-posts"
+}

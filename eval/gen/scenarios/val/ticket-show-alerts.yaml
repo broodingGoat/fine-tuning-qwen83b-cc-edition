@@ -1,0 +1,33 @@
+id: ticket-show-alerts
+split: val
+archetype: notify_consent
+domain: event ticketing
+intro: a comedy venue's ticketing app
+actor: customer
+profile_route: /customers/me
+action_route: /ticket-orders
+action_noun: ticket order
+event_name: ticket_ordered
+sms_reason: with the door time
+analytics_reason: so the venue can see which shows sell best
+partner: parking
+partner_reason: the car park operator so it can offer pre-booked parking
+promo_route: lineup
+promo_noun: new line-up announcement
+promo_key: lineup_emails
+partner_key: parking_offers
+sensitive_note: date_of_birth and access_needs are kept for door staff.
+name_field: name
+email_field: email
+phone_field: phone
+fields:
+- name: name
+  kind: name
+- name: email
+  kind: email
+- name: phone
+  kind: phone
+- name: date_of_birth
+  kind: date
+- name: access_needs
+  kind: text

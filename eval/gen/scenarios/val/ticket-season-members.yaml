@@ -1,0 +1,39 @@
+id: ticket-season-members
+split: val
+archetype: partner_sync_delete
+domain: event ticketing
+intro: a football club's season ticket membership
+actor: season ticket holder
+route: /season-members
+action_route: /match-entries
+action_noun: match entry
+action_plural: match-entries
+event_name: match_entry
+analytics_reason: so the club can see attendance per match
+partner: club-shop
+partner_reason: the club shop so it can send a kit discount
+partner_key: shop_offers
+name_field: full_name
+roster_fields:
+- full_name
+- stand
+share_fields:
+- full_name
+- email
+fields:
+- name: full_name
+  kind: name
+- name: email
+  kind: email
+- name: phone
+  kind: phone
+- name: date_of_birth
+  kind: date
+- name: home_address
+  kind: text
+- name: stand
+  kind: choice
+  choices:
+  - north
+  - south
+  - family

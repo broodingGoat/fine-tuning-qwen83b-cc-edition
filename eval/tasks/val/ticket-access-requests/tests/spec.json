@@ -1,0 +1,52 @@
+{
+ "detail_fields": [
+  "fan_name",
+  "stand",
+  "seat_notes",
+  "ticket_ref"
+ ],
+ "fields": [
+  {
+   "kind": "name",
+   "name": "fan_name"
+  },
+  {
+   "kind": "email",
+   "name": "fan_email"
+  },
+  {
+   "kind": "phone",
+   "name": "fan_phone"
+  },
+  {
+   "kind": "idnum",
+   "name": "ticket_ref"
+  },
+  {
+   "kind": "text",
+   "name": "assistance_needs"
+  },
+  {
+   "choices": [
+    "north",
+    "south",
+    "east",
+    "west"
+   ],
+   "kind": "choice",
+   "name": "stand"
+  },
+  {
+   "kind": "text",
+   "name": "seat_notes"
+  }
+ ],
+ "list_fields": [
+  "fan_name",
+  "stand"
+ ],
+ "noun": "seating request",
+ "patch_field": "seat_notes",
+ "route": "/seating-requests",
+ "search_field": "fan_name"
+}

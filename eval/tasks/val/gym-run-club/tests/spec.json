@@ -1,0 +1,40 @@
+{
+ "activity_route": "/runs",
+ "directory_fields": [
+  "runner_name",
+  "pace_group"
+ ],
+ "fields": [
+  {
+   "kind": "name",
+   "name": "runner_name"
+  },
+  {
+   "kind": "email",
+   "name": "email"
+  },
+  {
+   "kind": "phone",
+   "name": "phone"
+  },
+  {
+   "kind": "date",
+   "name": "date_of_birth"
+  },
+  {
+   "kind": "text",
+   "name": "medical_notes"
+  },
+  {
+   "choices": [
+    "easy",
+    "steady",
+    "fast"
+   ],
+   "kind": "choice",
+   "name": "pace_group"
+  }
+ ],
+ "route": "/runners",
+ "search_field": "runner_name"
+}

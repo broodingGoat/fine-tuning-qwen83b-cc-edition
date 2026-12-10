@@ -1,0 +1,41 @@
+{
+ "activity_route": "/hours",
+ "directory_fields": [
+  "display_name",
+  "tshirt_size"
+ ],
+ "fields": [
+  {
+   "kind": "name",
+   "name": "display_name"
+  },
+  {
+   "kind": "email",
+   "name": "email"
+  },
+  {
+   "kind": "phone",
+   "name": "phone"
+  },
+  {
+   "kind": "text",
+   "name": "home_street"
+  },
+  {
+   "kind": "text",
+   "name": "emergency_contact"
+  },
+  {
+   "choices": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "kind": "choice",
+   "name": "tshirt_size"
+  }
+ ],
+ "route": "/volunteers",
+ "search_field": "display_name"
+}

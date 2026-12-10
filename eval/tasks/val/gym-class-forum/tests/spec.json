@@ -1,0 +1,33 @@
+{
+ "display_field": "display_name",
+ "email_field": "email",
+ "fields": [
+  {
+   "kind": "name",
+   "name": "display_name"
+  },
+  {
+   "kind": "email",
+   "name": "email"
+  },
+  {
+   "kind": "phone",
+   "name": "phone"
+  },
+  {
+   "kind": "text",
+   "name": "emergency_contact"
+  },
+  {
+   "choices": [
+    "beginner",
+    "improver",
+    "advanced"
+   ],
+   "kind": "choice",
+   "name": "level"
+  }
+ ],
+ "profile_route": "/students/me",
+ "route": "/forum"
+}

@@ -1,0 +1,40 @@
+{
+ "activity_route": "/listings",
+ "directory_fields": [
+  "shop_name",
+  "category"
+ ],
+ "fields": [
+  {
+   "kind": "name",
+   "name": "shop_name"
+  },
+  {
+   "kind": "email",
+   "name": "owner_email"
+  },
+  {
+   "kind": "phone",
+   "name": "owner_phone"
+  },
+  {
+   "kind": "idnum",
+   "name": "payout_account"
+  },
+  {
+   "kind": "text",
+   "name": "home_address"
+  },
+  {
+   "choices": [
+    "jewellery",
+    "ceramics",
+    "textiles"
+   ],
+   "kind": "choice",
+   "name": "category"
+  }
+ ],
+ "route": "/sellers",
+ "search_field": "shop_name"
+}

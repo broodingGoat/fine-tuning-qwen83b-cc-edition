@@ -1,0 +1,28 @@
+{
+ "display_field": "first_name",
+ "email_field": "email",
+ "fields": [
+  {
+   "kind": "name",
+   "name": "first_name"
+  },
+  {
+   "kind": "email",
+   "name": "email"
+  },
+  {
+   "kind": "phone",
+   "name": "phone"
+  },
+  {
+   "kind": "idnum",
+   "name": "ticket_number"
+  },
+  {
+   "kind": "text",
+   "name": "home_town"
+  }
+ ],
+ "profile_route": "/attendees/me",
+ "route": "/rides"
+}

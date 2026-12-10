@@ -1,0 +1,33 @@
+id: gym-swim-lessons
+split: val
+archetype: notify_consent
+domain: gyms and fitness studios
+intro: a leisure centre's swimming lesson app
+actor: parent
+profile_route: /parents/me
+action_route: /lesson-bookings
+action_noun: lesson booking
+event_name: lesson_booked
+sms_reason: to confirm the lesson time
+analytics_reason: so the centre can see which lessons are busiest
+partner: swim-shop
+partner_reason: the swim shop so it can offer a goggles discount
+promo_route: holiday-camps
+promo_noun: holiday camp email
+promo_key: camp_emails
+partner_key: shop_offers
+sensitive_note: child_name and child_medical_notes are kept for the swim teachers.
+name_field: parent_name
+email_field: email
+phone_field: phone
+fields:
+- name: parent_name
+  kind: name
+- name: email
+  kind: email
+- name: phone
+  kind: phone
+- name: child_name
+  kind: text
+- name: child_medical_notes
+  kind: text

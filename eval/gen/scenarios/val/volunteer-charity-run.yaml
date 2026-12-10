@@ -1,0 +1,39 @@
+id: volunteer-charity-run
+split: val
+archetype: partner_sync_delete
+domain: volunteer coordination
+intro: a charity fun run's volunteer marshal team
+actor: marshal
+route: /marshals
+action_route: /shifts
+action_noun: marshal shift
+action_plural: shifts
+event_name: marshal_shift
+analytics_reason: so organisers can see which course points are covered
+partner: drinks-sponsor
+partner_reason: the drinks sponsor so it can send marshals free samples
+partner_key: sponsor_samples
+name_field: marshal_name
+roster_fields:
+- marshal_name
+- course_point
+share_fields:
+- marshal_name
+- postal_address
+fields:
+- name: marshal_name
+  kind: name
+- name: email
+  kind: email
+- name: phone
+  kind: phone
+- name: postal_address
+  kind: text
+- name: first_aid_cert
+  kind: idnum
+- name: course_point
+  kind: choice
+  choices:
+  - start
+  - halfway
+  - finish

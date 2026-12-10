@@ -1,0 +1,32 @@
+id: shop-maker-market
+split: val
+archetype: directory_delete
+domain: e-commerce orders
+intro: a handmade goods marketplace with a seller list
+actor: seller
+route: /sellers
+activity_route: /listings
+activity_noun: new listing
+activity_plural: new listings
+log_reader: the marketplace team
+fields:
+- name: shop_name
+  kind: name
+- name: owner_email
+  kind: email
+- name: owner_phone
+  kind: phone
+- name: payout_account
+  kind: idnum
+- name: home_address
+  kind: text
+- name: category
+  kind: choice
+  choices:
+  - jewellery
+  - ceramics
+  - textiles
+directory_fields:
+- shop_name
+- category
+search_field: shop_name

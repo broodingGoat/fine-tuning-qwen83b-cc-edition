@@ -1,0 +1,40 @@
+{
+ "activity_route": "/sessions",
+ "directory_fields": [
+  "nickname",
+  "grade"
+ ],
+ "fields": [
+  {
+   "kind": "name",
+   "name": "nickname"
+  },
+  {
+   "kind": "email",
+   "name": "email"
+  },
+  {
+   "kind": "phone",
+   "name": "phone"
+  },
+  {
+   "kind": "date",
+   "name": "date_of_birth"
+  },
+  {
+   "kind": "text",
+   "name": "home_area"
+  },
+  {
+   "choices": [
+    "beginner",
+    "intermediate",
+    "advanced"
+   ],
+   "kind": "choice",
+   "name": "grade"
+  }
+ ],
+ "route": "/climbers",
+ "search_field": "nickname"
+}

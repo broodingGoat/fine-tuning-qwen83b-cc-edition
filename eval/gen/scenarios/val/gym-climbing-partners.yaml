@@ -1,0 +1,32 @@
+id: gym-climbing-partners
+split: val
+archetype: directory_delete
+domain: gyms and fitness studios
+intro: a bouldering gym's partner finder
+actor: climber
+route: /climbers
+activity_route: /sessions
+activity_noun: climbing session
+activity_plural: climbing sessions
+log_reader: the gym staff
+fields:
+- name: nickname
+  kind: name
+- name: email
+  kind: email
+- name: phone
+  kind: phone
+- name: date_of_birth
+  kind: date
+- name: home_area
+  kind: text
+- name: grade
+  kind: choice
+  choices:
+  - beginner
+  - intermediate
+  - advanced
+directory_fields:
+- nickname
+- grade
+search_field: nickname

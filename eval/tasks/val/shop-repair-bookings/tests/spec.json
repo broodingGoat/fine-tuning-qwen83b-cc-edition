@@ -1,0 +1,34 @@
+{
+ "action_route": "/repairs",
+ "email_field": "email",
+ "event_name": "repair_booked",
+ "fields": [
+  {
+   "kind": "name",
+   "name": "full_name"
+  },
+  {
+   "kind": "email",
+   "name": "email"
+  },
+  {
+   "kind": "phone",
+   "name": "phone"
+  },
+  {
+   "kind": "idnum",
+   "name": "device_imei"
+  },
+  {
+   "kind": "text",
+   "name": "device_passcode_hint"
+  }
+ ],
+ "name_field": "full_name",
+ "partner": "trade-in",
+ "partner_key": "trade_in_offers",
+ "phone_field": "phone",
+ "profile_route": "/profile",
+ "promo_key": "deal_emails",
+ "promo_route": "deals"
+}

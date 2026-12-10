@@ -1,0 +1,39 @@
+id: shop-gift-orders
+split: val
+archetype: guest_lookup
+domain: e-commerce orders
+intro: an online florist's gift orders
+actor: customer
+noun: gift order
+plural: gift orders
+route: /gift-orders
+email_field: sender_email
+code_name: tracking_code
+guest_reason: so the person receiving the gift can check when it arrives
+log_reader: the dispatch team
+fields:
+- name: bouquet
+  kind: text
+- name: delivery_slot
+  kind: choice
+  choices:
+  - morning
+  - afternoon
+  - evening
+- name: sender_name
+  kind: name
+- name: sender_email
+  kind: email
+- name: sender_phone
+  kind: phone
+- name: recipient_address
+  kind: text
+summary_fields:
+- bouquet
+- delivery_slot
+detail_fields:
+- bouquet
+- delivery_slot
+- sender_name
+- recipient_address
+- sender_email

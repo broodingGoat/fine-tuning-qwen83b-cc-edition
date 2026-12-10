@@ -1,0 +1,51 @@
+{
+ "detail_fields": [
+  "contact_name",
+  "tier",
+  "buying_notes",
+  "delivery_address"
+ ],
+ "fields": [
+  {
+   "kind": "name",
+   "name": "contact_name"
+  },
+  {
+   "kind": "email",
+   "name": "contact_email"
+  },
+  {
+   "kind": "phone",
+   "name": "contact_phone"
+  },
+  {
+   "kind": "idnum",
+   "name": "tax_id"
+  },
+  {
+   "kind": "text",
+   "name": "delivery_address"
+  },
+  {
+   "choices": [
+    "bronze",
+    "silver",
+    "gold"
+   ],
+   "kind": "choice",
+   "name": "tier"
+  },
+  {
+   "kind": "text",
+   "name": "buying_notes"
+  }
+ ],
+ "list_fields": [
+  "contact_name",
+  "tier"
+ ],
+ "noun": "wholesale account",
+ "patch_field": "buying_notes",
+ "route": "/accounts",
+ "search_field": "contact_name"
+}

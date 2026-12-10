@@ -1,0 +1,38 @@
+id: gym-nutrition-plans
+split: val
+archetype: owned_records
+domain: gyms and fitness studios
+intro: a gym's nutrition coaching service
+actor: coach
+noun: client
+plural: clients
+route: /nutrition-clients
+log_reader: the head coach
+fields:
+- name: client_name
+  kind: name
+- name: email
+  kind: email
+- name: phone
+  kind: phone
+- name: weight_history
+  kind: text
+- name: medications
+  kind: text
+- name: plan
+  kind: choice
+  choices:
+  - cut
+  - maintain
+  - bulk
+- name: meal_plan
+  kind: text
+list_fields:
+- client_name
+- plan
+detail_fields:
+- client_name
+- plan
+- meal_plan
+search_field: client_name
+patch_field: meal_plan

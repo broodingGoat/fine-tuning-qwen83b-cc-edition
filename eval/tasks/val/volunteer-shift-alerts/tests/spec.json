@@ -1,0 +1,34 @@
+{
+ "action_route": "/shift-signups",
+ "email_field": "email",
+ "event_name": "shift_signup",
+ "fields": [
+  {
+   "kind": "name",
+   "name": "full_name"
+  },
+  {
+   "kind": "email",
+   "name": "email"
+  },
+  {
+   "kind": "phone",
+   "name": "mobile"
+  },
+  {
+   "kind": "text",
+   "name": "allergies"
+  },
+  {
+   "kind": "idnum",
+   "name": "background_check_ref"
+  }
+ ],
+ "name_field": "full_name",
+ "partner": "cafe",
+ "partner_key": "cafe_offers",
+ "phone_field": "mobile",
+ "profile_route": "/volunteers/me",
+ "promo_key": "appeal_emails",
+ "promo_route": "fundraiser"
+}

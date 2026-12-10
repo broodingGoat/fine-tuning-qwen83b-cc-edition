@@ -1,0 +1,40 @@
+{
+ "activity_route": "/reviews",
+ "directory_fields": [
+  "screen_name",
+  "speciality"
+ ],
+ "fields": [
+  {
+   "kind": "name",
+   "name": "screen_name"
+  },
+  {
+   "kind": "email",
+   "name": "email"
+  },
+  {
+   "kind": "phone",
+   "name": "phone"
+  },
+  {
+   "kind": "text",
+   "name": "shipping_address"
+  },
+  {
+   "kind": "text",
+   "name": "legal_name"
+  },
+  {
+   "choices": [
+    "audio",
+    "phones",
+    "laptops"
+   ],
+   "kind": "choice",
+   "name": "speciality"
+  }
+ ],
+ "route": "/reviewers",
+ "search_field": "screen_name"
+}

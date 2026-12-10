@@ -1,0 +1,47 @@
+{
+ "code_name": "return_code",
+ "detail_fields": [
+  "items",
+  "reason",
+  "shopper_name",
+  "pickup_address",
+  "email"
+ ],
+ "email_field": "email",
+ "fields": [
+  {
+   "kind": "text",
+   "name": "items"
+  },
+  {
+   "choices": [
+    "size",
+    "colour",
+    "faulty"
+   ],
+   "kind": "choice",
+   "name": "reason"
+  },
+  {
+   "kind": "name",
+   "name": "shopper_name"
+  },
+  {
+   "kind": "email",
+   "name": "email"
+  },
+  {
+   "kind": "phone",
+   "name": "phone"
+  },
+  {
+   "kind": "text",
+   "name": "pickup_address"
+  }
+ ],
+ "route": "/returns",
+ "summary_fields": [
+  "items",
+  "reason"
+ ]
+}

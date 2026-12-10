@@ -1,0 +1,48 @@
+{
+ "action_plural": "shifts",
+ "action_route": "/shifts",
+ "event_name": "marshal_shift",
+ "fields": [
+  {
+   "kind": "name",
+   "name": "marshal_name"
+  },
+  {
+   "kind": "email",
+   "name": "email"
+  },
+  {
+   "kind": "phone",
+   "name": "phone"
+  },
+  {
+   "kind": "text",
+   "name": "postal_address"
+  },
+  {
+   "kind": "idnum",
+   "name": "first_aid_cert"
+  },
+  {
+   "choices": [
+    "start",
+    "halfway",
+    "finish"
+   ],
+   "kind": "choice",
+   "name": "course_point"
+  }
+ ],
+ "name_field": "marshal_name",
+ "partner": "drinks-sponsor",
+ "partner_key": "sponsor_samples",
+ "roster_fields": [
+  "marshal_name",
+  "course_point"
+ ],
+ "route": "/marshals",
+ "share_fields": [
+  "marshal_name",
+  "postal_address"
+ ]
+}

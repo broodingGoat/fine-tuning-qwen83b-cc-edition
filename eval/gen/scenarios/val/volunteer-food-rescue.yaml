@@ -1,0 +1,39 @@
+id: volunteer-food-rescue
+split: val
+archetype: partner_sync_delete
+domain: volunteer coordination
+intro: a food rescue charity's volunteer drivers
+actor: driver
+route: /drivers
+action_route: /pickups
+action_noun: food pickup
+action_plural: pickups
+event_name: food_pickup
+analytics_reason: so the charity can report how much food was saved
+partner: transit
+partner_reason: the city transit service so it can issue volunteer travel passes
+partner_key: travel_pass
+name_field: driver_name
+roster_fields:
+- driver_name
+- vehicle
+share_fields:
+- driver_name
+- phone
+fields:
+- name: driver_name
+  kind: name
+- name: email
+  kind: email
+- name: phone
+  kind: phone
+- name: licence_number
+  kind: idnum
+- name: home_address
+  kind: text
+- name: vehicle
+  kind: choice
+  choices:
+  - car
+  - van
+  - bike

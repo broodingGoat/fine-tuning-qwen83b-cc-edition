@@ -1,0 +1,34 @@
+{
+ "action_route": "/orders",
+ "email_field": "email",
+ "event_name": "order_placed",
+ "fields": [
+  {
+   "kind": "name",
+   "name": "customer_name"
+  },
+  {
+   "kind": "email",
+   "name": "email"
+  },
+  {
+   "kind": "phone",
+   "name": "phone"
+  },
+  {
+   "kind": "text",
+   "name": "home_address"
+  },
+  {
+   "kind": "idnum",
+   "name": "bike_frame_number"
+  }
+ ],
+ "name_field": "customer_name",
+ "partner": "bike-courier",
+ "partner_key": "courier_offers",
+ "phone_field": "phone",
+ "profile_route": "/account",
+ "promo_key": "sale_emails",
+ "promo_route": "sale"
+}

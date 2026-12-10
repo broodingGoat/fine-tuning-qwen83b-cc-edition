@@ -1,0 +1,21 @@
+id: shop-click-collect
+split: val
+archetype: guest_lookup
+domain: e-commerce orders
+intro: an online shop's click-and-collect orders
+actor: shopper
+noun: collection order
+plural: collection orders
+route: /collections
+email_field: contact_email
+code_name: pickup_code
+guest_reason: so someone collecting for a friend can check the order is ready
+log_reader: the store team
+fields:
+  - {name: item_list, kind: text}
+  - {name: pickup_store, kind: choice, choices: [north, central, harbour]}
+  - {name: collector_name, kind: name}
+  - {name: contact_email, kind: email}
+  - {name: contact_phone, kind: phone}
+summary_fields: [item_list, pickup_store]
+detail_fields: [item_list, pickup_store, collector_name, contact_email]
