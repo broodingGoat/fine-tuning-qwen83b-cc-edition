@@ -14,8 +14,9 @@
 #   ./run_remote.sh --spend       print GPU spend so far; last line is "budget_status: OK" or "budget_status: STOP"
 #   ./run_remote.sh --terminate   terminate RUNPOD_POD_ID and record its stop time
 # Spend is the larger of (a) the ledger: each tracked pod's running time x its hourly price, and
-# (b) the drop in the RunPod account balance since the first tracked pod. A run is refused, and the
-# pod terminated, once spend + SPEND_MARGIN reaches GPU_BUDGET. Defaults: GPU_BUDGET=40,
+# (b) RunPod's own figures for the current pod (its reported `cost` per hour x time since `createdAt`),
+# added to the ledger's past pods. A run is refused, and the pod terminated, once spend + SPEND_MARGIN
+# reaches GPU_BUDGET. Uses RunPod's REST API v2 (https://api.runpod.io/v2). Defaults: GPU_BUDGET=40,
 # SPEND_MARGIN = 0.75 h of the pod's price (one more run of up to 25 min, plus slack).
 #
 # Connection settings live in remote.env (never committed):
@@ -57,44 +58,38 @@ budget() {  # budget <spend|terminate|track> [pod] [price]
   GPU_BUDGET="${GPU_BUDGET:-40}" SPEND_MARGIN="${SPEND_MARGIN:-}" RUNPOD_POD_ID="${RUNPOD_POD_ID:-}" \
   python3 - "$@" <<'PY'
 import json, os, sys, time, urllib.request
-LEDGER = "spend.tsv"   # pod_id  price_per_hr  start_epoch  stop_epoch(blank while running)  balance_at_start
-def gql(query):
+LEDGER = "spend.tsv"   # pod_id  price_per_hr  start_epoch  stop_epoch(blank while running)
+from datetime import datetime
+def rest(method, path):
     key = os.environ.get("RUNPOD_API_KEY", "")
     if not key:
         raise RuntimeError("RUNPOD_API_KEY not set")
-    req = urllib.request.Request("https://api.runpod.io/graphql", data=json.dumps({"query": query}).encode(),
-                                 headers={"Content-Type": "application/json", "Authorization": f"Bearer {key}"})
+    req = urllib.request.Request("https://api.runpod.io/v2" + path, method=method,
+                                 headers={"Authorization": f"Bearer {key}", "User-Agent": "autoresearch-run-remote"})
     with urllib.request.urlopen(req, timeout=20) as r:
-        d = json.load(r)
-    if d.get("errors"):
-        raise RuntimeError(d["errors"][0].get("message", "graphql error"))
-    return d["data"]
-def balance():
-    try:
-        return float(gql("{ myself { clientBalance } }")["myself"]["clientBalance"])
-    except Exception as e:
-        print(f"balance_check:    unavailable ({type(e).__name__})")
-        return None
+        body = r.read()
+    return json.loads(body) if body else {}
 def rows():
     if not os.path.exists(LEDGER):
         return []
-    return [l.rstrip("\n").split("\t") for l in open(LEDGER) if l.strip() and not l.startswith("pod_id")]
+    return [(l.rstrip("\n").split("\t") + [""] * 4)[:4] for l in open(LEDGER) if l.strip() and not l.startswith("pod_id")]
 def write(rs):
     with open(LEDGER, "w") as f:
-        f.write("pod_id\tprice_per_hr\tstart_epoch\tstop_epoch\tbalance_at_start\n")
+        f.write("pod_id\tprice_per_hr\tstart_epoch\tstop_epoch\n")
         for r in rs:
             f.write("\t".join(r) + "\n")
+def hours(r, now):
+    return ((float(r[3]) if r[3] else now) - float(r[2])) / 3600
 mode, now = sys.argv[1], time.time()
 pod = os.environ["RUNPOD_POD_ID"]
 if mode == "track":
     rs = rows()
-    b = balance()
-    rs.append([sys.argv[2], f"{float(sys.argv[3]):.4f}", f"{now:.0f}", "", "" if b is None else f"{b:.4f}"])
+    rs.append([sys.argv[2], f"{float(sys.argv[3]):.4f}", f"{now:.0f}", ""])
     write(rs); print(f"tracked pod {sys.argv[2]} at ${float(sys.argv[3]):.2f}/hr"); sys.exit(0)
 if mode == "terminate":
     if not pod:
         sys.exit("set RUNPOD_POD_ID in remote.env")
-    gql('mutation { podTerminate(input: {podId: "%s"}) }' % pod)
+    rest("DELETE", f"/pods/{pod}")
     rs = rows()
     for r in rs:
         if r[0] == pod and not r[3]:
@@ -102,19 +97,23 @@ if mode == "terminate":
     write(rs); print(f"terminated pod {pod}")
 # spend (also printed after terminate)
 rs = rows()
-ledger = sum(float(r[1]) * ((float(r[3]) if r[3] else now) - float(r[2])) / 3600 for r in rs)
-drop = None
-starts = [float(r[4]) for r in rs if r[4]]
-if starts:
-    b = balance()
-    if b is not None:
-        drop = starts[0] - b
-spend = max(ledger, drop or 0.0)
+ledger = sum(float(r[1]) * hours(r, now) for r in rs)
+runpod = None
+live = [r for r in rs if r[0] == pod and not r[3]]
+if live:
+    try:
+        info = rest("GET", f"/pods/{pod}")
+        created = datetime.fromisoformat(info["createdAt"].replace("Z", "+00:00")).timestamp()
+        past = sum(float(r[1]) * hours(r, now) for r in rs if r not in live)
+        runpod = past + float(info["cost"]) * (now - min(created, float(live[0][2]))) / 3600
+    except Exception as e:
+        print(f"runpod_check:     unavailable ({type(e).__name__})")
+spend = max(ledger, runpod or 0.0)
 price = next((float(r[1]) for r in reversed(rs) if r[0] == pod), max([float(r[1]) for r in rs], default=3.0))
 budget_ = float(os.environ["GPU_BUDGET"])
 margin = float(os.environ["SPEND_MARGIN"]) if os.environ["SPEND_MARGIN"] else 0.75 * price
 print(f"gpu_spend_ledger: ${ledger:.2f}")
-print(f"gpu_spend_balance: " + ("n/a" if drop is None else f"${drop:.2f}"))
+print(f"gpu_spend_runpod: " + ("n/a" if runpod is None else f"${runpod:.2f}"))
 print(f"gpu_spend:        ${spend:.2f} of ${budget_:.2f} (stop at ${budget_ - margin:.2f}, margin ${margin:.2f})")
 tracked = any(r[0] == pod for r in rs)
 if mode == "spend" and not tracked:
