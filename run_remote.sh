@@ -10,6 +10,8 @@
 #   add --dry-run to any of these to print what would happen without connecting
 #
 # GPU budget (Vibha: loop until the GPU budget is spent, never over):
+#   ./run_remote.sh --create      create a community-cloud H100 SXM pod, wait until ssh works, write remote.env,
+#                                 and track it (refuses if RunPod's price is above MAX_PRICE_HR, default 3.00)
 #   ./run_remote.sh --track POD_ID PRICE_PER_HR   record a pod the moment it is created (spend.tsv, gitignored)
 #   ./run_remote.sh --spend       print GPU spend so far; last line is "budget_status: OK" or "budget_status: STOP"
 #   ./run_remote.sh --terminate   terminate RUNPOD_POD_ID and record its stop time
@@ -43,6 +45,7 @@ while [ $# -gt 0 ]; do
     --check) MODE=check ;;
     --holdout) MODE=holdout; ADAPTER="${2:?--holdout needs an adapter path or 'base'}"; shift ;;
     --spend) MODE=spend ;;
+    --create) MODE=create ;;
     --terminate) MODE=terminate ;;
     --track) MODE=track; TRACK_POD="${2:?--track needs POD_ID PRICE}"; TRACK_PRICE="${3:?--track needs POD_ID PRICE}"; shift 2 ;;
     --dry-run) DRY=1 ;;
@@ -146,7 +149,62 @@ if spend + margin >= budget_:
 print("budget_status: OK")
 PY
 }
+# Pod creation (RunPod REST v2). A dedicated ssh key lives in .runpod/ (gitignored, never copied to the pod).
+create_pod() {
+  [ -f remote.env ] && grep -q '^RUNPOD_POD_ID=' remote.env && { echo "remote.env already names a pod; --terminate it first" >&2; exit 1; }
+  mkdir -p .runpod && chmod 700 .runpod
+  [ -f .runpod/id_ed25519 ] || ssh-keygen -q -t ed25519 -N '' -C autoresearch-runpod -f .runpod/id_ed25519
+  MAX_PRICE_HR="${MAX_PRICE_HR:-3.00}" python3 - <<'PY'
+import json, os, subprocess, sys, time, urllib.request, urllib.error
+def rest(method, path, body=None):
+    req = urllib.request.Request("https://api.runpod.io/v2" + path, method=method,
+                                 data=None if body is None else json.dumps(body).encode(),
+                                 headers={"Authorization": "Bearer " + os.environ["RUNPOD_API_KEY"],
+                                          "Content-Type": "application/json", "User-Agent": "autoresearch-run-remote"})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            b = r.read()
+    except urllib.error.HTTPError as e:
+        sys.exit(f"RunPod {method} {path}: HTTP {e.code} {e.read()[:300].decode(errors='replace')}")
+    return json.loads(b) if b else {}
+pub = open(".runpod/id_ed25519.pub").read().strip()
+pod = rest("POST", "/pods", {
+    "name": "autoresearch", "image": "runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404",
+    "gpu": {"id": "NVIDIA H100 80GB HBM3", "count": 1}, "cloud": "COMMUNITY",
+    "disk": 200, "ports": ["22/tcp"], "startSsh": True, "env": {"PUBLIC_KEY": pub}})
+pid, cost = pod["id"], float(pod.get("cost") or 0)
+print(f"created pod {pid} at ${cost:.2f}/hr")
+def kill(msg):
+    rest("DELETE", f"/pods/{pid}"); sys.exit(f"{msg}: pod {pid} terminated")
+if cost > float(os.environ["MAX_PRICE_HR"]):
+    kill(f"price ${cost:.2f}/hr is above MAX_PRICE_HR")
+subprocess.run(["./run_remote.sh", "--track", pid, f"{cost}"], env={**os.environ, "RUNPOD_POD_ID": pid}, check=True)
+deadline = time.time() + 900
+while True:
+    info = rest("GET", f"/pods/{pid}")
+    d = (info.get("ssh") or {}).get("direct")
+    if info.get("status") == "RUNNING" and d and d.get("host") and d.get("port"):
+        break
+    if info.get("status") in ("ERROR", "EXITED", "TERMINATED") or time.time() > deadline:
+        kill(f"pod not reachable (status {info.get('status')})")
+    time.sleep(10)
+with open("remote.env", "w") as f:
+    f.write(f"RUNPOD_POD_ID={pid}\nRUNPOD_HOST={d['host']}\nRUNPOD_PORT={d['port']}\n"
+            f"RUNPOD_USER={d.get('username') or 'root'}\nRUNPOD_KEY=$PWD/.runpod/id_ed25519\n"
+            f"REMOTE_DIR=/workspace/autoresearch\nHF_REPO=SamvibhaOpen/qwen3-8b-privacy-autoresearch\nGPU_BUDGET=40\n")
+os.chmod("remote.env", 0o600)
+for _ in range(18):
+    ok = subprocess.run(["ssh", "-p", str(d["port"]), "-i", ".runpod/id_ed25519", "-o", "StrictHostKeyChecking=accept-new",
+                         "-o", "ConnectTimeout=10", "-o", "BatchMode=yes", f"{d.get('username') or 'root'}@{d['host']}", "nvidia-smi -L"]).returncode == 0
+    if ok:
+        print(f"pod {pid} ready: ssh works, remote.env written"); sys.exit(0)
+    time.sleep(10)
+print(f"pod {pid} is RUNNING but ssh with .runpod/id_ed25519 failed; remote.env written. Fix ssh or --terminate.", file=sys.stderr)
+sys.exit(1)
+PY
+}
 case "$MODE" in
+  create) create_pod; exit $? ;;
   spend) budget spend; exit $? ;;
   track) budget track "$TRACK_POD" "$TRACK_PRICE"; exit $? ;;
   terminate) budget terminate || true; exit 0 ;;
@@ -180,7 +238,7 @@ fi
 SSH=(ssh -p "$RUNPOD_PORT" -i "$RUNPOD_KEY" -o StrictHostKeyChecking=accept-new -o ServerAliveInterval=30
      "$RUNPOD_USER@$RUNPOD_HOST")
 RSYNC=(rsync -az --delete -e "ssh -p $RUNPOD_PORT -i $RUNPOD_KEY -o StrictHostKeyChecking=accept-new"
-       --exclude .git --exclude .venv --exclude dev/ --exclude adapters/ --exclude __pycache__ --exclude remote.env --exclude spend.tsv --exclude .spend_balance0
+       --exclude .git --exclude .venv --exclude dev/ --exclude adapters/ --exclude __pycache__ --exclude remote.env --exclude spend.tsv --exclude .spend_balance0 --exclude .runpod/
        --exclude results.tsv --exclude run.log --exclude '*.ipynb' --exclude progress.png
        ./ "$RUNPOD_USER@$RUNPOD_HOST:$REMOTE_DIR/")
 

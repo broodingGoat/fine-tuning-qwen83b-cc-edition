@@ -27,6 +27,7 @@ remote.env
 run.log
 spend.tsv
 .spend_balance0
+.runpod/
 prepare.log
 adapters/
 
