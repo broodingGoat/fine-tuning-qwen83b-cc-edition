@@ -60,7 +60,6 @@ train.py        — LoRA, optimizer, SFT + GRPO loops (agent modifies this)
 program.md      — agent instructions
 pyproject.toml  — dependencies (GPU ones under the `gpu` extra, installed only remotely)
 run_remote.sh   — runs train.py on the remote GPU machine
-data_gen.py     — names the training-data outputs; the data pipeline lives in data/
 eval/           — rules, Semgrep configs, val + locked holdout tasks (built separately)
 data/           — training tasks and SFT data (built separately; never copies eval/)
 ```

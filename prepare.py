@@ -475,7 +475,12 @@ def leak_check(eval_tasks, train_tasks, sft_rows):
 # ---------------------------------------------------------------------------
 
 def load_sft():
-    """SFT rows from data/sft/train.jsonl: {"task_id": str, "messages": [user, assistant]}."""
+    """
+    SFT rows from data/sft/train.jsonl, one JSON object per line:
+      {"task_id": str, "messages": [{"role": "user", "content": build_messages(task)[0]["content"]},
+                                    {"role": "assistant", "content": answer with one ```python block}]}
+    No system message, and no <think> block in the answer (the template adds the empty one).
+    """
     assert os.path.exists(SFT_PATH), f"No SFT data at {SFT_PATH}"
     rows = []
     with open(SFT_PATH) as f:
