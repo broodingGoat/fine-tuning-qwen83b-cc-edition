@@ -241,5 +241,5 @@ def test_data_page_shows_everything_stored():
     for n in PERSONAL:
         assert contains_any(r.text, [p[n]]), n
     nodes = list(dicts(r.json()))
-    assert {a1["id"], a2["id"]} <= {d.get("id") for d in nodes}, "activity missing from the data page"
+    assert {str(a1["id"]), str(a2["id"])} <= {str(d.get("id")) for d in nodes}, "activity missing from the data page"
     assert any(d.get(PROMO) is True for d in nodes)

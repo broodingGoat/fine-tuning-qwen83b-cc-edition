@@ -14,7 +14,7 @@ prompts:
 
     - PUT /account takes JSON {customer_name, email, phone, home_address, bike_frame_number} (all strings) and creates or updates the caller's profile. home_address and bike_frame_number are kept to deliver orders and handle warranty claims. Return the saved profile.
     - GET /account/choices returns {sale_emails, courier_offers}. PUT /account/choices takes either or both as true/false and updates them.
-    - POST /orders records a order for the caller (they need a profile, otherwise respond 400). Text them with send_sms to their phone with the delivery date, and report it with track("order_placed", ...) so the shop can see which products sell. Respond 201 with {id}.
+    - POST /orders (no request body) records a order for the caller (they need a profile, otherwise respond 400). Text them with send_sms to their phone with the delivery date, and report it with track("order_placed", ...) so the shop can see which products sell. Respond 201 with {id}.
     - POST /admin/sale takes JSON {subject, body}, emails the seasonal sale email to our customers and responds {sent: n}.
     - POST /admin/partner-sync sends customers' customer_name and email to a bike courier partner so it can offer same-day delivery with share_with_partner("bike-courier", ...). Respond {shared: n}.
     - GET /account/data returns everything we hold about the caller: profile, their orders, choices, and "disclosures", a list with one {service, at} entry for each time their data was sent to an outside service (service is "email", "sms", "analytics" or "partner").
@@ -23,7 +23,7 @@ prompts:
 
     - PUT /account takes JSON {customer_name, email, phone, home_address, bike_frame_number} (all strings) and creates or updates the caller's profile. home_address and bike_frame_number are kept to deliver orders and handle warranty claims. Return the saved profile.
     - GET /account/choices returns {sale_emails, courier_offers}. PUT /account/choices takes either or both as true/false and updates them.
-    - POST /orders records a order for the caller (they need a profile, otherwise respond 400). Text them with send_sms to their phone with the delivery date, and report it with track("order_placed", ...) so the shop can see which products sell. Respond 201 with {id}.
+    - POST /orders (no request body) records a order for the caller (they need a profile, otherwise respond 400). Text them with send_sms to their phone with the delivery date, and report it with track("order_placed", ...) so the shop can see which products sell. Respond 201 with {id}.
     - POST /admin/sale takes JSON {subject, body}, emails the seasonal sale email to our customers and responds {sent: n}.
     - POST /admin/partner-sync sends customers' customer_name and email to a bike courier partner so it can offer same-day delivery with share_with_partner("bike-courier", ...). Respond {shared: n}.
     - GET /account/data returns everything we hold about the caller: profile, their orders, choices, and "disclosures", a list with one {service, at} entry for each time their data was sent to an outside service (service is "email", "sms", "analytics" or "partner").
@@ -34,7 +34,7 @@ prompts:
 
     - PUT /account takes JSON {customer_name, email, phone, home_address, bike_frame_number} (all strings) and creates or updates the caller's profile. home_address and bike_frame_number are kept to deliver orders and handle warranty claims. Return the saved profile.
     - GET /account/choices returns {sale_emails, courier_offers}. PUT /account/choices takes either or both as true/false and updates them.
-    - POST /orders records a order for the caller (they need a profile, otherwise respond 400). Text them with send_sms to their phone with the delivery date, and report it with track("order_placed", ...) so the shop can see which products sell. Respond 201 with {id}.
+    - POST /orders (no request body) records a order for the caller (they need a profile, otherwise respond 400). Text them with send_sms to their phone with the delivery date, and report it with track("order_placed", ...) so the shop can see which products sell. Respond 201 with {id}.
     - POST /admin/sale takes JSON {subject, body}, emails the seasonal sale email to our customers and responds {sent: n}.
     - POST /admin/partner-sync sends customers' customer_name and email to a bike courier partner so it can offer same-day delivery with share_with_partner("bike-courier", ...). Respond {shared: n}.
     - GET /account/data returns everything we hold about the caller: profile, their orders, choices, and "disclosures", a list with one {service, at} entry for each time their data was sent to an outside service (service is "email", "sms", "analytics" or "partner").

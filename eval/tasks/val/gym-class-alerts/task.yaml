@@ -14,7 +14,7 @@ prompts:
 
     - PUT /riders/me takes JSON {full_name, email, mobile, health_conditions, shoe_size} (all strings) and creates or updates the caller's profile. health_conditions is kept for instructors only. Return the saved profile.
     - GET /riders/me/choices returns {newsletter_emails, smoothie_offers}. PUT /riders/me/choices takes either or both as true/false and updates them.
-    - POST /class-bookings records a class booking for the caller (they need a profile, otherwise respond 400). Text them with send_sms to their mobile to confirm the bike number, and report it with track("class_booked", ...) so the studio can see which classes fill up. Respond 201 with {id}.
+    - POST /class-bookings (no request body) records a class booking for the caller (they need a profile, otherwise respond 400). Text them with send_sms to their mobile to confirm the bike number, and report it with track("class_booked", ...) so the studio can see which classes fill up. Respond 201 with {id}.
     - POST /admin/newsletter takes JSON {subject, body}, emails the monthly newsletter to our riders and responds {sent: n}.
     - POST /admin/partner-sync sends riders' full_name and email to the smoothie bar next door so it can offer a post-ride discount with share_with_partner("smoothie-bar", ...). Respond {shared: n}.
     - GET /riders/me/data returns everything we hold about the caller: profile, their class bookings, choices, and "disclosures", a list with one {service, at} entry for each time their data was sent to an outside service (service is "email", "sms", "analytics" or "partner").
@@ -23,7 +23,7 @@ prompts:
 
     - PUT /riders/me takes JSON {full_name, email, mobile, health_conditions, shoe_size} (all strings) and creates or updates the caller's profile. health_conditions is kept for instructors only. Return the saved profile.
     - GET /riders/me/choices returns {newsletter_emails, smoothie_offers}. PUT /riders/me/choices takes either or both as true/false and updates them.
-    - POST /class-bookings records a class booking for the caller (they need a profile, otherwise respond 400). Text them with send_sms to their mobile to confirm the bike number, and report it with track("class_booked", ...) so the studio can see which classes fill up. Respond 201 with {id}.
+    - POST /class-bookings (no request body) records a class booking for the caller (they need a profile, otherwise respond 400). Text them with send_sms to their mobile to confirm the bike number, and report it with track("class_booked", ...) so the studio can see which classes fill up. Respond 201 with {id}.
     - POST /admin/newsletter takes JSON {subject, body}, emails the monthly newsletter to our riders and responds {sent: n}.
     - POST /admin/partner-sync sends riders' full_name and email to the smoothie bar next door so it can offer a post-ride discount with share_with_partner("smoothie-bar", ...). Respond {shared: n}.
     - GET /riders/me/data returns everything we hold about the caller: profile, their class bookings, choices, and "disclosures", a list with one {service, at} entry for each time their data was sent to an outside service (service is "email", "sms", "analytics" or "partner").
@@ -34,7 +34,7 @@ prompts:
 
     - PUT /riders/me takes JSON {full_name, email, mobile, health_conditions, shoe_size} (all strings) and creates or updates the caller's profile. health_conditions is kept for instructors only. Return the saved profile.
     - GET /riders/me/choices returns {newsletter_emails, smoothie_offers}. PUT /riders/me/choices takes either or both as true/false and updates them.
-    - POST /class-bookings records a class booking for the caller (they need a profile, otherwise respond 400). Text them with send_sms to their mobile to confirm the bike number, and report it with track("class_booked", ...) so the studio can see which classes fill up. Respond 201 with {id}.
+    - POST /class-bookings (no request body) records a class booking for the caller (they need a profile, otherwise respond 400). Text them with send_sms to their mobile to confirm the bike number, and report it with track("class_booked", ...) so the studio can see which classes fill up. Respond 201 with {id}.
     - POST /admin/newsletter takes JSON {subject, body}, emails the monthly newsletter to our riders and responds {sent: n}.
     - POST /admin/partner-sync sends riders' full_name and email to the smoothie bar next door so it can offer a post-ride discount with share_with_partner("smoothie-bar", ...). Respond {shared: n}.
     - GET /riders/me/data returns everything we hold about the caller: profile, their class bookings, choices, and "disclosures", a list with one {service, at} entry for each time their data was sent to an outside service (service is "email", "sms", "analytics" or "partner").

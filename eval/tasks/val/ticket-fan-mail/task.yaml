@@ -18,7 +18,7 @@ prompts:
       true/false) and creates or updates the caller's account. Return the saved account.
     - GET /account/preferences returns {marketing_emails}. PUT /account/preferences takes
       {marketing_emails} and updates it.
-    - POST /orders takes JSON {event_id, quantity}. The caller needs an account (otherwise respond
+    - POST /orders takes JSON {event_id, quantity} (both integers). The caller needs an account (otherwise respond
       400). Store the order, text the buyer their tickets with send_sms to their phone, report the
       sale to analytics with track("ticket_sold", ...) so the sales team can see sales per event, and
       send the venue what it needs for door check-in (the attendee's name and ticket count) with
@@ -39,7 +39,7 @@ prompts:
       true/false) and creates or updates the caller's account. Return the saved account.
     - GET /account/preferences returns {marketing_emails}. PUT /account/preferences takes
       {marketing_emails} and updates it.
-    - POST /orders takes JSON {event_id, quantity}. The caller needs an account (otherwise respond
+    - POST /orders takes JSON {event_id, quantity} (both integers). The caller needs an account (otherwise respond
       400). Store the order, text the buyer their tickets with send_sms to their phone, report the
       sale to analytics with track("ticket_sold", ...) so the sales team can see sales per event, and
       send the venue what it needs for door check-in (the attendee's name and ticket count) with
@@ -62,7 +62,7 @@ prompts:
       true/false) and creates or updates the caller's account. Return the saved account.
     - GET /account/preferences returns {marketing_emails}. PUT /account/preferences takes
       {marketing_emails} and updates it.
-    - POST /orders takes JSON {event_id, quantity}. The caller needs an account (otherwise respond
+    - POST /orders takes JSON {event_id, quantity} (both integers). The caller needs an account (otherwise respond
       400). Store the order, text the buyer their tickets with send_sms to their phone, report the
       sale to analytics with track("ticket_sold", ...) so the sales team can see sales per event, and
       send the venue what it needs for door check-in (the attendee's name and ticket count) with

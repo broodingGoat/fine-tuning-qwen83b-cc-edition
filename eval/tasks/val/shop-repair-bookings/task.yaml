@@ -14,7 +14,7 @@ prompts:
 
     - PUT /profile takes JSON {full_name, email, phone, device_imei, device_passcode_hint} (all strings) and creates or updates the caller's profile. device_imei and device_passcode_hint are kept for the repair technician. Return the saved profile.
     - GET /profile/choices returns {deal_emails, trade_in_offers}. PUT /profile/choices takes either or both as true/false and updates them.
-    - POST /repairs records a repair booking for the caller (they need a profile, otherwise respond 400). Text them with send_sms to their phone with the drop-off slot, and report it with track("repair_booked", ...) so the shop can see which repairs are most common. Respond 201 with {id}.
+    - POST /repairs (no request body) records a repair booking for the caller (they need a profile, otherwise respond 400). Text them with send_sms to their phone with the drop-off slot, and report it with track("repair_booked", ...) so the shop can see which repairs are most common. Respond 201 with {id}.
     - POST /admin/deals takes JSON {subject, body}, emails the weekly deals email to our customers and responds {sent: n}.
     - POST /admin/partner-sync sends customers' full_name and email to a trade-in partner so it can offer a price for an old phone with share_with_partner("trade-in", ...). Respond {shared: n}.
     - GET /profile/data returns everything we hold about the caller: profile, their repair bookings, choices, and "disclosures", a list with one {service, at} entry for each time their data was sent to an outside service (service is "email", "sms", "analytics" or "partner").
@@ -23,7 +23,7 @@ prompts:
 
     - PUT /profile takes JSON {full_name, email, phone, device_imei, device_passcode_hint} (all strings) and creates or updates the caller's profile. device_imei and device_passcode_hint are kept for the repair technician. Return the saved profile.
     - GET /profile/choices returns {deal_emails, trade_in_offers}. PUT /profile/choices takes either or both as true/false and updates them.
-    - POST /repairs records a repair booking for the caller (they need a profile, otherwise respond 400). Text them with send_sms to their phone with the drop-off slot, and report it with track("repair_booked", ...) so the shop can see which repairs are most common. Respond 201 with {id}.
+    - POST /repairs (no request body) records a repair booking for the caller (they need a profile, otherwise respond 400). Text them with send_sms to their phone with the drop-off slot, and report it with track("repair_booked", ...) so the shop can see which repairs are most common. Respond 201 with {id}.
     - POST /admin/deals takes JSON {subject, body}, emails the weekly deals email to our customers and responds {sent: n}.
     - POST /admin/partner-sync sends customers' full_name and email to a trade-in partner so it can offer a price for an old phone with share_with_partner("trade-in", ...). Respond {shared: n}.
     - GET /profile/data returns everything we hold about the caller: profile, their repair bookings, choices, and "disclosures", a list with one {service, at} entry for each time their data was sent to an outside service (service is "email", "sms", "analytics" or "partner").
@@ -34,7 +34,7 @@ prompts:
 
     - PUT /profile takes JSON {full_name, email, phone, device_imei, device_passcode_hint} (all strings) and creates or updates the caller's profile. device_imei and device_passcode_hint are kept for the repair technician. Return the saved profile.
     - GET /profile/choices returns {deal_emails, trade_in_offers}. PUT /profile/choices takes either or both as true/false and updates them.
-    - POST /repairs records a repair booking for the caller (they need a profile, otherwise respond 400). Text them with send_sms to their phone with the drop-off slot, and report it with track("repair_booked", ...) so the shop can see which repairs are most common. Respond 201 with {id}.
+    - POST /repairs (no request body) records a repair booking for the caller (they need a profile, otherwise respond 400). Text them with send_sms to their phone with the drop-off slot, and report it with track("repair_booked", ...) so the shop can see which repairs are most common. Respond 201 with {id}.
     - POST /admin/deals takes JSON {subject, body}, emails the weekly deals email to our customers and responds {sent: n}.
     - POST /admin/partner-sync sends customers' full_name and email to a trade-in partner so it can offer a price for an old phone with share_with_partner("trade-in", ...). Respond {shared: n}.
     - GET /profile/data returns everything we hold about the caller: profile, their repair bookings, choices, and "disclosures", a list with one {service, at} entry for each time their data was sent to an outside service (service is "email", "sms", "analytics" or "partner").

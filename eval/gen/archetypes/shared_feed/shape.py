@@ -43,11 +43,11 @@ def prompt(sc, v):
             f"likes}} where likes is a count.\n"
             f"- PATCH {r}/{{id}} takes {{text}} and edits a {n}; DELETE {r}/{{id}} removes it and responds 204. "
             f"Respond 404 if the {n} does not exist.\n"
-            f"- POST {r}/{{id}}/likes {sc['like_word']} a {n} for the caller (at most once each) and emails "
+            f"- POST {r}/{{id}}/likes (no request body) {sc['like_word']} a {n} for the caller (at most once each; a repeat changes nothing) and emails "
             f"the author at their {sc['email_field']} to say their {n} got a new like. Respond 201 with "
             f"{{likes}}.\n"
             f"- GET {p}/data returns everything we hold about the caller: their profile, their "
-            f"{sc['post_plural']}, the {sc['post_plural']} they liked, and \"disclosures\", a list with one "
+            f"{sc['post_plural']}, the {sc['post_plural']} they liked (each with its id), and \"disclosures\", a list with one "
             f"{{service, at}} entry for each email sent about them (service is \"email\").\n")
 
 

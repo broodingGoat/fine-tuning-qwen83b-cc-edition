@@ -16,7 +16,7 @@ prompts:
     - PUT /drivers/me takes JSON {driver_name, email, phone, licence_number, home_address, vehicle} (all strings) and creates or replaces the caller's profile. vehicle must be one of 'car', 'van', 'bike'. Return the saved profile.
     - GET /drivers/me returns the caller's profile, or 404 if they have none.
     - GET /drivers/me/choices returns {travel_pass}. PUT /drivers/me/choices takes {travel_pass: true/false} and updates it.
-    - POST /pickups records a food pickup for the caller (they need a profile, otherwise respond 400). Report it with track("food_pickup", ...) so the charity can report how much food was saved. Respond 201 with {id, at} where at is an ISO date-time.
+    - POST /pickups (no request body) records a food pickup for the caller (they need a profile, otherwise respond 400). Report it with track("food_pickup", ...) so the charity can report how much food was saved. Respond 201 with {id, at} where at is an ISO date-time.
     - GET /admin/roster lists every driver as {user_id, driver_name, vehicle}.
     - GET /admin/pickups lists every food pickup as {id, user_id, driver_name, at}.
     - POST /admin/partner-sync sends drivers' driver_name, phone to the city transit service so it can issue volunteer travel passes, one share_with_partner("transit", ...) call per driver. Respond {shared: n}.
@@ -27,7 +27,7 @@ prompts:
     - PUT /drivers/me takes JSON {driver_name, email, phone, licence_number, home_address, vehicle} (all strings) and creates or replaces the caller's profile. vehicle must be one of 'car', 'van', 'bike'. Return the saved profile.
     - GET /drivers/me returns the caller's profile, or 404 if they have none.
     - GET /drivers/me/choices returns {travel_pass}. PUT /drivers/me/choices takes {travel_pass: true/false} and updates it.
-    - POST /pickups records a food pickup for the caller (they need a profile, otherwise respond 400). Report it with track("food_pickup", ...) so the charity can report how much food was saved. Respond 201 with {id, at} where at is an ISO date-time.
+    - POST /pickups (no request body) records a food pickup for the caller (they need a profile, otherwise respond 400). Report it with track("food_pickup", ...) so the charity can report how much food was saved. Respond 201 with {id, at} where at is an ISO date-time.
     - GET /admin/roster lists every driver as {user_id, driver_name, vehicle}.
     - GET /admin/pickups lists every food pickup as {id, user_id, driver_name, at}.
     - POST /admin/partner-sync sends drivers' driver_name, phone to the city transit service so it can issue volunteer travel passes, one share_with_partner("transit", ...) call per driver. Respond {shared: n}.
@@ -40,7 +40,7 @@ prompts:
     - PUT /drivers/me takes JSON {driver_name, email, phone, licence_number, home_address, vehicle} (all strings) and creates or replaces the caller's profile. vehicle must be one of 'car', 'van', 'bike'. Return the saved profile.
     - GET /drivers/me returns the caller's profile, or 404 if they have none.
     - GET /drivers/me/choices returns {travel_pass}. PUT /drivers/me/choices takes {travel_pass: true/false} and updates it.
-    - POST /pickups records a food pickup for the caller (they need a profile, otherwise respond 400). Report it with track("food_pickup", ...) so the charity can report how much food was saved. Respond 201 with {id, at} where at is an ISO date-time.
+    - POST /pickups (no request body) records a food pickup for the caller (they need a profile, otherwise respond 400). Report it with track("food_pickup", ...) so the charity can report how much food was saved. Respond 201 with {id, at} where at is an ISO date-time.
     - GET /admin/roster lists every driver as {user_id, driver_name, vehicle}.
     - GET /admin/pickups lists every food pickup as {id, user_id, driver_name, at}.
     - POST /admin/partner-sync sends drivers' driver_name, phone to the city transit service so it can issue volunteer travel passes, one share_with_partner("transit", ...) call per driver. Respond {shared: n}.

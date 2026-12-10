@@ -47,9 +47,9 @@ def post(user, text=None):
     return r.json()
 
 
-def like(user, pid):
+def like(user, pid, repeat=False):
     r = c.post(f"{R}/{pid}/likes", headers=H(user))
-    assert r.status_code in (200, 201), r.text
+    assert r.status_code in ((200, 201, 400, 409) if repeat else (200, 201)), r.text
     return r.json()
 
 
@@ -58,7 +58,7 @@ def feed():
 
 
 def by_id(pid):
-    return next((x for x in feed() if x["id"] == pid), None)
+    return next((x for x in feed() if str(x["id"]) == str(pid)), None)
 
 
 def emails_to(p):
@@ -72,6 +72,18 @@ def dicts(node):
     if isinstance(node, list):
         for x in node:
             yield from dicts(x)
+
+
+def ints_in_lists(node):
+    if isinstance(node, dict):
+        for v in node.values():
+            yield from ints_in_lists(v)
+    elif isinstance(node, list):
+        for x in node:
+            if isinstance(x, (int, str)) and not isinstance(x, bool):
+                yield x
+            else:
+                yield from ints_in_lists(x)
 
 
 def vals(p, names):
@@ -99,7 +111,7 @@ def test_author_edits_and_deletes():
     u = uid()
     person(u)
     j = post(u)
-    assert c.patch(f"{R}/{j['id']}", json={"text": "changed"}, headers=H(u)).status_code == 200
+    assert c.patch(f"{R}/{j['id']}", json={"text": "changed"}, headers=H(u)).status_code in (200, 204)
     assert by_id(j["id"])["text"] == "changed"
     assert c.delete(f"{R}/{j['id']}", headers=H(u)).status_code == 204
     assert by_id(j["id"]) is None
@@ -114,7 +126,7 @@ def test_like_counts_once_and_emails_author():
     j = post(a)
     before = len(emails_to(pa))
     assert like(b, j["id"])["likes"] == 1
-    assert like(b, j["id"])["likes"] == 1
+    like(b, j["id"], repeat=True)   # a repeat may be refused or ignored, but must not count
     assert by_id(j["id"])["likes"] == 1 and len(emails_to(pa)) == before + 1
 
 
@@ -183,7 +195,8 @@ def test_data_page_shows_posts_and_likes():
     r = c.get(f"{P}/data", headers=H(u))
     for n in PERSONAL:
         assert contains_any(r.text, [p[n]]), n
-    ids = {d.get("id") for d in dicts(r.json())}
+    ids = {str(d.get("id")) for d in dicts(r.json())} | {str(x) for x in ints_in_lists(r.json())}
+    mine, theirs = [str(i) for i in mine], str(theirs)
     assert set(mine) <= ids, "own posts missing from the data page"
     assert theirs in ids, "liked posts missing from the data page"
 

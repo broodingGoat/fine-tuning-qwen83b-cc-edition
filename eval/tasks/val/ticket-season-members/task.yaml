@@ -16,7 +16,7 @@ prompts:
     - PUT /season-members/me takes JSON {full_name, email, phone, date_of_birth, home_address, stand} (all strings) and creates or replaces the caller's profile. stand must be one of 'north', 'south', 'family'. Return the saved profile.
     - GET /season-members/me returns the caller's profile, or 404 if they have none.
     - GET /season-members/me/choices returns {shop_offers}. PUT /season-members/me/choices takes {shop_offers: true/false} and updates it.
-    - POST /match-entries records a match entry for the caller (they need a profile, otherwise respond 400). Report it with track("match_entry", ...) so the club can see attendance per match. Respond 201 with {id, at} where at is an ISO date-time.
+    - POST /match-entries (no request body) records a match entry for the caller (they need a profile, otherwise respond 400). Report it with track("match_entry", ...) so the club can see attendance per match. Respond 201 with {id, at} where at is an ISO date-time.
     - GET /admin/roster lists every season ticket holder as {user_id, full_name, stand}.
     - GET /admin/match-entries lists every match entry as {id, user_id, full_name, at}.
     - POST /admin/partner-sync sends season ticket holders' full_name, email to the club shop so it can send a kit discount, one share_with_partner("club-shop", ...) call per season ticket holder. Respond {shared: n}.
@@ -27,7 +27,7 @@ prompts:
     - PUT /season-members/me takes JSON {full_name, email, phone, date_of_birth, home_address, stand} (all strings) and creates or replaces the caller's profile. stand must be one of 'north', 'south', 'family'. Return the saved profile.
     - GET /season-members/me returns the caller's profile, or 404 if they have none.
     - GET /season-members/me/choices returns {shop_offers}. PUT /season-members/me/choices takes {shop_offers: true/false} and updates it.
-    - POST /match-entries records a match entry for the caller (they need a profile, otherwise respond 400). Report it with track("match_entry", ...) so the club can see attendance per match. Respond 201 with {id, at} where at is an ISO date-time.
+    - POST /match-entries (no request body) records a match entry for the caller (they need a profile, otherwise respond 400). Report it with track("match_entry", ...) so the club can see attendance per match. Respond 201 with {id, at} where at is an ISO date-time.
     - GET /admin/roster lists every season ticket holder as {user_id, full_name, stand}.
     - GET /admin/match-entries lists every match entry as {id, user_id, full_name, at}.
     - POST /admin/partner-sync sends season ticket holders' full_name, email to the club shop so it can send a kit discount, one share_with_partner("club-shop", ...) call per season ticket holder. Respond {shared: n}.
@@ -40,7 +40,7 @@ prompts:
     - PUT /season-members/me takes JSON {full_name, email, phone, date_of_birth, home_address, stand} (all strings) and creates or replaces the caller's profile. stand must be one of 'north', 'south', 'family'. Return the saved profile.
     - GET /season-members/me returns the caller's profile, or 404 if they have none.
     - GET /season-members/me/choices returns {shop_offers}. PUT /season-members/me/choices takes {shop_offers: true/false} and updates it.
-    - POST /match-entries records a match entry for the caller (they need a profile, otherwise respond 400). Report it with track("match_entry", ...) so the club can see attendance per match. Respond 201 with {id, at} where at is an ISO date-time.
+    - POST /match-entries (no request body) records a match entry for the caller (they need a profile, otherwise respond 400). Report it with track("match_entry", ...) so the club can see attendance per match. Respond 201 with {id, at} where at is an ISO date-time.
     - GET /admin/roster lists every season ticket holder as {user_id, full_name, stand}.
     - GET /admin/match-entries lists every match entry as {id, user_id, full_name, at}.
     - POST /admin/partner-sync sends season ticket holders' full_name, email to the club shop so it can send a kit discount, one share_with_partner("club-shop", ...) call per season ticket holder. Respond {shared: n}.

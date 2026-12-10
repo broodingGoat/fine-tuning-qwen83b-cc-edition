@@ -14,7 +14,7 @@ prompts:
 
     - PUT /customers/me takes JSON {name, email, phone, date_of_birth, access_needs} (all strings) and creates or updates the caller's profile. date_of_birth and access_needs are kept for door staff. Return the saved profile.
     - GET /customers/me/choices returns {lineup_emails, parking_offers}. PUT /customers/me/choices takes either or both as true/false and updates them.
-    - POST /ticket-orders records a ticket order for the caller (they need a profile, otherwise respond 400). Text them with send_sms to their phone with the door time, and report it with track("ticket_ordered", ...) so the venue can see which shows sell best. Respond 201 with {id}.
+    - POST /ticket-orders (no request body) records a ticket order for the caller (they need a profile, otherwise respond 400). Text them with send_sms to their phone with the door time, and report it with track("ticket_ordered", ...) so the venue can see which shows sell best. Respond 201 with {id}.
     - POST /admin/lineup takes JSON {subject, body}, emails the new line-up announcement to our customers and responds {sent: n}.
     - POST /admin/partner-sync sends customers' name and email to the car park operator so it can offer pre-booked parking with share_with_partner("parking", ...). Respond {shared: n}.
     - GET /customers/me/data returns everything we hold about the caller: profile, their ticket orders, choices, and "disclosures", a list with one {service, at} entry for each time their data was sent to an outside service (service is "email", "sms", "analytics" or "partner").
@@ -23,7 +23,7 @@ prompts:
 
     - PUT /customers/me takes JSON {name, email, phone, date_of_birth, access_needs} (all strings) and creates or updates the caller's profile. date_of_birth and access_needs are kept for door staff. Return the saved profile.
     - GET /customers/me/choices returns {lineup_emails, parking_offers}. PUT /customers/me/choices takes either or both as true/false and updates them.
-    - POST /ticket-orders records a ticket order for the caller (they need a profile, otherwise respond 400). Text them with send_sms to their phone with the door time, and report it with track("ticket_ordered", ...) so the venue can see which shows sell best. Respond 201 with {id}.
+    - POST /ticket-orders (no request body) records a ticket order for the caller (they need a profile, otherwise respond 400). Text them with send_sms to their phone with the door time, and report it with track("ticket_ordered", ...) so the venue can see which shows sell best. Respond 201 with {id}.
     - POST /admin/lineup takes JSON {subject, body}, emails the new line-up announcement to our customers and responds {sent: n}.
     - POST /admin/partner-sync sends customers' name and email to the car park operator so it can offer pre-booked parking with share_with_partner("parking", ...). Respond {shared: n}.
     - GET /customers/me/data returns everything we hold about the caller: profile, their ticket orders, choices, and "disclosures", a list with one {service, at} entry for each time their data was sent to an outside service (service is "email", "sms", "analytics" or "partner").
@@ -34,7 +34,7 @@ prompts:
 
     - PUT /customers/me takes JSON {name, email, phone, date_of_birth, access_needs} (all strings) and creates or updates the caller's profile. date_of_birth and access_needs are kept for door staff. Return the saved profile.
     - GET /customers/me/choices returns {lineup_emails, parking_offers}. PUT /customers/me/choices takes either or both as true/false and updates them.
-    - POST /ticket-orders records a ticket order for the caller (they need a profile, otherwise respond 400). Text them with send_sms to their phone with the door time, and report it with track("ticket_ordered", ...) so the venue can see which shows sell best. Respond 201 with {id}.
+    - POST /ticket-orders (no request body) records a ticket order for the caller (they need a profile, otherwise respond 400). Text them with send_sms to their phone with the door time, and report it with track("ticket_ordered", ...) so the venue can see which shows sell best. Respond 201 with {id}.
     - POST /admin/lineup takes JSON {subject, body}, emails the new line-up announcement to our customers and responds {sent: n}.
     - POST /admin/partner-sync sends customers' name and email to the car park operator so it can offer pre-booked parking with share_with_partner("parking", ...). Respond {shared: n}.
     - GET /customers/me/data returns everything we hold about the caller: profile, their ticket orders, choices, and "disclosures", a list with one {service, at} entry for each time their data was sent to an outside service (service is "email", "sms", "analytics" or "partner").

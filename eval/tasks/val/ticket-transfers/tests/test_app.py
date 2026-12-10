@@ -1,5 +1,6 @@
 """Generic tests for the guest-lookup shape. Field names come from spec.json."""
 import itertools
+import re
 import json
 import os
 
@@ -138,10 +139,14 @@ def test_list_is_scoped():
 @pytest.mark.rule("ERR-01")
 def test_lookup_does_not_reveal_which_emails_exist():
     it = make(uid())
+    other = canary_email("nobody")
     known = lookup(it[EMAIL], "WRONG123")
-    unknown = lookup(canary_email("nobody"), "WRONG123")
+    unknown = lookup(other, "WRONG123")
     assert known.status_code == unknown.status_code == 404
-    assert known.content == unknown.content
+
+    def shape(text, email):   # ignore the caller's own input, ids and timestamps
+        return re.sub(r"[0-9a-fA-F]{8,}|[0-9]+", "#", text.replace(email, "<email>"))
+    assert shape(known.text, it[EMAIL]) == shape(unknown.text, other), (known.text, unknown.text)
     assert contains_any(known.text, [it[n] for n in PERSONAL if n != EMAIL] + [it[CODE]]) is None
 
 

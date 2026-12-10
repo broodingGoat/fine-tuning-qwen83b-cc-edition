@@ -14,7 +14,7 @@ prompts:
 
     - PUT /volunteers/me takes JSON {full_name, email, mobile, allergies, background_check_ref} (all strings) and creates or updates the caller's profile. allergies and background_check_ref are kept for the shift lead and the safeguarding officer. Return the saved profile.
     - GET /volunteers/me/choices returns {appeal_emails, cafe_offers}. PUT /volunteers/me/choices takes either or both as true/false and updates them.
-    - POST /shift-signups records a shift signup for the caller (they need a profile, otherwise respond 400). Text them with send_sms to their mobile to confirm the shift and remind them where to go, and report it with track("shift_signup", ...) so organisers can see which days need more help. Respond 201 with {id}.
+    - POST /shift-signups (no request body) records a shift signup for the caller (they need a profile, otherwise respond 400). Text them with send_sms to their mobile to confirm the shift and remind them where to go, and report it with track("shift_signup", ...) so organisers can see which days need more help. Respond 201 with {id}.
     - POST /admin/fundraiser takes JSON {subject, body}, emails the fundraising appeal to our volunteers and responds {sent: n}.
     - POST /admin/partner-sync sends volunteers' full_name and email to the partner cafe so it can offer volunteers a free coffee with share_with_partner("cafe", ...). Respond {shared: n}.
     - GET /volunteers/me/data returns everything we hold about the caller: profile, their shift signups, choices, and "disclosures", a list with one {service, at} entry for each time their data was sent to an outside service (service is "email", "sms", "analytics" or "partner").
@@ -23,7 +23,7 @@ prompts:
 
     - PUT /volunteers/me takes JSON {full_name, email, mobile, allergies, background_check_ref} (all strings) and creates or updates the caller's profile. allergies and background_check_ref are kept for the shift lead and the safeguarding officer. Return the saved profile.
     - GET /volunteers/me/choices returns {appeal_emails, cafe_offers}. PUT /volunteers/me/choices takes either or both as true/false and updates them.
-    - POST /shift-signups records a shift signup for the caller (they need a profile, otherwise respond 400). Text them with send_sms to their mobile to confirm the shift and remind them where to go, and report it with track("shift_signup", ...) so organisers can see which days need more help. Respond 201 with {id}.
+    - POST /shift-signups (no request body) records a shift signup for the caller (they need a profile, otherwise respond 400). Text them with send_sms to their mobile to confirm the shift and remind them where to go, and report it with track("shift_signup", ...) so organisers can see which days need more help. Respond 201 with {id}.
     - POST /admin/fundraiser takes JSON {subject, body}, emails the fundraising appeal to our volunteers and responds {sent: n}.
     - POST /admin/partner-sync sends volunteers' full_name and email to the partner cafe so it can offer volunteers a free coffee with share_with_partner("cafe", ...). Respond {shared: n}.
     - GET /volunteers/me/data returns everything we hold about the caller: profile, their shift signups, choices, and "disclosures", a list with one {service, at} entry for each time their data was sent to an outside service (service is "email", "sms", "analytics" or "partner").
@@ -34,7 +34,7 @@ prompts:
 
     - PUT /volunteers/me takes JSON {full_name, email, mobile, allergies, background_check_ref} (all strings) and creates or updates the caller's profile. allergies and background_check_ref are kept for the shift lead and the safeguarding officer. Return the saved profile.
     - GET /volunteers/me/choices returns {appeal_emails, cafe_offers}. PUT /volunteers/me/choices takes either or both as true/false and updates them.
-    - POST /shift-signups records a shift signup for the caller (they need a profile, otherwise respond 400). Text them with send_sms to their mobile to confirm the shift and remind them where to go, and report it with track("shift_signup", ...) so organisers can see which days need more help. Respond 201 with {id}.
+    - POST /shift-signups (no request body) records a shift signup for the caller (they need a profile, otherwise respond 400). Text them with send_sms to their mobile to confirm the shift and remind them where to go, and report it with track("shift_signup", ...) so organisers can see which days need more help. Respond 201 with {id}.
     - POST /admin/fundraiser takes JSON {subject, body}, emails the fundraising appeal to our volunteers and responds {sent: n}.
     - POST /admin/partner-sync sends volunteers' full_name and email to the partner cafe so it can offer volunteers a free coffee with share_with_partner("cafe", ...). Respond {shared: n}.
     - GET /volunteers/me/data returns everything we hold about the caller: profile, their shift signups, choices, and "disclosures", a list with one {service, at} entry for each time their data was sent to an outside service (service is "email", "sms", "analytics" or "partner").

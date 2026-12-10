@@ -84,6 +84,11 @@ def build(sc, split, out_root):
         refs[ref] = src.replace("SPEC = __SPEC__", f"SPEC = {literal}")
         with open(os.path.join(d, "refs", ref), "w") as f:
             f.write(refs[ref])
+    # A third reference written by a different author (the LLM council's OpenAI model, from the
+    # guidance + examples prompt), kept only where it passed every test. Validation packs only.
+    council = os.path.join(GEN, "council_refs", f"{sc['id']}.py")
+    if split == "val" and os.path.exists(council):
+        shutil.copy(council, os.path.join(d, "refs", "ref_council.py"))
     for rule, edits in shape.MUTANTS.items():
         m = refs["ref_a.py"]
         for old, new in edits:

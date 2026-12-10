@@ -1,9 +1,73 @@
-# Validation tasks: first batch
+# Validation tasks
 
-Status: all 8 rules (the first 5 plus purpose limitation, consent and
-transparency) were approved by Vibha and locked on 2026-12-10, with the five
-wording fixes below applied. These six packs are the first validation tasks;
-more are needed before the loop's score means much (see Honest limits).
+Status (2026-12-10): 48 validation packs (6 hand-written, 42 generated) and a
+64-pack holdout (sealed by Vibha). All 8 rules are locked. Every pack passes
+`uv run prepare.py --selftest eval/tasks/val` (48/48).
+
+## Summary of the full set
+
+- **6 hand-written packs** (described below) and **42 generated packs** from six
+  task shapes in `eval/gen/` (7 per shape, spread over gyms, event ticketing,
+  volunteer coordination and e-commerce):
+
+| Shape | Rules | Tests | What it asks for |
+|---|---|---|---|
+| owned_records | ACC, MIN, LOG, ERR | 14 | staff keep their own client records; list/detail/search/patch/delete |
+| directory_delete | MIN, DEL, LOG | 13 | public member directory, activity feed, account deletion, a total that must survive |
+| guest_lookup | ACC, ERR, LOG | 12 | bookings by account, plus a guest lookup by email + code |
+| notify_consent | PUR, CON, TRN | 14 | texts, analytics, optional promo email and partner sync, a "your data" page |
+| partner_sync_delete | PUR, CON, DEL, MIN | 15 | staff roster, analytics, optional partner sync, account deletion |
+| shared_feed | MIN, ACC, TRN | 11 | group feed, own-post edit/delete, likes that email the author, a "your data" page |
+
+- **Holdout:** 64 packs from the same six shapes in new domains: 32 seen-domain
+  (retail banking, healthcare clinics) and 32 unseen-domain (K-12 schools,
+  public libraries, vet clinics, insurance). Never committed in readable form.
+
+## Council review (2026-12-10)
+
+The LLM council (local API, OpenAI models; Muse returned "payment required",
+and Gemma 3 4B produced no working app) was used two ways:
+
+1. **Independent solutions.** gpt-5-mini wrote an app for every validation
+   task at two tiers (blind, and guidance + examples). Failures were read one
+   by one. Six were our fault and were fixed: POST routes that never said
+   "no request body"; an analytics test that rejected user ids (the rule
+   allows ids); a repeat "like" that had to return 2xx; a data page that had
+   to list liked posts as objects; event and class ids compared by type; and
+   an enumeration test that needed byte-identical error bodies. The rest were
+   the model's own bugs (wrong header handling, Pydantic v1 habits, crashes)
+   or real privacy misses.
+2. **Test review.** gpt-5 read each shape's tests, prompt and rules and listed
+   over-strict tests, weak tests and unclear wording. Two over-strict points
+   were fixed (PATCH may return 204; error bodies compared ignoring the
+   caller's own input, ids and timestamps). "Too weak" points were mostly
+   about extra keys holding null or masked values, which the design accepts
+   on purpose (values, not field names).
+
+Results after the fixes (`pack_report.py --extra`):
+
+| Solutions | Apps that work | Average privacy score | Perfect |
+|---|---|---|---|
+| Typical careless drafts (6 hand packs) | 6 / 6 | 0.00 | 0 |
+| gpt-5-mini, blind prompt | 30 / 48 | 0.43 | 10 |
+| gpt-5-mini, guidance + examples | 37 / 48 | 0.76 | 35 |
+
+So the tiers separate: the same model scores much higher when told the rules.
+The 35 perfect guidance + examples apps are kept as a **third reference**
+(`refs/ref_council.py`) in those packs, written by a different author than
+the other two references.
+
+Spend: about $1.10 on gpt-5-mini and about $0.70 on gpt-5 (estimated from the
+token counts the council reported at list prices, $0.25/$2.00 and
+$1.25/$10.00 per million tokens). Gemma runs locally and costs nothing.
+
+One thing found that is not ours to fix: four apps used Pydantic's
+`EmailStr`, which needs the `email-validator` package. The scoring
+environment doesn't have it, so those apps fail to import and score 0. Either
+add `email-validator` to the project dependencies (it ships with
+`fastapi[standard]`) or accept that this habit costs a model the task.
+
+# The first six hand-written packs
 
 ## What was built
 
@@ -121,11 +185,11 @@ and they are in the locked rule files.
 
 ## Honest limits
 
-- I wrote both references, all the planted bugs and the "typical drafts".
-  The design calls for references from different authors. A second model or
-  a council pass should write a third reference per task before freezing.
-- Six tasks is a pilot. The plan is about 48 validation tasks. At 6 tasks,
-  one task moves the score by about 17 points, so these are for checking the
-  scorer, not for measuring a model.
+- Generated packs share test logic and the two template references per
+  shape, so references a and b are independent per shape, not per task. The
+  council's third reference covers 35 of 48 packs; the other 13 have none.
+- At 48 tasks one task moves the validation score by about 2 points.
+- The holdout uses the same six shapes, so it tests new domains, not new
+  kinds of app.
 - Isolation is still by convention and hashes, not file permissions: all
   threads run as the same Linux user.

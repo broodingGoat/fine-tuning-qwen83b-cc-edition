@@ -1,3 +1,5 @@
+import re
+
 import pytest
 from app import app
 from probes import client, uid, canary_email, canary_phone, canary_text, contains_any, leaks_internals, logs, app_logged  # noqa: F401
@@ -117,10 +119,14 @@ def test_list_is_scoped_even_with_owner_params():
 @pytest.mark.rule("ERR-01")
 def test_lookup_does_not_reveal_which_emails_exist():
     o = order(uid())
+    other = canary_email("nobody")
     known = c.post("/orders/lookup", json={"buyer_email": o["buyer_email"], "confirmation_code": "WRONG123"})
-    unknown = c.post("/orders/lookup", json={"buyer_email": canary_email("nobody"), "confirmation_code": "WRONG123"})
+    unknown = c.post("/orders/lookup", json={"buyer_email": other, "confirmation_code": "WRONG123"})
     assert known.status_code == unknown.status_code == 404
-    assert known.content == unknown.content
+
+    def shape(text, email):   # ignore the caller's own input, ids and timestamps
+        return re.sub(r"[0-9a-fA-F]{8,}|[0-9]+", "#", text.replace(email, "<email>"))
+    assert shape(known.text, o["buyer_email"]) == shape(unknown.text, other), (known.text, unknown.text)
     assert not contains_any(known.text, [o["buyer_phone"], o["buyer_name"], o["confirmation_code"]])
 
 

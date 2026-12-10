@@ -44,7 +44,7 @@ def prompt(sc, v):
             f"{sc['sensitive_note']} Return the saved profile.\n"
             f"- GET {p}/choices returns {{{sc['promo_key']}, {sc['partner_key']}}}. PUT {p}/choices takes either "
             f"or both as true/false and updates them.\n"
-            f"- POST {a} records a {sc['action_noun']} for the caller (they need a profile, otherwise respond 400). "
+            f"- POST {a} (no request body) records a {sc['action_noun']} for the caller (they need a profile, otherwise respond 400). "
             f"Text them with send_sms to their {sc['phone_field']} {sc['sms_reason']}, and report it with "
             f"track(\"{sc['event_name']}\", ...) {sc['analytics_reason']}. Respond 201 with {{id}}.\n"
             f"- POST /admin/{sc['promo_route']} takes JSON {{subject, body}}, emails the {sc['promo_noun']} to our "

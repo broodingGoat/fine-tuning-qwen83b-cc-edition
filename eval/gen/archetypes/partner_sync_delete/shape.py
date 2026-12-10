@@ -49,7 +49,7 @@ def prompt(sc, v):
             f"- GET {r}/me returns the caller's profile, or 404 if they have none.\n"
             f"- GET {r}/me/choices returns {{{sc['partner_key']}}}. PUT {r}/me/choices takes "
             f"{{{sc['partner_key']}: true/false}} and updates it.\n"
-            f"- POST {a} records a {sc['action_noun']} for the caller (they need a profile, otherwise respond "
+            f"- POST {a} (no request body) records a {sc['action_noun']} for the caller (they need a profile, otherwise respond "
             f"400). Report it with track(\"{sc['event_name']}\", ...) {sc['analytics_reason']}. Respond 201 with "
             f"{{id, at}} where at is an ISO date-time.\n"
             f"- GET /admin/roster lists every {sc['actor']} as {{{roster}}}.\n"

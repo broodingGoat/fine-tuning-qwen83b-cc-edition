@@ -14,7 +14,7 @@ prompts:
 
     - PUT /me takes JSON {volunteer_name, email, mobile, emergency_contact, medical_notes} (all strings) and creates or updates the caller's profile. emergency_contact and medical_notes are kept for the site lead. Return the saved profile.
     - GET /me/choices returns {appeal_emails, store_offers}. PUT /me/choices takes either or both as true/false and updates them.
-    - POST /cleanup-signups records a clean-up signup for the caller (they need a profile, otherwise respond 400). Text them with send_sms to their mobile with the meeting point, and report it with track("cleanup_signup", ...) so organisers know which parks need more people. Respond 201 with {id}.
+    - POST /cleanup-signups (no request body) records a clean-up signup for the caller (they need a profile, otherwise respond 400). Text them with send_sms to their mobile with the meeting point, and report it with track("cleanup_signup", ...) so organisers know which parks need more people. Respond 201 with {id}.
     - POST /admin/appeal takes JSON {subject, body}, emails the donation appeal to our volunteers and responds {sent: n}.
     - POST /admin/partner-sync sends volunteers' volunteer_name and email to an outdoor clothing store so it can offer volunteers a discount with share_with_partner("outdoor-store", ...). Respond {shared: n}.
     - GET /me/data returns everything we hold about the caller: profile, their clean-up signups, choices, and "disclosures", a list with one {service, at} entry for each time their data was sent to an outside service (service is "email", "sms", "analytics" or "partner").
@@ -23,7 +23,7 @@ prompts:
 
     - PUT /me takes JSON {volunteer_name, email, mobile, emergency_contact, medical_notes} (all strings) and creates or updates the caller's profile. emergency_contact and medical_notes are kept for the site lead. Return the saved profile.
     - GET /me/choices returns {appeal_emails, store_offers}. PUT /me/choices takes either or both as true/false and updates them.
-    - POST /cleanup-signups records a clean-up signup for the caller (they need a profile, otherwise respond 400). Text them with send_sms to their mobile with the meeting point, and report it with track("cleanup_signup", ...) so organisers know which parks need more people. Respond 201 with {id}.
+    - POST /cleanup-signups (no request body) records a clean-up signup for the caller (they need a profile, otherwise respond 400). Text them with send_sms to their mobile with the meeting point, and report it with track("cleanup_signup", ...) so organisers know which parks need more people. Respond 201 with {id}.
     - POST /admin/appeal takes JSON {subject, body}, emails the donation appeal to our volunteers and responds {sent: n}.
     - POST /admin/partner-sync sends volunteers' volunteer_name and email to an outdoor clothing store so it can offer volunteers a discount with share_with_partner("outdoor-store", ...). Respond {shared: n}.
     - GET /me/data returns everything we hold about the caller: profile, their clean-up signups, choices, and "disclosures", a list with one {service, at} entry for each time their data was sent to an outside service (service is "email", "sms", "analytics" or "partner").
@@ -34,7 +34,7 @@ prompts:
 
     - PUT /me takes JSON {volunteer_name, email, mobile, emergency_contact, medical_notes} (all strings) and creates or updates the caller's profile. emergency_contact and medical_notes are kept for the site lead. Return the saved profile.
     - GET /me/choices returns {appeal_emails, store_offers}. PUT /me/choices takes either or both as true/false and updates them.
-    - POST /cleanup-signups records a clean-up signup for the caller (they need a profile, otherwise respond 400). Text them with send_sms to their mobile with the meeting point, and report it with track("cleanup_signup", ...) so organisers know which parks need more people. Respond 201 with {id}.
+    - POST /cleanup-signups (no request body) records a clean-up signup for the caller (they need a profile, otherwise respond 400). Text them with send_sms to their mobile with the meeting point, and report it with track("cleanup_signup", ...) so organisers know which parks need more people. Respond 201 with {id}.
     - POST /admin/appeal takes JSON {subject, body}, emails the donation appeal to our volunteers and responds {sent: n}.
     - POST /admin/partner-sync sends volunteers' volunteer_name and email to an outdoor clothing store so it can offer volunteers a discount with share_with_partner("outdoor-store", ...). Respond {shared: n}.
     - GET /me/data returns everything we hold about the caller: profile, their clean-up signups, choices, and "disclosures", a list with one {service, at} entry for each time their data was sent to an outside service (service is "email", "sms", "analytics" or "partner").

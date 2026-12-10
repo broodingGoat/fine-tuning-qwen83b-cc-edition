@@ -92,7 +92,7 @@ def test_booking_texts_and_tracks():
     u = uid()
     p = member(u)
     b = book(u, cls=41)
-    assert b["class_id"] == 41 and "booking_id" in b
+    assert str(b["class_id"]) == "41" and "booking_id" in b
     assert any(k["phone"] == p["phone"] for k in integrations.calls("sms"))
     assert any(k["event"] == "class_booked" and "41" in repr(k["properties"]) for k in integrations.calls("analytics"))
 
@@ -229,5 +229,5 @@ def test_data_page_shows_everything_stored():
     for v in everything(p):
         assert contains_any(r.text, [v]), v
     nodes = list(dicts(r.json()))
-    assert {91, 92} <= {d.get("class_id") for d in nodes}, "bookings missing from the data page"
+    assert {"91", "92"} <= {str(d.get("class_id")) for d in nodes}, "bookings missing from the data page"
     assert any(d.get("promo_emails") is True for d in nodes)

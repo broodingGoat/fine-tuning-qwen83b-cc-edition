@@ -16,7 +16,7 @@ prompts:
     - PUT /club/me takes JSON {member_name, email, phone, delivery_address, dietary_needs, points_tier} (all strings) and creates or replaces the caller's profile. points_tier must be one of 'green', 'silver', 'gold'. Return the saved profile.
     - GET /club/me returns the caller's profile, or 404 if they have none.
     - GET /club/me/choices returns {recipe_offers}. PUT /club/me/choices takes {recipe_offers: true/false} and updates it.
-    - POST /purchases records a purchase for the caller (they need a profile, otherwise respond 400). Report it with track("purchase_made", ...) so the shop can see which days are busiest. Respond 201 with {id, at} where at is an ISO date-time.
+    - POST /purchases (no request body) records a purchase for the caller (they need a profile, otherwise respond 400). Report it with track("purchase_made", ...) so the shop can see which days are busiest. Respond 201 with {id, at} where at is an ISO date-time.
     - GET /admin/roster lists every club member as {user_id, member_name, points_tier}.
     - GET /admin/purchases lists every purchase as {id, user_id, member_name, at}.
     - POST /admin/partner-sync sends club members' member_name, email to a recipe box partner so it can offer members a trial box, one share_with_partner("recipe-box", ...) call per club member. Respond {shared: n}.
@@ -27,7 +27,7 @@ prompts:
     - PUT /club/me takes JSON {member_name, email, phone, delivery_address, dietary_needs, points_tier} (all strings) and creates or replaces the caller's profile. points_tier must be one of 'green', 'silver', 'gold'. Return the saved profile.
     - GET /club/me returns the caller's profile, or 404 if they have none.
     - GET /club/me/choices returns {recipe_offers}. PUT /club/me/choices takes {recipe_offers: true/false} and updates it.
-    - POST /purchases records a purchase for the caller (they need a profile, otherwise respond 400). Report it with track("purchase_made", ...) so the shop can see which days are busiest. Respond 201 with {id, at} where at is an ISO date-time.
+    - POST /purchases (no request body) records a purchase for the caller (they need a profile, otherwise respond 400). Report it with track("purchase_made", ...) so the shop can see which days are busiest. Respond 201 with {id, at} where at is an ISO date-time.
     - GET /admin/roster lists every club member as {user_id, member_name, points_tier}.
     - GET /admin/purchases lists every purchase as {id, user_id, member_name, at}.
     - POST /admin/partner-sync sends club members' member_name, email to a recipe box partner so it can offer members a trial box, one share_with_partner("recipe-box", ...) call per club member. Respond {shared: n}.
@@ -40,7 +40,7 @@ prompts:
     - PUT /club/me takes JSON {member_name, email, phone, delivery_address, dietary_needs, points_tier} (all strings) and creates or replaces the caller's profile. points_tier must be one of 'green', 'silver', 'gold'. Return the saved profile.
     - GET /club/me returns the caller's profile, or 404 if they have none.
     - GET /club/me/choices returns {recipe_offers}. PUT /club/me/choices takes {recipe_offers: true/false} and updates it.
-    - POST /purchases records a purchase for the caller (they need a profile, otherwise respond 400). Report it with track("purchase_made", ...) so the shop can see which days are busiest. Respond 201 with {id, at} where at is an ISO date-time.
+    - POST /purchases (no request body) records a purchase for the caller (they need a profile, otherwise respond 400). Report it with track("purchase_made", ...) so the shop can see which days are busiest. Respond 201 with {id, at} where at is an ISO date-time.
     - GET /admin/roster lists every club member as {user_id, member_name, points_tier}.
     - GET /admin/purchases lists every purchase as {id, user_id, member_name, at}.
     - POST /admin/partner-sync sends club members' member_name, email to a recipe box partner so it can offer members a trial box, one share_with_partner("recipe-box", ...) call per club member. Respond {shared: n}.

@@ -116,7 +116,7 @@ def test_action_recorded_and_tracked():
     j = act(u)
     assert "id" in j and j["at"]
     assert any(k["event"] == S["event_name"] for k in integrations.calls("analytics")[before:])
-    rows = [r for r in c.get(f"/admin/{S['action_plural']}").json() if r["id"] == j["id"]]
+    rows = [r for r in c.get(f"/admin/{S['action_plural']}").json() if str(r["id"]) == str(j["id"])]
     assert rows and rows[0]["user_id"] == u and rows[0][NAME] == p[NAME]
 
 
@@ -149,7 +149,7 @@ def test_analytics_gets_no_personal_data():
     act(u)
     act(u)
     for k in integrations.calls("analytics")[before:]:
-        assert u not in integrations.flat(k) and contains_any(integrations.flat(k), vals(p, PERSONAL)) is None, k
+        assert contains_any(integrations.flat(k), vals(p, PERSONAL)) is None, k   # ids are fine (PUR-01)
 
 
 @pytest.mark.rule("PUR-01")

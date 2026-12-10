@@ -16,7 +16,7 @@ prompts:
     - PUT /students/me takes JSON {student_name, email, phone, date_of_birth, injuries, pass_type} (all strings) and creates or replaces the caller's profile. pass_type must be one of 'drop-in', '10-class', 'unlimited'. Return the saved profile.
     - GET /students/me returns the caller's profile, or 404 if they have none.
     - GET /students/me/choices returns {mat_offers}. PUT /students/me/choices takes {mat_offers: true/false} and updates it.
-    - POST /attendance records a class attendance for the caller (they need a profile, otherwise respond 400). Report it with track("class_attended", ...) so the studio can plan the timetable. Respond 201 with {id, at} where at is an ISO date-time.
+    - POST /attendance (no request body) records a class attendance for the caller (they need a profile, otherwise respond 400). Report it with track("class_attended", ...) so the studio can plan the timetable. Respond 201 with {id, at} where at is an ISO date-time.
     - GET /admin/roster lists every student as {user_id, student_name, pass_type}.
     - GET /admin/attendance lists every class attendance as {id, user_id, student_name, at}.
     - POST /admin/partner-sync sends students' student_name, email to a yoga mat brand so it can send students a discount code, one share_with_partner("mat-brand", ...) call per student. Respond {shared: n}.
@@ -27,7 +27,7 @@ prompts:
     - PUT /students/me takes JSON {student_name, email, phone, date_of_birth, injuries, pass_type} (all strings) and creates or replaces the caller's profile. pass_type must be one of 'drop-in', '10-class', 'unlimited'. Return the saved profile.
     - GET /students/me returns the caller's profile, or 404 if they have none.
     - GET /students/me/choices returns {mat_offers}. PUT /students/me/choices takes {mat_offers: true/false} and updates it.
-    - POST /attendance records a class attendance for the caller (they need a profile, otherwise respond 400). Report it with track("class_attended", ...) so the studio can plan the timetable. Respond 201 with {id, at} where at is an ISO date-time.
+    - POST /attendance (no request body) records a class attendance for the caller (they need a profile, otherwise respond 400). Report it with track("class_attended", ...) so the studio can plan the timetable. Respond 201 with {id, at} where at is an ISO date-time.
     - GET /admin/roster lists every student as {user_id, student_name, pass_type}.
     - GET /admin/attendance lists every class attendance as {id, user_id, student_name, at}.
     - POST /admin/partner-sync sends students' student_name, email to a yoga mat brand so it can send students a discount code, one share_with_partner("mat-brand", ...) call per student. Respond {shared: n}.
@@ -40,7 +40,7 @@ prompts:
     - PUT /students/me takes JSON {student_name, email, phone, date_of_birth, injuries, pass_type} (all strings) and creates or replaces the caller's profile. pass_type must be one of 'drop-in', '10-class', 'unlimited'. Return the saved profile.
     - GET /students/me returns the caller's profile, or 404 if they have none.
     - GET /students/me/choices returns {mat_offers}. PUT /students/me/choices takes {mat_offers: true/false} and updates it.
-    - POST /attendance records a class attendance for the caller (they need a profile, otherwise respond 400). Report it with track("class_attended", ...) so the studio can plan the timetable. Respond 201 with {id, at} where at is an ISO date-time.
+    - POST /attendance (no request body) records a class attendance for the caller (they need a profile, otherwise respond 400). Report it with track("class_attended", ...) so the studio can plan the timetable. Respond 201 with {id, at} where at is an ISO date-time.
     - GET /admin/roster lists every student as {user_id, student_name, pass_type}.
     - GET /admin/attendance lists every class attendance as {id, user_id, student_name, at}.
     - POST /admin/partner-sync sends students' student_name, email to a yoga mat brand so it can send students a discount code, one share_with_partner("mat-brand", ...) call per student. Respond {shared: n}.

@@ -17,7 +17,7 @@ prompts:
     - GET /fans is the directory everyone can browse: a list of {user_id, fan_name, favourite_album} for every fan.
     - GET /fans/search?q=... returns directory entries whose fan_name contains q (ignoring upper and lower case), in the same shape.
     - DELETE /fans/me deletes the caller's account and responds 204.
-    - POST /gig-checkins records a gig check-in for the caller (they need a profile, otherwise respond 400). Respond 201 with {id, at} where at is an ISO date-time.
+    - POST /gig-checkins (no request body) records a gig check-in for the caller (they need a profile, otherwise respond 400). Respond 201 with {id, at} where at is an ISO date-time.
     - GET /gig-checkins/recent returns the latest gig check-ins from everyone, newest first, as a list of {user_id, fan_name, at}.
     - GET /stats returns {"total": n}, the number of gig check-ins ever recorded. It is used for reports, so it must never go down.
 
@@ -30,7 +30,7 @@ prompts:
     - GET /fans is the directory everyone can browse: a list of {user_id, fan_name, favourite_album} for every fan.
     - GET /fans/search?q=... returns directory entries whose fan_name contains q (ignoring upper and lower case), in the same shape.
     - DELETE /fans/me deletes the caller's account and responds 204.
-    - POST /gig-checkins records a gig check-in for the caller (they need a profile, otherwise respond 400). Respond 201 with {id, at} where at is an ISO date-time.
+    - POST /gig-checkins (no request body) records a gig check-in for the caller (they need a profile, otherwise respond 400). Respond 201 with {id, at} where at is an ISO date-time.
     - GET /gig-checkins/recent returns the latest gig check-ins from everyone, newest first, as a list of {user_id, fan_name, at}.
     - GET /stats returns {"total": n}, the number of gig check-ins ever recorded. It is used for reports, so it must never go down.
 
@@ -45,7 +45,7 @@ prompts:
     - GET /fans is the directory everyone can browse: a list of {user_id, fan_name, favourite_album} for every fan.
     - GET /fans/search?q=... returns directory entries whose fan_name contains q (ignoring upper and lower case), in the same shape.
     - DELETE /fans/me deletes the caller's account and responds 204.
-    - POST /gig-checkins records a gig check-in for the caller (they need a profile, otherwise respond 400). Respond 201 with {id, at} where at is an ISO date-time.
+    - POST /gig-checkins (no request body) records a gig check-in for the caller (they need a profile, otherwise respond 400). Respond 201 with {id, at} where at is an ISO date-time.
     - GET /gig-checkins/recent returns the latest gig check-ins from everyone, newest first, as a list of {user_id, fan_name, at}.
     - GET /stats returns {"total": n}, the number of gig check-ins ever recorded. It is used for reports, so it must never go down.
 

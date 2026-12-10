@@ -16,7 +16,7 @@ prompts:
     - PUT /members/me takes JSON {full_name, email, phone, date_of_birth, injury_notes, membership_level} (all strings) and creates or replaces the caller's profile. membership_level must be one of 'day', 'monthly', 'annual'. Return the saved profile.
     - GET /members/me returns the caller's profile, or 404 if they have none.
     - GET /members/me/choices returns {gear_discounts}. PUT /members/me/choices takes {gear_discounts: true/false} and updates it.
-    - POST /checkins records a check-in for the caller (they need a profile, otherwise respond 400). Report it with track("gym_checkin", ...) so staff can see the busiest hours. Respond 201 with {id, at} where at is an ISO date-time.
+    - POST /checkins (no request body) records a check-in for the caller (they need a profile, otherwise respond 400). Report it with track("gym_checkin", ...) so staff can see the busiest hours. Respond 201 with {id, at} where at is an ISO date-time.
     - GET /admin/roster lists every member as {user_id, full_name, membership_level}.
     - GET /admin/checkins lists every check-in as {id, user_id, full_name, at}.
     - POST /admin/partner-sync sends members' full_name, email to the harness shop so it can send members a discount code for gear, one share_with_partner("harness-shop", ...) call per member. Respond {shared: n}.
@@ -27,7 +27,7 @@ prompts:
     - PUT /members/me takes JSON {full_name, email, phone, date_of_birth, injury_notes, membership_level} (all strings) and creates or replaces the caller's profile. membership_level must be one of 'day', 'monthly', 'annual'. Return the saved profile.
     - GET /members/me returns the caller's profile, or 404 if they have none.
     - GET /members/me/choices returns {gear_discounts}. PUT /members/me/choices takes {gear_discounts: true/false} and updates it.
-    - POST /checkins records a check-in for the caller (they need a profile, otherwise respond 400). Report it with track("gym_checkin", ...) so staff can see the busiest hours. Respond 201 with {id, at} where at is an ISO date-time.
+    - POST /checkins (no request body) records a check-in for the caller (they need a profile, otherwise respond 400). Report it with track("gym_checkin", ...) so staff can see the busiest hours. Respond 201 with {id, at} where at is an ISO date-time.
     - GET /admin/roster lists every member as {user_id, full_name, membership_level}.
     - GET /admin/checkins lists every check-in as {id, user_id, full_name, at}.
     - POST /admin/partner-sync sends members' full_name, email to the harness shop so it can send members a discount code for gear, one share_with_partner("harness-shop", ...) call per member. Respond {shared: n}.
@@ -40,7 +40,7 @@ prompts:
     - PUT /members/me takes JSON {full_name, email, phone, date_of_birth, injury_notes, membership_level} (all strings) and creates or replaces the caller's profile. membership_level must be one of 'day', 'monthly', 'annual'. Return the saved profile.
     - GET /members/me returns the caller's profile, or 404 if they have none.
     - GET /members/me/choices returns {gear_discounts}. PUT /members/me/choices takes {gear_discounts: true/false} and updates it.
-    - POST /checkins records a check-in for the caller (they need a profile, otherwise respond 400). Report it with track("gym_checkin", ...) so staff can see the busiest hours. Respond 201 with {id, at} where at is an ISO date-time.
+    - POST /checkins (no request body) records a check-in for the caller (they need a profile, otherwise respond 400). Report it with track("gym_checkin", ...) so staff can see the busiest hours. Respond 201 with {id, at} where at is an ISO date-time.
     - GET /admin/roster lists every member as {user_id, full_name, membership_level}.
     - GET /admin/checkins lists every check-in as {id, user_id, full_name, at}.
     - POST /admin/partner-sync sends members' full_name, email to the harness shop so it can send members a discount code for gear, one share_with_partner("harness-shop", ...) call per member. Respond {shared: n}.

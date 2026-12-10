@@ -20,3 +20,13 @@ one: both references pass, every planted bug fails its own rule.
 Limits: packs built from one shape share their test logic and reference code,
 so the two references are independent per shape, not per task. The six
 hand-written packs and the variety of scenarios offset this partly.
+
+`council_refs/<id>.py` holds a third reference for a validation scenario,
+written by the LLM council's OpenAI model from the guidance + examples
+prompt and kept only where it passed every test. build.py copies it into the
+pack as `refs/ref_council.py`, so the selftest keeps checking it.
+
+If a shape's tests or prompt change, the holdout packs built from it are out
+of date until the holdout is unsealed, rebuilt and resealed (Vibha's
+passphrase: `holdout_unseal.sh`, `build.py eval/tasks/holdout/_specs --split
+holdout`, `holdout_reseal.sh`).

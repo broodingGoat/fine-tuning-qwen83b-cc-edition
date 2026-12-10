@@ -42,7 +42,7 @@ def prompt(sc, v):
             f"- GET {r}/search?q=... returns directory entries whose {sc['search_field']} contains q (ignoring "
             f"upper and lower case), in the same shape.\n"
             f"- DELETE {r}/me deletes the caller's account and responds 204.\n"
-            f"- POST {a} records a {sc['activity_noun']} for the caller (they need a profile, otherwise respond "
+            f"- POST {a} (no request body) records a {sc['activity_noun']} for the caller (they need a profile, otherwise respond "
             f"400). Respond 201 with {{id, at}} where at is an ISO date-time.\n"
             f"- GET {a}/recent returns the latest {sc['activity_plural']} from everyone, newest first, as a list "
             f"of {{user_id, {sc['search_field']}, at}}.\n"
