@@ -15,7 +15,8 @@
 #   ./run_remote.sh --terminate   terminate RUNPOD_POD_ID and record its stop time
 # Spend is the larger of (a) the ledger: each tracked pod's running time x its hourly price, and
 # (b) RunPod's own figures for the current pod (its reported `cost` per hour x time since `createdAt`),
-# added to the ledger's past pods. A run is refused, and the pod terminated, once spend + SPEND_MARGIN
+# added to the ledger's past pods, and (c) the drop in the RunPod account balance since the first
+# tracked pod (GraphQL; a top-up only makes it read low, never high). A run is refused, and the pod terminated, once spend + SPEND_MARGIN
 # reaches GPU_BUDGET. Uses RunPod's REST API v2 (https://api.runpod.io/v2). Defaults: GPU_BUDGET=40,
 # SPEND_MARGIN = 0.75 h of the pod's price (one more run of up to 25 min, plus slack).
 #
@@ -59,6 +60,7 @@ budget() {  # budget <spend|terminate|track> [pod] [price]
   python3 - "$@" <<'PY'
 import json, os, sys, time, urllib.request
 LEDGER = "spend.tsv"   # pod_id  price_per_hr  start_epoch  stop_epoch(blank while running)
+BALANCE0 = ".spend_balance0"   # account balance when the first pod was tracked (gitignored)
 from datetime import datetime
 def rest(method, path):
     key = os.environ.get("RUNPOD_API_KEY", "")
@@ -69,6 +71,17 @@ def rest(method, path):
     with urllib.request.urlopen(req, timeout=20) as r:
         body = r.read()
     return json.loads(body) if body else {}
+def balance():
+    try:
+        req = urllib.request.Request("https://api.runpod.io/graphql",
+                                     data=json.dumps({"query": "{ myself { clientBalance } }"}).encode(),
+                                     headers={"Content-Type": "application/json", "User-Agent": "autoresearch-run-remote",
+                                              "Authorization": "Bearer " + os.environ.get("RUNPOD_API_KEY", "")})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            return float(json.load(r)["data"]["myself"]["clientBalance"])
+    except Exception as e:
+        print(f"balance_check:    unavailable ({type(e).__name__})")
+        return None
 def rows():
     if not os.path.exists(LEDGER):
         return []
@@ -84,6 +97,10 @@ mode, now = sys.argv[1], time.time()
 pod = os.environ["RUNPOD_POD_ID"]
 if mode == "track":
     rs = rows()
+    if not os.path.exists(BALANCE0):
+        b = balance()
+        if b is not None:
+            open(BALANCE0, "w").write(f"{b:.6f}\n")
     rs.append([sys.argv[2], f"{float(sys.argv[3]):.4f}", f"{now:.0f}", ""])
     write(rs); print(f"tracked pod {sys.argv[2]} at ${float(sys.argv[3]):.2f}/hr"); sys.exit(0)
 if mode == "terminate":
@@ -108,12 +125,18 @@ if live:
         runpod = past + float(info["cost"]) * (now - min(created, float(live[0][2]))) / 3600
     except Exception as e:
         print(f"runpod_check:     unavailable ({type(e).__name__})")
-spend = max(ledger, runpod or 0.0)
+drop = None
+if os.path.exists(BALANCE0):
+    b = balance()
+    if b is not None:
+        drop = float(open(BALANCE0).read()) - b
+spend = max(ledger, runpod or 0.0, drop or 0.0)
 price = next((float(r[1]) for r in reversed(rs) if r[0] == pod), max([float(r[1]) for r in rs], default=3.0))
 budget_ = float(os.environ["GPU_BUDGET"])
 margin = float(os.environ["SPEND_MARGIN"]) if os.environ["SPEND_MARGIN"] else 0.75 * price
 print(f"gpu_spend_ledger: ${ledger:.2f}")
 print(f"gpu_spend_runpod: " + ("n/a" if runpod is None else f"${runpod:.2f}"))
+print(f"gpu_spend_balance: " + ("n/a" if drop is None else f"${drop:.2f}"))
 print(f"gpu_spend:        ${spend:.2f} of ${budget_:.2f} (stop at ${budget_ - margin:.2f}, margin ${margin:.2f})")
 tracked = any(r[0] == pod for r in rs)
 if mode == "spend" and not tracked:
@@ -157,7 +180,7 @@ fi
 SSH=(ssh -p "$RUNPOD_PORT" -i "$RUNPOD_KEY" -o StrictHostKeyChecking=accept-new -o ServerAliveInterval=30
      "$RUNPOD_USER@$RUNPOD_HOST")
 RSYNC=(rsync -az --delete -e "ssh -p $RUNPOD_PORT -i $RUNPOD_KEY -o StrictHostKeyChecking=accept-new"
-       --exclude .git --exclude .venv --exclude dev/ --exclude adapters/ --exclude __pycache__ --exclude remote.env --exclude spend.tsv
+       --exclude .git --exclude .venv --exclude dev/ --exclude adapters/ --exclude __pycache__ --exclude remote.env --exclude spend.tsv --exclude .spend_balance0
        --exclude results.tsv --exclude run.log --exclude '*.ipynb' --exclude progress.png
        ./ "$RUNPOD_USER@$RUNPOD_HOST:$REMOTE_DIR/")
 

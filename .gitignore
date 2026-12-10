@@ -26,6 +26,7 @@ results.tsv
 remote.env
 run.log
 spend.tsv
+.spend_balance0
 prepare.log
 adapters/
 

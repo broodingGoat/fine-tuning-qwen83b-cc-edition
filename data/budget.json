@@ -1,5 +1,9 @@
 {
   "cap_usd": 30.0,
   "stop_margin_usd": 1.0,
-  "prices": {}
+  "prices_note": "USD per 1M tokens. gpt-6-sol list price is $2/$10 (Nov 2026 aggregators); we charge the priority-tier $4/$20 so the ledger over-estimates. Muse runs on a paid Ollama cloud subscription: $0 marginal.",
+  "prices": {
+    "openai:gpt-6-sol": {"input": 4.0, "output": 20.0},
+    "ollama:muse-spark-open:cloud": {"input": 0.0, "output": 0.0}
+  }
 }
