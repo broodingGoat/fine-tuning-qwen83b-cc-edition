@@ -33,6 +33,11 @@ import shutil
 import hashlib
 import argparse
 import resource
+
+# vLLM's FlashInfer sampler JIT-compiles CUDA code at startup, and on the RunPod image the pip nvcc does not
+# match the toolkit headers, so the engine fails to start. Use vLLM's PyTorch sampler instead (same
+# temperature/top-p/top-k sampling). Set before vllm is imported anywhere.
+os.environ.setdefault("VLLM_USE_FLASHINFER_SAMPLER", "0")
 import subprocess
 from multiprocessing import Pool
 
