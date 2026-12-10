@@ -1,0 +1,231 @@
+[
+ {
+  "repo": "CorentinTh/enclosed",
+  "url": "https://github.com/CorentinTh/enclosed",
+  "commit": "82e37eb61b9a28cc1c8e3ebc867d284cac3d2eab",
+  "license": "Apache-2.0",
+  "files_scanned": 140,
+  "candidates": 13,
+  "security_commits": 5,
+  "drops": {
+   "too_small_or_large": 22,
+   "no_privacy_pattern": 105,
+   "excluded_dir": 14,
+   "test_or_lock_or_typedef": 33
+  }
+ },
+ {
+  "repo": "JiRaska/open-bank-oss",
+  "url": "https://github.com/JiRaska/open-bank-oss",
+  "commit": "87db76c055428b2a2d750ca299b7cb345edbdf1b",
+  "license": "Apache-2.0",
+  "files_scanned": 10326,
+  "candidates": 2381,
+  "security_commits": 515,
+  "drops": {
+   "no_privacy_pattern": 6633,
+   "too_small_or_large": 166,
+   "generated": 10,
+   "copyleft_or_reserved_header": 1027,
+   "test_or_lock_or_typedef": 1057,
+   "clinical_or_financial_codeset": 109,
+   "excluded_dir": 99
+  }
+ },
+ {
+  "repo": "Mintplex-Labs/anything-llm",
+  "url": "https://github.com/Mintplex-Labs/anything-llm",
+  "commit": "05e3446c45084a31ae9dbcde3d7aab8cfea667c6",
+  "license": "MIT",
+  "files_scanned": 687,
+  "candidates": 118,
+  "security_commits": 26,
+  "drops": {
+   "no_privacy_pattern": 560,
+   "too_small_or_large": 9,
+   "test_or_lock_or_typedef": 107,
+   "excluded_dir": 80
+  }
+ },
+ {
+  "repo": "Nirmitee-tech/EHRConnect",
+  "url": "https://github.com/Nirmitee-tech/EHRConnect",
+  "commit": "ac19769a0ea68616032e848ea9c12003b6102897",
+  "license": "Apache-2.0",
+  "files_scanned": 1202,
+  "candidates": 151,
+  "security_commits": 1,
+  "drops": {
+   "too_small_or_large": 83,
+   "no_privacy_pattern": 916,
+   "clinical_or_financial_codeset": 50,
+   "excluded_dir": 70,
+   "generated": 2,
+   "test_or_lock_or_typedef": 5
+  }
+ },
+ {
+  "repo": "OpenFin8/openfin8-core",
+  "url": "https://github.com/OpenFin8/openfin8-core",
+  "commit": "2d5acad1a20c3353a84cfeb4d04f46f52cc972d3",
+  "license": "Apache-2.0",
+  "files_scanned": 32,
+  "candidates": 27,
+  "security_commits": 0,
+  "drops": {
+   "no_privacy_pattern": 4,
+   "too_small_or_large": 1
+  }
+ },
+ {
+  "repo": "OpenFin8/openfin8-us",
+  "url": "https://github.com/OpenFin8/openfin8-us",
+  "commit": "b1027a519e6e9f54e81ba78b7e7d87bfa378bb81",
+  "license": "Apache-2.0",
+  "files_scanned": 6,
+  "candidates": 3,
+  "security_commits": 1,
+  "drops": {
+   "no_privacy_pattern": 3
+  }
+ },
+ {
+  "repo": "Zackriya-Solutions/meetily",
+  "url": "https://github.com/Zackriya-Solutions/meetily",
+  "commit": "2166bc6fe3ba585580f3f94b79cda7e7b91deb76",
+  "license": "MIT",
+  "files_scanned": 329,
+  "candidates": 30,
+  "security_commits": 11,
+  "drops": {
+   "no_privacy_pattern": 267,
+   "too_small_or_large": 32,
+   "excluded_dir": 14,
+   "test_or_lock_or_typedef": 18
+  }
+ },
+ {
+  "repo": "cassiozen/notesd",
+  "url": "https://github.com/cassiozen/notesd",
+  "commit": "74498a03809783d7ff35c0dc1eb23c3e72f4e45e",
+  "license": "MIT",
+  "files_scanned": 502,
+  "candidates": 101,
+  "security_commits": 2,
+  "drops": {
+   "no_privacy_pattern": 392,
+   "excluded_dir": 58,
+   "test_or_lock_or_typedef": 143,
+   "too_small_or_large": 9
+  }
+ },
+ {
+  "repo": "health-assistant-io/health-assistant",
+  "url": "https://github.com/health-assistant-io/health-assistant",
+  "commit": "28b6e860fdf62379a02e9069587cc71f645996df",
+  "license": "Apache-2.0",
+  "files_scanned": 1731,
+  "candidates": 736,
+  "security_commits": 20,
+  "drops": {
+   "no_privacy_pattern": 780,
+   "generated": 6,
+   "clinical_or_financial_codeset": 126,
+   "test_or_lock_or_typedef": 181,
+   "too_small_or_large": 83,
+   "excluded_dir": 4
+  }
+ },
+ {
+  "repo": "medplum/medplum",
+  "url": "https://github.com/medplum/medplum",
+  "commit": "629b1778d0afc89c7b3fe237ddbac640da9ca125",
+  "license": "Apache-2.0",
+  "files_scanned": 1274,
+  "candidates": 128,
+  "security_commits": 59,
+  "drops": {
+   "test_or_lock_or_typedef": 813,
+   "excluded_dir": 1321,
+   "no_privacy_pattern": 1082,
+   "too_small_or_large": 28,
+   "clinical_or_financial_codeset": 35,
+   "generated": 1
+  }
+ },
+ {
+  "repo": "nearai/ironclaw",
+  "url": "https://github.com/nearai/ironclaw",
+  "commit": "b0b999d96781516ee05e6ba961d6f3ead900da96",
+  "license": "Apache-2.0",
+  "files_scanned": 2931,
+  "candidates": 1492,
+  "security_commits": 79,
+  "drops": {
+   "no_privacy_pattern": 1185,
+   "test_or_lock_or_typedef": 191,
+   "too_small_or_large": 253,
+   "excluded_dir": 76,
+   "generated": 1
+  }
+ },
+ {
+  "repo": "opensource-finance/osprey",
+  "url": "https://github.com/opensource-finance/osprey",
+  "commit": "3b8920c6dfb75c7f14e8d4c9fdc42c58f108c3d2",
+  "license": "Apache-2.0",
+  "files_scanned": 36,
+  "candidates": 25,
+  "security_commits": 0,
+  "drops": {
+   "no_privacy_pattern": 10,
+   "test_or_lock_or_typedef": 47,
+   "clinical_or_financial_codeset": 1,
+   "excluded_dir": 2
+  }
+ },
+ {
+  "repo": "stban1983/notesme",
+  "url": "https://github.com/stban1983/notesme",
+  "commit": "a1f77a71a5d87f4b79076d5ecb87ab2d60499c82",
+  "license": "MIT",
+  "files_scanned": 2,
+  "candidates": 0,
+  "security_commits": 4,
+  "drops": {
+   "too_small_or_large": 1,
+   "no_privacy_pattern": 1
+  }
+ },
+ {
+  "repo": "umami-software/umami",
+  "url": "https://github.com/umami-software/umami",
+  "commit": "71b7be542490e6b7b342e4cf6873af592fbc1833",
+  "license": "MIT",
+  "files_scanned": 1320,
+  "candidates": 93,
+  "security_commits": 39,
+  "drops": {
+   "no_privacy_pattern": 1061,
+   "too_small_or_large": 58,
+   "generated": 108,
+   "test_or_lock_or_typedef": 241,
+   "excluded_dir": 47
+  }
+ },
+ {
+  "repo": "usememos/memos",
+  "url": "https://github.com/usememos/memos",
+  "commit": "67159e87aec200f8d02e4d6c7897e4e387d81a64",
+  "license": "MIT",
+  "files_scanned": 848,
+  "candidates": 135,
+  "security_commits": 33,
+  "drops": {
+   "no_privacy_pattern": 604,
+   "test_or_lock_or_typedef": 473,
+   "too_small_or_large": 61,
+   "generated": 48
+  }
+ }
+]
