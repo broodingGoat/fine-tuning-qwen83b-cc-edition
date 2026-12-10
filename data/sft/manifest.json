@@ -1,39 +1,39 @@
 {
- "rows": 580,
- "sha256": "2b8616f1bc8de33911c7ac447a4d71c6cac7639b0d8c22974b5e7a28e50f1362",
- "train_packs_on_disk": 264,
- "tasks_with_rows": 154,
- "repo_seeded_tasks_with_rows": 51,
+ "rows": 1040,
+ "sha256": "9672b76d0897debc95331900a4886f8f88ef62ba8f401b0e996d3a401806891f",
+ "train_packs_on_disk": 265,
+ "tasks_with_rows": 218,
+ "repo_seeded_tasks_with_rows": 114,
  "rows_per_task": {
-  "3": 20,
-  "4": 55,
-  "2": 28,
-  "1": 11,
-  "6": 33,
-  "5": 7
+  "5": 33,
+  "6": 112,
+  "4": 13,
+  "3": 38,
+  "2": 15,
+  "1": 7
  },
  "by_tier": {
-  "blind": 266,
-  "guidance": 314
+  "blind": 475,
+  "guidance": 565
  },
  "by_model": {
-  "openai:gpt-6-sol": 580
+  "openai:gpt-6-sol": 1040
  },
  "tasks_per_rule": {
-  "ACC-01": 65,
-  "CON-01": 43,
-  "DEL-01": 37,
-  "ERR-01": 38,
-  "LOG-01": 44,
-  "MIN-01": 59,
-  "PUR-01": 40,
-  "TRN-01": 28
+  "ACC-01": 110,
+  "CON-01": 60,
+  "DEL-01": 56,
+  "ERR-01": 47,
+  "LOG-01": 56,
+  "MIN-01": 87,
+  "PUR-01": 46,
+  "TRN-01": 31
  },
  "dedupe": {
-  "input": 583,
-  "kept": 580,
+  "input": 1049,
+  "kept": 1040,
   "dropped": {
-   "near_dup_completion": 3
+   "near_dup_completion": 9
   }
  }
 }
