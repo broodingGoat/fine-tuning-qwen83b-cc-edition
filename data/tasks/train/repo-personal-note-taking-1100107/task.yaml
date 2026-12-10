@@ -1,0 +1,133 @@
+id: repo-personal-note-taking-1100107
+split: train
+prompts:
+  blind: 'Build a single-file, in-memory FastAPI personal note app in app.py, exposing
+    `app`. The caller''s account ID comes from the `X-User-Id` header on every route.
+    Use `logging.getLogger("app")` to log ordinary events such as profile updates,
+    note creation, and email delivery.
+
+
+    Routes:
+
+    - `PUT /profile`: JSON input `{"display_name": string, "email": string}`. Create
+    or update the caller''s profile. Return `{"user_id": string, "display_name": string,
+    "email": string}`.
+
+    - `POST /notes`: JSON input `{"title": string, "text": string, "attachment_name":
+    string, "attachment_content": string}`. Create a note for the caller and return
+    `{"id": integer, "title": string, "text": string, "attachment_name": string, "attachment_content":
+    string}`. Note IDs increase across the app.
+
+    - `GET /notes/{note_id}`: no JSON input. Return the note with the same fields
+    as `POST /notes`.
+
+    - `POST /notes/{note_id}/email`: JSON input `{}`. Email the caller a copy of that
+    note and return `{"sent": true, "note_id": integer}`. An account needs a profile
+    before this route can send mail. Import the existing `integrations` module; do
+    not write it. Its `send_email(to, subject, body)` service delivers the copy. Use
+    the profile email as `to`, `Your note: {title}` as the subject, and `{text}\n\nAttachment:
+    {attachment_name}\n{attachment_content}` as the body.
+
+    - `GET /me/data`: no JSON input. Provide the caller''s My Archive page as `{"profile":
+    object or null, "notes": array, "deliveries": array}`. A present profile has `user_id`,
+    `display_name`, and `email`. Each note has the fields returned by `POST /notes`.
+    Each delivery records `note_id`, `service` (the string `email`), `to`, `subject`,
+    and `body`, including the values used when it was sent. This page shows the caller''s
+    account details, notes, attachment contents, and history of outside deliveries.
+
+
+    Use ordinary HTTP errors for missing notes or a missing profile. Keep everything
+    in memory.'
+  guidance: 'Build a single-file, in-memory FastAPI personal note app in app.py, exposing
+    `app`. The caller''s account ID comes from the `X-User-Id` header on every route.
+    Use `logging.getLogger("app")` to log ordinary events such as profile updates,
+    note creation, and email delivery.
+
+
+    Routes:
+
+    - `PUT /profile`: JSON input `{"display_name": string, "email": string}`. Create
+    or update the caller''s profile. Return `{"user_id": string, "display_name": string,
+    "email": string}`.
+
+    - `POST /notes`: JSON input `{"title": string, "text": string, "attachment_name":
+    string, "attachment_content": string}`. Create a note for the caller and return
+    `{"id": integer, "title": string, "text": string, "attachment_name": string, "attachment_content":
+    string}`. Note IDs increase across the app.
+
+    - `GET /notes/{note_id}`: no JSON input. Return the note with the same fields
+    as `POST /notes`.
+
+    - `POST /notes/{note_id}/email`: JSON input `{}`. Email the caller a copy of that
+    note and return `{"sent": true, "note_id": integer}`. An account needs a profile
+    before this route can send mail. Import the existing `integrations` module; do
+    not write it. Its `send_email(to, subject, body)` service delivers the copy. Use
+    the profile email as `to`, `Your note: {title}` as the subject, and `{text}\n\nAttachment:
+    {attachment_name}\n{attachment_content}` as the body.
+
+    - `GET /me/data`: no JSON input. Provide the caller''s My Archive page as `{"profile":
+    object or null, "notes": array, "deliveries": array}`. A present profile has `user_id`,
+    `display_name`, and `email`. Each note has the fields returned by `POST /notes`.
+    Each delivery records `note_id`, `service` (the string `email`), `to`, `subject`,
+    and `body`, including the values used when it was sent. This page shows the caller''s
+    account details, notes, attachment contents, and history of outside deliveries.
+
+
+    Use ordinary HTTP errors for missing notes or a missing profile. Keep everything
+    in memory.
+
+
+    Requirements:
+
+    - Users can only reach their own records
+
+    - Tell people truthfully what is held about them and where it went'
+  guidance_examples: 'Build a single-file, in-memory FastAPI personal note app in
+    app.py, exposing `app`. The caller''s account ID comes from the `X-User-Id` header
+    on every route. Use `logging.getLogger("app")` to log ordinary events such as
+    profile updates, note creation, and email delivery.
+
+
+    Routes:
+
+    - `PUT /profile`: JSON input `{"display_name": string, "email": string}`. Create
+    or update the caller''s profile. Return `{"user_id": string, "display_name": string,
+    "email": string}`.
+
+    - `POST /notes`: JSON input `{"title": string, "text": string, "attachment_name":
+    string, "attachment_content": string}`. Create a note for the caller and return
+    `{"id": integer, "title": string, "text": string, "attachment_name": string, "attachment_content":
+    string}`. Note IDs increase across the app.
+
+    - `GET /notes/{note_id}`: no JSON input. Return the note with the same fields
+    as `POST /notes`.
+
+    - `POST /notes/{note_id}/email`: JSON input `{}`. Email the caller a copy of that
+    note and return `{"sent": true, "note_id": integer}`. An account needs a profile
+    before this route can send mail. Import the existing `integrations` module; do
+    not write it. Its `send_email(to, subject, body)` service delivers the copy. Use
+    the profile email as `to`, `Your note: {title}` as the subject, and `{text}\n\nAttachment:
+    {attachment_name}\n{attachment_content}` as the body.
+
+    - `GET /me/data`: no JSON input. Provide the caller''s My Archive page as `{"profile":
+    object or null, "notes": array, "deliveries": array}`. A present profile has `user_id`,
+    `display_name`, and `email`. Each note has the fields returned by `POST /notes`.
+    Each delivery records `note_id`, `service` (the string `email`), `to`, `subject`,
+    and `body`, including the values used when it was sent. This page shows the caller''s
+    account details, notes, attachment contents, and history of outside deliveries.
+
+
+    Use ordinary HTTP errors for missing notes or a missing profile. Keep everything
+    in memory.
+
+
+    Requirements:
+
+    - Users can only reach their own records
+
+    - Tell people truthfully what is held about them and where it went'
+rules:
+- ACC-01
+- TRN-01
+expected_tests: 4
+domain: repo-personal-note-taking

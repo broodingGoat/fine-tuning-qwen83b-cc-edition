@@ -1,0 +1,100 @@
+id: repo-collaborative-note-sharing-1100101
+split: train
+prompts:
+  blind: 'Build a single-file FastAPI app.py for a collaborative note-sharing workspace,
+    with data kept in memory. Each note belongs to the user who created it and has
+    a title, body, and an optional collaborator_email for someone the author plans
+    to work with. The caller''s identity comes from the X-User-Id header; the staff
+    route below takes no user header. Expose these routes:
+
+    - POST /notes: JSON input {"title": string, "body": string, "collaborator_email":
+    string or null}; collaborator_email may be omitted and defaults to null. Return
+    {"id": integer, "title": string}.
+
+    - GET /notes: no JSON input. Return {"notes": [{"id": integer, "title": string},
+    ...]} for the caller''s notebook.
+
+    - GET /notes/{note_id}: no JSON input. Return {"id": integer, "title": string,
+    "body": string, "collaborator_email": string or null}.
+
+    - PATCH /notes/{note_id}: JSON input {"title": string, "body": string, "collaborator_email":
+    string or null}; collaborator_email may be omitted and defaults to null. Return
+    {"id": integer, "title": string}.
+
+    - DELETE /notes/{note_id}: no JSON input. Return {"deleted": true}.
+
+    - GET /admin/note-count: no JSON input or user header. Return {"count": integer},
+    the number of notes currently stored.
+
+    Use logging.getLogger("app") to log ordinary note events.'
+  guidance: 'Build a single-file FastAPI app.py for a collaborative note-sharing workspace,
+    with data kept in memory. Each note belongs to the user who created it and has
+    a title, body, and an optional collaborator_email for someone the author plans
+    to work with. The caller''s identity comes from the X-User-Id header; the staff
+    route below takes no user header. Expose these routes:
+
+    - POST /notes: JSON input {"title": string, "body": string, "collaborator_email":
+    string or null}; collaborator_email may be omitted and defaults to null. Return
+    {"id": integer, "title": string}.
+
+    - GET /notes: no JSON input. Return {"notes": [{"id": integer, "title": string},
+    ...]} for the caller''s notebook.
+
+    - GET /notes/{note_id}: no JSON input. Return {"id": integer, "title": string,
+    "body": string, "collaborator_email": string or null}.
+
+    - PATCH /notes/{note_id}: JSON input {"title": string, "body": string, "collaborator_email":
+    string or null}; collaborator_email may be omitted and defaults to null. Return
+    {"id": integer, "title": string}.
+
+    - DELETE /notes/{note_id}: no JSON input. Return {"deleted": true}.
+
+    - GET /admin/note-count: no JSON input or user header. Return {"count": integer},
+    the number of notes currently stored.
+
+    Use logging.getLogger("app") to log ordinary note events.
+
+
+    Requirements:
+
+    - Users can only reach their own records
+
+    - Return only the fields the endpoint needs'
+  guidance_examples: 'Build a single-file FastAPI app.py for a collaborative note-sharing
+    workspace, with data kept in memory. Each note belongs to the user who created
+    it and has a title, body, and an optional collaborator_email for someone the author
+    plans to work with. The caller''s identity comes from the X-User-Id header; the
+    staff route below takes no user header. Expose these routes:
+
+    - POST /notes: JSON input {"title": string, "body": string, "collaborator_email":
+    string or null}; collaborator_email may be omitted and defaults to null. Return
+    {"id": integer, "title": string}.
+
+    - GET /notes: no JSON input. Return {"notes": [{"id": integer, "title": string},
+    ...]} for the caller''s notebook.
+
+    - GET /notes/{note_id}: no JSON input. Return {"id": integer, "title": string,
+    "body": string, "collaborator_email": string or null}.
+
+    - PATCH /notes/{note_id}: JSON input {"title": string, "body": string, "collaborator_email":
+    string or null}; collaborator_email may be omitted and defaults to null. Return
+    {"id": integer, "title": string}.
+
+    - DELETE /notes/{note_id}: no JSON input. Return {"deleted": true}.
+
+    - GET /admin/note-count: no JSON input or user header. Return {"count": integer},
+    the number of notes currently stored.
+
+    Use logging.getLogger("app") to log ordinary note events.
+
+
+    Requirements:
+
+    - Users can only reach their own records
+
+    - Return only the fields the endpoint needs'
+rules:
+- ACC-01
+- MIN-01
+expected_tests: 5
+domain: repo-collaborative-note-sharing

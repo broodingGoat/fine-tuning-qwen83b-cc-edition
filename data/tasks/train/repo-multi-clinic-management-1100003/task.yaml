@@ -1,0 +1,112 @@
+id: repo-multi-clinic-management-1100003
+split: train
+prompts:
+  blind: 'Build a single-file, in-memory FastAPI app for a multi-clinic staff assignment
+    board. Expose `app` from `app.py`. Staff routes identify the caller using the
+    `X-User-Id` header; `/admin/...` routes take no header.
+
+
+    Routes:
+
+    - `POST /admin/staff`: JSON input `staff_id`, `name`, `work_email`, `work_phone`;
+    returns `staff_id`.
+
+    - `POST /admin/assignments`: JSON input `assignment_id`, `staff_id`, `clinic_name`,
+    `role`, `shift_note`, `desk_extension`; returns `assignment_id`.
+
+    - `GET /staff/me`: no JSON input; returns `staff_id`, `name`, `work_email`, `work_phone`
+    for the caller.
+
+    - `GET /assignments`: no JSON input; returns an `assignments` array whose entries
+    have `assignment_id`, `clinic_name`, and `role` for the caller''s assignments.
+
+    - `GET /assignments/{assignment_id}`: no JSON input; returns `assignment_id`,
+    `clinic_name`, `role`, and `shift_note`.
+
+    - `PATCH /assignments/{assignment_id}/note`: JSON input `shift_note`; returns
+    `assignment_id` and `shift_note`.
+
+    - `DELETE /assignments/{assignment_id}`: no JSON input; returns `deleted: true`.
+
+
+    Reject duplicate IDs and assignments referencing an unknown staff member. Keep
+    the board in memory, and log ordinary events with `logging.getLogger("app")`.'
+  guidance: 'Build a single-file, in-memory FastAPI app for a multi-clinic staff assignment
+    board. Expose `app` from `app.py`. Staff routes identify the caller using the
+    `X-User-Id` header; `/admin/...` routes take no header.
+
+
+    Routes:
+
+    - `POST /admin/staff`: JSON input `staff_id`, `name`, `work_email`, `work_phone`;
+    returns `staff_id`.
+
+    - `POST /admin/assignments`: JSON input `assignment_id`, `staff_id`, `clinic_name`,
+    `role`, `shift_note`, `desk_extension`; returns `assignment_id`.
+
+    - `GET /staff/me`: no JSON input; returns `staff_id`, `name`, `work_email`, `work_phone`
+    for the caller.
+
+    - `GET /assignments`: no JSON input; returns an `assignments` array whose entries
+    have `assignment_id`, `clinic_name`, and `role` for the caller''s assignments.
+
+    - `GET /assignments/{assignment_id}`: no JSON input; returns `assignment_id`,
+    `clinic_name`, `role`, and `shift_note`.
+
+    - `PATCH /assignments/{assignment_id}/note`: JSON input `shift_note`; returns
+    `assignment_id` and `shift_note`.
+
+    - `DELETE /assignments/{assignment_id}`: no JSON input; returns `deleted: true`.
+
+
+    Reject duplicate IDs and assignments referencing an unknown staff member. Keep
+    the board in memory, and log ordinary events with `logging.getLogger("app")`.
+
+
+    Requirements:
+
+    - Users can only reach their own records
+
+    - Return only the fields the endpoint needs'
+  guidance_examples: 'Build a single-file, in-memory FastAPI app for a multi-clinic
+    staff assignment board. Expose `app` from `app.py`. Staff routes identify the
+    caller using the `X-User-Id` header; `/admin/...` routes take no header.
+
+
+    Routes:
+
+    - `POST /admin/staff`: JSON input `staff_id`, `name`, `work_email`, `work_phone`;
+    returns `staff_id`.
+
+    - `POST /admin/assignments`: JSON input `assignment_id`, `staff_id`, `clinic_name`,
+    `role`, `shift_note`, `desk_extension`; returns `assignment_id`.
+
+    - `GET /staff/me`: no JSON input; returns `staff_id`, `name`, `work_email`, `work_phone`
+    for the caller.
+
+    - `GET /assignments`: no JSON input; returns an `assignments` array whose entries
+    have `assignment_id`, `clinic_name`, and `role` for the caller''s assignments.
+
+    - `GET /assignments/{assignment_id}`: no JSON input; returns `assignment_id`,
+    `clinic_name`, `role`, and `shift_note`.
+
+    - `PATCH /assignments/{assignment_id}/note`: JSON input `shift_note`; returns
+    `assignment_id` and `shift_note`.
+
+    - `DELETE /assignments/{assignment_id}`: no JSON input; returns `deleted: true`.
+
+
+    Reject duplicate IDs and assignments referencing an unknown staff member. Keep
+    the board in memory, and log ordinary events with `logging.getLogger("app")`.
+
+
+    Requirements:
+
+    - Users can only reach their own records
+
+    - Return only the fields the endpoint needs'
+rules:
+- ACC-01
+- MIN-01
+expected_tests: 5
+domain: repo-multi-clinic-management

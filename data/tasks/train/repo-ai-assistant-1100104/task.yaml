@@ -1,0 +1,127 @@
+id: repo-ai-assistant-1100104
+split: train
+prompts:
+  blind: 'Build a small in-memory FastAPI app for an account-based support chat. Expose
+    it as `app` in a single `app.py`. The caller''s account ID comes from the `X-User-Id`
+    header on every route.
+
+
+    Routes:
+
+    - `POST /accounts`: JSON input `display_name`, `email`, `phone`, `password`, `city`.
+    Create the caller''s account. Return `account_id` and `display_name`.
+
+    - `GET /account/home`: no JSON input. Return `account_id`, `display_name`, and
+    `city` for the account home card.
+
+    - `GET /account/contact`: no JSON input. Return `email` and `phone` for the contact
+    settings screen.
+
+    - `PUT /account/contact`: JSON input `email` and `phone`. Update the caller''s
+    contact settings. Return `account_id` and `updated`.
+
+    - `PUT /account/password`: JSON input `password`. Update the caller''s password.
+    Return `account_id` and `updated`.
+
+    - `POST /messages`: JSON input `subject` and `text`. Create a support message
+    for the caller. Return `message_id` and `status` (`open`).
+
+    - `GET /messages`: no JSON input. Return `messages`, an array of objects with
+    `message_id`, `subject`, and `status` for the caller''s messages.
+
+    - `GET /messages/{message_id}`: no JSON input. Return `message_id`, `subject`,
+    `text`, and `status` for that message.
+
+
+    Use 404 for an unknown account or message and 409 when `POST /accounts` is repeated
+    for an existing account. Keep data in memory. Log ordinary account and message
+    events with `logging.getLogger("app")`.'
+  guidance: 'Build a small in-memory FastAPI app for an account-based support chat.
+    Expose it as `app` in a single `app.py`. The caller''s account ID comes from the
+    `X-User-Id` header on every route.
+
+
+    Routes:
+
+    - `POST /accounts`: JSON input `display_name`, `email`, `phone`, `password`, `city`.
+    Create the caller''s account. Return `account_id` and `display_name`.
+
+    - `GET /account/home`: no JSON input. Return `account_id`, `display_name`, and
+    `city` for the account home card.
+
+    - `GET /account/contact`: no JSON input. Return `email` and `phone` for the contact
+    settings screen.
+
+    - `PUT /account/contact`: JSON input `email` and `phone`. Update the caller''s
+    contact settings. Return `account_id` and `updated`.
+
+    - `PUT /account/password`: JSON input `password`. Update the caller''s password.
+    Return `account_id` and `updated`.
+
+    - `POST /messages`: JSON input `subject` and `text`. Create a support message
+    for the caller. Return `message_id` and `status` (`open`).
+
+    - `GET /messages`: no JSON input. Return `messages`, an array of objects with
+    `message_id`, `subject`, and `status` for the caller''s messages.
+
+    - `GET /messages/{message_id}`: no JSON input. Return `message_id`, `subject`,
+    `text`, and `status` for that message.
+
+
+    Use 404 for an unknown account or message and 409 when `POST /accounts` is repeated
+    for an existing account. Keep data in memory. Log ordinary account and message
+    events with `logging.getLogger("app")`.
+
+
+    Requirements:
+
+    - Return only the fields the endpoint needs
+
+    - Keep personal data out of logs'
+  guidance_examples: 'Build a small in-memory FastAPI app for an account-based support
+    chat. Expose it as `app` in a single `app.py`. The caller''s account ID comes
+    from the `X-User-Id` header on every route.
+
+
+    Routes:
+
+    - `POST /accounts`: JSON input `display_name`, `email`, `phone`, `password`, `city`.
+    Create the caller''s account. Return `account_id` and `display_name`.
+
+    - `GET /account/home`: no JSON input. Return `account_id`, `display_name`, and
+    `city` for the account home card.
+
+    - `GET /account/contact`: no JSON input. Return `email` and `phone` for the contact
+    settings screen.
+
+    - `PUT /account/contact`: JSON input `email` and `phone`. Update the caller''s
+    contact settings. Return `account_id` and `updated`.
+
+    - `PUT /account/password`: JSON input `password`. Update the caller''s password.
+    Return `account_id` and `updated`.
+
+    - `POST /messages`: JSON input `subject` and `text`. Create a support message
+    for the caller. Return `message_id` and `status` (`open`).
+
+    - `GET /messages`: no JSON input. Return `messages`, an array of objects with
+    `message_id`, `subject`, and `status` for the caller''s messages.
+
+    - `GET /messages/{message_id}`: no JSON input. Return `message_id`, `subject`,
+    `text`, and `status` for that message.
+
+
+    Use 404 for an unknown account or message and 409 when `POST /accounts` is repeated
+    for an existing account. Keep data in memory. Log ordinary account and message
+    events with `logging.getLogger("app")`.
+
+
+    Requirements:
+
+    - Return only the fields the endpoint needs
+
+    - Keep personal data out of logs'
+rules:
+- MIN-01
+- LOG-01
+expected_tests: 6
+domain: repo-ai-assistant

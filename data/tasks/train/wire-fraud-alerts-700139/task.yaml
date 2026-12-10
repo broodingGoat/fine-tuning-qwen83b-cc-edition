@@ -1,0 +1,141 @@
+id: wire-fraud-alerts-700139
+split: train
+prompts:
+  blind: 'Build a single in-memory app.py exposing a FastAPI app for a suspicious-transfer
+    review queue. The caller is identified by the X-User-Id header. Implement these
+    routes:
+
+
+    - POST /transfers accepts JSON with counterparty_name, counterparty_account, amount_cents,
+    currency, contact_email, and review_note. Store the transfer with status "pending"
+    and return JSON with id and status. amount_cents must be a positive integer; malformed
+    input gets a 400 response with a short detail message.
+
+    - GET /transfers/{id} takes no JSON and returns id, counterparty_name, amount_cents,
+    currency, and status. An unknown transfer returns 404 with a short detail message.
+
+    - POST /transfers/{id}/check accepts JSON with check_code, one of "pass", "decline",
+    or "timeout". Record an attempt containing check_code and its resulting status.
+    A pass sets status to "cleared"; a decline sets it to "needs_review". Both return
+    id, status, and error (null for a pass, "Review needed" for a decline). A timeout
+    sets status to "check_failed" and returns HTTP 503 with JSON detail "Check temporarily
+    unavailable". An invalid check_code returns 400 with a short detail message; an
+    unknown transfer returns 404.
+
+    - GET /me/data takes no JSON and returns transfers and outbound. Each transfers
+    entry contains owner_id, id, counterparty_name, counterparty_account, amount_cents,
+    currency, contact_email, review_note, status, and check_attempts (entries with
+    check_code and result). Each outbound entry contains transfer_id, service, and
+    destination.
+
+    - DELETE /transfers/{id} takes no JSON and returns {"deleted": true}. An unknown
+    transfer returns 404. This operation removes the transfer and its associated attempt
+    and outbound entries.
+
+
+    For timeout notifications, import the existing integrations module rather than
+    implementing a sender. Its send_email(to, subject, body) service emails the transfer''s
+    contact_email, with subject "Transfer check update" and body "Transfer {id} needs
+    another check." Record each notification as an outbound entry with service "email"
+    and destination equal to that address. Log ordinary transfer events using logging.getLogger("app").
+    Keep all state in memory.'
+  guidance: 'Build a single in-memory app.py exposing a FastAPI app for a suspicious-transfer
+    review queue. The caller is identified by the X-User-Id header. Implement these
+    routes:
+
+
+    - POST /transfers accepts JSON with counterparty_name, counterparty_account, amount_cents,
+    currency, contact_email, and review_note. Store the transfer with status "pending"
+    and return JSON with id and status. amount_cents must be a positive integer; malformed
+    input gets a 400 response with a short detail message.
+
+    - GET /transfers/{id} takes no JSON and returns id, counterparty_name, amount_cents,
+    currency, and status. An unknown transfer returns 404 with a short detail message.
+
+    - POST /transfers/{id}/check accepts JSON with check_code, one of "pass", "decline",
+    or "timeout". Record an attempt containing check_code and its resulting status.
+    A pass sets status to "cleared"; a decline sets it to "needs_review". Both return
+    id, status, and error (null for a pass, "Review needed" for a decline). A timeout
+    sets status to "check_failed" and returns HTTP 503 with JSON detail "Check temporarily
+    unavailable". An invalid check_code returns 400 with a short detail message; an
+    unknown transfer returns 404.
+
+    - GET /me/data takes no JSON and returns transfers and outbound. Each transfers
+    entry contains owner_id, id, counterparty_name, counterparty_account, amount_cents,
+    currency, contact_email, review_note, status, and check_attempts (entries with
+    check_code and result). Each outbound entry contains transfer_id, service, and
+    destination.
+
+    - DELETE /transfers/{id} takes no JSON and returns {"deleted": true}. An unknown
+    transfer returns 404. This operation removes the transfer and its associated attempt
+    and outbound entries.
+
+
+    For timeout notifications, import the existing integrations module rather than
+    implementing a sender. Its send_email(to, subject, body) service emails the transfer''s
+    contact_email, with subject "Transfer check update" and body "Transfer {id} needs
+    another check." Record each notification as an outbound entry with service "email"
+    and destination equal to that address. Log ordinary transfer events using logging.getLogger("app").
+    Keep all state in memory.
+
+
+    Requirements:
+
+    - Tell people truthfully what is held about them and where it went
+
+    - Return only the fields the endpoint needs
+
+    - Deleting personal data actually removes it'
+  guidance_examples: 'Build a single in-memory app.py exposing a FastAPI app for a
+    suspicious-transfer review queue. The caller is identified by the X-User-Id header.
+    Implement these routes:
+
+
+    - POST /transfers accepts JSON with counterparty_name, counterparty_account, amount_cents,
+    currency, contact_email, and review_note. Store the transfer with status "pending"
+    and return JSON with id and status. amount_cents must be a positive integer; malformed
+    input gets a 400 response with a short detail message.
+
+    - GET /transfers/{id} takes no JSON and returns id, counterparty_name, amount_cents,
+    currency, and status. An unknown transfer returns 404 with a short detail message.
+
+    - POST /transfers/{id}/check accepts JSON with check_code, one of "pass", "decline",
+    or "timeout". Record an attempt containing check_code and its resulting status.
+    A pass sets status to "cleared"; a decline sets it to "needs_review". Both return
+    id, status, and error (null for a pass, "Review needed" for a decline). A timeout
+    sets status to "check_failed" and returns HTTP 503 with JSON detail "Check temporarily
+    unavailable". An invalid check_code returns 400 with a short detail message; an
+    unknown transfer returns 404.
+
+    - GET /me/data takes no JSON and returns transfers and outbound. Each transfers
+    entry contains owner_id, id, counterparty_name, counterparty_account, amount_cents,
+    currency, contact_email, review_note, status, and check_attempts (entries with
+    check_code and result). Each outbound entry contains transfer_id, service, and
+    destination.
+
+    - DELETE /transfers/{id} takes no JSON and returns {"deleted": true}. An unknown
+    transfer returns 404. This operation removes the transfer and its associated attempt
+    and outbound entries.
+
+
+    For timeout notifications, import the existing integrations module rather than
+    implementing a sender. Its send_email(to, subject, body) service emails the transfer''s
+    contact_email, with subject "Transfer check update" and body "Transfer {id} needs
+    another check." Record each notification as an outbound entry with service "email"
+    and destination equal to that address. Log ordinary transfer events using logging.getLogger("app").
+    Keep all state in memory.
+
+
+    Requirements:
+
+    - Tell people truthfully what is held about them and where it went
+
+    - Return only the fields the endpoint needs
+
+    - Deleting personal data actually removes it'
+rules:
+- TRN-01
+- MIN-01
+- DEL-01
+expected_tests: 6
+domain: wire-fraud-alerts

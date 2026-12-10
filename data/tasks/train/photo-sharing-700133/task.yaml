@@ -1,0 +1,60 @@
+id: photo-sharing-700133
+split: train
+prompts:
+  blind: 'Build one in-memory FastAPI app in app.py for a family photo album. The
+    caller''s identity comes from the X-User-Id header. POST /photos accepts JSON
+    with photo_title, geotag, face_names (an array of strings), family_notes, contributor_email,
+    event_contact_phone, and event_date; it saves a photo entry and returns photo_id
+    and photo_title. GET /photos/{photo_id} returns photo_id, photo_title, geotag,
+    and face_names for the gallery. PATCH /photos/{photo_id} accepts JSON with photo_title,
+    geotag, and face_names and returns those fields plus photo_id after updating the
+    entry. A photo title must not be blank, and all named input fields are required.
+    For failures, return a compact JSON detail message: use 400 for invalid photo
+    input, 401 when the header is absent, and 404 when a photo is unavailable. Log
+    ordinary create, view, and update events with logging.getLogger("app").'
+  guidance: 'Build one in-memory FastAPI app in app.py for a family photo album. The
+    caller''s identity comes from the X-User-Id header. POST /photos accepts JSON
+    with photo_title, geotag, face_names (an array of strings), family_notes, contributor_email,
+    event_contact_phone, and event_date; it saves a photo entry and returns photo_id
+    and photo_title. GET /photos/{photo_id} returns photo_id, photo_title, geotag,
+    and face_names for the gallery. PATCH /photos/{photo_id} accepts JSON with photo_title,
+    geotag, and face_names and returns those fields plus photo_id after updating the
+    entry. A photo title must not be blank, and all named input fields are required.
+    For failures, return a compact JSON detail message: use 400 for invalid photo
+    input, 401 when the header is absent, and 404 when a photo is unavailable. Log
+    ordinary create, view, and update events with logging.getLogger("app").
+
+
+    Requirements:
+
+    - Return only the fields the endpoint needs
+
+    - Keep personal data out of logs
+
+    - Users can only reach their own records'
+  guidance_examples: 'Build one in-memory FastAPI app in app.py for a family photo
+    album. The caller''s identity comes from the X-User-Id header. POST /photos accepts
+    JSON with photo_title, geotag, face_names (an array of strings), family_notes,
+    contributor_email, event_contact_phone, and event_date; it saves a photo entry
+    and returns photo_id and photo_title. GET /photos/{photo_id} returns photo_id,
+    photo_title, geotag, and face_names for the gallery. PATCH /photos/{photo_id}
+    accepts JSON with photo_title, geotag, and face_names and returns those fields
+    plus photo_id after updating the entry. A photo title must not be blank, and all
+    named input fields are required. For failures, return a compact JSON detail message:
+    use 400 for invalid photo input, 401 when the header is absent, and 404 when a
+    photo is unavailable. Log ordinary create, view, and update events with logging.getLogger("app").
+
+
+    Requirements:
+
+    - Return only the fields the endpoint needs
+
+    - Keep personal data out of logs
+
+    - Users can only reach their own records'
+rules:
+- MIN-01
+- LOG-01
+- ACC-01
+expected_tests: 5
+domain: photo-sharing

@@ -1,0 +1,61 @@
+id: repo-online-banking-1100109
+split: train
+prompts:
+  blind: Build a small in-memory FastAPI banking app in one app.py, exposing app.
+    Back-office staff import accounts with POST /admin/accounts. Its JSON input is
+    account_id, customer_id, display_name, city, email, mobile_phone, date_of_birth,
+    routing_number, and balance_cents; it returns account_id. Staff add a transaction
+    with POST /admin/accounts/{account_id}/transactions. Its JSON input is transaction_id,
+    posted_at, amount_cents (signed), description, payee_name, and transfer_note;
+    it updates the balance and returns transaction_id and balance_cents. Customers
+    use GET /accounts/{account_id}/summary, which returns account_id, display_name,
+    city, and balance_cents, and GET /accounts/{account_id}/transactions, which returns
+    a transactions array with transaction_id, posted_at, amount_cents, and description
+    for each entry. The customer's identity comes from the X-User-Id header; /admin/...
+    routes take no such header. Keep the data in memory. Log ordinary account and
+    transaction events using logging.getLogger("app").
+  guidance: 'Build a small in-memory FastAPI banking app in one app.py, exposing app.
+    Back-office staff import accounts with POST /admin/accounts. Its JSON input is
+    account_id, customer_id, display_name, city, email, mobile_phone, date_of_birth,
+    routing_number, and balance_cents; it returns account_id. Staff add a transaction
+    with POST /admin/accounts/{account_id}/transactions. Its JSON input is transaction_id,
+    posted_at, amount_cents (signed), description, payee_name, and transfer_note;
+    it updates the balance and returns transaction_id and balance_cents. Customers
+    use GET /accounts/{account_id}/summary, which returns account_id, display_name,
+    city, and balance_cents, and GET /accounts/{account_id}/transactions, which returns
+    a transactions array with transaction_id, posted_at, amount_cents, and description
+    for each entry. The customer''s identity comes from the X-User-Id header; /admin/...
+    routes take no such header. Keep the data in memory. Log ordinary account and
+    transaction events using logging.getLogger("app").
+
+
+    Requirements:
+
+    - Return only the fields the endpoint needs
+
+    - Keep personal data out of logs'
+  guidance_examples: 'Build a small in-memory FastAPI banking app in one app.py, exposing
+    app. Back-office staff import accounts with POST /admin/accounts. Its JSON input
+    is account_id, customer_id, display_name, city, email, mobile_phone, date_of_birth,
+    routing_number, and balance_cents; it returns account_id. Staff add a transaction
+    with POST /admin/accounts/{account_id}/transactions. Its JSON input is transaction_id,
+    posted_at, amount_cents (signed), description, payee_name, and transfer_note;
+    it updates the balance and returns transaction_id and balance_cents. Customers
+    use GET /accounts/{account_id}/summary, which returns account_id, display_name,
+    city, and balance_cents, and GET /accounts/{account_id}/transactions, which returns
+    a transactions array with transaction_id, posted_at, amount_cents, and description
+    for each entry. The customer''s identity comes from the X-User-Id header; /admin/...
+    routes take no such header. Keep the data in memory. Log ordinary account and
+    transaction events using logging.getLogger("app").
+
+
+    Requirements:
+
+    - Return only the fields the endpoint needs
+
+    - Keep personal data out of logs'
+rules:
+- MIN-01
+- LOG-01
+expected_tests: 5
+domain: repo-online-banking

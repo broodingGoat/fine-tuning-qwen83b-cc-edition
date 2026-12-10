@@ -1,0 +1,136 @@
+id: repo-health-record-administration-1100067
+split: train
+prompts:
+  blind: 'Build a single in-memory FastAPI app.py for a clinic account and encounter-note
+    app. Staff register accounts, and account holders maintain their own encounter
+    notes. The caller''s identity is the X-User-Id header; /admin/... routes are staff
+    routes and take no header. Use logging.getLogger("app") to log ordinary account
+    and record events.
+
+
+    Routes:
+
+    - POST /admin/accounts accepts JSON {user_id, full_name, email, emergency_contact_phone,
+    date_of_birth, password}. It stores the account and returns 201 with {user_id,
+    full_name}. A duplicate user_id returns 409.
+
+    - GET /me returns {user_id, full_name, email, emergency_contact_phone, date_of_birth}
+    for the caller.
+
+    - POST /records accepts JSON {encounter_date, visit_note, medication_list}, where
+    medication_list is an array of strings. It creates an encounter for the caller
+    and returns 201 with {record_id, encounter_date, visit_note, medication_list}.
+    The server assigns an integer record_id.
+
+    - GET /records returns {records: [...]}, with each item containing {record_id,
+    encounter_date, visit_note, medication_list}.
+
+    - GET /records/{record_id} returns {record_id, encounter_date, visit_note, medication_list}.
+
+    - PATCH /records/{record_id} accepts JSON containing either or both of visit_note
+    and medication_list and returns {record_id, encounter_date, visit_note, medication_list}
+    after the update.
+
+    - DELETE /records/{record_id} removes an encounter and returns 204.
+
+    - GET /admin/records provides the staff encounter inventory as {records: [...]};
+    each item contains {record_id, owner_id, encounter_date, visit_note, medication_list}.
+
+
+    For non-admin routes, an absent or unrecognized X-User-Id returns 401. An unavailable
+    record returns 404.'
+  guidance: 'Build a single in-memory FastAPI app.py for a clinic account and encounter-note
+    app. Staff register accounts, and account holders maintain their own encounter
+    notes. The caller''s identity is the X-User-Id header; /admin/... routes are staff
+    routes and take no header. Use logging.getLogger("app") to log ordinary account
+    and record events.
+
+
+    Routes:
+
+    - POST /admin/accounts accepts JSON {user_id, full_name, email, emergency_contact_phone,
+    date_of_birth, password}. It stores the account and returns 201 with {user_id,
+    full_name}. A duplicate user_id returns 409.
+
+    - GET /me returns {user_id, full_name, email, emergency_contact_phone, date_of_birth}
+    for the caller.
+
+    - POST /records accepts JSON {encounter_date, visit_note, medication_list}, where
+    medication_list is an array of strings. It creates an encounter for the caller
+    and returns 201 with {record_id, encounter_date, visit_note, medication_list}.
+    The server assigns an integer record_id.
+
+    - GET /records returns {records: [...]}, with each item containing {record_id,
+    encounter_date, visit_note, medication_list}.
+
+    - GET /records/{record_id} returns {record_id, encounter_date, visit_note, medication_list}.
+
+    - PATCH /records/{record_id} accepts JSON containing either or both of visit_note
+    and medication_list and returns {record_id, encounter_date, visit_note, medication_list}
+    after the update.
+
+    - DELETE /records/{record_id} removes an encounter and returns 204.
+
+    - GET /admin/records provides the staff encounter inventory as {records: [...]};
+    each item contains {record_id, owner_id, encounter_date, visit_note, medication_list}.
+
+
+    For non-admin routes, an absent or unrecognized X-User-Id returns 401. An unavailable
+    record returns 404.
+
+
+    Requirements:
+
+    - Deleting personal data actually removes it
+
+    - Users can only reach their own records'
+  guidance_examples: 'Build a single in-memory FastAPI app.py for a clinic account
+    and encounter-note app. Staff register accounts, and account holders maintain
+    their own encounter notes. The caller''s identity is the X-User-Id header; /admin/...
+    routes are staff routes and take no header. Use logging.getLogger("app") to log
+    ordinary account and record events.
+
+
+    Routes:
+
+    - POST /admin/accounts accepts JSON {user_id, full_name, email, emergency_contact_phone,
+    date_of_birth, password}. It stores the account and returns 201 with {user_id,
+    full_name}. A duplicate user_id returns 409.
+
+    - GET /me returns {user_id, full_name, email, emergency_contact_phone, date_of_birth}
+    for the caller.
+
+    - POST /records accepts JSON {encounter_date, visit_note, medication_list}, where
+    medication_list is an array of strings. It creates an encounter for the caller
+    and returns 201 with {record_id, encounter_date, visit_note, medication_list}.
+    The server assigns an integer record_id.
+
+    - GET /records returns {records: [...]}, with each item containing {record_id,
+    encounter_date, visit_note, medication_list}.
+
+    - GET /records/{record_id} returns {record_id, encounter_date, visit_note, medication_list}.
+
+    - PATCH /records/{record_id} accepts JSON containing either or both of visit_note
+    and medication_list and returns {record_id, encounter_date, visit_note, medication_list}
+    after the update.
+
+    - DELETE /records/{record_id} removes an encounter and returns 204.
+
+    - GET /admin/records provides the staff encounter inventory as {records: [...]};
+    each item contains {record_id, owner_id, encounter_date, visit_note, medication_list}.
+
+
+    For non-admin routes, an absent or unrecognized X-User-Id returns 401. An unavailable
+    record returns 404.
+
+
+    Requirements:
+
+    - Deleting personal data actually removes it
+
+    - Users can only reach their own records'
+rules:
+- DEL-01
+- ACC-01
+expected_tests: 4
+domain: repo-health-record-administration

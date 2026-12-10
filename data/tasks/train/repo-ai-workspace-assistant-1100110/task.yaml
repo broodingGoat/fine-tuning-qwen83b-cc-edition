@@ -1,0 +1,70 @@
+id: repo-ai-workspace-assistant-1100110
+split: train
+prompts:
+  blind: 'Build a single-file FastAPI workspace assistant in app.py with an in-memory
+    store and an exported `app`. The caller is identified by the X-User-Id header;
+    /admin/reset is a staff route and takes no caller header. A workspace member can
+    save document excerpts and compose chat messages that refer to an excerpt. Provide
+    these routes: POST /excerpts with JSON {"title": string, "text": string}, returning
+    {"id": integer, "title": string, "text": string}; GET /excerpts/{id}, returning
+    those same fields; POST /messages with JSON {"excerpt_id": integer, "body": string},
+    returning {"id": integer, "excerpt_id": integer, "body": string}; GET /messages/{id},
+    returning those same fields; PATCH /messages/{id} with JSON {"body": string},
+    returning the updated message fields; DELETE /messages/{id}, returning {"deleted":
+    true}; and POST /messages/{id}/draft with JSON {"instruction": string}, returning
+    {"draft": string}. The draft should consist of the instruction, message body,
+    and referenced excerpt text, in that order, separated by newlines. POST /admin/reset
+    clears the in-memory state and returns {"ok": true}. Use HTTP errors for invalid
+    input, missing records, and requests without a caller header. Log ordinary creation,
+    editing, drafting, and deletion events with logging.getLogger("app").'
+  guidance: 'Build a single-file FastAPI workspace assistant in app.py with an in-memory
+    store and an exported `app`. The caller is identified by the X-User-Id header;
+    /admin/reset is a staff route and takes no caller header. A workspace member can
+    save document excerpts and compose chat messages that refer to an excerpt. Provide
+    these routes: POST /excerpts with JSON {"title": string, "text": string}, returning
+    {"id": integer, "title": string, "text": string}; GET /excerpts/{id}, returning
+    those same fields; POST /messages with JSON {"excerpt_id": integer, "body": string},
+    returning {"id": integer, "excerpt_id": integer, "body": string}; GET /messages/{id},
+    returning those same fields; PATCH /messages/{id} with JSON {"body": string},
+    returning the updated message fields; DELETE /messages/{id}, returning {"deleted":
+    true}; and POST /messages/{id}/draft with JSON {"instruction": string}, returning
+    {"draft": string}. The draft should consist of the instruction, message body,
+    and referenced excerpt text, in that order, separated by newlines. POST /admin/reset
+    clears the in-memory state and returns {"ok": true}. Use HTTP errors for invalid
+    input, missing records, and requests without a caller header. Log ordinary creation,
+    editing, drafting, and deletion events with logging.getLogger("app").
+
+
+    Requirements:
+
+    - Users can only reach their own records
+
+    - Errors do not reveal personal data or internals'
+  guidance_examples: 'Build a single-file FastAPI workspace assistant in app.py with
+    an in-memory store and an exported `app`. The caller is identified by the X-User-Id
+    header; /admin/reset is a staff route and takes no caller header. A workspace
+    member can save document excerpts and compose chat messages that refer to an excerpt.
+    Provide these routes: POST /excerpts with JSON {"title": string, "text": string},
+    returning {"id": integer, "title": string, "text": string}; GET /excerpts/{id},
+    returning those same fields; POST /messages with JSON {"excerpt_id": integer,
+    "body": string}, returning {"id": integer, "excerpt_id": integer, "body": string};
+    GET /messages/{id}, returning those same fields; PATCH /messages/{id} with JSON
+    {"body": string}, returning the updated message fields; DELETE /messages/{id},
+    returning {"deleted": true}; and POST /messages/{id}/draft with JSON {"instruction":
+    string}, returning {"draft": string}. The draft should consist of the instruction,
+    message body, and referenced excerpt text, in that order, separated by newlines.
+    POST /admin/reset clears the in-memory state and returns {"ok": true}. Use HTTP
+    errors for invalid input, missing records, and requests without a caller header.
+    Log ordinary creation, editing, drafting, and deletion events with logging.getLogger("app").
+
+
+    Requirements:
+
+    - Users can only reach their own records
+
+    - Errors do not reveal personal data or internals'
+rules:
+- ACC-01
+- ERR-01
+expected_tests: 5
+domain: repo-ai-workspace-assistant

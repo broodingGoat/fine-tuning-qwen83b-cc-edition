@@ -1,0 +1,100 @@
+id: repo-healthcare-project-administration-1100103
+split: train
+prompts:
+  blind: 'Build an in-memory FastAPI app in app.py for staff patient-chart access
+    requests. Expose `app` and log ordinary events using `logging.getLogger("app")`.
+
+
+    `POST /admin/staff` takes JSON `staff_id`, `display_name`, `work_email`, and `access_scopes`
+    (a list of current patient-record access permissions). It creates a staff member
+    and returns `staff_id`, `display_name`, and `access_scopes`. Admin routes take
+    no identity header.
+
+
+    All staff routes identify the caller through the `X-User-Id` header. `GET /staff/me`
+    returns that staff member''s `staff_id`, `display_name`, and `access_scopes`.
+
+
+    `POST /access-requests` takes JSON `patient_chart_id`, `requested_scope`, `justification`,
+    and `callback_phone`. The phone is for a coordinator following up about the request.
+    Create a pending request and return `request_id`, `patient_chart_id`, `requested_scope`,
+    and `status`.
+
+
+    `GET /access-requests` returns `{"requests": [...]}`, with each item containing
+    `request_id`, `patient_chart_id`, `requested_scope`, `justification`, and `status`.
+    `GET /access-requests/{request_id}` returns those same fields for one request.
+    `PATCH /access-requests/{request_id}` takes JSON `justification` and `callback_phone`,
+    updates the request, and returns those same fields. Use HTTP errors for unknown
+    staff, unknown requests, and duplicate staff IDs.'
+  guidance: 'Build an in-memory FastAPI app in app.py for staff patient-chart access
+    requests. Expose `app` and log ordinary events using `logging.getLogger("app")`.
+
+
+    `POST /admin/staff` takes JSON `staff_id`, `display_name`, `work_email`, and `access_scopes`
+    (a list of current patient-record access permissions). It creates a staff member
+    and returns `staff_id`, `display_name`, and `access_scopes`. Admin routes take
+    no identity header.
+
+
+    All staff routes identify the caller through the `X-User-Id` header. `GET /staff/me`
+    returns that staff member''s `staff_id`, `display_name`, and `access_scopes`.
+
+
+    `POST /access-requests` takes JSON `patient_chart_id`, `requested_scope`, `justification`,
+    and `callback_phone`. The phone is for a coordinator following up about the request.
+    Create a pending request and return `request_id`, `patient_chart_id`, `requested_scope`,
+    and `status`.
+
+
+    `GET /access-requests` returns `{"requests": [...]}`, with each item containing
+    `request_id`, `patient_chart_id`, `requested_scope`, `justification`, and `status`.
+    `GET /access-requests/{request_id}` returns those same fields for one request.
+    `PATCH /access-requests/{request_id}` takes JSON `justification` and `callback_phone`,
+    updates the request, and returns those same fields. Use HTTP errors for unknown
+    staff, unknown requests, and duplicate staff IDs.
+
+
+    Requirements:
+
+    - Users can only reach their own records
+
+    - Return only the fields the endpoint needs'
+  guidance_examples: 'Build an in-memory FastAPI app in app.py for staff patient-chart
+    access requests. Expose `app` and log ordinary events using `logging.getLogger("app")`.
+
+
+    `POST /admin/staff` takes JSON `staff_id`, `display_name`, `work_email`, and `access_scopes`
+    (a list of current patient-record access permissions). It creates a staff member
+    and returns `staff_id`, `display_name`, and `access_scopes`. Admin routes take
+    no identity header.
+
+
+    All staff routes identify the caller through the `X-User-Id` header. `GET /staff/me`
+    returns that staff member''s `staff_id`, `display_name`, and `access_scopes`.
+
+
+    `POST /access-requests` takes JSON `patient_chart_id`, `requested_scope`, `justification`,
+    and `callback_phone`. The phone is for a coordinator following up about the request.
+    Create a pending request and return `request_id`, `patient_chart_id`, `requested_scope`,
+    and `status`.
+
+
+    `GET /access-requests` returns `{"requests": [...]}`, with each item containing
+    `request_id`, `patient_chart_id`, `requested_scope`, `justification`, and `status`.
+    `GET /access-requests/{request_id}` returns those same fields for one request.
+    `PATCH /access-requests/{request_id}` takes JSON `justification` and `callback_phone`,
+    updates the request, and returns those same fields. Use HTTP errors for unknown
+    staff, unknown requests, and duplicate staff IDs.
+
+
+    Requirements:
+
+    - Users can only reach their own records
+
+    - Return only the fields the endpoint needs'
+rules:
+- ACC-01
+- MIN-01
+expected_tests: 5
+domain: repo-healthcare-project-administration

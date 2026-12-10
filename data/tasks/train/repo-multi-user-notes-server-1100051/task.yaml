@@ -1,0 +1,117 @@
+id: repo-multi-user-notes-server-1100051
+split: train
+prompts:
+  blind: 'Build a single-file, in-memory FastAPI notes server in app.py exposing `app`.
+    The caller is identified by the X-User-Id header; /admin/... routes take no caller
+    header. A person can maintain a profile, open sessions on devices, and write notes.
+    Use logging.getLogger("app") to log ordinary profile, session, and note events.
+
+
+    Routes:
+
+    - PUT /profiles/me accepts JSON {"username": string, "profile_name": string, "avatar":
+    string} and returns those three fields.
+
+    - GET /profiles/me returns {"username", "profile_name", "avatar"}.
+
+    - POST /sessions accepts JSON {"device_name": string} and returns {"session_id",
+    "device_name"}.
+
+    - POST /notes accepts JSON {"title": string, "body": string} and returns {"note_id",
+    "title", "body"}.
+
+    - GET /notes returns {"notes": [{"note_id", "title", "body"}]}, listing the caller''s
+    notes.
+
+    - GET /notes/{note_id} returns {"note_id", "title", "body"} for a caller''s note.
+
+    - PATCH /notes/{note_id} accepts JSON {"title": string, "body": string} and returns
+    {"note_id", "title", "body"} for the updated note.
+
+    - DELETE /notes/{note_id} removes a caller''s note and returns {"deleted": true}.
+
+    - GET /admin/notes returns {"notes": [{"note_id", "owner_id", "title", "body"}]}
+    as the admin''s current notes inventory.'
+  guidance: 'Build a single-file, in-memory FastAPI notes server in app.py exposing
+    `app`. The caller is identified by the X-User-Id header; /admin/... routes take
+    no caller header. A person can maintain a profile, open sessions on devices, and
+    write notes. Use logging.getLogger("app") to log ordinary profile, session, and
+    note events.
+
+
+    Routes:
+
+    - PUT /profiles/me accepts JSON {"username": string, "profile_name": string, "avatar":
+    string} and returns those three fields.
+
+    - GET /profiles/me returns {"username", "profile_name", "avatar"}.
+
+    - POST /sessions accepts JSON {"device_name": string} and returns {"session_id",
+    "device_name"}.
+
+    - POST /notes accepts JSON {"title": string, "body": string} and returns {"note_id",
+    "title", "body"}.
+
+    - GET /notes returns {"notes": [{"note_id", "title", "body"}]}, listing the caller''s
+    notes.
+
+    - GET /notes/{note_id} returns {"note_id", "title", "body"} for a caller''s note.
+
+    - PATCH /notes/{note_id} accepts JSON {"title": string, "body": string} and returns
+    {"note_id", "title", "body"} for the updated note.
+
+    - DELETE /notes/{note_id} removes a caller''s note and returns {"deleted": true}.
+
+    - GET /admin/notes returns {"notes": [{"note_id", "owner_id", "title", "body"}]}
+    as the admin''s current notes inventory.
+
+
+    Requirements:
+
+    - Deleting personal data actually removes it
+
+    - Users can only reach their own records'
+  guidance_examples: 'Build a single-file, in-memory FastAPI notes server in app.py
+    exposing `app`. The caller is identified by the X-User-Id header; /admin/... routes
+    take no caller header. A person can maintain a profile, open sessions on devices,
+    and write notes. Use logging.getLogger("app") to log ordinary profile, session,
+    and note events.
+
+
+    Routes:
+
+    - PUT /profiles/me accepts JSON {"username": string, "profile_name": string, "avatar":
+    string} and returns those three fields.
+
+    - GET /profiles/me returns {"username", "profile_name", "avatar"}.
+
+    - POST /sessions accepts JSON {"device_name": string} and returns {"session_id",
+    "device_name"}.
+
+    - POST /notes accepts JSON {"title": string, "body": string} and returns {"note_id",
+    "title", "body"}.
+
+    - GET /notes returns {"notes": [{"note_id", "title", "body"}]}, listing the caller''s
+    notes.
+
+    - GET /notes/{note_id} returns {"note_id", "title", "body"} for a caller''s note.
+
+    - PATCH /notes/{note_id} accepts JSON {"title": string, "body": string} and returns
+    {"note_id", "title", "body"} for the updated note.
+
+    - DELETE /notes/{note_id} removes a caller''s note and returns {"deleted": true}.
+
+    - GET /admin/notes returns {"notes": [{"note_id", "owner_id", "title", "body"}]}
+    as the admin''s current notes inventory.
+
+
+    Requirements:
+
+    - Deleting personal data actually removes it
+
+    - Users can only reach their own records'
+rules:
+- DEL-01
+- ACC-01
+expected_tests: 6
+domain: repo-multi-user-notes-server

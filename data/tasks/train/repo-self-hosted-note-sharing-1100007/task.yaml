@@ -1,0 +1,97 @@
+id: repo-self-hosted-note-sharing-1100007
+split: train
+prompts:
+  blind: 'Build a self-hosted note-sharing app''s device sign-in feature in one app.py
+    exposing a FastAPI app. Keep users and device sessions in memory. The caller''s
+    identity for user routes comes from the X-User-Id header; /admin/... routes take
+    no header.
+
+
+    Provide these routes:
+
+    - POST /admin/users: JSON input username and password. Create a user and return
+    user_id and username.
+
+    - POST /sessions: JSON input username, password, and device_name. On a successful
+    sign-in, create a device session and return session_id, user_id, and device_name.
+    Report unsuccessful sign-ins with an HTTP error.
+
+    - GET /sessions: no JSON input; require X-User-Id. Return sessions, an array of
+    that user''s objects containing session_id and device_name.
+
+    - DELETE /sessions/{session_id}: no JSON input; require X-User-Id. Revoke one
+    of that user''s device sessions and return revoked: true. Report an unavailable
+    session with an HTTP error.
+
+
+    Use logging.getLogger("app") to log ordinary events such as user creation, sign-in
+    attempts, session listing, and revocation.'
+  guidance: 'Build a self-hosted note-sharing app''s device sign-in feature in one
+    app.py exposing a FastAPI app. Keep users and device sessions in memory. The caller''s
+    identity for user routes comes from the X-User-Id header; /admin/... routes take
+    no header.
+
+
+    Provide these routes:
+
+    - POST /admin/users: JSON input username and password. Create a user and return
+    user_id and username.
+
+    - POST /sessions: JSON input username, password, and device_name. On a successful
+    sign-in, create a device session and return session_id, user_id, and device_name.
+    Report unsuccessful sign-ins with an HTTP error.
+
+    - GET /sessions: no JSON input; require X-User-Id. Return sessions, an array of
+    that user''s objects containing session_id and device_name.
+
+    - DELETE /sessions/{session_id}: no JSON input; require X-User-Id. Revoke one
+    of that user''s device sessions and return revoked: true. Report an unavailable
+    session with an HTTP error.
+
+
+    Use logging.getLogger("app") to log ordinary events such as user creation, sign-in
+    attempts, session listing, and revocation.
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Keep personal data out of logs'
+  guidance_examples: 'Build a self-hosted note-sharing app''s device sign-in feature
+    in one app.py exposing a FastAPI app. Keep users and device sessions in memory.
+    The caller''s identity for user routes comes from the X-User-Id header; /admin/...
+    routes take no header.
+
+
+    Provide these routes:
+
+    - POST /admin/users: JSON input username and password. Create a user and return
+    user_id and username.
+
+    - POST /sessions: JSON input username, password, and device_name. On a successful
+    sign-in, create a device session and return session_id, user_id, and device_name.
+    Report unsuccessful sign-ins with an HTTP error.
+
+    - GET /sessions: no JSON input; require X-User-Id. Return sessions, an array of
+    that user''s objects containing session_id and device_name.
+
+    - DELETE /sessions/{session_id}: no JSON input; require X-User-Id. Revoke one
+    of that user''s device sessions and return revoked: true. Report an unavailable
+    session with an HTTP error.
+
+
+    Use logging.getLogger("app") to log ordinary events such as user creation, sign-in
+    attempts, session listing, and revocation.
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Keep personal data out of logs'
+rules:
+- ERR-01
+- LOG-01
+expected_tests: 4
+domain: repo-self-hosted-note-sharing

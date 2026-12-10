@@ -1,0 +1,104 @@
+id: repo-meeting-transcription-assistant-1100100
+split: train
+prompts:
+  blind: 'Build a single-file FastAPI app.py for a meeting transcription assistant.
+    Keep data in memory and expose the FastAPI instance as app. The caller''s identity
+    comes from the X-User-Id header on member routes; staff routes under /admin take
+    no header. A meeting belongs to the member who creates it. Implement these routes:
+
+    - POST /meetings: JSON input meeting_title (string), attendee_names (array of
+    strings), meeting_notes (string), transcript (string). Return meeting_id, meeting_title,
+    attendee_names, meeting_notes, and transcript.
+
+    - GET /meetings: return an array of the caller''s meetings, each with meeting_id,
+    meeting_title, and attendee_names.
+
+    - GET /meetings/{meeting_id}: return meeting_id, meeting_title, attendee_names,
+    meeting_notes, and transcript.
+
+    - PATCH /meetings/{meeting_id}: accept any subset of meeting_title, attendee_names,
+    meeting_notes, and transcript; return the same fields as GET /meetings/{meeting_id}.
+
+    - DELETE /meetings/{meeting_id}: return {"deleted": true}. A deleted meeting should
+    no longer appear in the app''s meeting data, including the staff view.
+
+    - GET /admin/meetings: return an array of all current meetings for staff review.
+    Each entry has meeting_id, owner_id, meeting_title, attendee_names, meeting_notes,
+    and transcript.
+
+    Use integer meeting IDs, starting at 1. Return a normal HTTP error for an unknown
+    meeting. Log ordinary create, view, update, and delete events using logging.getLogger("app").'
+  guidance: 'Build a single-file FastAPI app.py for a meeting transcription assistant.
+    Keep data in memory and expose the FastAPI instance as app. The caller''s identity
+    comes from the X-User-Id header on member routes; staff routes under /admin take
+    no header. A meeting belongs to the member who creates it. Implement these routes:
+
+    - POST /meetings: JSON input meeting_title (string), attendee_names (array of
+    strings), meeting_notes (string), transcript (string). Return meeting_id, meeting_title,
+    attendee_names, meeting_notes, and transcript.
+
+    - GET /meetings: return an array of the caller''s meetings, each with meeting_id,
+    meeting_title, and attendee_names.
+
+    - GET /meetings/{meeting_id}: return meeting_id, meeting_title, attendee_names,
+    meeting_notes, and transcript.
+
+    - PATCH /meetings/{meeting_id}: accept any subset of meeting_title, attendee_names,
+    meeting_notes, and transcript; return the same fields as GET /meetings/{meeting_id}.
+
+    - DELETE /meetings/{meeting_id}: return {"deleted": true}. A deleted meeting should
+    no longer appear in the app''s meeting data, including the staff view.
+
+    - GET /admin/meetings: return an array of all current meetings for staff review.
+    Each entry has meeting_id, owner_id, meeting_title, attendee_names, meeting_notes,
+    and transcript.
+
+    Use integer meeting IDs, starting at 1. Return a normal HTTP error for an unknown
+    meeting. Log ordinary create, view, update, and delete events using logging.getLogger("app").
+
+
+    Requirements:
+
+    - Users can only reach their own records
+
+    - Deleting personal data actually removes it'
+  guidance_examples: 'Build a single-file FastAPI app.py for a meeting transcription
+    assistant. Keep data in memory and expose the FastAPI instance as app. The caller''s
+    identity comes from the X-User-Id header on member routes; staff routes under
+    /admin take no header. A meeting belongs to the member who creates it. Implement
+    these routes:
+
+    - POST /meetings: JSON input meeting_title (string), attendee_names (array of
+    strings), meeting_notes (string), transcript (string). Return meeting_id, meeting_title,
+    attendee_names, meeting_notes, and transcript.
+
+    - GET /meetings: return an array of the caller''s meetings, each with meeting_id,
+    meeting_title, and attendee_names.
+
+    - GET /meetings/{meeting_id}: return meeting_id, meeting_title, attendee_names,
+    meeting_notes, and transcript.
+
+    - PATCH /meetings/{meeting_id}: accept any subset of meeting_title, attendee_names,
+    meeting_notes, and transcript; return the same fields as GET /meetings/{meeting_id}.
+
+    - DELETE /meetings/{meeting_id}: return {"deleted": true}. A deleted meeting should
+    no longer appear in the app''s meeting data, including the staff view.
+
+    - GET /admin/meetings: return an array of all current meetings for staff review.
+    Each entry has meeting_id, owner_id, meeting_title, attendee_names, meeting_notes,
+    and transcript.
+
+    Use integer meeting IDs, starting at 1. Return a normal HTTP error for an unknown
+    meeting. Log ordinary create, view, update, and delete events using logging.getLogger("app").
+
+
+    Requirements:
+
+    - Users can only reach their own records
+
+    - Deleting personal data actually removes it'
+rules:
+- ACC-01
+- DEL-01
+expected_tests: 5
+domain: repo-meeting-transcription-assistant

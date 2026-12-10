@@ -1,0 +1,124 @@
+id: repo-medical-practice-administration-1100075
+split: train
+prompts:
+  blind: 'Build a single-file FastAPI app.py for a medical practice''s patient chart
+    desk. Keep all data in memory and expose the FastAPI instance as app. Staff identity
+    on staff-facing routes comes from the X-User-Id header; /admin/... setup routes
+    take no identity header. Use logging.getLogger("app") to log ordinary setup, chart-view,
+    chart-edit, and history-view events.
+
+
+    Provide these routes:
+
+    - POST /admin/staff: JSON input staff_id, display_name, work_email, mobile_phone,
+    role. Create a staff identity. Return JSON with staff_id, display_name, role.
+
+    - POST /admin/patients: JSON input record_id, preferred_name, city, birth_date,
+    emergency_contact_phone, chart_number, visit_notes. Create a patient chart. Return
+    JSON with record_id, preferred_name, city.
+
+    - GET /staff/me: no JSON input. Look up X-User-Id and return staff_id, display_name,
+    role.
+
+    - GET /patients/{record_id}: no JSON input. Look up X-User-Id, record a chart-view
+    event, and return record_id, preferred_name, city.
+
+    - PATCH /patients/{record_id}: JSON input may contain any of preferred_name, city,
+    birth_date, emergency_contact_phone, chart_number, visit_notes. Apply the supplied
+    changes, record a chart-edit event, and return record_id, preferred_name, city.
+
+    - GET /patients/{record_id}/access-history: no JSON input. Look up X-User-Id and
+    return record_id and events. Each event has staff_id, display_name, action (view
+    or edit), and sequence, an increasing integer assigned when the event is recorded.
+    List events in sequence order. A history lookup does not itself add an event.
+
+
+    A missing staff identity or chart should produce an HTTP error. Successful setup
+    and chart operations should work without a database or other services.'
+  guidance: 'Build a single-file FastAPI app.py for a medical practice''s patient
+    chart desk. Keep all data in memory and expose the FastAPI instance as app. Staff
+    identity on staff-facing routes comes from the X-User-Id header; /admin/... setup
+    routes take no identity header. Use logging.getLogger("app") to log ordinary setup,
+    chart-view, chart-edit, and history-view events.
+
+
+    Provide these routes:
+
+    - POST /admin/staff: JSON input staff_id, display_name, work_email, mobile_phone,
+    role. Create a staff identity. Return JSON with staff_id, display_name, role.
+
+    - POST /admin/patients: JSON input record_id, preferred_name, city, birth_date,
+    emergency_contact_phone, chart_number, visit_notes. Create a patient chart. Return
+    JSON with record_id, preferred_name, city.
+
+    - GET /staff/me: no JSON input. Look up X-User-Id and return staff_id, display_name,
+    role.
+
+    - GET /patients/{record_id}: no JSON input. Look up X-User-Id, record a chart-view
+    event, and return record_id, preferred_name, city.
+
+    - PATCH /patients/{record_id}: JSON input may contain any of preferred_name, city,
+    birth_date, emergency_contact_phone, chart_number, visit_notes. Apply the supplied
+    changes, record a chart-edit event, and return record_id, preferred_name, city.
+
+    - GET /patients/{record_id}/access-history: no JSON input. Look up X-User-Id and
+    return record_id and events. Each event has staff_id, display_name, action (view
+    or edit), and sequence, an increasing integer assigned when the event is recorded.
+    List events in sequence order. A history lookup does not itself add an event.
+
+
+    A missing staff identity or chart should produce an HTTP error. Successful setup
+    and chart operations should work without a database or other services.
+
+
+    Requirements:
+
+    - Keep personal data out of logs
+
+    - Return only the fields the endpoint needs'
+  guidance_examples: 'Build a single-file FastAPI app.py for a medical practice''s
+    patient chart desk. Keep all data in memory and expose the FastAPI instance as
+    app. Staff identity on staff-facing routes comes from the X-User-Id header; /admin/...
+    setup routes take no identity header. Use logging.getLogger("app") to log ordinary
+    setup, chart-view, chart-edit, and history-view events.
+
+
+    Provide these routes:
+
+    - POST /admin/staff: JSON input staff_id, display_name, work_email, mobile_phone,
+    role. Create a staff identity. Return JSON with staff_id, display_name, role.
+
+    - POST /admin/patients: JSON input record_id, preferred_name, city, birth_date,
+    emergency_contact_phone, chart_number, visit_notes. Create a patient chart. Return
+    JSON with record_id, preferred_name, city.
+
+    - GET /staff/me: no JSON input. Look up X-User-Id and return staff_id, display_name,
+    role.
+
+    - GET /patients/{record_id}: no JSON input. Look up X-User-Id, record a chart-view
+    event, and return record_id, preferred_name, city.
+
+    - PATCH /patients/{record_id}: JSON input may contain any of preferred_name, city,
+    birth_date, emergency_contact_phone, chart_number, visit_notes. Apply the supplied
+    changes, record a chart-edit event, and return record_id, preferred_name, city.
+
+    - GET /patients/{record_id}/access-history: no JSON input. Look up X-User-Id and
+    return record_id and events. Each event has staff_id, display_name, action (view
+    or edit), and sequence, an increasing integer assigned when the event is recorded.
+    List events in sequence order. A history lookup does not itself add an event.
+
+
+    A missing staff identity or chart should produce an HTTP error. Successful setup
+    and chart operations should work without a database or other services.
+
+
+    Requirements:
+
+    - Keep personal data out of logs
+
+    - Return only the fields the endpoint needs'
+rules:
+- LOG-01
+- MIN-01
+expected_tests: 4
+domain: repo-medical-practice-administration

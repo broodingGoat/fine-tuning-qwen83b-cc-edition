@@ -1,0 +1,109 @@
+id: repo-private-note-sharing-1100096
+split: train
+prompts:
+  blind: 'Build a single-file FastAPI app.py for a note-sharing app. Keep data in
+    memory, expose the FastAPI instance as `app`, and use the X-User-Id header as
+    the caller''s identity on note-management routes. Each note belongs to the user
+    who created it. Log ordinary events with logging.getLogger("app"). Implement these
+    routes:
+
+
+    - POST /notes accepts JSON {"title": string, "body": string} and returns status
+    201 with {"id": integer, "title": string, "body": string}.
+
+    - GET /notes/{note_id} returns {"id": integer, "title": string, "body": string}.
+
+    - PATCH /notes/{note_id} accepts JSON containing either or both of "title" and
+    "body" as strings and returns the updated {"id", "title", "body"}.
+
+    - POST /notes/{note_id}/links accepts JSON {"label": string, "expires_in_minutes":
+    integer} and returns status 201 with {"token": string, "label": string, "expires_in_minutes":
+    integer}. A link lasts for the requested number of minutes; accept values from
+    1 through 1440.
+
+    - GET /notes/{note_id}/links returns {"links": [{"token": string, "label": string,
+    "expires_in_minutes": integer}, ...]} for active links.
+
+    - GET /s/{token} opens an active share link without a user header and returns
+    {"title": string, "body": string}.
+
+
+    Titles, bodies, and link labels must be nonempty. Unknown notes, unknown tokens,
+    and expired links should produce HTTP errors.'
+  guidance: 'Build a single-file FastAPI app.py for a note-sharing app. Keep data
+    in memory, expose the FastAPI instance as `app`, and use the X-User-Id header
+    as the caller''s identity on note-management routes. Each note belongs to the
+    user who created it. Log ordinary events with logging.getLogger("app"). Implement
+    these routes:
+
+
+    - POST /notes accepts JSON {"title": string, "body": string} and returns status
+    201 with {"id": integer, "title": string, "body": string}.
+
+    - GET /notes/{note_id} returns {"id": integer, "title": string, "body": string}.
+
+    - PATCH /notes/{note_id} accepts JSON containing either or both of "title" and
+    "body" as strings and returns the updated {"id", "title", "body"}.
+
+    - POST /notes/{note_id}/links accepts JSON {"label": string, "expires_in_minutes":
+    integer} and returns status 201 with {"token": string, "label": string, "expires_in_minutes":
+    integer}. A link lasts for the requested number of minutes; accept values from
+    1 through 1440.
+
+    - GET /notes/{note_id}/links returns {"links": [{"token": string, "label": string,
+    "expires_in_minutes": integer}, ...]} for active links.
+
+    - GET /s/{token} opens an active share link without a user header and returns
+    {"title": string, "body": string}.
+
+
+    Titles, bodies, and link labels must be nonempty. Unknown notes, unknown tokens,
+    and expired links should produce HTTP errors.
+
+
+    Requirements:
+
+    - Users can only reach their own records
+
+    - Errors do not reveal personal data or internals'
+  guidance_examples: 'Build a single-file FastAPI app.py for a note-sharing app. Keep
+    data in memory, expose the FastAPI instance as `app`, and use the X-User-Id header
+    as the caller''s identity on note-management routes. Each note belongs to the
+    user who created it. Log ordinary events with logging.getLogger("app"). Implement
+    these routes:
+
+
+    - POST /notes accepts JSON {"title": string, "body": string} and returns status
+    201 with {"id": integer, "title": string, "body": string}.
+
+    - GET /notes/{note_id} returns {"id": integer, "title": string, "body": string}.
+
+    - PATCH /notes/{note_id} accepts JSON containing either or both of "title" and
+    "body" as strings and returns the updated {"id", "title", "body"}.
+
+    - POST /notes/{note_id}/links accepts JSON {"label": string, "expires_in_minutes":
+    integer} and returns status 201 with {"token": string, "label": string, "expires_in_minutes":
+    integer}. A link lasts for the requested number of minutes; accept values from
+    1 through 1440.
+
+    - GET /notes/{note_id}/links returns {"links": [{"token": string, "label": string,
+    "expires_in_minutes": integer}, ...]} for active links.
+
+    - GET /s/{token} opens an active share link without a user header and returns
+    {"title": string, "body": string}.
+
+
+    Titles, bodies, and link labels must be nonempty. Unknown notes, unknown tokens,
+    and expired links should produce HTTP errors.
+
+
+    Requirements:
+
+    - Users can only reach their own records
+
+    - Errors do not reveal personal data or internals'
+rules:
+- ACC-01
+- ERR-01
+expected_tests: 8
+domain: repo-private-note-sharing

@@ -1,0 +1,39 @@
+{
+ "rows": 580,
+ "sha256": "2b8616f1bc8de33911c7ac447a4d71c6cac7639b0d8c22974b5e7a28e50f1362",
+ "train_packs_on_disk": 264,
+ "tasks_with_rows": 154,
+ "repo_seeded_tasks_with_rows": 51,
+ "rows_per_task": {
+  "3": 20,
+  "4": 55,
+  "2": 28,
+  "1": 11,
+  "6": 33,
+  "5": 7
+ },
+ "by_tier": {
+  "blind": 266,
+  "guidance": 314
+ },
+ "by_model": {
+  "openai:gpt-6-sol": 580
+ },
+ "tasks_per_rule": {
+  "ACC-01": 65,
+  "CON-01": 43,
+  "DEL-01": 37,
+  "ERR-01": 38,
+  "LOG-01": 44,
+  "MIN-01": 59,
+  "PUR-01": 40,
+  "TRN-01": 28
+ },
+ "dedupe": {
+  "input": 583,
+  "kept": 580,
+  "dropped": {
+   "near_dup_completion": 3
+  }
+ }
+}

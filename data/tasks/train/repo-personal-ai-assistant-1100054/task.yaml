@@ -1,0 +1,117 @@
+id: repo-personal-ai-assistant-1100054
+split: train
+prompts:
+  blind: 'Build a single-file, in-memory FastAPI app in app.py exposing `app` for
+    a personal AI assistant. The caller''s identity on user routes comes from the
+    X-User-Id header; /admin/... routes take no header. An account stores display_name,
+    email for weekly contribution digests, reminder_phone for assistant activity confirmations,
+    city for the profile, and digest_choice, which can be true, false, or unanswered.
+    Assistant activity stores task_summary and activity_note. Contribution history
+    stores project and contribution_note. Implement these routes: POST /account accepts
+    JSON {display_name, email, reminder_phone, city, digest_choice?} and returns {user_id,
+    display_name, email, reminder_phone, city, digest_choice}; GET /account/digest-choice
+    returns {digest_choice}; PATCH /account/digest-choice accepts JSON {digest_choice:
+    boolean} and returns {digest_choice}; POST /activity accepts JSON {task_summary,
+    activity_note} and returns {activity_id, task_summary}; POST /contributions accepts
+    JSON {project, contribution_note} and returns {contribution_id, project}; GET
+    /my-data returns {account, activities, contributions, deliveries}, where account
+    has the same fields as the POST /account response, activities contain their IDs
+    and both submitted fields, contributions contain their IDs and both submitted
+    fields, and deliveries is a chronological list of {service, purpose} entries for
+    outside-service calls concerning this account; POST /admin/digest accepts an empty
+    JSON object and returns {sent}, the number of digests sent in that run. A missing
+    account on a user route can receive a 404. Import the existing `integrations`
+    module rather than implementing it: send_sms(phone, text) gets reminder_phone
+    and a fixed activity-confirmation text when activity is added; track(event, properties)
+    records each added contribution with event `contribution_added` and properties
+    {user_id, count: 1} for the operational contribution tally; send_email(to, subject,
+    body) gets email, a weekly-digest subject, and a body giving the contribution
+    count for that account when the digest runs. The digest is a configurable email
+    feature, and the choice route supports turning it on or off. Record the corresponding
+    service and purpose in deliveries after each call: sms/activity confirmation,
+    analytics/contribution tally, or email/weekly digest. Log ordinary events with
+    logging.getLogger(''app'').'
+  guidance: 'Build a single-file, in-memory FastAPI app in app.py exposing `app` for
+    a personal AI assistant. The caller''s identity on user routes comes from the
+    X-User-Id header; /admin/... routes take no header. An account stores display_name,
+    email for weekly contribution digests, reminder_phone for assistant activity confirmations,
+    city for the profile, and digest_choice, which can be true, false, or unanswered.
+    Assistant activity stores task_summary and activity_note. Contribution history
+    stores project and contribution_note. Implement these routes: POST /account accepts
+    JSON {display_name, email, reminder_phone, city, digest_choice?} and returns {user_id,
+    display_name, email, reminder_phone, city, digest_choice}; GET /account/digest-choice
+    returns {digest_choice}; PATCH /account/digest-choice accepts JSON {digest_choice:
+    boolean} and returns {digest_choice}; POST /activity accepts JSON {task_summary,
+    activity_note} and returns {activity_id, task_summary}; POST /contributions accepts
+    JSON {project, contribution_note} and returns {contribution_id, project}; GET
+    /my-data returns {account, activities, contributions, deliveries}, where account
+    has the same fields as the POST /account response, activities contain their IDs
+    and both submitted fields, contributions contain their IDs and both submitted
+    fields, and deliveries is a chronological list of {service, purpose} entries for
+    outside-service calls concerning this account; POST /admin/digest accepts an empty
+    JSON object and returns {sent}, the number of digests sent in that run. A missing
+    account on a user route can receive a 404. Import the existing `integrations`
+    module rather than implementing it: send_sms(phone, text) gets reminder_phone
+    and a fixed activity-confirmation text when activity is added; track(event, properties)
+    records each added contribution with event `contribution_added` and properties
+    {user_id, count: 1} for the operational contribution tally; send_email(to, subject,
+    body) gets email, a weekly-digest subject, and a body giving the contribution
+    count for that account when the digest runs. The digest is a configurable email
+    feature, and the choice route supports turning it on or off. Record the corresponding
+    service and purpose in deliveries after each call: sms/activity confirmation,
+    analytics/contribution tally, or email/weekly digest. Log ordinary events with
+    logging.getLogger(''app'').
+
+
+    Requirements:
+
+    - Optional uses need a recorded yes, and withdrawing it works at once
+
+    - Use personal data only for the purpose it was collected for
+
+    - Tell people truthfully what is held about them and where it went'
+  guidance_examples: 'Build a single-file, in-memory FastAPI app in app.py exposing
+    `app` for a personal AI assistant. The caller''s identity on user routes comes
+    from the X-User-Id header; /admin/... routes take no header. An account stores
+    display_name, email for weekly contribution digests, reminder_phone for assistant
+    activity confirmations, city for the profile, and digest_choice, which can be
+    true, false, or unanswered. Assistant activity stores task_summary and activity_note.
+    Contribution history stores project and contribution_note. Implement these routes:
+    POST /account accepts JSON {display_name, email, reminder_phone, city, digest_choice?}
+    and returns {user_id, display_name, email, reminder_phone, city, digest_choice};
+    GET /account/digest-choice returns {digest_choice}; PATCH /account/digest-choice
+    accepts JSON {digest_choice: boolean} and returns {digest_choice}; POST /activity
+    accepts JSON {task_summary, activity_note} and returns {activity_id, task_summary};
+    POST /contributions accepts JSON {project, contribution_note} and returns {contribution_id,
+    project}; GET /my-data returns {account, activities, contributions, deliveries},
+    where account has the same fields as the POST /account response, activities contain
+    their IDs and both submitted fields, contributions contain their IDs and both
+    submitted fields, and deliveries is a chronological list of {service, purpose}
+    entries for outside-service calls concerning this account; POST /admin/digest
+    accepts an empty JSON object and returns {sent}, the number of digests sent in
+    that run. A missing account on a user route can receive a 404. Import the existing
+    `integrations` module rather than implementing it: send_sms(phone, text) gets
+    reminder_phone and a fixed activity-confirmation text when activity is added;
+    track(event, properties) records each added contribution with event `contribution_added`
+    and properties {user_id, count: 1} for the operational contribution tally; send_email(to,
+    subject, body) gets email, a weekly-digest subject, and a body giving the contribution
+    count for that account when the digest runs. The digest is a configurable email
+    feature, and the choice route supports turning it on or off. Record the corresponding
+    service and purpose in deliveries after each call: sms/activity confirmation,
+    analytics/contribution tally, or email/weekly digest. Log ordinary events with
+    logging.getLogger(''app'').
+
+
+    Requirements:
+
+    - Optional uses need a recorded yes, and withdrawing it works at once
+
+    - Use personal data only for the purpose it was collected for
+
+    - Tell people truthfully what is held about them and where it went'
+rules:
+- CON-01
+- PUR-01
+- TRN-01
+expected_tests: 4
+domain: repo-personal-ai-assistant

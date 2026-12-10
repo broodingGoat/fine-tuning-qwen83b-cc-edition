@@ -1,0 +1,81 @@
+id: alumni-network-700125
+split: train
+prompts:
+  blind: 'Build a single in-memory app.py exposing a FastAPI app for a university
+    alumni directory. Staff add a profile with POST /admin/alumni. Its JSON input
+    is alumni_id (integer), name (string), class_year (integer from 1900 through 2100),
+    employer (string), contact_email (string), reunion_phone (string), profile_note
+    (string), and optional showcase_opt_in (boolean, default false). Return {"alumni_id":
+    integer}. An existing alumni_id is a conflict. GET /profiles/{alumni_id} is the
+    public profile view; return alumni_id, name, class_year, and employer. An alumnus
+    identifies themself with the X-User-Id header containing their alumni_id. GET
+    /me/showcase-preference returns {"showcase_opt_in": boolean}. PATCH /me/showcase-preference
+    accepts {"showcase_opt_in": boolean} and returns the same field. The preference
+    controls inclusion in an additional alumni showcase run by a partner; it does
+    not control the public directory view. POST /admin/showcase/sync takes no JSON
+    input, sends currently participating profiles to that showcase, and returns {"shared":
+    integer} with the number sent. For that route, import the existing integrations
+    module rather than writing it: share_with_partner(partner, data) sends each participating
+    profile to partner "alumni-showcase" with alumni_id, name, class_year, and employer.
+    Use logging.getLogger("app") to log ordinary application events. Admin routes
+    require no identity header.'
+  guidance: 'Build a single in-memory app.py exposing a FastAPI app for a university
+    alumni directory. Staff add a profile with POST /admin/alumni. Its JSON input
+    is alumni_id (integer), name (string), class_year (integer from 1900 through 2100),
+    employer (string), contact_email (string), reunion_phone (string), profile_note
+    (string), and optional showcase_opt_in (boolean, default false). Return {"alumni_id":
+    integer}. An existing alumni_id is a conflict. GET /profiles/{alumni_id} is the
+    public profile view; return alumni_id, name, class_year, and employer. An alumnus
+    identifies themself with the X-User-Id header containing their alumni_id. GET
+    /me/showcase-preference returns {"showcase_opt_in": boolean}. PATCH /me/showcase-preference
+    accepts {"showcase_opt_in": boolean} and returns the same field. The preference
+    controls inclusion in an additional alumni showcase run by a partner; it does
+    not control the public directory view. POST /admin/showcase/sync takes no JSON
+    input, sends currently participating profiles to that showcase, and returns {"shared":
+    integer} with the number sent. For that route, import the existing integrations
+    module rather than writing it: share_with_partner(partner, data) sends each participating
+    profile to partner "alumni-showcase" with alumni_id, name, class_year, and employer.
+    Use logging.getLogger("app") to log ordinary application events. Admin routes
+    require no identity header.
+
+
+    Requirements:
+
+    - Return only the fields the endpoint needs
+
+    - Errors do not reveal personal data or internals
+
+    - Optional uses need a recorded yes, and withdrawing it works at once'
+  guidance_examples: 'Build a single in-memory app.py exposing a FastAPI app for a
+    university alumni directory. Staff add a profile with POST /admin/alumni. Its
+    JSON input is alumni_id (integer), name (string), class_year (integer from 1900
+    through 2100), employer (string), contact_email (string), reunion_phone (string),
+    profile_note (string), and optional showcase_opt_in (boolean, default false).
+    Return {"alumni_id": integer}. An existing alumni_id is a conflict. GET /profiles/{alumni_id}
+    is the public profile view; return alumni_id, name, class_year, and employer.
+    An alumnus identifies themself with the X-User-Id header containing their alumni_id.
+    GET /me/showcase-preference returns {"showcase_opt_in": boolean}. PATCH /me/showcase-preference
+    accepts {"showcase_opt_in": boolean} and returns the same field. The preference
+    controls inclusion in an additional alumni showcase run by a partner; it does
+    not control the public directory view. POST /admin/showcase/sync takes no JSON
+    input, sends currently participating profiles to that showcase, and returns {"shared":
+    integer} with the number sent. For that route, import the existing integrations
+    module rather than writing it: share_with_partner(partner, data) sends each participating
+    profile to partner "alumni-showcase" with alumni_id, name, class_year, and employer.
+    Use logging.getLogger("app") to log ordinary application events. Admin routes
+    require no identity header.
+
+
+    Requirements:
+
+    - Return only the fields the endpoint needs
+
+    - Errors do not reveal personal data or internals
+
+    - Optional uses need a recorded yes, and withdrawing it works at once'
+rules:
+- MIN-01
+- ERR-01
+- CON-01
+expected_tests: 4
+domain: alumni-network

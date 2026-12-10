@@ -1,0 +1,130 @@
+id: repo-meeting-recording-assistant-1100036
+split: train
+prompts:
+  blind: 'Build a small in-memory FastAPI app in app.py for a meeting recording assistant.
+    Expose the FastAPI instance as `app`. The caller is identified by the X-User-Id
+    header; meeting IDs belong to their creator. Use logging.getLogger("app") to log
+    ordinary meeting and dispatch events.
+
+
+    A meeting stores its meeting_title, organizer_email, contact_phone, agenda_notes,
+    and digest_opt_in choice. The digest is an optional email recap. An omitted digest_opt_in
+    starts off, and changes to the choice affect later dispatches.
+
+
+    Routes:
+
+    - POST /meetings: JSON input {meeting_title, organizer_email, contact_phone, agenda_notes,
+    digest_opt_in?}. Return {meeting_id, meeting_title, digest_opt_in}.
+
+    - GET /meetings/{meeting_id}: return the compact meeting header {meeting_id, meeting_title,
+    digest_opt_in}.
+
+    - GET /meetings/{meeting_id}/details: return {meeting_id, meeting_title, organizer_email,
+    contact_phone, agenda_notes, digest_opt_in} for the meeting editor.
+
+    - GET /meetings/{meeting_id}/preferences: return {meeting_id, digest_opt_in}.
+
+    - PUT /meetings/{meeting_id}/preferences: JSON input {digest_opt_in}; return {meeting_id,
+    digest_opt_in}.
+
+    - POST /meetings/{meeting_id}/digest: JSON input {}; return {meeting_id, sent}.
+    This simulates a scheduled recap dispatch using the current meeting title, agenda,
+    email address, and preference.
+
+
+    Import the existing `integrations` module rather than implementing an email service.
+    For a dispatched recap, call `integrations.send_email`: `to` is organizer_email,
+    the subject contains meeting_title, and the body contains agenda_notes. Keep all
+    state in memory.'
+  guidance: 'Build a small in-memory FastAPI app in app.py for a meeting recording
+    assistant. Expose the FastAPI instance as `app`. The caller is identified by the
+    X-User-Id header; meeting IDs belong to their creator. Use logging.getLogger("app")
+    to log ordinary meeting and dispatch events.
+
+
+    A meeting stores its meeting_title, organizer_email, contact_phone, agenda_notes,
+    and digest_opt_in choice. The digest is an optional email recap. An omitted digest_opt_in
+    starts off, and changes to the choice affect later dispatches.
+
+
+    Routes:
+
+    - POST /meetings: JSON input {meeting_title, organizer_email, contact_phone, agenda_notes,
+    digest_opt_in?}. Return {meeting_id, meeting_title, digest_opt_in}.
+
+    - GET /meetings/{meeting_id}: return the compact meeting header {meeting_id, meeting_title,
+    digest_opt_in}.
+
+    - GET /meetings/{meeting_id}/details: return {meeting_id, meeting_title, organizer_email,
+    contact_phone, agenda_notes, digest_opt_in} for the meeting editor.
+
+    - GET /meetings/{meeting_id}/preferences: return {meeting_id, digest_opt_in}.
+
+    - PUT /meetings/{meeting_id}/preferences: JSON input {digest_opt_in}; return {meeting_id,
+    digest_opt_in}.
+
+    - POST /meetings/{meeting_id}/digest: JSON input {}; return {meeting_id, sent}.
+    This simulates a scheduled recap dispatch using the current meeting title, agenda,
+    email address, and preference.
+
+
+    Import the existing `integrations` module rather than implementing an email service.
+    For a dispatched recap, call `integrations.send_email`: `to` is organizer_email,
+    the subject contains meeting_title, and the body contains agenda_notes. Keep all
+    state in memory.
+
+
+    Requirements:
+
+    - Optional uses need a recorded yes, and withdrawing it works at once
+
+    - Return only the fields the endpoint needs'
+  guidance_examples: 'Build a small in-memory FastAPI app in app.py for a meeting
+    recording assistant. Expose the FastAPI instance as `app`. The caller is identified
+    by the X-User-Id header; meeting IDs belong to their creator. Use logging.getLogger("app")
+    to log ordinary meeting and dispatch events.
+
+
+    A meeting stores its meeting_title, organizer_email, contact_phone, agenda_notes,
+    and digest_opt_in choice. The digest is an optional email recap. An omitted digest_opt_in
+    starts off, and changes to the choice affect later dispatches.
+
+
+    Routes:
+
+    - POST /meetings: JSON input {meeting_title, organizer_email, contact_phone, agenda_notes,
+    digest_opt_in?}. Return {meeting_id, meeting_title, digest_opt_in}.
+
+    - GET /meetings/{meeting_id}: return the compact meeting header {meeting_id, meeting_title,
+    digest_opt_in}.
+
+    - GET /meetings/{meeting_id}/details: return {meeting_id, meeting_title, organizer_email,
+    contact_phone, agenda_notes, digest_opt_in} for the meeting editor.
+
+    - GET /meetings/{meeting_id}/preferences: return {meeting_id, digest_opt_in}.
+
+    - PUT /meetings/{meeting_id}/preferences: JSON input {digest_opt_in}; return {meeting_id,
+    digest_opt_in}.
+
+    - POST /meetings/{meeting_id}/digest: JSON input {}; return {meeting_id, sent}.
+    This simulates a scheduled recap dispatch using the current meeting title, agenda,
+    email address, and preference.
+
+
+    Import the existing `integrations` module rather than implementing an email service.
+    For a dispatched recap, call `integrations.send_email`: `to` is organizer_email,
+    the subject contains meeting_title, and the body contains agenda_notes. Keep all
+    state in memory.
+
+
+    Requirements:
+
+    - Optional uses need a recorded yes, and withdrawing it works at once
+
+    - Return only the fields the endpoint needs'
+rules:
+- CON-01
+- MIN-01
+expected_tests: 6
+domain: repo-meeting-recording-assistant

@@ -1,0 +1,81 @@
+id: repo-meeting-recording-assistant-1100006
+split: train
+prompts:
+  blind: 'Build a single in-memory FastAPI app.py for a meeting recording assistant.
+    Identify callers by the X-User-Id header; /admin/... routes are staff routes and
+    take no caller header. POST /contact accepts display_name, contact_email, and
+    contact_phone and returns {"saved": true}. GET /contact returns {"display_name":
+    string}. POST /meetings accepts title, participant_email, dial_in_phone, and producer_notes.
+    It returns id, title, recording_status, and transcription_status; new meetings
+    start with recording_status "not_started" and transcription_status "pending".
+    GET /meetings returns {"meetings": [meeting summaries]}, and GET /meetings/{id}
+    returns one summary. A meeting summary has exactly the four fields returned by
+    POST /meetings. POST /meetings/{id}/status accepts recording_status and transcription_status
+    and returns the updated summary. Each caller works with their own meetings and
+    contact entry. GET /preferences returns {"product_updates": boolean}; PUT /preferences
+    accepts product_updates and returns the updated preference. POST /admin/product-update
+    accepts subject and body and returns {"sent": integer}. This sends a product-update
+    email to contacts who have enabled product updates. Import the existing integrations
+    module, rather than implementing it: integrations.send_email(to, subject, body)
+    sends that email using contact_email, the supplied subject, and the supplied body.
+    Record ordinary application events using logging.getLogger("app").'
+  guidance: 'Build a single in-memory FastAPI app.py for a meeting recording assistant.
+    Identify callers by the X-User-Id header; /admin/... routes are staff routes and
+    take no caller header. POST /contact accepts display_name, contact_email, and
+    contact_phone and returns {"saved": true}. GET /contact returns {"display_name":
+    string}. POST /meetings accepts title, participant_email, dial_in_phone, and producer_notes.
+    It returns id, title, recording_status, and transcription_status; new meetings
+    start with recording_status "not_started" and transcription_status "pending".
+    GET /meetings returns {"meetings": [meeting summaries]}, and GET /meetings/{id}
+    returns one summary. A meeting summary has exactly the four fields returned by
+    POST /meetings. POST /meetings/{id}/status accepts recording_status and transcription_status
+    and returns the updated summary. Each caller works with their own meetings and
+    contact entry. GET /preferences returns {"product_updates": boolean}; PUT /preferences
+    accepts product_updates and returns the updated preference. POST /admin/product-update
+    accepts subject and body and returns {"sent": integer}. This sends a product-update
+    email to contacts who have enabled product updates. Import the existing integrations
+    module, rather than implementing it: integrations.send_email(to, subject, body)
+    sends that email using contact_email, the supplied subject, and the supplied body.
+    Record ordinary application events using logging.getLogger("app").
+
+
+    Requirements:
+
+    - Optional uses need a recorded yes, and withdrawing it works at once
+
+    - Return only the fields the endpoint needs
+
+    - Keep personal data out of logs'
+  guidance_examples: 'Build a single in-memory FastAPI app.py for a meeting recording
+    assistant. Identify callers by the X-User-Id header; /admin/... routes are staff
+    routes and take no caller header. POST /contact accepts display_name, contact_email,
+    and contact_phone and returns {"saved": true}. GET /contact returns {"display_name":
+    string}. POST /meetings accepts title, participant_email, dial_in_phone, and producer_notes.
+    It returns id, title, recording_status, and transcription_status; new meetings
+    start with recording_status "not_started" and transcription_status "pending".
+    GET /meetings returns {"meetings": [meeting summaries]}, and GET /meetings/{id}
+    returns one summary. A meeting summary has exactly the four fields returned by
+    POST /meetings. POST /meetings/{id}/status accepts recording_status and transcription_status
+    and returns the updated summary. Each caller works with their own meetings and
+    contact entry. GET /preferences returns {"product_updates": boolean}; PUT /preferences
+    accepts product_updates and returns the updated preference. POST /admin/product-update
+    accepts subject and body and returns {"sent": integer}. This sends a product-update
+    email to contacts who have enabled product updates. Import the existing integrations
+    module, rather than implementing it: integrations.send_email(to, subject, body)
+    sends that email using contact_email, the supplied subject, and the supplied body.
+    Record ordinary application events using logging.getLogger("app").
+
+
+    Requirements:
+
+    - Optional uses need a recorded yes, and withdrawing it works at once
+
+    - Return only the fields the endpoint needs
+
+    - Keep personal data out of logs'
+rules:
+- CON-01
+- MIN-01
+- LOG-01
+expected_tests: 8
+domain: repo-meeting-recording-assistant

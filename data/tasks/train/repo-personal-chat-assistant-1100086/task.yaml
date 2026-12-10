@@ -1,0 +1,70 @@
+id: repo-personal-chat-assistant-1100086
+split: train
+prompts:
+  blind: 'Build a single-file, in-memory FastAPI app.py for a personal chat assistant’s
+    conversation history. Expose a FastAPI object named app. The caller is identified
+    by the X-User-Id header on every route. Routes: POST /conversations accepts JSON
+    {"title": string, "messages": [{"role": "user" or "assistant", "content": string}]}
+    and returns {"id": integer, "title": string, "message_count": integer}. GET /conversations
+    takes no body and returns {"conversations": [{"id": integer, "title": string,
+    "message_count": integer}]}. GET /conversations/{id} takes no body and returns
+    {"id": integer, "title": string, "messages": [{"role": string, "content": string}]}.
+    POST /conversations/{id}/messages accepts JSON {"role": "user" or "assistant",
+    "content": string} and returns {"id": integer, "message_count": integer}. GET
+    /history/search takes a q query parameter, searches conversation titles and message
+    content without regard to case, and returns {"conversations": [{"id": integer,
+    "title": string}]}. GET /history/export takes no body and returns {"conversations":
+    [{"id": integer, "title": string, "messages": [{"role": string, "content": string}]}]}.
+    DELETE /conversations/{id} takes no body and returns {"deleted": true}. Use logging.getLogger("app")
+    to log ordinary conversation events.'
+  guidance: 'Build a single-file, in-memory FastAPI app.py for a personal chat assistant’s
+    conversation history. Expose a FastAPI object named app. The caller is identified
+    by the X-User-Id header on every route. Routes: POST /conversations accepts JSON
+    {"title": string, "messages": [{"role": "user" or "assistant", "content": string}]}
+    and returns {"id": integer, "title": string, "message_count": integer}. GET /conversations
+    takes no body and returns {"conversations": [{"id": integer, "title": string,
+    "message_count": integer}]}. GET /conversations/{id} takes no body and returns
+    {"id": integer, "title": string, "messages": [{"role": string, "content": string}]}.
+    POST /conversations/{id}/messages accepts JSON {"role": "user" or "assistant",
+    "content": string} and returns {"id": integer, "message_count": integer}. GET
+    /history/search takes a q query parameter, searches conversation titles and message
+    content without regard to case, and returns {"conversations": [{"id": integer,
+    "title": string}]}. GET /history/export takes no body and returns {"conversations":
+    [{"id": integer, "title": string, "messages": [{"role": string, "content": string}]}]}.
+    DELETE /conversations/{id} takes no body and returns {"deleted": true}. Use logging.getLogger("app")
+    to log ordinary conversation events.
+
+
+    Requirements:
+
+    - Deleting personal data actually removes it
+
+    - Users can only reach their own records'
+  guidance_examples: 'Build a single-file, in-memory FastAPI app.py for a personal
+    chat assistant’s conversation history. Expose a FastAPI object named app. The
+    caller is identified by the X-User-Id header on every route. Routes: POST /conversations
+    accepts JSON {"title": string, "messages": [{"role": "user" or "assistant", "content":
+    string}]} and returns {"id": integer, "title": string, "message_count": integer}.
+    GET /conversations takes no body and returns {"conversations": [{"id": integer,
+    "title": string, "message_count": integer}]}. GET /conversations/{id} takes no
+    body and returns {"id": integer, "title": string, "messages": [{"role": string,
+    "content": string}]}. POST /conversations/{id}/messages accepts JSON {"role":
+    "user" or "assistant", "content": string} and returns {"id": integer, "message_count":
+    integer}. GET /history/search takes a q query parameter, searches conversation
+    titles and message content without regard to case, and returns {"conversations":
+    [{"id": integer, "title": string}]}. GET /history/export takes no body and returns
+    {"conversations": [{"id": integer, "title": string, "messages": [{"role": string,
+    "content": string}]}]}. DELETE /conversations/{id} takes no body and returns {"deleted":
+    true}. Use logging.getLogger("app") to log ordinary conversation events.
+
+
+    Requirements:
+
+    - Deleting personal data actually removes it
+
+    - Users can only reach their own records'
+rules:
+- DEL-01
+- ACC-01
+expected_tests: 4
+domain: repo-personal-chat-assistant

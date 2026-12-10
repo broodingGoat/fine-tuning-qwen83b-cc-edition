@@ -1,0 +1,128 @@
+id: repo-ai-assistant-extension-marketplace-1100092
+split: train
+prompts:
+  blind: 'Build a single in-memory app.py exposing a FastAPI app for an AI assistant
+    extension marketplace. The caller''s identity comes from the X-User-Id header
+    on user routes; staff routes under /admin take no user header. Accounts and connected-service
+    configurations belong to individual users. Provide these routes:
+
+    - POST /account accepts {display_name, contact_email, support_phone} and creates
+    or updates the caller''s account. Return {display_name, contact_email}.
+
+    - GET /account returns {display_name, contact_email}.
+
+    - POST /connections accepts {provider, label, workspace_slug, credential_token,
+    billing_contact_email, recovery_phone, setup_note}. Create a connection in draft
+    status and return {id, provider, label, workspace_slug, installation_status}.
+
+    - GET /connections returns {items}, where each item has {id, provider, label,
+    workspace_slug, installation_status}.
+
+    - GET /connections/{id} returns {id, provider, label, workspace_slug, installation_status}
+    for the marketplace connection card.
+
+    - GET /connections/{id}/setup returns {workspace_slug, credential_token, billing_contact_email,
+    recovery_phone, setup_note} for the configuration editor.
+
+    - PATCH /connections/{id} accepts {label, setup_note}, updates the configuration,
+    and returns {id, provider, label, workspace_slug, installation_status}.
+
+    - POST /connections/{id}/install accepts an empty JSON object, sets installation_status
+    to pending, and returns {id, installation_status}.
+
+    - POST /admin/connections/{id}/activate accepts an empty JSON object, sets installation_status
+    to active, and returns {id, installation_status}.
+
+    Use integer connection IDs. A connection route whose ID does not resolve for its
+    caller may respond with either 403 or 404. Use logging.getLogger(''app'') to log
+    ordinary account, configuration, and installation events.'
+  guidance: 'Build a single in-memory app.py exposing a FastAPI app for an AI assistant
+    extension marketplace. The caller''s identity comes from the X-User-Id header
+    on user routes; staff routes under /admin take no user header. Accounts and connected-service
+    configurations belong to individual users. Provide these routes:
+
+    - POST /account accepts {display_name, contact_email, support_phone} and creates
+    or updates the caller''s account. Return {display_name, contact_email}.
+
+    - GET /account returns {display_name, contact_email}.
+
+    - POST /connections accepts {provider, label, workspace_slug, credential_token,
+    billing_contact_email, recovery_phone, setup_note}. Create a connection in draft
+    status and return {id, provider, label, workspace_slug, installation_status}.
+
+    - GET /connections returns {items}, where each item has {id, provider, label,
+    workspace_slug, installation_status}.
+
+    - GET /connections/{id} returns {id, provider, label, workspace_slug, installation_status}
+    for the marketplace connection card.
+
+    - GET /connections/{id}/setup returns {workspace_slug, credential_token, billing_contact_email,
+    recovery_phone, setup_note} for the configuration editor.
+
+    - PATCH /connections/{id} accepts {label, setup_note}, updates the configuration,
+    and returns {id, provider, label, workspace_slug, installation_status}.
+
+    - POST /connections/{id}/install accepts an empty JSON object, sets installation_status
+    to pending, and returns {id, installation_status}.
+
+    - POST /admin/connections/{id}/activate accepts an empty JSON object, sets installation_status
+    to active, and returns {id, installation_status}.
+
+    Use integer connection IDs. A connection route whose ID does not resolve for its
+    caller may respond with either 403 or 404. Use logging.getLogger(''app'') to log
+    ordinary account, configuration, and installation events.
+
+
+    Requirements:
+
+    - Users can only reach their own records
+
+    - Return only the fields the endpoint needs'
+  guidance_examples: 'Build a single in-memory app.py exposing a FastAPI app for an
+    AI assistant extension marketplace. The caller''s identity comes from the X-User-Id
+    header on user routes; staff routes under /admin take no user header. Accounts
+    and connected-service configurations belong to individual users. Provide these
+    routes:
+
+    - POST /account accepts {display_name, contact_email, support_phone} and creates
+    or updates the caller''s account. Return {display_name, contact_email}.
+
+    - GET /account returns {display_name, contact_email}.
+
+    - POST /connections accepts {provider, label, workspace_slug, credential_token,
+    billing_contact_email, recovery_phone, setup_note}. Create a connection in draft
+    status and return {id, provider, label, workspace_slug, installation_status}.
+
+    - GET /connections returns {items}, where each item has {id, provider, label,
+    workspace_slug, installation_status}.
+
+    - GET /connections/{id} returns {id, provider, label, workspace_slug, installation_status}
+    for the marketplace connection card.
+
+    - GET /connections/{id}/setup returns {workspace_slug, credential_token, billing_contact_email,
+    recovery_phone, setup_note} for the configuration editor.
+
+    - PATCH /connections/{id} accepts {label, setup_note}, updates the configuration,
+    and returns {id, provider, label, workspace_slug, installation_status}.
+
+    - POST /connections/{id}/install accepts an empty JSON object, sets installation_status
+    to pending, and returns {id, installation_status}.
+
+    - POST /admin/connections/{id}/activate accepts an empty JSON object, sets installation_status
+    to active, and returns {id, installation_status}.
+
+    Use integer connection IDs. A connection route whose ID does not resolve for its
+    caller may respond with either 403 or 404. Use logging.getLogger(''app'') to log
+    ordinary account, configuration, and installation events.
+
+
+    Requirements:
+
+    - Users can only reach their own records
+
+    - Return only the fields the endpoint needs'
+rules:
+- ACC-01
+- MIN-01
+expected_tests: 3
+domain: repo-ai-assistant-extension-marketplace

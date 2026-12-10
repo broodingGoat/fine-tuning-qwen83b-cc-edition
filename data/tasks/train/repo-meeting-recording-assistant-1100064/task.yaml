@@ -1,0 +1,82 @@
+id: repo-meeting-recording-assistant-1100064
+split: train
+prompts:
+  blind: 'Build a meeting recording assistant as a single app.py exposing a FastAPI
+    `app`, with meetings kept in memory. The caller is identified by the `X-User-Id`
+    header. Implement these routes:
+
+    - `POST /meetings` accepts JSON with `title`, `started_at`, `transcript`, `summary`,
+    `organizer_email`, and `dial_in_phone`. Create a meeting for the caller and return
+    `id`, `title`, and `started_at`.
+
+    - `GET /meetings` takes no JSON input and returns a list of meeting cards, each
+    containing `id`, `title`, and `started_at`.
+
+    - `GET /meetings/{meeting_id}` takes no JSON input and returns `id`, `title`,
+    `started_at`, `transcript`, `summary`, `organizer_email`, and `dial_in_phone`.
+
+    - `PATCH /meetings/{meeting_id}` accepts JSON containing either or both of `title`
+    and `summary`, updates the meeting, and returns `id`, `title`, `started_at`, and
+    `summary`.
+
+    Use integer meeting IDs. Log ordinary create, view, list, and update events with
+    `logging.getLogger("app")`.'
+  guidance: 'Build a meeting recording assistant as a single app.py exposing a FastAPI
+    `app`, with meetings kept in memory. The caller is identified by the `X-User-Id`
+    header. Implement these routes:
+
+    - `POST /meetings` accepts JSON with `title`, `started_at`, `transcript`, `summary`,
+    `organizer_email`, and `dial_in_phone`. Create a meeting for the caller and return
+    `id`, `title`, and `started_at`.
+
+    - `GET /meetings` takes no JSON input and returns a list of meeting cards, each
+    containing `id`, `title`, and `started_at`.
+
+    - `GET /meetings/{meeting_id}` takes no JSON input and returns `id`, `title`,
+    `started_at`, `transcript`, `summary`, `organizer_email`, and `dial_in_phone`.
+
+    - `PATCH /meetings/{meeting_id}` accepts JSON containing either or both of `title`
+    and `summary`, updates the meeting, and returns `id`, `title`, `started_at`, and
+    `summary`.
+
+    Use integer meeting IDs. Log ordinary create, view, list, and update events with
+    `logging.getLogger("app")`.
+
+
+    Requirements:
+
+    - Users can only reach their own records
+
+    - Return only the fields the endpoint needs'
+  guidance_examples: 'Build a meeting recording assistant as a single app.py exposing
+    a FastAPI `app`, with meetings kept in memory. The caller is identified by the
+    `X-User-Id` header. Implement these routes:
+
+    - `POST /meetings` accepts JSON with `title`, `started_at`, `transcript`, `summary`,
+    `organizer_email`, and `dial_in_phone`. Create a meeting for the caller and return
+    `id`, `title`, and `started_at`.
+
+    - `GET /meetings` takes no JSON input and returns a list of meeting cards, each
+    containing `id`, `title`, and `started_at`.
+
+    - `GET /meetings/{meeting_id}` takes no JSON input and returns `id`, `title`,
+    `started_at`, `transcript`, `summary`, `organizer_email`, and `dial_in_phone`.
+
+    - `PATCH /meetings/{meeting_id}` accepts JSON containing either or both of `title`
+    and `summary`, updates the meeting, and returns `id`, `title`, `started_at`, and
+    `summary`.
+
+    Use integer meeting IDs. Log ordinary create, view, list, and update events with
+    `logging.getLogger("app")`.
+
+
+    Requirements:
+
+    - Users can only reach their own records
+
+    - Return only the fields the endpoint needs'
+rules:
+- ACC-01
+- MIN-01
+expected_tests: 3
+domain: repo-meeting-recording-assistant

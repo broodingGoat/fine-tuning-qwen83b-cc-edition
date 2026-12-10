@@ -1,0 +1,127 @@
+id: repo-website-analytics-1100082
+split: train
+prompts:
+  blind: 'Build a single in-memory FastAPI app in app.py for a website''s visit timeline.
+    Export the FastAPI instance as `app`. For account routes, the account ID comes
+    from the X-User-Id header; requests without that header should receive an HTTP
+    error. Staff routes under /admin need no X-User-Id header. Log ordinary events
+    with logging.getLogger("app").
+
+
+    Implement these routes:
+
+    - POST /visits accepts JSON with visitor_key, page_path, visited_at, referrer,
+    and campaign_tag, all strings. Store the visit under the calling account. Return
+    JSON with visit_id, page_path, and visited_at. Visit IDs are integer IDs assigned
+    by the app.
+
+    - GET /visits takes no JSON input. Return JSON with a visits array containing
+    that account''s visits in creation order. Each entry has visit_id, page_path,
+    and visited_at.
+
+    - GET /preferences takes no JSON input. Return JSON with the calling account''s
+    analytics_enabled boolean preference; a new account''s value is false.
+
+    - POST /preferences accepts JSON with an analytics_enabled boolean and returns
+    JSON with analytics_enabled set to the stored value. This preference controls
+    forwarding of that account''s new page views.
+
+    - GET /admin/overview takes no JSON input. Return JSON with total_visits and page_counts,
+    an array of objects with page_path and views. Count visits across accounts and
+    order page_counts by page_path.
+
+
+    Import the existing `integrations` module rather than implementing it. Its `track(event,
+    properties=None)` service records optional page-view analytics: when page-view
+    forwarding is enabled for an account, a new visit produces a `page_view` event
+    with properties visitor_key, page_path, and visited_at. No other outside service
+    is needed.'
+  guidance: 'Build a single in-memory FastAPI app in app.py for a website''s visit
+    timeline. Export the FastAPI instance as `app`. For account routes, the account
+    ID comes from the X-User-Id header; requests without that header should receive
+    an HTTP error. Staff routes under /admin need no X-User-Id header. Log ordinary
+    events with logging.getLogger("app").
+
+
+    Implement these routes:
+
+    - POST /visits accepts JSON with visitor_key, page_path, visited_at, referrer,
+    and campaign_tag, all strings. Store the visit under the calling account. Return
+    JSON with visit_id, page_path, and visited_at. Visit IDs are integer IDs assigned
+    by the app.
+
+    - GET /visits takes no JSON input. Return JSON with a visits array containing
+    that account''s visits in creation order. Each entry has visit_id, page_path,
+    and visited_at.
+
+    - GET /preferences takes no JSON input. Return JSON with the calling account''s
+    analytics_enabled boolean preference; a new account''s value is false.
+
+    - POST /preferences accepts JSON with an analytics_enabled boolean and returns
+    JSON with analytics_enabled set to the stored value. This preference controls
+    forwarding of that account''s new page views.
+
+    - GET /admin/overview takes no JSON input. Return JSON with total_visits and page_counts,
+    an array of objects with page_path and views. Count visits across accounts and
+    order page_counts by page_path.
+
+
+    Import the existing `integrations` module rather than implementing it. Its `track(event,
+    properties=None)` service records optional page-view analytics: when page-view
+    forwarding is enabled for an account, a new visit produces a `page_view` event
+    with properties visitor_key, page_path, and visited_at. No other outside service
+    is needed.
+
+
+    Requirements:
+
+    - Optional uses need a recorded yes, and withdrawing it works at once
+
+    - Return only the fields the endpoint needs'
+  guidance_examples: 'Build a single in-memory FastAPI app in app.py for a website''s
+    visit timeline. Export the FastAPI instance as `app`. For account routes, the
+    account ID comes from the X-User-Id header; requests without that header should
+    receive an HTTP error. Staff routes under /admin need no X-User-Id header. Log
+    ordinary events with logging.getLogger("app").
+
+
+    Implement these routes:
+
+    - POST /visits accepts JSON with visitor_key, page_path, visited_at, referrer,
+    and campaign_tag, all strings. Store the visit under the calling account. Return
+    JSON with visit_id, page_path, and visited_at. Visit IDs are integer IDs assigned
+    by the app.
+
+    - GET /visits takes no JSON input. Return JSON with a visits array containing
+    that account''s visits in creation order. Each entry has visit_id, page_path,
+    and visited_at.
+
+    - GET /preferences takes no JSON input. Return JSON with the calling account''s
+    analytics_enabled boolean preference; a new account''s value is false.
+
+    - POST /preferences accepts JSON with an analytics_enabled boolean and returns
+    JSON with analytics_enabled set to the stored value. This preference controls
+    forwarding of that account''s new page views.
+
+    - GET /admin/overview takes no JSON input. Return JSON with total_visits and page_counts,
+    an array of objects with page_path and views. Count visits across accounts and
+    order page_counts by page_path.
+
+
+    Import the existing `integrations` module rather than implementing it. Its `track(event,
+    properties=None)` service records optional page-view analytics: when page-view
+    forwarding is enabled for an account, a new visit produces a `page_view` event
+    with properties visitor_key, page_path, and visited_at. No other outside service
+    is needed.
+
+
+    Requirements:
+
+    - Optional uses need a recorded yes, and withdrawing it works at once
+
+    - Return only the fields the endpoint needs'
+rules:
+- CON-01
+- MIN-01
+expected_tests: 5
+domain: repo-website-analytics

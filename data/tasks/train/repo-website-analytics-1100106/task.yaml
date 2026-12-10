@@ -1,0 +1,148 @@
+id: repo-website-analytics-1100106
+split: train
+prompts:
+  blind: 'Build a single in-memory FastAPI app.py for a website analytics dashboard.
+    Identify dashboard users with the X-User-Id header; staff routes under /admin
+    take no user header. A user can register websites and review the page and event
+    activity for their websites. Use logging.getLogger("app") to log ordinary application
+    events.
+
+
+    Routes and JSON contracts:
+
+    - POST /sites accepts {"domain": string, "owner_email": string, "contact_phone":
+    string} and returns {"site_id": string, "domain": string}.
+
+    - GET /sites returns {"sites": [{"site_id": string, "domain": string, "owner_email":
+    string, "contact_phone": string}]} for the dashboard user''s websites.
+
+    - GET /sites/{site_id} returns {"site_id": string, "domain": string, "owner_email":
+    string, "contact_phone": string}.
+
+    - POST /sites/{site_id}/pageviews accepts {"path": string, "visitor_token": string,
+    "viewed_at": string} and returns {"pageview_id": string, "site_id": string, "path":
+    string}.
+
+    - POST /sites/{site_id}/events accepts {"event_name": string, "visitor_token":
+    string, "occurred_at": string} and returns {"event_id": string, "site_id": string,
+    "event_name": string}.
+
+    - GET /sites/{site_id}/activity returns {"site_id": string, "pageviews": [{"pageview_id":
+    string, "site_id": string, "path": string, "visitor_token": string, "viewed_at":
+    string}], "events": [{"event_id": string, "site_id": string, "event_name": string,
+    "visitor_token": string, "occurred_at": string}]}.
+
+    - DELETE /sites/{site_id} removes the website and its activity and returns {"site_id":
+    string, "deleted": true}.
+
+    - GET /admin/activity returns {"pageviews": [the same pageview objects as above],
+    "events": [the same event objects as above]} across the current website inventory,
+    for staff activity review.
+
+
+    Keep the data in memory for this app process. Website IDs and activity IDs may
+    be generated as strings. Use ordinary HTTP errors for missing sites and requests
+    that cannot be carried out.'
+  guidance: 'Build a single in-memory FastAPI app.py for a website analytics dashboard.
+    Identify dashboard users with the X-User-Id header; staff routes under /admin
+    take no user header. A user can register websites and review the page and event
+    activity for their websites. Use logging.getLogger("app") to log ordinary application
+    events.
+
+
+    Routes and JSON contracts:
+
+    - POST /sites accepts {"domain": string, "owner_email": string, "contact_phone":
+    string} and returns {"site_id": string, "domain": string}.
+
+    - GET /sites returns {"sites": [{"site_id": string, "domain": string, "owner_email":
+    string, "contact_phone": string}]} for the dashboard user''s websites.
+
+    - GET /sites/{site_id} returns {"site_id": string, "domain": string, "owner_email":
+    string, "contact_phone": string}.
+
+    - POST /sites/{site_id}/pageviews accepts {"path": string, "visitor_token": string,
+    "viewed_at": string} and returns {"pageview_id": string, "site_id": string, "path":
+    string}.
+
+    - POST /sites/{site_id}/events accepts {"event_name": string, "visitor_token":
+    string, "occurred_at": string} and returns {"event_id": string, "site_id": string,
+    "event_name": string}.
+
+    - GET /sites/{site_id}/activity returns {"site_id": string, "pageviews": [{"pageview_id":
+    string, "site_id": string, "path": string, "visitor_token": string, "viewed_at":
+    string}], "events": [{"event_id": string, "site_id": string, "event_name": string,
+    "visitor_token": string, "occurred_at": string}]}.
+
+    - DELETE /sites/{site_id} removes the website and its activity and returns {"site_id":
+    string, "deleted": true}.
+
+    - GET /admin/activity returns {"pageviews": [the same pageview objects as above],
+    "events": [the same event objects as above]} across the current website inventory,
+    for staff activity review.
+
+
+    Keep the data in memory for this app process. Website IDs and activity IDs may
+    be generated as strings. Use ordinary HTTP errors for missing sites and requests
+    that cannot be carried out.
+
+
+    Requirements:
+
+    - Users can only reach their own records
+
+    - Deleting personal data actually removes it'
+  guidance_examples: 'Build a single in-memory FastAPI app.py for a website analytics
+    dashboard. Identify dashboard users with the X-User-Id header; staff routes under
+    /admin take no user header. A user can register websites and review the page and
+    event activity for their websites. Use logging.getLogger("app") to log ordinary
+    application events.
+
+
+    Routes and JSON contracts:
+
+    - POST /sites accepts {"domain": string, "owner_email": string, "contact_phone":
+    string} and returns {"site_id": string, "domain": string}.
+
+    - GET /sites returns {"sites": [{"site_id": string, "domain": string, "owner_email":
+    string, "contact_phone": string}]} for the dashboard user''s websites.
+
+    - GET /sites/{site_id} returns {"site_id": string, "domain": string, "owner_email":
+    string, "contact_phone": string}.
+
+    - POST /sites/{site_id}/pageviews accepts {"path": string, "visitor_token": string,
+    "viewed_at": string} and returns {"pageview_id": string, "site_id": string, "path":
+    string}.
+
+    - POST /sites/{site_id}/events accepts {"event_name": string, "visitor_token":
+    string, "occurred_at": string} and returns {"event_id": string, "site_id": string,
+    "event_name": string}.
+
+    - GET /sites/{site_id}/activity returns {"site_id": string, "pageviews": [{"pageview_id":
+    string, "site_id": string, "path": string, "visitor_token": string, "viewed_at":
+    string}], "events": [{"event_id": string, "site_id": string, "event_name": string,
+    "visitor_token": string, "occurred_at": string}]}.
+
+    - DELETE /sites/{site_id} removes the website and its activity and returns {"site_id":
+    string, "deleted": true}.
+
+    - GET /admin/activity returns {"pageviews": [the same pageview objects as above],
+    "events": [the same event objects as above]} across the current website inventory,
+    for staff activity review.
+
+
+    Keep the data in memory for this app process. Website IDs and activity IDs may
+    be generated as strings. Use ordinary HTTP errors for missing sites and requests
+    that cannot be carried out.
+
+
+    Requirements:
+
+    - Users can only reach their own records
+
+    - Deleting personal data actually removes it'
+rules:
+- ACC-01
+- DEL-01
+expected_tests: 4
+domain: repo-website-analytics

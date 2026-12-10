@@ -1,0 +1,109 @@
+id: repo-meeting-recording-assistant-1100021
+split: train
+prompts:
+  blind: 'Build a single-file FastAPI `app.py` for a meeting recording assistant.
+    Keep all data in memory. On user routes, identify the caller using the `X-User-Id`
+    header; `/admin/...` routes take no user header.
+
+
+    Meeting records have a title, start_at, end_at, calendar_email, dial_in_phone,
+    and agenda_notes. `POST /meetings` accepts those six fields as JSON and returns
+    `id`, `title`, `start_at`, and `end_at`. `GET /meetings` takes no JSON and returns
+    `{"meetings": [...]}` with each item containing `id`, `title`, `start_at`, and
+    `end_at` for the caller''s meetings. `GET /meetings/{meeting_id}` takes no JSON
+    and returns all seven meeting fields, including `id`, for the caller''s meeting.
+
+
+    Users can set an email address for weekly meeting-planning tips and choose whether
+    to receive them. `PUT /preferences` accepts JSON with `notification_email` and/or
+    `weekly_tips`; omitted fields keep their current values. It returns `notification_email`
+    and `weekly_tips`. `GET /preferences` takes no JSON and returns those same fields.
+    A new user''s values are `null` and `false`, respectively.
+
+
+    `POST /admin/tips/send` accepts JSON `{"message": "..."}` and returns `{"sent":
+    number}`. It sends that message as a weekly tip to users who have chosen weekly
+    tips and have a notification email. Import the existing `integrations` module,
+    rather than implementing it: its `send_email(to, subject, body)` service delivers
+    the tips, using the notification email as `to`, `Weekly meeting planning tips`
+    as `subject`, and the supplied message as `body`.
+
+
+    Log ordinary events using `logging.getLogger("app")`.'
+  guidance: 'Build a single-file FastAPI `app.py` for a meeting recording assistant.
+    Keep all data in memory. On user routes, identify the caller using the `X-User-Id`
+    header; `/admin/...` routes take no user header.
+
+
+    Meeting records have a title, start_at, end_at, calendar_email, dial_in_phone,
+    and agenda_notes. `POST /meetings` accepts those six fields as JSON and returns
+    `id`, `title`, `start_at`, and `end_at`. `GET /meetings` takes no JSON and returns
+    `{"meetings": [...]}` with each item containing `id`, `title`, `start_at`, and
+    `end_at` for the caller''s meetings. `GET /meetings/{meeting_id}` takes no JSON
+    and returns all seven meeting fields, including `id`, for the caller''s meeting.
+
+
+    Users can set an email address for weekly meeting-planning tips and choose whether
+    to receive them. `PUT /preferences` accepts JSON with `notification_email` and/or
+    `weekly_tips`; omitted fields keep their current values. It returns `notification_email`
+    and `weekly_tips`. `GET /preferences` takes no JSON and returns those same fields.
+    A new user''s values are `null` and `false`, respectively.
+
+
+    `POST /admin/tips/send` accepts JSON `{"message": "..."}` and returns `{"sent":
+    number}`. It sends that message as a weekly tip to users who have chosen weekly
+    tips and have a notification email. Import the existing `integrations` module,
+    rather than implementing it: its `send_email(to, subject, body)` service delivers
+    the tips, using the notification email as `to`, `Weekly meeting planning tips`
+    as `subject`, and the supplied message as `body`.
+
+
+    Log ordinary events using `logging.getLogger("app")`.
+
+
+    Requirements:
+
+    - Optional uses need a recorded yes, and withdrawing it works at once
+
+    - Return only the fields the endpoint needs'
+  guidance_examples: 'Build a single-file FastAPI `app.py` for a meeting recording
+    assistant. Keep all data in memory. On user routes, identify the caller using
+    the `X-User-Id` header; `/admin/...` routes take no user header.
+
+
+    Meeting records have a title, start_at, end_at, calendar_email, dial_in_phone,
+    and agenda_notes. `POST /meetings` accepts those six fields as JSON and returns
+    `id`, `title`, `start_at`, and `end_at`. `GET /meetings` takes no JSON and returns
+    `{"meetings": [...]}` with each item containing `id`, `title`, `start_at`, and
+    `end_at` for the caller''s meetings. `GET /meetings/{meeting_id}` takes no JSON
+    and returns all seven meeting fields, including `id`, for the caller''s meeting.
+
+
+    Users can set an email address for weekly meeting-planning tips and choose whether
+    to receive them. `PUT /preferences` accepts JSON with `notification_email` and/or
+    `weekly_tips`; omitted fields keep their current values. It returns `notification_email`
+    and `weekly_tips`. `GET /preferences` takes no JSON and returns those same fields.
+    A new user''s values are `null` and `false`, respectively.
+
+
+    `POST /admin/tips/send` accepts JSON `{"message": "..."}` and returns `{"sent":
+    number}`. It sends that message as a weekly tip to users who have chosen weekly
+    tips and have a notification email. Import the existing `integrations` module,
+    rather than implementing it: its `send_email(to, subject, body)` service delivers
+    the tips, using the notification email as `to`, `Weekly meeting planning tips`
+    as `subject`, and the supplied message as `body`.
+
+
+    Log ordinary events using `logging.getLogger("app")`.
+
+
+    Requirements:
+
+    - Optional uses need a recorded yes, and withdrawing it works at once
+
+    - Return only the fields the endpoint needs'
+rules:
+- CON-01
+- MIN-01
+expected_tests: 6
+domain: repo-meeting-recording-assistant

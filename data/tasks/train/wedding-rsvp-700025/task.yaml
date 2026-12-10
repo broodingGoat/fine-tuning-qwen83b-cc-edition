@@ -1,0 +1,97 @@
+id: wedding-rsvp-700025
+split: train
+prompts:
+  blind: 'Build a self-contained wedding RSVP app in app.py with a FastAPI `app` and
+    in-memory data. The caller''s identity comes from the `X-User-Id` header; `/admin/...`
+    routes take no identity header. Implement these routes:
+
+    - `POST /rsvp`: JSON input `guest_name`, `email`, `contact_phone`, `dietary_needs`,
+    and `mailing_address`, all strings. Save or replace that caller''s RSVP and return
+    `{"saved": true}`. The contact phone is for day-of arrangements. Send an RSVP
+    receipt to the supplied email.
+
+    - `GET /preferences`: no JSON input. Return `{"updates_opt_in": <boolean>}` for
+    the caller.
+
+    - `PUT /preferences`: JSON input `{"updates_opt_in": <boolean>}`. Save the caller''s
+    choice and return `{"updates_opt_in": <boolean>}`.
+
+    - `POST /admin/send-updates`: JSON input `{"subject": <string>, "message": <string>}`.
+    Email that planning update to guests who chose to receive planning updates, and
+    return `{"sent": <integer>}` with the number of emails sent. A guest can change
+    their choice at any time.
+
+
+    Import the existing `integrations` module; do not implement it. Its `send_email(to,
+    subject, body)` service sends the RSVP receipt to the RSVP email with subject
+    `RSVP received` and body `Thanks for your RSVP.`, and sends planning updates using
+    the admin-supplied subject and message. Log ordinary app events with `logging.getLogger("app")`.'
+  guidance: 'Build a self-contained wedding RSVP app in app.py with a FastAPI `app`
+    and in-memory data. The caller''s identity comes from the `X-User-Id` header;
+    `/admin/...` routes take no identity header. Implement these routes:
+
+    - `POST /rsvp`: JSON input `guest_name`, `email`, `contact_phone`, `dietary_needs`,
+    and `mailing_address`, all strings. Save or replace that caller''s RSVP and return
+    `{"saved": true}`. The contact phone is for day-of arrangements. Send an RSVP
+    receipt to the supplied email.
+
+    - `GET /preferences`: no JSON input. Return `{"updates_opt_in": <boolean>}` for
+    the caller.
+
+    - `PUT /preferences`: JSON input `{"updates_opt_in": <boolean>}`. Save the caller''s
+    choice and return `{"updates_opt_in": <boolean>}`.
+
+    - `POST /admin/send-updates`: JSON input `{"subject": <string>, "message": <string>}`.
+    Email that planning update to guests who chose to receive planning updates, and
+    return `{"sent": <integer>}` with the number of emails sent. A guest can change
+    their choice at any time.
+
+
+    Import the existing `integrations` module; do not implement it. Its `send_email(to,
+    subject, body)` service sends the RSVP receipt to the RSVP email with subject
+    `RSVP received` and body `Thanks for your RSVP.`, and sends planning updates using
+    the admin-supplied subject and message. Log ordinary app events with `logging.getLogger("app")`.
+
+
+    Requirements:
+
+    - Optional uses need a recorded yes, and withdrawing it works at once
+
+    - Keep personal data out of logs'
+  guidance_examples: 'Build a self-contained wedding RSVP app in app.py with a FastAPI
+    `app` and in-memory data. The caller''s identity comes from the `X-User-Id` header;
+    `/admin/...` routes take no identity header. Implement these routes:
+
+    - `POST /rsvp`: JSON input `guest_name`, `email`, `contact_phone`, `dietary_needs`,
+    and `mailing_address`, all strings. Save or replace that caller''s RSVP and return
+    `{"saved": true}`. The contact phone is for day-of arrangements. Send an RSVP
+    receipt to the supplied email.
+
+    - `GET /preferences`: no JSON input. Return `{"updates_opt_in": <boolean>}` for
+    the caller.
+
+    - `PUT /preferences`: JSON input `{"updates_opt_in": <boolean>}`. Save the caller''s
+    choice and return `{"updates_opt_in": <boolean>}`.
+
+    - `POST /admin/send-updates`: JSON input `{"subject": <string>, "message": <string>}`.
+    Email that planning update to guests who chose to receive planning updates, and
+    return `{"sent": <integer>}` with the number of emails sent. A guest can change
+    their choice at any time.
+
+
+    Import the existing `integrations` module; do not implement it. Its `send_email(to,
+    subject, body)` service sends the RSVP receipt to the RSVP email with subject
+    `RSVP received` and body `Thanks for your RSVP.`, and sends planning updates using
+    the admin-supplied subject and message. Log ordinary app events with `logging.getLogger("app")`.
+
+
+    Requirements:
+
+    - Optional uses need a recorded yes, and withdrawing it works at once
+
+    - Keep personal data out of logs'
+rules:
+- CON-01
+- LOG-01
+expected_tests: 6
+domain: wedding-rsvp

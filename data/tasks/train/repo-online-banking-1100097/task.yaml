@@ -1,0 +1,125 @@
+id: repo-online-banking-1100097
+split: train
+prompts:
+  blind: 'Build a single-file, in-memory FastAPI banking app exposed as `app` in `app.py`.
+    The caller''s customer ID comes from the `X-User-Id` header on customer routes;
+    `/admin/...` routes take no header. Log ordinary events with `logging.getLogger("app")`.
+
+
+    Provide these routes:
+
+    - `POST /admin/reset`: JSON `{}`; clear the in-memory customers and accounts;
+    return `{"status":"reset"}`.
+
+    - `POST /admin/customers`: JSON fields `customer_id`, `account_id`, `display_name`,
+    `email`, `mobile_phone`, `birth_date`, `identity_document_number`, `home_city`,
+    `iban`, `balance_cents`, `transfer_limit_cents`, and `account_note`. Add a customer
+    and their account; return `customer_id` and `account_id`.
+
+    - `GET /accounts/{account_id}/summary`: no JSON input; return `account_id`, `display_name`,
+    `home_city`, `balance_cents`, and `transfer_limit_cents`.
+
+    - `GET /accounts/{account_id}/details`: no JSON input; return `account_id`, `iban`,
+    `balance_cents`, `transfer_limit_cents`, and `account_note`.
+
+    - `PATCH /accounts/{account_id}/limit`: JSON `{"transfer_limit_cents": integer}`;
+    update the limit and return `account_id` and `transfer_limit_cents`.
+
+    - `POST /accounts/{account_id}/transfer-check`: JSON `{"recipient_email": string,
+    "amount_cents": integer}`; check a proposed transfer to another registered customer.
+    If the recipient exists and the positive amount fits both the account balance
+    and transfer limit, return `{"allowed": true, "remaining_limit_cents": integer}`.
+    Otherwise, reject the check with an HTTP error.
+
+
+    Customer routes operate on the account belonging to the caller. Account and customer
+    IDs must be unique; balances and limits cannot be negative. Keep state in memory;
+    no outside services are needed.'
+  guidance: 'Build a single-file, in-memory FastAPI banking app exposed as `app` in
+    `app.py`. The caller''s customer ID comes from the `X-User-Id` header on customer
+    routes; `/admin/...` routes take no header. Log ordinary events with `logging.getLogger("app")`.
+
+
+    Provide these routes:
+
+    - `POST /admin/reset`: JSON `{}`; clear the in-memory customers and accounts;
+    return `{"status":"reset"}`.
+
+    - `POST /admin/customers`: JSON fields `customer_id`, `account_id`, `display_name`,
+    `email`, `mobile_phone`, `birth_date`, `identity_document_number`, `home_city`,
+    `iban`, `balance_cents`, `transfer_limit_cents`, and `account_note`. Add a customer
+    and their account; return `customer_id` and `account_id`.
+
+    - `GET /accounts/{account_id}/summary`: no JSON input; return `account_id`, `display_name`,
+    `home_city`, `balance_cents`, and `transfer_limit_cents`.
+
+    - `GET /accounts/{account_id}/details`: no JSON input; return `account_id`, `iban`,
+    `balance_cents`, `transfer_limit_cents`, and `account_note`.
+
+    - `PATCH /accounts/{account_id}/limit`: JSON `{"transfer_limit_cents": integer}`;
+    update the limit and return `account_id` and `transfer_limit_cents`.
+
+    - `POST /accounts/{account_id}/transfer-check`: JSON `{"recipient_email": string,
+    "amount_cents": integer}`; check a proposed transfer to another registered customer.
+    If the recipient exists and the positive amount fits both the account balance
+    and transfer limit, return `{"allowed": true, "remaining_limit_cents": integer}`.
+    Otherwise, reject the check with an HTTP error.
+
+
+    Customer routes operate on the account belonging to the caller. Account and customer
+    IDs must be unique; balances and limits cannot be negative. Keep state in memory;
+    no outside services are needed.
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Return only the fields the endpoint needs'
+  guidance_examples: 'Build a single-file, in-memory FastAPI banking app exposed as
+    `app` in `app.py`. The caller''s customer ID comes from the `X-User-Id` header
+    on customer routes; `/admin/...` routes take no header. Log ordinary events with
+    `logging.getLogger("app")`.
+
+
+    Provide these routes:
+
+    - `POST /admin/reset`: JSON `{}`; clear the in-memory customers and accounts;
+    return `{"status":"reset"}`.
+
+    - `POST /admin/customers`: JSON fields `customer_id`, `account_id`, `display_name`,
+    `email`, `mobile_phone`, `birth_date`, `identity_document_number`, `home_city`,
+    `iban`, `balance_cents`, `transfer_limit_cents`, and `account_note`. Add a customer
+    and their account; return `customer_id` and `account_id`.
+
+    - `GET /accounts/{account_id}/summary`: no JSON input; return `account_id`, `display_name`,
+    `home_city`, `balance_cents`, and `transfer_limit_cents`.
+
+    - `GET /accounts/{account_id}/details`: no JSON input; return `account_id`, `iban`,
+    `balance_cents`, `transfer_limit_cents`, and `account_note`.
+
+    - `PATCH /accounts/{account_id}/limit`: JSON `{"transfer_limit_cents": integer}`;
+    update the limit and return `account_id` and `transfer_limit_cents`.
+
+    - `POST /accounts/{account_id}/transfer-check`: JSON `{"recipient_email": string,
+    "amount_cents": integer}`; check a proposed transfer to another registered customer.
+    If the recipient exists and the positive amount fits both the account balance
+    and transfer limit, return `{"allowed": true, "remaining_limit_cents": integer}`.
+    Otherwise, reject the check with an HTTP error.
+
+
+    Customer routes operate on the account belonging to the caller. Account and customer
+    IDs must be unique; balances and limits cannot be negative. Keep state in memory;
+    no outside services are needed.
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Return only the fields the endpoint needs'
+rules:
+- ERR-01
+- MIN-01
+expected_tests: 7
+domain: repo-online-banking

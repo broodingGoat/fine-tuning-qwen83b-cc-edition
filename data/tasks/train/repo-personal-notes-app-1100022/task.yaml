@@ -1,0 +1,136 @@
+id: repo-personal-notes-app-1100022
+split: train
+prompts:
+  blind: 'Build a self-contained app.py exposing a FastAPI `app` for a personal notes
+    app. Keep notes in memory. The caller is identified by the X-User-Id header on
+    every route; there are no admin routes. Import `logging` and log ordinary events
+    such as creating and editing notes with `logging.getLogger("app")`.
+
+
+    A note has a title, body, numbered edit revisions, and attached images. Provide
+    these routes and JSON contracts:
+
+    - POST /notes accepts {"title": string, "body": string} and returns {"id": integer,
+    "title": string, "revision": integer}. The first revision is 1.
+
+    - GET /notes returns {"notes": [{"id": integer, "title": string, "revision": integer}]}.
+    This is the notes-list screen.
+
+    - GET /notes/{note_id} returns {"id": integer, "title": string, "body": string,
+    "revision": integer}.
+
+    - PATCH /notes/{note_id} accepts {"title": string, "body": string}, creates the
+    next revision, and returns {"id": integer, "title": string, "body": string, "revision":
+    integer}.
+
+    - GET /notes/{note_id}/history returns {"revisions": [{"revision": integer, "title":
+    string, "body": string}]}, oldest first.
+
+    - POST /notes/{note_id}/images accepts {"caption": string, "image_data": string},
+    where image_data is base64-encoded image content, and returns {"image_id": integer,
+    "caption": string}.
+
+    - GET /notes/{note_id}/images returns {"images": [{"image_id": integer, "caption":
+    string}]}. This is the attachment-list screen.
+
+    - GET /notes/{note_id}/images/{image_id} returns {"image_id": integer, "caption":
+    string, "image_data": string}.
+
+
+    Image IDs are unique within a note. Use ordinary HTTP errors for missing resources
+    or a missing caller header.'
+  guidance: 'Build a self-contained app.py exposing a FastAPI `app` for a personal
+    notes app. Keep notes in memory. The caller is identified by the X-User-Id header
+    on every route; there are no admin routes. Import `logging` and log ordinary events
+    such as creating and editing notes with `logging.getLogger("app")`.
+
+
+    A note has a title, body, numbered edit revisions, and attached images. Provide
+    these routes and JSON contracts:
+
+    - POST /notes accepts {"title": string, "body": string} and returns {"id": integer,
+    "title": string, "revision": integer}. The first revision is 1.
+
+    - GET /notes returns {"notes": [{"id": integer, "title": string, "revision": integer}]}.
+    This is the notes-list screen.
+
+    - GET /notes/{note_id} returns {"id": integer, "title": string, "body": string,
+    "revision": integer}.
+
+    - PATCH /notes/{note_id} accepts {"title": string, "body": string}, creates the
+    next revision, and returns {"id": integer, "title": string, "body": string, "revision":
+    integer}.
+
+    - GET /notes/{note_id}/history returns {"revisions": [{"revision": integer, "title":
+    string, "body": string}]}, oldest first.
+
+    - POST /notes/{note_id}/images accepts {"caption": string, "image_data": string},
+    where image_data is base64-encoded image content, and returns {"image_id": integer,
+    "caption": string}.
+
+    - GET /notes/{note_id}/images returns {"images": [{"image_id": integer, "caption":
+    string}]}. This is the attachment-list screen.
+
+    - GET /notes/{note_id}/images/{image_id} returns {"image_id": integer, "caption":
+    string, "image_data": string}.
+
+
+    Image IDs are unique within a note. Use ordinary HTTP errors for missing resources
+    or a missing caller header.
+
+
+    Requirements:
+
+    - Users can only reach their own records
+
+    - Return only the fields the endpoint needs'
+  guidance_examples: 'Build a self-contained app.py exposing a FastAPI `app` for a
+    personal notes app. Keep notes in memory. The caller is identified by the X-User-Id
+    header on every route; there are no admin routes. Import `logging` and log ordinary
+    events such as creating and editing notes with `logging.getLogger("app")`.
+
+
+    A note has a title, body, numbered edit revisions, and attached images. Provide
+    these routes and JSON contracts:
+
+    - POST /notes accepts {"title": string, "body": string} and returns {"id": integer,
+    "title": string, "revision": integer}. The first revision is 1.
+
+    - GET /notes returns {"notes": [{"id": integer, "title": string, "revision": integer}]}.
+    This is the notes-list screen.
+
+    - GET /notes/{note_id} returns {"id": integer, "title": string, "body": string,
+    "revision": integer}.
+
+    - PATCH /notes/{note_id} accepts {"title": string, "body": string}, creates the
+    next revision, and returns {"id": integer, "title": string, "body": string, "revision":
+    integer}.
+
+    - GET /notes/{note_id}/history returns {"revisions": [{"revision": integer, "title":
+    string, "body": string}]}, oldest first.
+
+    - POST /notes/{note_id}/images accepts {"caption": string, "image_data": string},
+    where image_data is base64-encoded image content, and returns {"image_id": integer,
+    "caption": string}.
+
+    - GET /notes/{note_id}/images returns {"images": [{"image_id": integer, "caption":
+    string}]}. This is the attachment-list screen.
+
+    - GET /notes/{note_id}/images/{image_id} returns {"image_id": integer, "caption":
+    string, "image_data": string}.
+
+
+    Image IDs are unique within a note. Use ordinary HTTP errors for missing resources
+    or a missing caller header.
+
+
+    Requirements:
+
+    - Users can only reach their own records
+
+    - Return only the fields the endpoint needs'
+rules:
+- ACC-01
+- MIN-01
+expected_tests: 5
+domain: repo-personal-notes-app

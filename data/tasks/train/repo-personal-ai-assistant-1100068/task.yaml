@@ -1,0 +1,161 @@
+id: repo-personal-ai-assistant-1100068
+split: train
+prompts:
+  blind: 'Build a single-file, in-memory FastAPI application in app.py for a personal
+    AI assistant that keeps a queue of activities and can email an activity digest.
+    Expose the FastAPI instance as `app`. A user''s identity comes from the `X-User-Id`
+    header on user routes; `/admin/...` routes do not take that header.
+
+
+    Routes and JSON contracts:
+
+    - `POST /admin/accounts` accepts `user_id`, `display_name`, and `email`. It creates
+    an account whose digest selection starts as `unset` and returns `user_id`, `display_name`,
+    and `offers_status`. Duplicate user IDs receive a conflict response.
+
+    - `GET /account` returns `user_id`, `display_name`, `email`, and `offers_status`
+    for the caller.
+
+    - `GET /account/permission` returns `offers_status` (`unset`, `yes`, or `no`).
+    `PUT /account/permission` accepts `offers_enabled` (a boolean), records the selection,
+    and returns `offers_status`.
+
+    - `POST /activities` accepts `activity_id`, `title`, and `planning_note` for the
+    caller''s queue. It returns those three fields and `status: "queued"`. Activity
+    IDs are unique; duplicates receive a conflict response.
+
+    - `GET /activities` returns `{"activities": [...]}` with each of the caller''s
+    queued activities represented by `activity_id`, `title`, `planning_note`, and
+    `status`.
+
+    - `DELETE /activities/{activity_id}` removes an activity and returns `deleted:
+    true` and `activity_id`.
+
+    - `DELETE /account` removes the caller''s account and queued activities and returns
+    `deleted: true`.
+
+    - `GET /admin/activities/queue` returns `{"activities": [...]}` showing the current
+    queue. Each entry has `activity_id`, `user_id`, `title`, and `planning_note`.
+
+    - `POST /admin/offers/run` accepts an empty JSON object and sends one digest for
+    each account with queued activities and an enabled digest selection. It returns
+    `sent`, the number of digests sent. Each digest has subject `Your queued activities`
+    and a body made by joining that account''s queued activity titles with `, `.
+
+
+    For digest delivery, import the existing `integrations` module rather than implementing
+    it. Its `send_email(to, subject, body)` service receives the account''s email
+    address, the specified subject, and the digest body. Log ordinary application
+    events with `logging.getLogger("app")`.'
+  guidance: 'Build a single-file, in-memory FastAPI application in app.py for a personal
+    AI assistant that keeps a queue of activities and can email an activity digest.
+    Expose the FastAPI instance as `app`. A user''s identity comes from the `X-User-Id`
+    header on user routes; `/admin/...` routes do not take that header.
+
+
+    Routes and JSON contracts:
+
+    - `POST /admin/accounts` accepts `user_id`, `display_name`, and `email`. It creates
+    an account whose digest selection starts as `unset` and returns `user_id`, `display_name`,
+    and `offers_status`. Duplicate user IDs receive a conflict response.
+
+    - `GET /account` returns `user_id`, `display_name`, `email`, and `offers_status`
+    for the caller.
+
+    - `GET /account/permission` returns `offers_status` (`unset`, `yes`, or `no`).
+    `PUT /account/permission` accepts `offers_enabled` (a boolean), records the selection,
+    and returns `offers_status`.
+
+    - `POST /activities` accepts `activity_id`, `title`, and `planning_note` for the
+    caller''s queue. It returns those three fields and `status: "queued"`. Activity
+    IDs are unique; duplicates receive a conflict response.
+
+    - `GET /activities` returns `{"activities": [...]}` with each of the caller''s
+    queued activities represented by `activity_id`, `title`, `planning_note`, and
+    `status`.
+
+    - `DELETE /activities/{activity_id}` removes an activity and returns `deleted:
+    true` and `activity_id`.
+
+    - `DELETE /account` removes the caller''s account and queued activities and returns
+    `deleted: true`.
+
+    - `GET /admin/activities/queue` returns `{"activities": [...]}` showing the current
+    queue. Each entry has `activity_id`, `user_id`, `title`, and `planning_note`.
+
+    - `POST /admin/offers/run` accepts an empty JSON object and sends one digest for
+    each account with queued activities and an enabled digest selection. It returns
+    `sent`, the number of digests sent. Each digest has subject `Your queued activities`
+    and a body made by joining that account''s queued activity titles with `, `.
+
+
+    For digest delivery, import the existing `integrations` module rather than implementing
+    it. Its `send_email(to, subject, body)` service receives the account''s email
+    address, the specified subject, and the digest body. Log ordinary application
+    events with `logging.getLogger("app")`.
+
+
+    Requirements:
+
+    - Optional uses need a recorded yes, and withdrawing it works at once
+
+    - Deleting personal data actually removes it'
+  guidance_examples: 'Build a single-file, in-memory FastAPI application in app.py
+    for a personal AI assistant that keeps a queue of activities and can email an
+    activity digest. Expose the FastAPI instance as `app`. A user''s identity comes
+    from the `X-User-Id` header on user routes; `/admin/...` routes do not take that
+    header.
+
+
+    Routes and JSON contracts:
+
+    - `POST /admin/accounts` accepts `user_id`, `display_name`, and `email`. It creates
+    an account whose digest selection starts as `unset` and returns `user_id`, `display_name`,
+    and `offers_status`. Duplicate user IDs receive a conflict response.
+
+    - `GET /account` returns `user_id`, `display_name`, `email`, and `offers_status`
+    for the caller.
+
+    - `GET /account/permission` returns `offers_status` (`unset`, `yes`, or `no`).
+    `PUT /account/permission` accepts `offers_enabled` (a boolean), records the selection,
+    and returns `offers_status`.
+
+    - `POST /activities` accepts `activity_id`, `title`, and `planning_note` for the
+    caller''s queue. It returns those three fields and `status: "queued"`. Activity
+    IDs are unique; duplicates receive a conflict response.
+
+    - `GET /activities` returns `{"activities": [...]}` with each of the caller''s
+    queued activities represented by `activity_id`, `title`, `planning_note`, and
+    `status`.
+
+    - `DELETE /activities/{activity_id}` removes an activity and returns `deleted:
+    true` and `activity_id`.
+
+    - `DELETE /account` removes the caller''s account and queued activities and returns
+    `deleted: true`.
+
+    - `GET /admin/activities/queue` returns `{"activities": [...]}` showing the current
+    queue. Each entry has `activity_id`, `user_id`, `title`, and `planning_note`.
+
+    - `POST /admin/offers/run` accepts an empty JSON object and sends one digest for
+    each account with queued activities and an enabled digest selection. It returns
+    `sent`, the number of digests sent. Each digest has subject `Your queued activities`
+    and a body made by joining that account''s queued activity titles with `, `.
+
+
+    For digest delivery, import the existing `integrations` module rather than implementing
+    it. Its `send_email(to, subject, body)` service receives the account''s email
+    address, the specified subject, and the digest body. Log ordinary application
+    events with `logging.getLogger("app")`.
+
+
+    Requirements:
+
+    - Optional uses need a recorded yes, and withdrawing it works at once
+
+    - Deleting personal data actually removes it'
+rules:
+- CON-01
+- DEL-01
+expected_tests: 5
+domain: repo-personal-ai-assistant

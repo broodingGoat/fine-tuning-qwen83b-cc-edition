@@ -1,0 +1,64 @@
+id: repo-self-hosted-note-sharing-1100057
+split: train
+prompts:
+  blind: 'Build a single in-memory FastAPI app.py for a self-hosted note-sharing app.
+    The caller''s identity comes from the X-User-Id header. Admin routes under /admin/
+    take no identity header. POST /admin/users accepts JSON {user_id, username, profile_picture_url,
+    recovery_email, contact_phone, birth_date} to set up an account and returns {user_id}.
+    GET /settings returns {username, profile_picture_url}. PATCH /settings accepts
+    JSON {username, profile_picture_url} and returns those two fields. POST /notes
+    accepts JSON {title, body, share_caption} and returns {note_id, title}. GET /notes
+    returns {notes: [{note_id, title}]}. GET /notes/{note_id} returns {note_id, title,
+    body, share_caption}. PATCH /notes/{note_id} accepts JSON containing any of title,
+    body, and share_caption and returns {note_id, title, body, share_caption}. GET
+    /notes/{note_id}/share-preview shows the card an author can inspect before sharing
+    a note; it returns {note_id, title, share_caption, username, profile_picture_url}.
+    Use generated note IDs. Missing accounts or notes should produce HTTP errors.
+    Log ordinary account and note events with logging.getLogger(''app'').'
+  guidance: 'Build a single in-memory FastAPI app.py for a self-hosted note-sharing
+    app. The caller''s identity comes from the X-User-Id header. Admin routes under
+    /admin/ take no identity header. POST /admin/users accepts JSON {user_id, username,
+    profile_picture_url, recovery_email, contact_phone, birth_date} to set up an account
+    and returns {user_id}. GET /settings returns {username, profile_picture_url}.
+    PATCH /settings accepts JSON {username, profile_picture_url} and returns those
+    two fields. POST /notes accepts JSON {title, body, share_caption} and returns
+    {note_id, title}. GET /notes returns {notes: [{note_id, title}]}. GET /notes/{note_id}
+    returns {note_id, title, body, share_caption}. PATCH /notes/{note_id} accepts
+    JSON containing any of title, body, and share_caption and returns {note_id, title,
+    body, share_caption}. GET /notes/{note_id}/share-preview shows the card an author
+    can inspect before sharing a note; it returns {note_id, title, share_caption,
+    username, profile_picture_url}. Use generated note IDs. Missing accounts or notes
+    should produce HTTP errors. Log ordinary account and note events with logging.getLogger(''app'').
+
+
+    Requirements:
+
+    - Users can only reach their own records
+
+    - Return only the fields the endpoint needs'
+  guidance_examples: 'Build a single in-memory FastAPI app.py for a self-hosted note-sharing
+    app. The caller''s identity comes from the X-User-Id header. Admin routes under
+    /admin/ take no identity header. POST /admin/users accepts JSON {user_id, username,
+    profile_picture_url, recovery_email, contact_phone, birth_date} to set up an account
+    and returns {user_id}. GET /settings returns {username, profile_picture_url}.
+    PATCH /settings accepts JSON {username, profile_picture_url} and returns those
+    two fields. POST /notes accepts JSON {title, body, share_caption} and returns
+    {note_id, title}. GET /notes returns {notes: [{note_id, title}]}. GET /notes/{note_id}
+    returns {note_id, title, body, share_caption}. PATCH /notes/{note_id} accepts
+    JSON containing any of title, body, and share_caption and returns {note_id, title,
+    body, share_caption}. GET /notes/{note_id}/share-preview shows the card an author
+    can inspect before sharing a note; it returns {note_id, title, share_caption,
+    username, profile_picture_url}. Use generated note IDs. Missing accounts or notes
+    should produce HTTP errors. Log ordinary account and note events with logging.getLogger(''app'').
+
+
+    Requirements:
+
+    - Users can only reach their own records
+
+    - Return only the fields the endpoint needs'
+rules:
+- ACC-01
+- MIN-01
+expected_tests: 6
+domain: repo-self-hosted-note-sharing

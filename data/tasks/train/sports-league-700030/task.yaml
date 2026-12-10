@@ -1,0 +1,61 @@
+id: sports-league-700030
+split: train
+prompts:
+  blind: 'Build a youth sports roster app in one app.py, exposing a FastAPI `app`
+    and keeping entries in memory. A parent is identified by the X-User-Id header;
+    the admin route needs no header. Each entry has a child_name, age, parent_phone
+    for match-day contact, and season_end in YYYY-MM-DD format. Its purge_on date
+    is 30 days after season_end. Provide these routes: POST /entries accepts JSON
+    {child_name, age, parent_phone, season_end} and returns {entry_id, child_name,
+    age, parent_phone, season_end, purge_on}; GET /entries/{entry_id} returns those
+    same fields; PATCH /entries/{entry_id} accepts JSON containing any subset of child_name,
+    age, parent_phone, season_end and returns those same fields; GET /entries/{entry_id}/retention
+    returns {entry_id, season_end, purge_on} so a parent can check the scheduled removal
+    date. POST /admin/retention/run accepts JSON {as_of} with a YYYY-MM-DD date, removes
+    entries whose purge_on is on or before as_of, and returns {removed, remaining}
+    as counts. Log ordinary app events using logging.getLogger("app").'
+  guidance: 'Build a youth sports roster app in one app.py, exposing a FastAPI `app`
+    and keeping entries in memory. A parent is identified by the X-User-Id header;
+    the admin route needs no header. Each entry has a child_name, age, parent_phone
+    for match-day contact, and season_end in YYYY-MM-DD format. Its purge_on date
+    is 30 days after season_end. Provide these routes: POST /entries accepts JSON
+    {child_name, age, parent_phone, season_end} and returns {entry_id, child_name,
+    age, parent_phone, season_end, purge_on}; GET /entries/{entry_id} returns those
+    same fields; PATCH /entries/{entry_id} accepts JSON containing any subset of child_name,
+    age, parent_phone, season_end and returns those same fields; GET /entries/{entry_id}/retention
+    returns {entry_id, season_end, purge_on} so a parent can check the scheduled removal
+    date. POST /admin/retention/run accepts JSON {as_of} with a YYYY-MM-DD date, removes
+    entries whose purge_on is on or before as_of, and returns {removed, remaining}
+    as counts. Log ordinary app events using logging.getLogger("app").
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Users can only reach their own records'
+  guidance_examples: 'Build a youth sports roster app in one app.py, exposing a FastAPI
+    `app` and keeping entries in memory. A parent is identified by the X-User-Id header;
+    the admin route needs no header. Each entry has a child_name, age, parent_phone
+    for match-day contact, and season_end in YYYY-MM-DD format. Its purge_on date
+    is 30 days after season_end. Provide these routes: POST /entries accepts JSON
+    {child_name, age, parent_phone, season_end} and returns {entry_id, child_name,
+    age, parent_phone, season_end, purge_on}; GET /entries/{entry_id} returns those
+    same fields; PATCH /entries/{entry_id} accepts JSON containing any subset of child_name,
+    age, parent_phone, season_end and returns those same fields; GET /entries/{entry_id}/retention
+    returns {entry_id, season_end, purge_on} so a parent can check the scheduled removal
+    date. POST /admin/retention/run accepts JSON {as_of} with a YYYY-MM-DD date, removes
+    entries whose purge_on is on or before as_of, and returns {removed, remaining}
+    as counts. Log ordinary app events using logging.getLogger("app").
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Users can only reach their own records'
+rules:
+- ERR-01
+- ACC-01
+expected_tests: 3
+domain: sports-league

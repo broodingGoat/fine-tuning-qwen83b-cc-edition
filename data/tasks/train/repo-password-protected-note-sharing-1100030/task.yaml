@@ -1,0 +1,67 @@
+id: repo-password-protected-note-sharing-1100030
+split: train
+prompts:
+  blind: 'Build a single-file, in-memory FastAPI app.py for password-protected note
+    sharing. The caller''s identity comes from the X-User-Id header on every route.
+    A note has a title, note_text, note_password, invited_user_id, and attachments;
+    each attachment has file_name and file_text. Use integer note IDs. Implement POST
+    /notes with JSON {title, note_text, note_password, invited_user_id, attachments}
+    and return {note_id, title, attachment_count}. Implement GET /notes, returning
+    {notes: [{note_id, title, attachment_count}]} for the caller''s notes. Implement
+    GET /notes/{note_id}, returning {note_id, title, note_text, invited_user_id, attachments}
+    to the owner. Implement PUT /notes/{note_id} with the same JSON as creation, replacing
+    the note and returning {note_id, title, attachment_count} to the owner. Implement
+    POST /notes/{note_id}/open with JSON {note_password}; the owner or invited user
+    can open a note with its password, receiving {note_id, title, note_text, attachments}.
+    Implement DELETE /notes/{note_id} for the owner, returning {deleted: true}. A
+    deleted note is no longer available through the app. Use logging.getLogger("app")
+    to log ordinary note events.'
+  guidance: 'Build a single-file, in-memory FastAPI app.py for password-protected
+    note sharing. The caller''s identity comes from the X-User-Id header on every
+    route. A note has a title, note_text, note_password, invited_user_id, and attachments;
+    each attachment has file_name and file_text. Use integer note IDs. Implement POST
+    /notes with JSON {title, note_text, note_password, invited_user_id, attachments}
+    and return {note_id, title, attachment_count}. Implement GET /notes, returning
+    {notes: [{note_id, title, attachment_count}]} for the caller''s notes. Implement
+    GET /notes/{note_id}, returning {note_id, title, note_text, invited_user_id, attachments}
+    to the owner. Implement PUT /notes/{note_id} with the same JSON as creation, replacing
+    the note and returning {note_id, title, attachment_count} to the owner. Implement
+    POST /notes/{note_id}/open with JSON {note_password}; the owner or invited user
+    can open a note with its password, receiving {note_id, title, note_text, attachments}.
+    Implement DELETE /notes/{note_id} for the owner, returning {deleted: true}. A
+    deleted note is no longer available through the app. Use logging.getLogger("app")
+    to log ordinary note events.
+
+
+    Requirements:
+
+    - Users can only reach their own records
+
+    - Deleting personal data actually removes it'
+  guidance_examples: 'Build a single-file, in-memory FastAPI app.py for password-protected
+    note sharing. The caller''s identity comes from the X-User-Id header on every
+    route. A note has a title, note_text, note_password, invited_user_id, and attachments;
+    each attachment has file_name and file_text. Use integer note IDs. Implement POST
+    /notes with JSON {title, note_text, note_password, invited_user_id, attachments}
+    and return {note_id, title, attachment_count}. Implement GET /notes, returning
+    {notes: [{note_id, title, attachment_count}]} for the caller''s notes. Implement
+    GET /notes/{note_id}, returning {note_id, title, note_text, invited_user_id, attachments}
+    to the owner. Implement PUT /notes/{note_id} with the same JSON as creation, replacing
+    the note and returning {note_id, title, attachment_count} to the owner. Implement
+    POST /notes/{note_id}/open with JSON {note_password}; the owner or invited user
+    can open a note with its password, receiving {note_id, title, note_text, attachments}.
+    Implement DELETE /notes/{note_id} for the owner, returning {deleted: true}. A
+    deleted note is no longer available through the app. Use logging.getLogger("app")
+    to log ordinary note events.
+
+
+    Requirements:
+
+    - Users can only reach their own records
+
+    - Deleting personal data actually removes it'
+rules:
+- ACC-01
+- DEL-01
+expected_tests: 3
+domain: repo-password-protected-note-sharing

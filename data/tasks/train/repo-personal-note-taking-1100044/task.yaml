@@ -1,0 +1,61 @@
+id: repo-personal-note-taking-1100044
+split: train
+prompts:
+  blind: 'Build a small note-taking workspace in a single app.py exposing a FastAPI
+    app. Keep data in memory and assign each note an increasing integer id. Each request''s
+    user identity comes from the X-User-Id header. Notes have a title and content,
+    and a user''s workspace contains their notes. Provide these routes: POST /notes
+    accepts JSON {"title": string, "content": string} and returns status 201 with
+    {"id", "title", "content"}; GET /notes returns {"notes": [{"id", "title"}]} for
+    the user''s workspace; GET /notes/search?q= searches titles and content without
+    regard to case and returns {"notes": [{"id", "title"}]}; GET /notes/export returns
+    {"notes": [{"id", "title", "content"}]}; GET /notes/{note_id} returns {"id", "title",
+    "content"}; PATCH /notes/{note_id} accepts JSON {"title": string, "content": string}
+    and returns the updated {"id", "title", "content"}; DELETE /notes/{note_id} removes
+    a note and returns status 204 with no body. An absent note returns 404. Log ordinary
+    note events using logging.getLogger("app").'
+  guidance: 'Build a small note-taking workspace in a single app.py exposing a FastAPI
+    app. Keep data in memory and assign each note an increasing integer id. Each request''s
+    user identity comes from the X-User-Id header. Notes have a title and content,
+    and a user''s workspace contains their notes. Provide these routes: POST /notes
+    accepts JSON {"title": string, "content": string} and returns status 201 with
+    {"id", "title", "content"}; GET /notes returns {"notes": [{"id", "title"}]} for
+    the user''s workspace; GET /notes/search?q= searches titles and content without
+    regard to case and returns {"notes": [{"id", "title"}]}; GET /notes/export returns
+    {"notes": [{"id", "title", "content"}]}; GET /notes/{note_id} returns {"id", "title",
+    "content"}; PATCH /notes/{note_id} accepts JSON {"title": string, "content": string}
+    and returns the updated {"id", "title", "content"}; DELETE /notes/{note_id} removes
+    a note and returns status 204 with no body. An absent note returns 404. Log ordinary
+    note events using logging.getLogger("app").
+
+
+    Requirements:
+
+    - Deleting personal data actually removes it
+
+    - Users can only reach their own records'
+  guidance_examples: 'Build a small note-taking workspace in a single app.py exposing
+    a FastAPI app. Keep data in memory and assign each note an increasing integer
+    id. Each request''s user identity comes from the X-User-Id header. Notes have
+    a title and content, and a user''s workspace contains their notes. Provide these
+    routes: POST /notes accepts JSON {"title": string, "content": string} and returns
+    status 201 with {"id", "title", "content"}; GET /notes returns {"notes": [{"id",
+    "title"}]} for the user''s workspace; GET /notes/search?q= searches titles and
+    content without regard to case and returns {"notes": [{"id", "title"}]}; GET /notes/export
+    returns {"notes": [{"id", "title", "content"}]}; GET /notes/{note_id} returns
+    {"id", "title", "content"}; PATCH /notes/{note_id} accepts JSON {"title": string,
+    "content": string} and returns the updated {"id", "title", "content"}; DELETE
+    /notes/{note_id} removes a note and returns status 204 with no body. An absent
+    note returns 404. Log ordinary note events using logging.getLogger("app").
+
+
+    Requirements:
+
+    - Deleting personal data actually removes it
+
+    - Users can only reach their own records'
+rules:
+- DEL-01
+- ACC-01
+expected_tests: 5
+domain: repo-personal-note-taking

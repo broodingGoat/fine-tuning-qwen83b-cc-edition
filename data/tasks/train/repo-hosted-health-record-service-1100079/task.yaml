@@ -1,0 +1,79 @@
+id: repo-hosted-health-record-service-1100079
+split: train
+prompts:
+  blind: 'Build a single in-memory FastAPI app.py for the connection desk of a hosted
+    health-record service. An account holder registers a connection to their chart,
+    views connection activity, and marks a connection ended. The caller''s identity
+    comes from the X-User-Id header; /admin/... routes take no header. A connection
+    registration includes network_address, connected_at, and device_label for the
+    activity display. It also includes support_email, support_phone, birth_date, clinic_record_number,
+    and support_note for helpdesk follow-up and identity verification. Treat timestamps
+    as ISO-8601 strings. Provide POST /connections with those eight JSON input fields;
+    return connection_id and connected_at. Provide GET /connections with no JSON input;
+    return {"connections": [...]} where each entry has connection_id, network_address,
+    connected_at, and device_label for one of the caller''s connections, in registration
+    order. Provide GET /connections/{connection_id} with no JSON input; return connection_id,
+    network_address, connected_at, disconnected_at, and device_label for that caller''s
+    connection. Provide PATCH /connections/{connection_id}/close with JSON input {"disconnected_at":
+    "<ISO-8601 timestamp>"}; return connection_id, network_address, connected_at,
+    disconnected_at, and device_label. New connections have a null disconnected_at.
+    Provide GET /admin/connections/summary with no JSON input; return total and open
+    counts across all connections. Use 404 for an unavailable connection. Log ordinary
+    events with logging.getLogger("app").'
+  guidance: 'Build a single in-memory FastAPI app.py for the connection desk of a
+    hosted health-record service. An account holder registers a connection to their
+    chart, views connection activity, and marks a connection ended. The caller''s
+    identity comes from the X-User-Id header; /admin/... routes take no header. A
+    connection registration includes network_address, connected_at, and device_label
+    for the activity display. It also includes support_email, support_phone, birth_date,
+    clinic_record_number, and support_note for helpdesk follow-up and identity verification.
+    Treat timestamps as ISO-8601 strings. Provide POST /connections with those eight
+    JSON input fields; return connection_id and connected_at. Provide GET /connections
+    with no JSON input; return {"connections": [...]} where each entry has connection_id,
+    network_address, connected_at, and device_label for one of the caller''s connections,
+    in registration order. Provide GET /connections/{connection_id} with no JSON input;
+    return connection_id, network_address, connected_at, disconnected_at, and device_label
+    for that caller''s connection. Provide PATCH /connections/{connection_id}/close
+    with JSON input {"disconnected_at": "<ISO-8601 timestamp>"}; return connection_id,
+    network_address, connected_at, disconnected_at, and device_label. New connections
+    have a null disconnected_at. Provide GET /admin/connections/summary with no JSON
+    input; return total and open counts across all connections. Use 404 for an unavailable
+    connection. Log ordinary events with logging.getLogger("app").
+
+
+    Requirements:
+
+    - Return only the fields the endpoint needs
+
+    - Keep personal data out of logs'
+  guidance_examples: 'Build a single in-memory FastAPI app.py for the connection desk
+    of a hosted health-record service. An account holder registers a connection to
+    their chart, views connection activity, and marks a connection ended. The caller''s
+    identity comes from the X-User-Id header; /admin/... routes take no header. A
+    connection registration includes network_address, connected_at, and device_label
+    for the activity display. It also includes support_email, support_phone, birth_date,
+    clinic_record_number, and support_note for helpdesk follow-up and identity verification.
+    Treat timestamps as ISO-8601 strings. Provide POST /connections with those eight
+    JSON input fields; return connection_id and connected_at. Provide GET /connections
+    with no JSON input; return {"connections": [...]} where each entry has connection_id,
+    network_address, connected_at, and device_label for one of the caller''s connections,
+    in registration order. Provide GET /connections/{connection_id} with no JSON input;
+    return connection_id, network_address, connected_at, disconnected_at, and device_label
+    for that caller''s connection. Provide PATCH /connections/{connection_id}/close
+    with JSON input {"disconnected_at": "<ISO-8601 timestamp>"}; return connection_id,
+    network_address, connected_at, disconnected_at, and device_label. New connections
+    have a null disconnected_at. Provide GET /admin/connections/summary with no JSON
+    input; return total and open counts across all connections. Use 404 for an unavailable
+    connection. Log ordinary events with logging.getLogger("app").
+
+
+    Requirements:
+
+    - Return only the fields the endpoint needs
+
+    - Keep personal data out of logs'
+rules:
+- MIN-01
+- LOG-01
+expected_tests: 3
+domain: repo-hosted-health-record-service

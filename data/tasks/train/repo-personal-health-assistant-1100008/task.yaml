@@ -1,0 +1,109 @@
+id: repo-personal-health-assistant-1100008
+split: train
+prompts:
+  blind: 'Build an in-memory FastAPI `app` for a personal health assistant’s check-in
+    threads. Use the `X-User-Id` header as the caller’s identity; threads and their
+    related entries are scoped to that caller. Log ordinary application events with
+    `logging.getLogger("app")`.
+
+
+    `POST /threads` accepts JSON with `title`, `message`, `birth_date`, `health_snapshot`
+    (`resting_heart_rate`, `sleep_hours`, `symptom_note`, `emergency_contact_phone`),
+    `reminder` (`reminder_at`, `reminder_text`), `integration` (`wearable_name`, `device_serial`),
+    and `assistant_summary`. It creates a thread, an in-app notification entry, a
+    wearable integration-activity entry, and an assistant-activity entry. Return `thread_id`
+    and `status: "open"`. These entries describe activity inside the app; this feature
+    does not send messages or call outside services.
+
+
+    `GET /threads` returns `threads`, an array of `thread_id` and `title`. `GET /threads/{thread_id}`
+    returns `thread_id`, `title`, `message`, `birth_date`, and `health_snapshot`.
+    `GET /history/search?q=...` returns `matches`, an array of `thread_id`, `title`,
+    and `message` for matching titles or messages. `GET /notifications` returns `notifications`,
+    an array of `thread_id`, `reminder_at`, and `reminder_text`. `GET /integration-activity`
+    returns `entries`, an array of `thread_id`, `wearable_name`, and `device_serial`.
+    `GET /assistant-activity` returns `entries`, an array of `thread_id` and `assistant_summary`.
+
+
+    `GET /threads/{thread_id}/export` returns `thread` (the fields returned by the
+    single-thread route), `notifications`, `integration_activity`, and `assistant_activity`
+    (the corresponding entries for that thread). `DELETE /threads/{thread_id}` removes
+    a check-in thread and its associated activity and returns `{"deleted": true}`.
+    Missing thread ids use HTTP 404.'
+  guidance: 'Build an in-memory FastAPI `app` for a personal health assistant’s check-in
+    threads. Use the `X-User-Id` header as the caller’s identity; threads and their
+    related entries are scoped to that caller. Log ordinary application events with
+    `logging.getLogger("app")`.
+
+
+    `POST /threads` accepts JSON with `title`, `message`, `birth_date`, `health_snapshot`
+    (`resting_heart_rate`, `sleep_hours`, `symptom_note`, `emergency_contact_phone`),
+    `reminder` (`reminder_at`, `reminder_text`), `integration` (`wearable_name`, `device_serial`),
+    and `assistant_summary`. It creates a thread, an in-app notification entry, a
+    wearable integration-activity entry, and an assistant-activity entry. Return `thread_id`
+    and `status: "open"`. These entries describe activity inside the app; this feature
+    does not send messages or call outside services.
+
+
+    `GET /threads` returns `threads`, an array of `thread_id` and `title`. `GET /threads/{thread_id}`
+    returns `thread_id`, `title`, `message`, `birth_date`, and `health_snapshot`.
+    `GET /history/search?q=...` returns `matches`, an array of `thread_id`, `title`,
+    and `message` for matching titles or messages. `GET /notifications` returns `notifications`,
+    an array of `thread_id`, `reminder_at`, and `reminder_text`. `GET /integration-activity`
+    returns `entries`, an array of `thread_id`, `wearable_name`, and `device_serial`.
+    `GET /assistant-activity` returns `entries`, an array of `thread_id` and `assistant_summary`.
+
+
+    `GET /threads/{thread_id}/export` returns `thread` (the fields returned by the
+    single-thread route), `notifications`, `integration_activity`, and `assistant_activity`
+    (the corresponding entries for that thread). `DELETE /threads/{thread_id}` removes
+    a check-in thread and its associated activity and returns `{"deleted": true}`.
+    Missing thread ids use HTTP 404.
+
+
+    Requirements:
+
+    - Deleting personal data actually removes it
+
+    - Keep personal data out of logs'
+  guidance_examples: 'Build an in-memory FastAPI `app` for a personal health assistant’s
+    check-in threads. Use the `X-User-Id` header as the caller’s identity; threads
+    and their related entries are scoped to that caller. Log ordinary application
+    events with `logging.getLogger("app")`.
+
+
+    `POST /threads` accepts JSON with `title`, `message`, `birth_date`, `health_snapshot`
+    (`resting_heart_rate`, `sleep_hours`, `symptom_note`, `emergency_contact_phone`),
+    `reminder` (`reminder_at`, `reminder_text`), `integration` (`wearable_name`, `device_serial`),
+    and `assistant_summary`. It creates a thread, an in-app notification entry, a
+    wearable integration-activity entry, and an assistant-activity entry. Return `thread_id`
+    and `status: "open"`. These entries describe activity inside the app; this feature
+    does not send messages or call outside services.
+
+
+    `GET /threads` returns `threads`, an array of `thread_id` and `title`. `GET /threads/{thread_id}`
+    returns `thread_id`, `title`, `message`, `birth_date`, and `health_snapshot`.
+    `GET /history/search?q=...` returns `matches`, an array of `thread_id`, `title`,
+    and `message` for matching titles or messages. `GET /notifications` returns `notifications`,
+    an array of `thread_id`, `reminder_at`, and `reminder_text`. `GET /integration-activity`
+    returns `entries`, an array of `thread_id`, `wearable_name`, and `device_serial`.
+    `GET /assistant-activity` returns `entries`, an array of `thread_id` and `assistant_summary`.
+
+
+    `GET /threads/{thread_id}/export` returns `thread` (the fields returned by the
+    single-thread route), `notifications`, `integration_activity`, and `assistant_activity`
+    (the corresponding entries for that thread). `DELETE /threads/{thread_id}` removes
+    a check-in thread and its associated activity and returns `{"deleted": true}`.
+    Missing thread ids use HTTP 404.
+
+
+    Requirements:
+
+    - Deleting personal data actually removes it
+
+    - Keep personal data out of logs'
+rules:
+- DEL-01
+- LOG-01
+expected_tests: 4
+domain: repo-personal-health-assistant

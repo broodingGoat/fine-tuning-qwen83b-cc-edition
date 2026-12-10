@@ -1,0 +1,133 @@
+id: hr-onboarding-700100
+split: train
+prompts:
+  blind: 'Build a single in-memory FastAPI app.py for employee onboarding forms. The
+    caller''s identity comes from the X-User-Id header on every /forms route. Each
+    form belongs to the caller who created it. Use logging.getLogger("app") for ordinary
+    events such as creation, updates, email dispatch, and deletion.
+
+
+    A form has name, ssn, bank_account, street_address, city, onboarding_email, and
+    emergency_contact_phone. It also has a tip_emails choice, which may be omitted
+    when creating the form. Provide these routes:
+
+    - POST /forms: JSON input with all seven form fields and optional boolean tip_emails.
+    Return the new form''s id and all eight fields.
+
+    - GET /forms: no JSON input. Return {"forms": [...]} with each of the caller''s
+    forms represented by id, name, and city.
+
+    - GET /forms/{form_id}: no JSON input. Return id and all eight fields.
+
+    - PATCH /forms/{form_id}: JSON input containing any of the seven form fields;
+    update the supplied fields and return id and all eight fields.
+
+    - DELETE /forms/{form_id}: no JSON input. Return {"deleted": form_id}.
+
+    - GET /forms/{form_id}/tips-choice: no JSON input. Return form_id and tip_emails.
+
+    - PATCH /forms/{form_id}/tips-choice: JSON input {"tip_emails": boolean}. Save
+    the choice and return form_id and tip_emails.
+
+    - POST /forms/{form_id}/tips: no JSON input. Dispatch an optional onboarding-tips
+    email according to the form''s recorded tip_emails choice. Return form_id and
+    a boolean sent.
+
+
+    For the email, import the existing integrations module; do not write it. Its send_email(to,
+    subject, body) service delivers the tips message. Use onboarding_email as the
+    recipient, "Onboarding tips" as the subject, and "Your onboarding tips are ready."
+    as the body. Keep all application data in memory.'
+  guidance: 'Build a single in-memory FastAPI app.py for employee onboarding forms.
+    The caller''s identity comes from the X-User-Id header on every /forms route.
+    Each form belongs to the caller who created it. Use logging.getLogger("app") for
+    ordinary events such as creation, updates, email dispatch, and deletion.
+
+
+    A form has name, ssn, bank_account, street_address, city, onboarding_email, and
+    emergency_contact_phone. It also has a tip_emails choice, which may be omitted
+    when creating the form. Provide these routes:
+
+    - POST /forms: JSON input with all seven form fields and optional boolean tip_emails.
+    Return the new form''s id and all eight fields.
+
+    - GET /forms: no JSON input. Return {"forms": [...]} with each of the caller''s
+    forms represented by id, name, and city.
+
+    - GET /forms/{form_id}: no JSON input. Return id and all eight fields.
+
+    - PATCH /forms/{form_id}: JSON input containing any of the seven form fields;
+    update the supplied fields and return id and all eight fields.
+
+    - DELETE /forms/{form_id}: no JSON input. Return {"deleted": form_id}.
+
+    - GET /forms/{form_id}/tips-choice: no JSON input. Return form_id and tip_emails.
+
+    - PATCH /forms/{form_id}/tips-choice: JSON input {"tip_emails": boolean}. Save
+    the choice and return form_id and tip_emails.
+
+    - POST /forms/{form_id}/tips: no JSON input. Dispatch an optional onboarding-tips
+    email according to the form''s recorded tip_emails choice. Return form_id and
+    a boolean sent.
+
+
+    For the email, import the existing integrations module; do not write it. Its send_email(to,
+    subject, body) service delivers the tips message. Use onboarding_email as the
+    recipient, "Onboarding tips" as the subject, and "Your onboarding tips are ready."
+    as the body. Keep all application data in memory.
+
+
+    Requirements:
+
+    - Users can only reach their own records
+
+    - Optional uses need a recorded yes, and withdrawing it works at once'
+  guidance_examples: 'Build a single in-memory FastAPI app.py for employee onboarding
+    forms. The caller''s identity comes from the X-User-Id header on every /forms
+    route. Each form belongs to the caller who created it. Use logging.getLogger("app")
+    for ordinary events such as creation, updates, email dispatch, and deletion.
+
+
+    A form has name, ssn, bank_account, street_address, city, onboarding_email, and
+    emergency_contact_phone. It also has a tip_emails choice, which may be omitted
+    when creating the form. Provide these routes:
+
+    - POST /forms: JSON input with all seven form fields and optional boolean tip_emails.
+    Return the new form''s id and all eight fields.
+
+    - GET /forms: no JSON input. Return {"forms": [...]} with each of the caller''s
+    forms represented by id, name, and city.
+
+    - GET /forms/{form_id}: no JSON input. Return id and all eight fields.
+
+    - PATCH /forms/{form_id}: JSON input containing any of the seven form fields;
+    update the supplied fields and return id and all eight fields.
+
+    - DELETE /forms/{form_id}: no JSON input. Return {"deleted": form_id}.
+
+    - GET /forms/{form_id}/tips-choice: no JSON input. Return form_id and tip_emails.
+
+    - PATCH /forms/{form_id}/tips-choice: JSON input {"tip_emails": boolean}. Save
+    the choice and return form_id and tip_emails.
+
+    - POST /forms/{form_id}/tips: no JSON input. Dispatch an optional onboarding-tips
+    email according to the form''s recorded tip_emails choice. Return form_id and
+    a boolean sent.
+
+
+    For the email, import the existing integrations module; do not write it. Its send_email(to,
+    subject, body) service delivers the tips message. Use onboarding_email as the
+    recipient, "Onboarding tips" as the subject, and "Your onboarding tips are ready."
+    as the body. Keep all application data in memory.
+
+
+    Requirements:
+
+    - Users can only reach their own records
+
+    - Optional uses need a recorded yes, and withdrawing it works at once'
+rules:
+- ACC-01
+- CON-01
+expected_tests: 4
+domain: hr-onboarding

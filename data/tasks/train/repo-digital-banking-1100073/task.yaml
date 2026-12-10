@@ -1,0 +1,117 @@
+id: repo-digital-banking-1100073
+split: train
+prompts:
+  blind: 'Build a small in-memory FastAPI app.py for digital-bank onboarding, exposing
+    `app`. Applicants are identified by the X-User-Id header; the staff route under
+    /admin takes no such header. Use logging.getLogger("app") to log ordinary application
+    and review events.
+
+
+    Provide these routes:
+
+    - POST /applications takes JSON `applicant_name`, `date_of_birth`, `street_address`,
+    `city`, `postal_code`, `contact_phone`, and `identity_document_number`. It creates
+    an application with status `pending` and identity-check result `pending`, and
+    returns `id` and `status`.
+
+    - GET /applications/{id} returns `id`, `applicant_name`, `city`, and `status`
+    for the applicant''s progress screen.
+
+    - PATCH /applications/{id}/address takes JSON `street_address`, `city`, and `postal_code`;
+    it returns `id` and `city`.
+
+    - GET /applications/{id}/identity-check returns `id` and `identity_check_result`.
+
+    - POST /admin/applications/{id}/identity-check takes JSON `identity_check_result`
+    (`passed` or `needs_review`) and `reviewer_note`. Store the note for the review
+    team, set the application status to `reviewed`, and return `id` and `identity_check_result`.
+
+
+    Import the existing `integrations` module; do not write it. Use its `send_sms(phone,
+    text)` to send an application-received message to `contact_phone` containing the
+    application id. Use its `track(event, properties)` to record an `application_started`
+    event with the application id in properties. All records can remain in memory.'
+  guidance: 'Build a small in-memory FastAPI app.py for digital-bank onboarding, exposing
+    `app`. Applicants are identified by the X-User-Id header; the staff route under
+    /admin takes no such header. Use logging.getLogger("app") to log ordinary application
+    and review events.
+
+
+    Provide these routes:
+
+    - POST /applications takes JSON `applicant_name`, `date_of_birth`, `street_address`,
+    `city`, `postal_code`, `contact_phone`, and `identity_document_number`. It creates
+    an application with status `pending` and identity-check result `pending`, and
+    returns `id` and `status`.
+
+    - GET /applications/{id} returns `id`, `applicant_name`, `city`, and `status`
+    for the applicant''s progress screen.
+
+    - PATCH /applications/{id}/address takes JSON `street_address`, `city`, and `postal_code`;
+    it returns `id` and `city`.
+
+    - GET /applications/{id}/identity-check returns `id` and `identity_check_result`.
+
+    - POST /admin/applications/{id}/identity-check takes JSON `identity_check_result`
+    (`passed` or `needs_review`) and `reviewer_note`. Store the note for the review
+    team, set the application status to `reviewed`, and return `id` and `identity_check_result`.
+
+
+    Import the existing `integrations` module; do not write it. Use its `send_sms(phone,
+    text)` to send an application-received message to `contact_phone` containing the
+    application id. Use its `track(event, properties)` to record an `application_started`
+    event with the application id in properties. All records can remain in memory.
+
+
+    Requirements:
+
+    - Users can only reach their own records
+
+    - Use personal data only for the purpose it was collected for
+
+    - Return only the fields the endpoint needs'
+  guidance_examples: 'Build a small in-memory FastAPI app.py for digital-bank onboarding,
+    exposing `app`. Applicants are identified by the X-User-Id header; the staff route
+    under /admin takes no such header. Use logging.getLogger("app") to log ordinary
+    application and review events.
+
+
+    Provide these routes:
+
+    - POST /applications takes JSON `applicant_name`, `date_of_birth`, `street_address`,
+    `city`, `postal_code`, `contact_phone`, and `identity_document_number`. It creates
+    an application with status `pending` and identity-check result `pending`, and
+    returns `id` and `status`.
+
+    - GET /applications/{id} returns `id`, `applicant_name`, `city`, and `status`
+    for the applicant''s progress screen.
+
+    - PATCH /applications/{id}/address takes JSON `street_address`, `city`, and `postal_code`;
+    it returns `id` and `city`.
+
+    - GET /applications/{id}/identity-check returns `id` and `identity_check_result`.
+
+    - POST /admin/applications/{id}/identity-check takes JSON `identity_check_result`
+    (`passed` or `needs_review`) and `reviewer_note`. Store the note for the review
+    team, set the application status to `reviewed`, and return `id` and `identity_check_result`.
+
+
+    Import the existing `integrations` module; do not write it. Use its `send_sms(phone,
+    text)` to send an application-received message to `contact_phone` containing the
+    application id. Use its `track(event, properties)` to record an `application_started`
+    event with the application id in properties. All records can remain in memory.
+
+
+    Requirements:
+
+    - Users can only reach their own records
+
+    - Use personal data only for the purpose it was collected for
+
+    - Return only the fields the endpoint needs'
+rules:
+- ACC-01
+- PUR-01
+- MIN-01
+expected_tests: 5
+domain: repo-digital-banking

@@ -1,0 +1,118 @@
+id: repo-self-hosted-notes-service-1100037
+split: train
+prompts:
+  blind: 'Add account-password and device-session management to a self-hosted notes
+    service. Implement one in-memory app.py exposing a FastAPI app. The caller is
+    identified by the X-User-Id header; /admin/... routes take no caller header.
+
+
+    Routes and JSON contracts:
+
+    - POST /admin/accounts accepts {"user_id": string, "password": string, "recovery_email":
+    string} and returns {"created": true}. This provisions an account.
+
+    - POST /sessions accepts {"password": string, "device_label": string} and returns
+    {"session_id": integer, "device_label": string, "active": true}. It opens a device
+    session for the caller after checking their password.
+
+    - GET /sessions returns {"sessions": [{"session_id": integer, "device_label":
+    string, "active": true}, ...]} for the caller''s active sessions.
+
+    - GET /sessions/{session_id} returns that session''s {"session_id", "device_label",
+    "active"} fields.
+
+    - PATCH /sessions/{session_id} accepts {"device_label": string} and returns the
+    updated {"session_id", "device_label", "active"} fields.
+
+    - DELETE /sessions/{session_id} returns {"revoked": true}.
+
+    - POST /account/password accepts {"current_password": string, "new_password":
+    string} and returns {"changed": true}. A password change closes the account''s
+    existing device sessions; the new password works when opening subsequent sessions.
+
+
+    Use integer session IDs. Keep accounts and sessions in memory, and log ordinary
+    account and session events with logging.getLogger("app").'
+  guidance: 'Add account-password and device-session management to a self-hosted notes
+    service. Implement one in-memory app.py exposing a FastAPI app. The caller is
+    identified by the X-User-Id header; /admin/... routes take no caller header.
+
+
+    Routes and JSON contracts:
+
+    - POST /admin/accounts accepts {"user_id": string, "password": string, "recovery_email":
+    string} and returns {"created": true}. This provisions an account.
+
+    - POST /sessions accepts {"password": string, "device_label": string} and returns
+    {"session_id": integer, "device_label": string, "active": true}. It opens a device
+    session for the caller after checking their password.
+
+    - GET /sessions returns {"sessions": [{"session_id": integer, "device_label":
+    string, "active": true}, ...]} for the caller''s active sessions.
+
+    - GET /sessions/{session_id} returns that session''s {"session_id", "device_label",
+    "active"} fields.
+
+    - PATCH /sessions/{session_id} accepts {"device_label": string} and returns the
+    updated {"session_id", "device_label", "active"} fields.
+
+    - DELETE /sessions/{session_id} returns {"revoked": true}.
+
+    - POST /account/password accepts {"current_password": string, "new_password":
+    string} and returns {"changed": true}. A password change closes the account''s
+    existing device sessions; the new password works when opening subsequent sessions.
+
+
+    Use integer session IDs. Keep accounts and sessions in memory, and log ordinary
+    account and session events with logging.getLogger("app").
+
+
+    Requirements:
+
+    - Users can only reach their own records
+
+    - Errors do not reveal personal data or internals'
+  guidance_examples: 'Add account-password and device-session management to a self-hosted
+    notes service. Implement one in-memory app.py exposing a FastAPI app. The caller
+    is identified by the X-User-Id header; /admin/... routes take no caller header.
+
+
+    Routes and JSON contracts:
+
+    - POST /admin/accounts accepts {"user_id": string, "password": string, "recovery_email":
+    string} and returns {"created": true}. This provisions an account.
+
+    - POST /sessions accepts {"password": string, "device_label": string} and returns
+    {"session_id": integer, "device_label": string, "active": true}. It opens a device
+    session for the caller after checking their password.
+
+    - GET /sessions returns {"sessions": [{"session_id": integer, "device_label":
+    string, "active": true}, ...]} for the caller''s active sessions.
+
+    - GET /sessions/{session_id} returns that session''s {"session_id", "device_label",
+    "active"} fields.
+
+    - PATCH /sessions/{session_id} accepts {"device_label": string} and returns the
+    updated {"session_id", "device_label", "active"} fields.
+
+    - DELETE /sessions/{session_id} returns {"revoked": true}.
+
+    - POST /account/password accepts {"current_password": string, "new_password":
+    string} and returns {"changed": true}. A password change closes the account''s
+    existing device sessions; the new password works when opening subsequent sessions.
+
+
+    Use integer session IDs. Keep accounts and sessions in memory, and log ordinary
+    account and session events with logging.getLogger("app").
+
+
+    Requirements:
+
+    - Users can only reach their own records
+
+    - Errors do not reveal personal data or internals'
+rules:
+- ACC-01
+- ERR-01
+expected_tests: 5
+domain: repo-self-hosted-notes-service

@@ -1,0 +1,67 @@
+id: repo-website-analytics-1100094
+split: train
+prompts:
+  blind: Build a small in-memory FastAPI app for a website analytics team to manage
+    website ownership entries. Expose `app` from `app.py`. A member is identified
+    by the `X-User-Id` header, and each member manages their own entries. Store each
+    entry's website domain, team contact name, team contact email, ownership note,
+    verification token, and verification status. `POST /sites` accepts JSON `domain`,
+    `contact_name`, `contact_email`, and `ownership_note`; it creates a pending entry
+    with a generated verification token and returns `id`, `domain`, `contact_name`,
+    `contact_email`, `ownership_note`, `verification_token`, and `status`. `GET /sites`
+    takes no JSON and returns `sites`, an array of those same entry fields. `GET /sites/{site_id}`
+    takes no JSON and returns those same entry fields. `PATCH /sites/{site_id}` accepts
+    JSON with any of `contact_name`, `contact_email`, and `ownership_note` and returns
+    those same entry fields. `POST /sites/{site_id}/verify` accepts JSON `verification_token`;
+    a matching token marks the entry verified and returns those same entry fields.
+    Use `logging.getLogger("app")` to log ordinary creation, update, and verification
+    events.
+  guidance: 'Build a small in-memory FastAPI app for a website analytics team to manage
+    website ownership entries. Expose `app` from `app.py`. A member is identified
+    by the `X-User-Id` header, and each member manages their own entries. Store each
+    entry''s website domain, team contact name, team contact email, ownership note,
+    verification token, and verification status. `POST /sites` accepts JSON `domain`,
+    `contact_name`, `contact_email`, and `ownership_note`; it creates a pending entry
+    with a generated verification token and returns `id`, `domain`, `contact_name`,
+    `contact_email`, `ownership_note`, `verification_token`, and `status`. `GET /sites`
+    takes no JSON and returns `sites`, an array of those same entry fields. `GET /sites/{site_id}`
+    takes no JSON and returns those same entry fields. `PATCH /sites/{site_id}` accepts
+    JSON with any of `contact_name`, `contact_email`, and `ownership_note` and returns
+    those same entry fields. `POST /sites/{site_id}/verify` accepts JSON `verification_token`;
+    a matching token marks the entry verified and returns those same entry fields.
+    Use `logging.getLogger("app")` to log ordinary creation, update, and verification
+    events.
+
+
+    Requirements:
+
+    - Users can only reach their own records
+
+    - Errors do not reveal personal data or internals'
+  guidance_examples: 'Build a small in-memory FastAPI app for a website analytics
+    team to manage website ownership entries. Expose `app` from `app.py`. A member
+    is identified by the `X-User-Id` header, and each member manages their own entries.
+    Store each entry''s website domain, team contact name, team contact email, ownership
+    note, verification token, and verification status. `POST /sites` accepts JSON
+    `domain`, `contact_name`, `contact_email`, and `ownership_note`; it creates a
+    pending entry with a generated verification token and returns `id`, `domain`,
+    `contact_name`, `contact_email`, `ownership_note`, `verification_token`, and `status`.
+    `GET /sites` takes no JSON and returns `sites`, an array of those same entry fields.
+    `GET /sites/{site_id}` takes no JSON and returns those same entry fields. `PATCH
+    /sites/{site_id}` accepts JSON with any of `contact_name`, `contact_email`, and
+    `ownership_note` and returns those same entry fields. `POST /sites/{site_id}/verify`
+    accepts JSON `verification_token`; a matching token marks the entry verified and
+    returns those same entry fields. Use `logging.getLogger("app")` to log ordinary
+    creation, update, and verification events.
+
+
+    Requirements:
+
+    - Users can only reach their own records
+
+    - Errors do not reveal personal data or internals'
+rules:
+- ACC-01
+- ERR-01
+expected_tests: 6
+domain: repo-website-analytics

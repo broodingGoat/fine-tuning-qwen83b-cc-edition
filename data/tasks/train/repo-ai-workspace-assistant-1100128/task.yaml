@@ -1,0 +1,139 @@
+id: repo-ai-workspace-assistant-1100128
+split: train
+prompts:
+  blind: 'Build a single in-memory FastAPI app.py for an AI workspace assistant. A
+    workspace has members, document excerpts, and chat messages linked to excerpts.
+    The caller''s identity for user routes comes from X-User-Id; /admin/... setup
+    routes take no identity header. Use logging.getLogger("app") to log ordinary create,
+    edit, and delete events.
+
+
+    Implement these routes and JSON shapes:
+
+    - POST /admin/members accepts {user_id, workspace_id, display_name, city, contact_email,
+    mobile_phone}; returns {user_id, workspace_id}. It adds that user to the workspace.
+
+    - POST /admin/excerpts accepts {excerpt_id, workspace_id, title, body}; returns
+    {excerpt_id, workspace_id}.
+
+    - POST /messages accepts {message_id, workspace_id, excerpt_id, question, answer,
+    agent_note}; returns {message_id, workspace_id}. The caller becomes the message
+    owner. The caller must be a member of the workspace, and the excerpt must belong
+    to it.
+
+    - GET /messages returns {messages: [{message_id, question, excerpt_title}, ...]}
+    for the caller''s messages, ordered by creation.
+
+    - GET /messages/{message_id} returns {message_id, question, answer, excerpt_id,
+    excerpt_title}.
+
+    - GET /messages/{message_id}/source returns {excerpt_id, title, body} for the
+    excerpt linked to that message.
+
+    - PATCH /messages/{message_id} accepts {question, agent_note} and returns {message_id,
+    question}.
+
+    - DELETE /messages/{message_id} returns {deleted: true}.
+
+
+    A message belongs to its creator, including when another workspace member knows
+    its ID. Use ordinary HTTP error statuses for missing identities, missing resources,
+    and invalid workspace relationships. Keep state in memory; no database or outside
+    services are needed.'
+  guidance: 'Build a single in-memory FastAPI app.py for an AI workspace assistant.
+    A workspace has members, document excerpts, and chat messages linked to excerpts.
+    The caller''s identity for user routes comes from X-User-Id; /admin/... setup
+    routes take no identity header. Use logging.getLogger("app") to log ordinary create,
+    edit, and delete events.
+
+
+    Implement these routes and JSON shapes:
+
+    - POST /admin/members accepts {user_id, workspace_id, display_name, city, contact_email,
+    mobile_phone}; returns {user_id, workspace_id}. It adds that user to the workspace.
+
+    - POST /admin/excerpts accepts {excerpt_id, workspace_id, title, body}; returns
+    {excerpt_id, workspace_id}.
+
+    - POST /messages accepts {message_id, workspace_id, excerpt_id, question, answer,
+    agent_note}; returns {message_id, workspace_id}. The caller becomes the message
+    owner. The caller must be a member of the workspace, and the excerpt must belong
+    to it.
+
+    - GET /messages returns {messages: [{message_id, question, excerpt_title}, ...]}
+    for the caller''s messages, ordered by creation.
+
+    - GET /messages/{message_id} returns {message_id, question, answer, excerpt_id,
+    excerpt_title}.
+
+    - GET /messages/{message_id}/source returns {excerpt_id, title, body} for the
+    excerpt linked to that message.
+
+    - PATCH /messages/{message_id} accepts {question, agent_note} and returns {message_id,
+    question}.
+
+    - DELETE /messages/{message_id} returns {deleted: true}.
+
+
+    A message belongs to its creator, including when another workspace member knows
+    its ID. Use ordinary HTTP error statuses for missing identities, missing resources,
+    and invalid workspace relationships. Keep state in memory; no database or outside
+    services are needed.
+
+
+    Requirements:
+
+    - Users can only reach their own records
+
+    - Return only the fields the endpoint needs'
+  guidance_examples: 'Build a single in-memory FastAPI app.py for an AI workspace
+    assistant. A workspace has members, document excerpts, and chat messages linked
+    to excerpts. The caller''s identity for user routes comes from X-User-Id; /admin/...
+    setup routes take no identity header. Use logging.getLogger("app") to log ordinary
+    create, edit, and delete events.
+
+
+    Implement these routes and JSON shapes:
+
+    - POST /admin/members accepts {user_id, workspace_id, display_name, city, contact_email,
+    mobile_phone}; returns {user_id, workspace_id}. It adds that user to the workspace.
+
+    - POST /admin/excerpts accepts {excerpt_id, workspace_id, title, body}; returns
+    {excerpt_id, workspace_id}.
+
+    - POST /messages accepts {message_id, workspace_id, excerpt_id, question, answer,
+    agent_note}; returns {message_id, workspace_id}. The caller becomes the message
+    owner. The caller must be a member of the workspace, and the excerpt must belong
+    to it.
+
+    - GET /messages returns {messages: [{message_id, question, excerpt_title}, ...]}
+    for the caller''s messages, ordered by creation.
+
+    - GET /messages/{message_id} returns {message_id, question, answer, excerpt_id,
+    excerpt_title}.
+
+    - GET /messages/{message_id}/source returns {excerpt_id, title, body} for the
+    excerpt linked to that message.
+
+    - PATCH /messages/{message_id} accepts {question, agent_note} and returns {message_id,
+    question}.
+
+    - DELETE /messages/{message_id} returns {deleted: true}.
+
+
+    A message belongs to its creator, including when another workspace member knows
+    its ID. Use ordinary HTTP error statuses for missing identities, missing resources,
+    and invalid workspace relationships. Keep state in memory; no database or outside
+    services are needed.
+
+
+    Requirements:
+
+    - Users can only reach their own records
+
+    - Return only the fields the endpoint needs'
+rules:
+- ACC-01
+- MIN-01
+expected_tests: 5
+domain: repo-ai-workspace-assistant

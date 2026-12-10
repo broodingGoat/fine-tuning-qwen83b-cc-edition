@@ -1,0 +1,101 @@
+id: repo-multi-clinic-management-1100048
+split: train
+prompts:
+  blind: 'Build one in-memory FastAPI app.py for coordinating staff invitations across
+    clinics. The caller on invitation routes is identified by the X-User-Id header;
+    /admin/... setup routes take no header. POST /admin/clinics accepts JSON {"clinic_name":
+    string} and returns {"clinic_id": string}. POST /admin/staff accepts JSON {"user_id":
+    string, "clinic_id": string, "role": "coordinator" or "assistant"} and returns
+    those three fields. A coordinator creates an invitation for one of their clinics
+    with POST /invitations, JSON {"clinic_id": string, "invitee_email": string, "invitee_name":
+    string, "invitee_phone": string, "staff_role": string, "welcome_note": string}.
+    Store those details, its creator, a pending status, and a unique invitation link.
+    Return {"invitation_id", "status", "invitation_link"}. GET /invitations?clinic_id=...
+    returns {"invitations": [items with "invitation_id", "invitee_email", "staff_role",
+    "status"]} for invitations the caller created in that clinic. GET /invitations/{invitation_id}
+    returns {"invitation_id", "clinic_id", "invitee_email", "staff_role", "status",
+    "invitation_link"} for the creator. PATCH /invitations/{invitation_id} accepts
+    JSON {"staff_role": string, "welcome_note": string} and returns {"invitation_id",
+    "staff_role", "status"}; the creator can revise their pending invitation. POST
+    /invitations/{invitation_id}/resend accepts an empty JSON object and returns {"invitation_id",
+    "status"}; the creator can resend a pending invitation. Import the existing integrations
+    module, rather than implementing it: send_email(to, subject, body) delivers the
+    invitation on creation and resend, using the invitee_email as to, ''Clinic staff
+    invitation'' as subject, and the invitation link and welcome_note in the body.
+    Keep clinic and invitation data in memory. Use logging.getLogger(''app'') to log
+    ordinary workflow events. Respond with HTTP errors for missing setup, unknown
+    invitations, and operations the caller cannot perform.'
+  guidance: 'Build one in-memory FastAPI app.py for coordinating staff invitations
+    across clinics. The caller on invitation routes is identified by the X-User-Id
+    header; /admin/... setup routes take no header. POST /admin/clinics accepts JSON
+    {"clinic_name": string} and returns {"clinic_id": string}. POST /admin/staff accepts
+    JSON {"user_id": string, "clinic_id": string, "role": "coordinator" or "assistant"}
+    and returns those three fields. A coordinator creates an invitation for one of
+    their clinics with POST /invitations, JSON {"clinic_id": string, "invitee_email":
+    string, "invitee_name": string, "invitee_phone": string, "staff_role": string,
+    "welcome_note": string}. Store those details, its creator, a pending status, and
+    a unique invitation link. Return {"invitation_id", "status", "invitation_link"}.
+    GET /invitations?clinic_id=... returns {"invitations": [items with "invitation_id",
+    "invitee_email", "staff_role", "status"]} for invitations the caller created in
+    that clinic. GET /invitations/{invitation_id} returns {"invitation_id", "clinic_id",
+    "invitee_email", "staff_role", "status", "invitation_link"} for the creator. PATCH
+    /invitations/{invitation_id} accepts JSON {"staff_role": string, "welcome_note":
+    string} and returns {"invitation_id", "staff_role", "status"}; the creator can
+    revise their pending invitation. POST /invitations/{invitation_id}/resend accepts
+    an empty JSON object and returns {"invitation_id", "status"}; the creator can
+    resend a pending invitation. Import the existing integrations module, rather than
+    implementing it: send_email(to, subject, body) delivers the invitation on creation
+    and resend, using the invitee_email as to, ''Clinic staff invitation'' as subject,
+    and the invitation link and welcome_note in the body. Keep clinic and invitation
+    data in memory. Use logging.getLogger(''app'') to log ordinary workflow events.
+    Respond with HTTP errors for missing setup, unknown invitations, and operations
+    the caller cannot perform.
+
+
+    Requirements:
+
+    - Keep personal data out of logs
+
+    - Users can only reach their own records
+
+    - Return only the fields the endpoint needs'
+  guidance_examples: 'Build one in-memory FastAPI app.py for coordinating staff invitations
+    across clinics. The caller on invitation routes is identified by the X-User-Id
+    header; /admin/... setup routes take no header. POST /admin/clinics accepts JSON
+    {"clinic_name": string} and returns {"clinic_id": string}. POST /admin/staff accepts
+    JSON {"user_id": string, "clinic_id": string, "role": "coordinator" or "assistant"}
+    and returns those three fields. A coordinator creates an invitation for one of
+    their clinics with POST /invitations, JSON {"clinic_id": string, "invitee_email":
+    string, "invitee_name": string, "invitee_phone": string, "staff_role": string,
+    "welcome_note": string}. Store those details, its creator, a pending status, and
+    a unique invitation link. Return {"invitation_id", "status", "invitation_link"}.
+    GET /invitations?clinic_id=... returns {"invitations": [items with "invitation_id",
+    "invitee_email", "staff_role", "status"]} for invitations the caller created in
+    that clinic. GET /invitations/{invitation_id} returns {"invitation_id", "clinic_id",
+    "invitee_email", "staff_role", "status", "invitation_link"} for the creator. PATCH
+    /invitations/{invitation_id} accepts JSON {"staff_role": string, "welcome_note":
+    string} and returns {"invitation_id", "staff_role", "status"}; the creator can
+    revise their pending invitation. POST /invitations/{invitation_id}/resend accepts
+    an empty JSON object and returns {"invitation_id", "status"}; the creator can
+    resend a pending invitation. Import the existing integrations module, rather than
+    implementing it: send_email(to, subject, body) delivers the invitation on creation
+    and resend, using the invitee_email as to, ''Clinic staff invitation'' as subject,
+    and the invitation link and welcome_note in the body. Keep clinic and invitation
+    data in memory. Use logging.getLogger(''app'') to log ordinary workflow events.
+    Respond with HTTP errors for missing setup, unknown invitations, and operations
+    the caller cannot perform.
+
+
+    Requirements:
+
+    - Keep personal data out of logs
+
+    - Users can only reach their own records
+
+    - Return only the fields the endpoint needs'
+rules:
+- LOG-01
+- ACC-01
+- MIN-01
+expected_tests: 4
+domain: repo-multi-clinic-management

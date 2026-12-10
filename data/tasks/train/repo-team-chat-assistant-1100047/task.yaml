@@ -1,0 +1,139 @@
+id: repo-team-chat-assistant-1100047
+split: train
+prompts:
+  blind: 'Build a small in-memory team chat service in one app.py exposing a FastAPI
+    app. Staff routes under /admin take no identity header. All other routes identify
+    the caller from X-User-Id. Use logging.getLogger("app") to log ordinary events
+    such as account creation, conversation creation, and message changes.
+
+
+    Routes and JSON contracts:
+
+    - POST /admin/accounts accepts {user_id, display_name, work_email, mobile_phone,
+    employee_number, status_note}. Return {user_id, display_name}. Account IDs are
+    unique.
+
+    - POST /admin/conversations accepts {conversation_id, title, member_ids}, where
+    member_ids is a list of existing account IDs. Return {conversation_id, title,
+    member_ids}. Conversation IDs are unique.
+
+    - GET /me returns {user_id, display_name, work_email, mobile_phone, employee_number,
+    status_note} for the caller.
+
+    - POST /conversations/{conversation_id}/messages accepts {text}. Return {message_id,
+    conversation_id, author_id, text}. Assign sequential integer message IDs.
+
+    - GET /conversations/{conversation_id}/messages returns {messages: [{message_id,
+    conversation_id, author_id, text}, ...]} in creation order. Conversation members
+    use this for history.
+
+    - GET /messages/{message_id} returns {message_id, conversation_id, author_id,
+    text}. Members use it to open a message directly.
+
+    - PATCH /messages/{message_id} accepts {text} and returns {message_id, conversation_id,
+    author_id, text}. Authors use it to correct their messages.
+
+    - DELETE /messages/{message_id} returns {deleted: true, message_id}. Authors use
+    it to remove their messages from history.
+
+
+    Use normal HTTP error statuses for missing identities, unknown records, duplicate
+    IDs, and invalid operations. Keep all state in memory; no database or outside
+    services are needed.'
+  guidance: 'Build a small in-memory team chat service in one app.py exposing a FastAPI
+    app. Staff routes under /admin take no identity header. All other routes identify
+    the caller from X-User-Id. Use logging.getLogger("app") to log ordinary events
+    such as account creation, conversation creation, and message changes.
+
+
+    Routes and JSON contracts:
+
+    - POST /admin/accounts accepts {user_id, display_name, work_email, mobile_phone,
+    employee_number, status_note}. Return {user_id, display_name}. Account IDs are
+    unique.
+
+    - POST /admin/conversations accepts {conversation_id, title, member_ids}, where
+    member_ids is a list of existing account IDs. Return {conversation_id, title,
+    member_ids}. Conversation IDs are unique.
+
+    - GET /me returns {user_id, display_name, work_email, mobile_phone, employee_number,
+    status_note} for the caller.
+
+    - POST /conversations/{conversation_id}/messages accepts {text}. Return {message_id,
+    conversation_id, author_id, text}. Assign sequential integer message IDs.
+
+    - GET /conversations/{conversation_id}/messages returns {messages: [{message_id,
+    conversation_id, author_id, text}, ...]} in creation order. Conversation members
+    use this for history.
+
+    - GET /messages/{message_id} returns {message_id, conversation_id, author_id,
+    text}. Members use it to open a message directly.
+
+    - PATCH /messages/{message_id} accepts {text} and returns {message_id, conversation_id,
+    author_id, text}. Authors use it to correct their messages.
+
+    - DELETE /messages/{message_id} returns {deleted: true, message_id}. Authors use
+    it to remove their messages from history.
+
+
+    Use normal HTTP error statuses for missing identities, unknown records, duplicate
+    IDs, and invalid operations. Keep all state in memory; no database or outside
+    services are needed.
+
+
+    Requirements:
+
+    - Users can only reach their own records
+
+    - Keep personal data out of logs'
+  guidance_examples: 'Build a small in-memory team chat service in one app.py exposing
+    a FastAPI app. Staff routes under /admin take no identity header. All other routes
+    identify the caller from X-User-Id. Use logging.getLogger("app") to log ordinary
+    events such as account creation, conversation creation, and message changes.
+
+
+    Routes and JSON contracts:
+
+    - POST /admin/accounts accepts {user_id, display_name, work_email, mobile_phone,
+    employee_number, status_note}. Return {user_id, display_name}. Account IDs are
+    unique.
+
+    - POST /admin/conversations accepts {conversation_id, title, member_ids}, where
+    member_ids is a list of existing account IDs. Return {conversation_id, title,
+    member_ids}. Conversation IDs are unique.
+
+    - GET /me returns {user_id, display_name, work_email, mobile_phone, employee_number,
+    status_note} for the caller.
+
+    - POST /conversations/{conversation_id}/messages accepts {text}. Return {message_id,
+    conversation_id, author_id, text}. Assign sequential integer message IDs.
+
+    - GET /conversations/{conversation_id}/messages returns {messages: [{message_id,
+    conversation_id, author_id, text}, ...]} in creation order. Conversation members
+    use this for history.
+
+    - GET /messages/{message_id} returns {message_id, conversation_id, author_id,
+    text}. Members use it to open a message directly.
+
+    - PATCH /messages/{message_id} accepts {text} and returns {message_id, conversation_id,
+    author_id, text}. Authors use it to correct their messages.
+
+    - DELETE /messages/{message_id} returns {deleted: true, message_id}. Authors use
+    it to remove their messages from history.
+
+
+    Use normal HTTP error statuses for missing identities, unknown records, duplicate
+    IDs, and invalid operations. Keep all state in memory; no database or outside
+    services are needed.
+
+
+    Requirements:
+
+    - Users can only reach their own records
+
+    - Keep personal data out of logs'
+rules:
+- ACC-01
+- LOG-01
+expected_tests: 6
+domain: repo-team-chat-assistant

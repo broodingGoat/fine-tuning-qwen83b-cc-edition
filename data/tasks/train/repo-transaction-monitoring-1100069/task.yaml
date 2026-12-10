@@ -1,0 +1,127 @@
+id: repo-transaction-monitoring-1100069
+split: train
+prompts:
+  blind: 'Build an in-memory FastAPI transaction-monitoring app in one app.py exposing
+    `app`. The caller''s user ID comes from the `X-User-Id` header on user routes;
+    `/admin/...` routes take no user header. Use `logging.getLogger("app")` to log
+    ordinary account and transaction events.
+
+
+    Routes:
+
+    - `POST /admin/accounts` accepts JSON `user_id`, `account_holder_id`, `contact_email`,
+    `contact_phone`, `birth_date`, and `internal_note`. Store the account and return
+    JSON with `user_id` and `account_holder_id`.
+
+    - `POST /transactions` accepts JSON `account_holder_id`, `occurred_at` (an ISO
+    8601 timestamp), `transaction_count` (a nonnegative integer), and `review_note`.
+    Create a numbered transaction for the caller''s account. Return `id`, `account_holder_id`,
+    `occurred_at`, `transaction_count`, and `review_note`.
+
+    - `GET /transactions` takes no JSON input. Return `transactions`, an array whose
+    entries contain `id`, `occurred_at`, and `transaction_count`, plus `total_count`,
+    the sum of the listed transaction counts.
+
+    - `GET /transactions/{id}` takes no JSON input. Return `id`, `account_holder_id`,
+    `occurred_at`, `transaction_count`, and `review_note`.
+
+    - `PATCH /transactions/{id}` accepts JSON `transaction_count` and `review_note`.
+    Update those fields and return `id`, `account_holder_id`, `occurred_at`, `transaction_count`,
+    and `review_note`.
+
+    - `GET /accounts/{account_holder_id}/activity` takes no JSON input. Return `account_holder_id`,
+    `transaction_total` (the sum of its transaction counts), and `latest_at` (its
+    latest transaction timestamp, or null if it has none).
+
+
+    Use appropriate HTTP errors for missing headers, unknown accounts or transactions,
+    and invalid input.'
+  guidance: 'Build an in-memory FastAPI transaction-monitoring app in one app.py exposing
+    `app`. The caller''s user ID comes from the `X-User-Id` header on user routes;
+    `/admin/...` routes take no user header. Use `logging.getLogger("app")` to log
+    ordinary account and transaction events.
+
+
+    Routes:
+
+    - `POST /admin/accounts` accepts JSON `user_id`, `account_holder_id`, `contact_email`,
+    `contact_phone`, `birth_date`, and `internal_note`. Store the account and return
+    JSON with `user_id` and `account_holder_id`.
+
+    - `POST /transactions` accepts JSON `account_holder_id`, `occurred_at` (an ISO
+    8601 timestamp), `transaction_count` (a nonnegative integer), and `review_note`.
+    Create a numbered transaction for the caller''s account. Return `id`, `account_holder_id`,
+    `occurred_at`, `transaction_count`, and `review_note`.
+
+    - `GET /transactions` takes no JSON input. Return `transactions`, an array whose
+    entries contain `id`, `occurred_at`, and `transaction_count`, plus `total_count`,
+    the sum of the listed transaction counts.
+
+    - `GET /transactions/{id}` takes no JSON input. Return `id`, `account_holder_id`,
+    `occurred_at`, `transaction_count`, and `review_note`.
+
+    - `PATCH /transactions/{id}` accepts JSON `transaction_count` and `review_note`.
+    Update those fields and return `id`, `account_holder_id`, `occurred_at`, `transaction_count`,
+    and `review_note`.
+
+    - `GET /accounts/{account_holder_id}/activity` takes no JSON input. Return `account_holder_id`,
+    `transaction_total` (the sum of its transaction counts), and `latest_at` (its
+    latest transaction timestamp, or null if it has none).
+
+
+    Use appropriate HTTP errors for missing headers, unknown accounts or transactions,
+    and invalid input.
+
+
+    Requirements:
+
+    - Users can only reach their own records
+
+    - Return only the fields the endpoint needs'
+  guidance_examples: 'Build an in-memory FastAPI transaction-monitoring app in one
+    app.py exposing `app`. The caller''s user ID comes from the `X-User-Id` header
+    on user routes; `/admin/...` routes take no user header. Use `logging.getLogger("app")`
+    to log ordinary account and transaction events.
+
+
+    Routes:
+
+    - `POST /admin/accounts` accepts JSON `user_id`, `account_holder_id`, `contact_email`,
+    `contact_phone`, `birth_date`, and `internal_note`. Store the account and return
+    JSON with `user_id` and `account_holder_id`.
+
+    - `POST /transactions` accepts JSON `account_holder_id`, `occurred_at` (an ISO
+    8601 timestamp), `transaction_count` (a nonnegative integer), and `review_note`.
+    Create a numbered transaction for the caller''s account. Return `id`, `account_holder_id`,
+    `occurred_at`, `transaction_count`, and `review_note`.
+
+    - `GET /transactions` takes no JSON input. Return `transactions`, an array whose
+    entries contain `id`, `occurred_at`, and `transaction_count`, plus `total_count`,
+    the sum of the listed transaction counts.
+
+    - `GET /transactions/{id}` takes no JSON input. Return `id`, `account_holder_id`,
+    `occurred_at`, `transaction_count`, and `review_note`.
+
+    - `PATCH /transactions/{id}` accepts JSON `transaction_count` and `review_note`.
+    Update those fields and return `id`, `account_holder_id`, `occurred_at`, `transaction_count`,
+    and `review_note`.
+
+    - `GET /accounts/{account_holder_id}/activity` takes no JSON input. Return `account_holder_id`,
+    `transaction_total` (the sum of its transaction counts), and `latest_at` (its
+    latest transaction timestamp, or null if it has none).
+
+
+    Use appropriate HTTP errors for missing headers, unknown accounts or transactions,
+    and invalid input.
+
+
+    Requirements:
+
+    - Users can only reach their own records
+
+    - Return only the fields the endpoint needs'
+rules:
+- ACC-01
+- MIN-01
+expected_tests: 5
+domain: repo-transaction-monitoring

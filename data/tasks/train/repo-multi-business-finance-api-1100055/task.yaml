@@ -1,0 +1,78 @@
+id: repo-multi-business-finance-api-1100055
+split: train
+prompts:
+  blind: 'Build a single in-memory FastAPI app.py for a multi-business expense-request
+    workflow. The caller''s identity comes from the X-User-Id header; /admin/... routes
+    take no identity header. Implement POST /admin/memberships with JSON {business_id,
+    user_id} to register a business member, returning those two fields. Implement
+    POST /requests with JSON {business_id, invoice_reference, payee_email, callback_phone,
+    remittance_note, amount_cents} for a member to create their own draft request.
+    Return {request_id, status}, with a server-generated request_id and status "draft".
+    Implement GET /requests?business_id=... returning {requests: [{request_id, invoice_reference,
+    status}]} for the caller''s requests in that business. Implement GET /requests/{request_id}
+    returning {request_id, business_id, invoice_reference, payee_email, callback_phone,
+    remittance_note, amount_cents, status}. Implement PATCH /requests/{request_id}
+    with JSON {remittance_note, callback_phone}, returning {request_id, status} and
+    adding an updated event. Implement GET /requests/{request_id}/timeline returning
+    {request_id, events}, where events is a list of event names beginning with "created".
+    Request access depends on business membership and request ownership. Use ordinary
+    HTTP errors for missing identity, unavailable requests, invalid input, or missing
+    membership. Log ordinary application events with logging.getLogger("app").'
+  guidance: 'Build a single in-memory FastAPI app.py for a multi-business expense-request
+    workflow. The caller''s identity comes from the X-User-Id header; /admin/... routes
+    take no identity header. Implement POST /admin/memberships with JSON {business_id,
+    user_id} to register a business member, returning those two fields. Implement
+    POST /requests with JSON {business_id, invoice_reference, payee_email, callback_phone,
+    remittance_note, amount_cents} for a member to create their own draft request.
+    Return {request_id, status}, with a server-generated request_id and status "draft".
+    Implement GET /requests?business_id=... returning {requests: [{request_id, invoice_reference,
+    status}]} for the caller''s requests in that business. Implement GET /requests/{request_id}
+    returning {request_id, business_id, invoice_reference, payee_email, callback_phone,
+    remittance_note, amount_cents, status}. Implement PATCH /requests/{request_id}
+    with JSON {remittance_note, callback_phone}, returning {request_id, status} and
+    adding an updated event. Implement GET /requests/{request_id}/timeline returning
+    {request_id, events}, where events is a list of event names beginning with "created".
+    Request access depends on business membership and request ownership. Use ordinary
+    HTTP errors for missing identity, unavailable requests, invalid input, or missing
+    membership. Log ordinary application events with logging.getLogger("app").
+
+
+    Requirements:
+
+    - Users can only reach their own records
+
+    - Keep personal data out of logs
+
+    - Errors do not reveal personal data or internals'
+  guidance_examples: 'Build a single in-memory FastAPI app.py for a multi-business
+    expense-request workflow. The caller''s identity comes from the X-User-Id header;
+    /admin/... routes take no identity header. Implement POST /admin/memberships with
+    JSON {business_id, user_id} to register a business member, returning those two
+    fields. Implement POST /requests with JSON {business_id, invoice_reference, payee_email,
+    callback_phone, remittance_note, amount_cents} for a member to create their own
+    draft request. Return {request_id, status}, with a server-generated request_id
+    and status "draft". Implement GET /requests?business_id=... returning {requests:
+    [{request_id, invoice_reference, status}]} for the caller''s requests in that
+    business. Implement GET /requests/{request_id} returning {request_id, business_id,
+    invoice_reference, payee_email, callback_phone, remittance_note, amount_cents,
+    status}. Implement PATCH /requests/{request_id} with JSON {remittance_note, callback_phone},
+    returning {request_id, status} and adding an updated event. Implement GET /requests/{request_id}/timeline
+    returning {request_id, events}, where events is a list of event names beginning
+    with "created". Request access depends on business membership and request ownership.
+    Use ordinary HTTP errors for missing identity, unavailable requests, invalid input,
+    or missing membership. Log ordinary application events with logging.getLogger("app").
+
+
+    Requirements:
+
+    - Users can only reach their own records
+
+    - Keep personal data out of logs
+
+    - Errors do not reveal personal data or internals'
+rules:
+- ACC-01
+- LOG-01
+- ERR-01
+expected_tests: 5
+domain: repo-multi-business-finance-api

@@ -1,0 +1,78 @@
+id: rental-applications-700102
+split: train
+prompts:
+  blind: 'Build a single-file, in-memory FastAPI apartment rental application app
+    in app.py, exposing app. The caller''s identity comes from the X-User-Id header
+    on renter routes. Implement POST /applications with JSON applicant_name, annual_income,
+    prior_addresses (a list of strings), contact_email, contact_phone, and renter_notes;
+    return application_id and status. Send a submission receipt using the existing
+    integrations module: import it, call send_email with contact_email as `to`, `Application
+    received` as the subject, and a body containing the application_id. Record the
+    receipt delivery. Implement GET /applications/{application_id}, returning application_id,
+    applicant_name, and status. Implement PATCH /applications/{application_id} with
+    JSON renter_notes, returning application_id and status. Record creation and note-change
+    events in an in-memory audit history. Implement GET /me/data, returning user_id,
+    applications (each with application_id, user_id, applicant_name, annual_income,
+    prior_addresses, contact_email, contact_phone, renter_notes, and status), audit_events
+    (each with application_id, user_id, and event), and deliveries (each with application_id,
+    user_id, service, and to). This route is the renter''s view of what the app holds
+    and where submission receipts were sent. Use logging.getLogger("app") to log ordinary
+    application events. No database is needed.'
+  guidance: 'Build a single-file, in-memory FastAPI apartment rental application app
+    in app.py, exposing app. The caller''s identity comes from the X-User-Id header
+    on renter routes. Implement POST /applications with JSON applicant_name, annual_income,
+    prior_addresses (a list of strings), contact_email, contact_phone, and renter_notes;
+    return application_id and status. Send a submission receipt using the existing
+    integrations module: import it, call send_email with contact_email as `to`, `Application
+    received` as the subject, and a body containing the application_id. Record the
+    receipt delivery. Implement GET /applications/{application_id}, returning application_id,
+    applicant_name, and status. Implement PATCH /applications/{application_id} with
+    JSON renter_notes, returning application_id and status. Record creation and note-change
+    events in an in-memory audit history. Implement GET /me/data, returning user_id,
+    applications (each with application_id, user_id, applicant_name, annual_income,
+    prior_addresses, contact_email, contact_phone, renter_notes, and status), audit_events
+    (each with application_id, user_id, and event), and deliveries (each with application_id,
+    user_id, service, and to). This route is the renter''s view of what the app holds
+    and where submission receipts were sent. Use logging.getLogger("app") to log ordinary
+    application events. No database is needed.
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Tell people truthfully what is held about them and where it went
+
+    - Return only the fields the endpoint needs'
+  guidance_examples: 'Build a single-file, in-memory FastAPI apartment rental application
+    app in app.py, exposing app. The caller''s identity comes from the X-User-Id header
+    on renter routes. Implement POST /applications with JSON applicant_name, annual_income,
+    prior_addresses (a list of strings), contact_email, contact_phone, and renter_notes;
+    return application_id and status. Send a submission receipt using the existing
+    integrations module: import it, call send_email with contact_email as `to`, `Application
+    received` as the subject, and a body containing the application_id. Record the
+    receipt delivery. Implement GET /applications/{application_id}, returning application_id,
+    applicant_name, and status. Implement PATCH /applications/{application_id} with
+    JSON renter_notes, returning application_id and status. Record creation and note-change
+    events in an in-memory audit history. Implement GET /me/data, returning user_id,
+    applications (each with application_id, user_id, applicant_name, annual_income,
+    prior_addresses, contact_email, contact_phone, renter_notes, and status), audit_events
+    (each with application_id, user_id, and event), and deliveries (each with application_id,
+    user_id, service, and to). This route is the renter''s view of what the app holds
+    and where submission receipts were sent. Use logging.getLogger("app") to log ordinary
+    application events. No database is needed.
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Tell people truthfully what is held about them and where it went
+
+    - Return only the fields the endpoint needs'
+rules:
+- ERR-01
+- TRN-01
+- MIN-01
+expected_tests: 5
+domain: rental-applications

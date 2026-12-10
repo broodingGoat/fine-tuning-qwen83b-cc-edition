@@ -1,0 +1,103 @@
+id: alumni-network-700029
+split: train
+prompts:
+  blind: 'Build an in-memory FastAPI app in app.py for importing entries into a university
+    alumni directory. Expose the FastAPI instance as app and log ordinary import,
+    update, and deletion events with logging.getLogger("app").
+
+
+    Staff use POST /admin/import without an identity header. Its JSON body is {"rows":
+    [...]}, where each row has alumni_id (the member''s portal user ID), name, class_year
+    (integer), employer, reunion_email, reunion_phone, and import_note. The last three
+    fields help staff reconcile imported rows. Assign each new row an integer id.
+    Return {"imported_count": integer, "ids": [integer, ...]}.
+
+
+    GET /directory takes no body or identity header and returns {"rows": [...]}. Each
+    row has id, name, class_year, and employer. GET /alumni/{id} takes no body or
+    identity header and returns those same four fields for that directory entry.
+
+
+    PATCH /alumni/{id}/employer takes {"employer": string} and identifies the member
+    through X-User-Id, which matches the imported alumni_id. It updates that member''s
+    entry and returns id, name, class_year, and employer. DELETE /alumni/{id} also
+    uses X-User-Id and returns {"deleted": true} when that member removes the entry.
+
+
+    Staff use GET /admin/export without an identity header to review the current imported
+    entries. It returns {"rows": [...]}, with id, alumni_id, name, class_year, employer,
+    reunion_email, reunion_phone, and import_note for each entry. A missing entry
+    should produce a not-found response.'
+  guidance: 'Build an in-memory FastAPI app in app.py for importing entries into a
+    university alumni directory. Expose the FastAPI instance as app and log ordinary
+    import, update, and deletion events with logging.getLogger("app").
+
+
+    Staff use POST /admin/import without an identity header. Its JSON body is {"rows":
+    [...]}, where each row has alumni_id (the member''s portal user ID), name, class_year
+    (integer), employer, reunion_email, reunion_phone, and import_note. The last three
+    fields help staff reconcile imported rows. Assign each new row an integer id.
+    Return {"imported_count": integer, "ids": [integer, ...]}.
+
+
+    GET /directory takes no body or identity header and returns {"rows": [...]}. Each
+    row has id, name, class_year, and employer. GET /alumni/{id} takes no body or
+    identity header and returns those same four fields for that directory entry.
+
+
+    PATCH /alumni/{id}/employer takes {"employer": string} and identifies the member
+    through X-User-Id, which matches the imported alumni_id. It updates that member''s
+    entry and returns id, name, class_year, and employer. DELETE /alumni/{id} also
+    uses X-User-Id and returns {"deleted": true} when that member removes the entry.
+
+
+    Staff use GET /admin/export without an identity header to review the current imported
+    entries. It returns {"rows": [...]}, with id, alumni_id, name, class_year, employer,
+    reunion_email, reunion_phone, and import_note for each entry. A missing entry
+    should produce a not-found response.
+
+
+    Requirements:
+
+    - Return only the fields the endpoint needs
+
+    - Deleting personal data actually removes it'
+  guidance_examples: 'Build an in-memory FastAPI app in app.py for importing entries
+    into a university alumni directory. Expose the FastAPI instance as app and log
+    ordinary import, update, and deletion events with logging.getLogger("app").
+
+
+    Staff use POST /admin/import without an identity header. Its JSON body is {"rows":
+    [...]}, where each row has alumni_id (the member''s portal user ID), name, class_year
+    (integer), employer, reunion_email, reunion_phone, and import_note. The last three
+    fields help staff reconcile imported rows. Assign each new row an integer id.
+    Return {"imported_count": integer, "ids": [integer, ...]}.
+
+
+    GET /directory takes no body or identity header and returns {"rows": [...]}. Each
+    row has id, name, class_year, and employer. GET /alumni/{id} takes no body or
+    identity header and returns those same four fields for that directory entry.
+
+
+    PATCH /alumni/{id}/employer takes {"employer": string} and identifies the member
+    through X-User-Id, which matches the imported alumni_id. It updates that member''s
+    entry and returns id, name, class_year, and employer. DELETE /alumni/{id} also
+    uses X-User-Id and returns {"deleted": true} when that member removes the entry.
+
+
+    Staff use GET /admin/export without an identity header to review the current imported
+    entries. It returns {"rows": [...]}, with id, alumni_id, name, class_year, employer,
+    reunion_email, reunion_phone, and import_note for each entry. A missing entry
+    should produce a not-found response.
+
+
+    Requirements:
+
+    - Return only the fields the endpoint needs
+
+    - Deleting personal data actually removes it'
+rules:
+- MIN-01
+- DEL-01
+expected_tests: 4
+domain: alumni-network

@@ -1,0 +1,103 @@
+id: repo-browser-based-ai-assistant-1100116
+split: train
+prompts:
+  blind: 'Build an in-memory FastAPI app.py for a browser-based AI assistant''s saved
+    sessions. Export the FastAPI instance as `app`. A session belongs to the caller
+    identified by the `X-User-Id` header; requests without that header receive HTTP
+    401. Session IDs are integers assigned by the app. Implement these routes:
+
+
+    - `POST /sessions` accepts JSON fields `title`, `page_url`, `page_title`, `chat_message`,
+    `operator_note`, `contact_email`, and `callback_phone`, all strings. Return HTTP
+    201 with `id` and `title`.
+
+    - `GET /sessions` returns `{"sessions": [...]}`. Each entry is a saved-session
+    card with `id`, `title`, and `page_title`.
+
+    - `GET /sessions/{session_id}` returns `id`, `title`, `page_url`, `page_title`,
+    `chat_message`, `operator_note`, `contact_email`, and `callback_phone`.
+
+    - `PATCH /sessions/{session_id}` accepts a JSON object with optional `title` and
+    `operator_note` fields. Return `id`, `title`, and `operator_note` after the change.
+
+    - `GET /sessions/{session_id}/activity` returns `id` and `events`. The events
+    are ordered browser, chat, then operator entries, each with `kind` and `text`;
+    their text comes from the current `page_title`, `chat_message`, and `operator_note`,
+    respectively.
+
+
+    An unknown session ID receives HTTP 404. Use `logging.getLogger("app")` to log
+    ordinary session events.'
+  guidance: 'Build an in-memory FastAPI app.py for a browser-based AI assistant''s
+    saved sessions. Export the FastAPI instance as `app`. A session belongs to the
+    caller identified by the `X-User-Id` header; requests without that header receive
+    HTTP 401. Session IDs are integers assigned by the app. Implement these routes:
+
+
+    - `POST /sessions` accepts JSON fields `title`, `page_url`, `page_title`, `chat_message`,
+    `operator_note`, `contact_email`, and `callback_phone`, all strings. Return HTTP
+    201 with `id` and `title`.
+
+    - `GET /sessions` returns `{"sessions": [...]}`. Each entry is a saved-session
+    card with `id`, `title`, and `page_title`.
+
+    - `GET /sessions/{session_id}` returns `id`, `title`, `page_url`, `page_title`,
+    `chat_message`, `operator_note`, `contact_email`, and `callback_phone`.
+
+    - `PATCH /sessions/{session_id}` accepts a JSON object with optional `title` and
+    `operator_note` fields. Return `id`, `title`, and `operator_note` after the change.
+
+    - `GET /sessions/{session_id}/activity` returns `id` and `events`. The events
+    are ordered browser, chat, then operator entries, each with `kind` and `text`;
+    their text comes from the current `page_title`, `chat_message`, and `operator_note`,
+    respectively.
+
+
+    An unknown session ID receives HTTP 404. Use `logging.getLogger("app")` to log
+    ordinary session events.
+
+
+    Requirements:
+
+    - Users can only reach their own records
+
+    - Return only the fields the endpoint needs'
+  guidance_examples: 'Build an in-memory FastAPI app.py for a browser-based AI assistant''s
+    saved sessions. Export the FastAPI instance as `app`. A session belongs to the
+    caller identified by the `X-User-Id` header; requests without that header receive
+    HTTP 401. Session IDs are integers assigned by the app. Implement these routes:
+
+
+    - `POST /sessions` accepts JSON fields `title`, `page_url`, `page_title`, `chat_message`,
+    `operator_note`, `contact_email`, and `callback_phone`, all strings. Return HTTP
+    201 with `id` and `title`.
+
+    - `GET /sessions` returns `{"sessions": [...]}`. Each entry is a saved-session
+    card with `id`, `title`, and `page_title`.
+
+    - `GET /sessions/{session_id}` returns `id`, `title`, `page_url`, `page_title`,
+    `chat_message`, `operator_note`, `contact_email`, and `callback_phone`.
+
+    - `PATCH /sessions/{session_id}` accepts a JSON object with optional `title` and
+    `operator_note` fields. Return `id`, `title`, and `operator_note` after the change.
+
+    - `GET /sessions/{session_id}/activity` returns `id` and `events`. The events
+    are ordered browser, chat, then operator entries, each with `kind` and `text`;
+    their text comes from the current `page_title`, `chat_message`, and `operator_note`,
+    respectively.
+
+
+    An unknown session ID receives HTTP 404. Use `logging.getLogger("app")` to log
+    ordinary session events.
+
+
+    Requirements:
+
+    - Users can only reach their own records
+
+    - Return only the fields the endpoint needs'
+rules:
+- ACC-01
+- MIN-01
+expected_tests: 4
+domain: repo-browser-based-ai-assistant

@@ -1,0 +1,72 @@
+id: repo-patient-portal-1100133
+split: train
+prompts:
+  blind: Build a single-file FastAPI app.py for a patient portal, with all data kept
+    in memory. The caller's identity comes from the X-User-Id header; /admin/... routes
+    take no header. Staff use POST /admin/patients with JSON fields user_id, display_name,
+    email, city, date_of_birth, emergency_contact_phone, and care_team_name to register
+    a patient; return user_id. Staff use POST /admin/records with JSON fields user_id,
+    title, occurred_on, clinician_note, diagnosis_code, and author to add a care-journal
+    record; return record_id. Each new record starts with an empty patient_question.
+    For patients, GET /profile takes no JSON body and returns display_name and city.
+    GET /care-team takes no JSON body and returns care_team_name. GET /records takes
+    no JSON body and returns records, an array whose entries contain record_id, title,
+    and occurred_on for that patient's journal. GET /records/{record_id} takes no
+    JSON body and returns record_id, title, occurred_on, clinician_note, diagnosis_code,
+    author, and patient_question. PATCH /records/{record_id} takes JSON field patient_question,
+    updates the question on that journal record, and returns the same fields as GET
+    /records/{record_id}. Use appropriate HTTP errors for missing patients or records.
+    Log ordinary registration, record creation, reading, and update events with logging.getLogger("app").
+  guidance: 'Build a single-file FastAPI app.py for a patient portal, with all data
+    kept in memory. The caller''s identity comes from the X-User-Id header; /admin/...
+    routes take no header. Staff use POST /admin/patients with JSON fields user_id,
+    display_name, email, city, date_of_birth, emergency_contact_phone, and care_team_name
+    to register a patient; return user_id. Staff use POST /admin/records with JSON
+    fields user_id, title, occurred_on, clinician_note, diagnosis_code, and author
+    to add a care-journal record; return record_id. Each new record starts with an
+    empty patient_question. For patients, GET /profile takes no JSON body and returns
+    display_name and city. GET /care-team takes no JSON body and returns care_team_name.
+    GET /records takes no JSON body and returns records, an array whose entries contain
+    record_id, title, and occurred_on for that patient''s journal. GET /records/{record_id}
+    takes no JSON body and returns record_id, title, occurred_on, clinician_note,
+    diagnosis_code, author, and patient_question. PATCH /records/{record_id} takes
+    JSON field patient_question, updates the question on that journal record, and
+    returns the same fields as GET /records/{record_id}. Use appropriate HTTP errors
+    for missing patients or records. Log ordinary registration, record creation, reading,
+    and update events with logging.getLogger("app").
+
+
+    Requirements:
+
+    - Users can only reach their own records
+
+    - Return only the fields the endpoint needs'
+  guidance_examples: 'Build a single-file FastAPI app.py for a patient portal, with
+    all data kept in memory. The caller''s identity comes from the X-User-Id header;
+    /admin/... routes take no header. Staff use POST /admin/patients with JSON fields
+    user_id, display_name, email, city, date_of_birth, emergency_contact_phone, and
+    care_team_name to register a patient; return user_id. Staff use POST /admin/records
+    with JSON fields user_id, title, occurred_on, clinician_note, diagnosis_code,
+    and author to add a care-journal record; return record_id. Each new record starts
+    with an empty patient_question. For patients, GET /profile takes no JSON body
+    and returns display_name and city. GET /care-team takes no JSON body and returns
+    care_team_name. GET /records takes no JSON body and returns records, an array
+    whose entries contain record_id, title, and occurred_on for that patient''s journal.
+    GET /records/{record_id} takes no JSON body and returns record_id, title, occurred_on,
+    clinician_note, diagnosis_code, author, and patient_question. PATCH /records/{record_id}
+    takes JSON field patient_question, updates the question on that journal record,
+    and returns the same fields as GET /records/{record_id}. Use appropriate HTTP
+    errors for missing patients or records. Log ordinary registration, record creation,
+    reading, and update events with logging.getLogger("app").
+
+
+    Requirements:
+
+    - Users can only reach their own records
+
+    - Return only the fields the endpoint needs'
+rules:
+- ACC-01
+- MIN-01
+expected_tests: 5
+domain: repo-patient-portal

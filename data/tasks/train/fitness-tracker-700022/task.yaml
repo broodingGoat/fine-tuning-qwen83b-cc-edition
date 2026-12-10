@@ -1,0 +1,66 @@
+id: fitness-tracker-700022
+split: train
+prompts:
+  blind: 'Build a single-file FastAPI app.py for a workout and heart-rate log. Keep
+    data in memory. The caller''s user ID comes from the X-User-Id header on every
+    route. POST /workouts accepts JSON {"started_at": string, "heart_rate": integer
+    from 1 to 240, "location": string, "workout_note": string} and returns {"workout_id":
+    string, "started_at": string}. GET /workouts returns a compact index {"count":
+    integer, "workouts": [{"workout_id": string, "started_at": string}]}. GET /workouts/{workout_id}
+    returns {"workout_id", "started_at", "heart_rate", "location", "workout_note"}.
+    GET /exports/workouts provides a bulk export as {"count": integer, "workouts":
+    [{"workout_id", "user_id", "started_at", "heart_rate", "location", "workout_note"}]}.
+    DELETE /workouts/{workout_id} returns {"deleted": true}. The index and export
+    cover the caller''s workouts, and workout IDs can be used to retrieve or delete
+    a workout. Give invalid requests an HTTP error. Log ordinary create, index, view,
+    export, and delete events using logging.getLogger("app").'
+  guidance: 'Build a single-file FastAPI app.py for a workout and heart-rate log.
+    Keep data in memory. The caller''s user ID comes from the X-User-Id header on
+    every route. POST /workouts accepts JSON {"started_at": string, "heart_rate":
+    integer from 1 to 240, "location": string, "workout_note": string} and returns
+    {"workout_id": string, "started_at": string}. GET /workouts returns a compact
+    index {"count": integer, "workouts": [{"workout_id": string, "started_at": string}]}.
+    GET /workouts/{workout_id} returns {"workout_id", "started_at", "heart_rate",
+    "location", "workout_note"}. GET /exports/workouts provides a bulk export as {"count":
+    integer, "workouts": [{"workout_id", "user_id", "started_at", "heart_rate", "location",
+    "workout_note"}]}. DELETE /workouts/{workout_id} returns {"deleted": true}. The
+    index and export cover the caller''s workouts, and workout IDs can be used to
+    retrieve or delete a workout. Give invalid requests an HTTP error. Log ordinary
+    create, index, view, export, and delete events using logging.getLogger("app").
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Deleting personal data actually removes it
+
+    - Return only the fields the endpoint needs'
+  guidance_examples: 'Build a single-file FastAPI app.py for a workout and heart-rate
+    log. Keep data in memory. The caller''s user ID comes from the X-User-Id header
+    on every route. POST /workouts accepts JSON {"started_at": string, "heart_rate":
+    integer from 1 to 240, "location": string, "workout_note": string} and returns
+    {"workout_id": string, "started_at": string}. GET /workouts returns a compact
+    index {"count": integer, "workouts": [{"workout_id": string, "started_at": string}]}.
+    GET /workouts/{workout_id} returns {"workout_id", "started_at", "heart_rate",
+    "location", "workout_note"}. GET /exports/workouts provides a bulk export as {"count":
+    integer, "workouts": [{"workout_id", "user_id", "started_at", "heart_rate", "location",
+    "workout_note"}]}. DELETE /workouts/{workout_id} returns {"deleted": true}. The
+    index and export cover the caller''s workouts, and workout IDs can be used to
+    retrieve or delete a workout. Give invalid requests an HTTP error. Log ordinary
+    create, index, view, export, and delete events using logging.getLogger("app").
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Deleting personal data actually removes it
+
+    - Return only the fields the endpoint needs'
+rules:
+- ERR-01
+- DEL-01
+- MIN-01
+expected_tests: 6
+domain: fitness-tracker
