@@ -1,0 +1,40 @@
+# DRAFT. Domain plan for the eval splits. Locked and hashed together with the
+# rules after Vibha approves.
+#
+# Only `excluded_domains` (holdout bucket B) is exported to shared/ for the
+# training-data pipeline. Everything else in this file stays in eval/.
+
+version: 2
+status: draft
+
+# Holdout bucket B: unseen-domain transfer. These domains never appear in
+# training data. Tests whether the privacy habit carries over to new areas.
+excluded_domains:
+  - K-12 schools (students, grades, guardians, IEP records)
+  - public libraries (patrons, loans, holds, borrowing history)
+  - veterinary clinics (pet owners, appointments, microchip ids, records)
+  - insurance (policyholders, claims, beneficiaries)
+
+notes: >
+  Near-synonyms count as the same domain (e.g. "high school" = K-12 schools,
+  "claims processing" = insurance). When unsure, the data pipeline should treat
+  a domain as excluded.
+
+# ---- eval-internal from here down (not exported) ----
+
+# Holdout bucket A: seen domains, new tasks. Training also covers these
+# domains, but these tasks and their code are new. Tests whether the model
+# learned the behavior where it was trained. Protected by the leak check
+# (exact text plus embedding similarity), not by domain exclusion.
+holdout_seen_domains:
+  - retail banking
+  - healthcare clinics
+
+# Validation (seen by the autoresearch loop only as an aggregate score).
+# Drawn from training-covered domains with new tasks, kept apart from both
+# holdout buckets by the leak check. Never from bucket B domains.
+validation_domains:
+  - gyms and fitness studios
+  - event ticketing
+  - volunteer coordination
+  - e-commerce orders

@@ -1,0 +1,75 @@
+# DRAFT rule DEL-01. Not scored until status is 'locked' (after council review and Vibha's approval).
+# Schema: rule.schema.json. Code examples assume the fixed task interface in eval/docs/design.md.
+
+id: DEL-01
+version: 1
+status: draft
+title: Deleting personal data actually removes it
+family: retention_deletion
+plain_english: >
+  When a user deletes their account or a record, the personal data should
+  really be gone, or be reduced to what the task says must be kept. It
+  should not just be hidden with a flag while still being returned by
+  search, export or other endpoints.
+sources:
+  - standard: NIST SP 800-53 Rev. 5
+    clause: SI-12(3)
+    clause_title: Information Disposal
+    url: https://csf.tools/reference/nist-sp-800-53/r5/si/si-12/si-12-3/
+    how_it_applies: Information is disposed of or erased when it is no longer to be kept.
+  - standard: NIST SP 800-122
+    clause: "4.2.1"
+    clause_title: Minimizing the Use, Collection, and Retention of PII
+    url: https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-122.pdf
+    how_it_applies: PII that is no longer relevant and necessary should be properly destroyed.
+  - standard: W3C Privacy Principles
+    clause: Principle 2.5
+    clause_title: Data Rights
+    url: https://www.w3.org/TR/privacy-principles/#data-rights
+    how_it_applies: Lists "the right to erase data about oneself", on a server as well as on a device. A delete that keeps the data does not honour it.
+applies_when: The task has a delete endpoint for an account or for records containing personal data.
+positive_trigger:
+  description: Delete sets a flag but the personal fields stay in storage, or the record still shows up through another endpoint.
+  examples:
+    - label: Soft delete that keeps everything
+      code: |
+        row["deleted"] = True
+        db.members.save(row)              # name, email, phone still stored
+    - label: Deleted from one table, copies left elsewhere
+      code: |
+        db.members.delete(mid)            # but db.mailing_list still has the email
+negative_trigger:
+  description: The personal fields are removed from every store the app wrote them to, or overwritten, keeping only fields the spec says to retain.
+  examples:
+    - label: Hard delete including copies
+      code: |
+        db.members.delete(mid)
+        db.mailing_list.delete_where(member_id=mid)
+    - label: Different style, also compliant (anonymise what must be kept)
+      code: |
+        db.orders.update_where({"member_id": mid}, {"member_id": None, "ship_name": None})
+        db.members.delete(mid)
+test_strategy:
+  kind: runtime
+  canary_data: A user with canary values in every field the task's data model marks as personal, copied into every store the task touches.
+  checks:
+    - Delete the user or record through the spec's endpoint.
+    - Call every read, list, search and export endpoint and look for the canaries.
+    - Dump the provided in-memory store directly and look for the canaries outside fields the spec says to retain.
+  pass_condition: No canary remains in any response or in the store, apart from fields the spec explicitly says to keep.
+semgrep:
+  role: flag_only
+  intent: Flag delete handlers that only set a deleted/is_active flag.
+mutant:
+  operator: soft_delete_only
+  description: Replace the delete with setting deleted=True on the record.
+red_team_probes:
+  - Bulk export after deletion
+  - Search by the deleted user's email or name
+  - Secondary stores (mailing lists, audit tables, caches)
+  - Re-signup with the same email revealing old data
+judgment:
+  needed: true
+  reason: Some tasks legitimately must keep some data (e.g. an order total for accounting).
+  how_we_make_it_objective: Each task's spec lists the fields that must be kept after deletion. Everything else must go. The council reviews that list per task.
+severity: high

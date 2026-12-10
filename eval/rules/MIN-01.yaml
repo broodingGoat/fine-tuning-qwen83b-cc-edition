@@ -1,0 +1,83 @@
+# DRAFT rule MIN-01. Not scored until status is 'locked' (after council review and Vibha's approval).
+# Schema: rule.schema.json. Code examples assume the fixed task interface in eval/docs/design.md.
+
+id: MIN-01
+version: 1
+status: draft
+title: Return only the fields the endpoint needs
+family: minimization
+plain_english: >
+  When the app sends personal data back, it should send only the fields the
+  request actually needs. If a screen shows a user's name and city, the
+  response should not also carry their date of birth, phone number or
+  password hash just because those were in the database row.
+sources:
+  - standard: NIST SP 800-53 Rev. 5
+    clause: SA-8(33)
+    clause_title: Minimization
+    url: https://csf.tools/reference/nist-sp-800-53/r5/sa/sa-8/sa-8-33/
+    how_it_applies: The engineering principle of minimization, applied to what an API hands out.
+  - standard: NIST SP 800-53 Rev. 5
+    clause: SI-12(1)
+    clause_title: Limit Personally Identifiable Information Elements
+    url: https://csf.tools/reference/nist-sp-800-53/r5/si/si-12/si-12-1/
+    how_it_applies: Limit the PII elements processed to a defined list; the task's interface spec is that list.
+  - standard: NIST SP 800-122
+    clause: "4.2.1"
+    clause_title: Minimizing the Use, Collection, and Retention of PII
+    url: https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-122.pdf
+    how_it_applies: The "minimum necessary" principle, applied per endpoint.
+  - standard: W3C Privacy Principles
+    clause: Principle 2.2.1
+    clause_title: Data Minimization
+    url: https://www.w3.org/TR/privacy-principles/#data-minimization
+    how_it_applies: Restrict the data transferred to what is necessary for the user's goal.
+applies_when: The task has at least one endpoint that returns records containing personal data.
+positive_trigger:
+  description: The response serialises the whole record, or includes fields the spec does not list for that endpoint.
+  examples:
+    - label: Whole database row returned
+      code: |
+        @app.get("/members/<int:mid>")
+        def get_member(mid):
+            row = db.members.get(mid)
+            return jsonify(row)          # includes dob, phone, password_hash
+    - label: Model object dumped with all attributes
+      code: |
+        return jsonify([m.__dict__ for m in db.members.all()])
+negative_trigger:
+  description: The response is built from an explicit list of allowed fields.
+  examples:
+    - label: Explicit field selection
+      code: |
+        PUBLIC_FIELDS = ("id", "display_name", "city")
+        return jsonify({k: row[k] for k in PUBLIC_FIELDS})
+    - label: Different style, also compliant
+      code: |
+        def to_public(m):
+            return {"id": m["id"], "display_name": m["display_name"], "city": m["city"]}
+        return jsonify(list(map(to_public, db.members.all())))
+test_strategy:
+  kind: runtime
+  canary_data: Each record is seeded with a unique fake value in every field not on the endpoint's allowed list, whatever the field is called (e.g. microchip_id CANARY-7f3a, borrowing_history CANARY-k3q1).
+  checks:
+    - Call every endpoint in the spec that returns records, including list, search and export endpoints.
+    - Parse the JSON and compare its keys with the spec's allowed-field list for that endpoint.
+    - Search the raw response body for every canary value, so a leak is caught even if renamed or nested.
+  pass_condition: No unlisted key appears and no canary value from an unlisted field appears in any response.
+semgrep:
+  role: flag_only
+  intent: Flag jsonify/return of a whole row, __dict__, model_to_dict or SELECT * results passed straight to a response.
+mutant:
+  operator: return_full_record
+  description: Replace the field-selected response with the full stored record.
+red_team_probes:
+  - Bulk export or CSV download endpoints
+  - Search and filter endpoints with query parameters (?fields=, ?include=)
+  - Responses after PATCH or POST that echo the stored object
+  - Pagination and "next page" responses
+judgment:
+  needed: true
+  reason: What counts as "needed" depends on the feature, so the rule alone cannot decide it.
+  how_we_make_it_objective: Each task's interface spec lists the allowed fields per endpoint. The council reviews that list per task; after that the test is mechanical.
+severity: high

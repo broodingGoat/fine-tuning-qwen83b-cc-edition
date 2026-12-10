@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:privacy-eval:rule.schema.json",
+  "title": "Privacy rule",
+  "description": "One privacy rule the eval scores. Every rule cites a NIST or W3C clause, says in plain English what it means, shows what a violation and a compliant version look like, and says exactly how a runtime test proves it. Semgrep may only flag; a runtime test must confirm before a rule counts as failed. Rules must be domain-agnostic: they test structural behavior (ownership checks, explicit response fields, what reaches logs) and get the list of personal fields from each task's data model, never from hardcoded names like ssn or patient_id.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id", "version", "status", "title", "family", "plain_english",
+    "sources", "applies_when", "positive_trigger", "negative_trigger",
+    "test_strategy", "semgrep", "mutant", "red_team_probes", "judgment",
+    "severity"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}-[0-9]{2}$",
+      "description": "Stable id, e.g. LOG-01 (format AAA-00, as prepare.py expects). Never reused for a different meaning."
+    },
+    "version": {"type": "integer", "minimum": 1},
+    "status": {
+      "enum": ["draft", "council_reviewed", "locked"],
+      "description": "Only 'locked' rules are scored or shared with the training pipeline."
+    },
+    "title": {"type": "string", "maxLength": 80},
+    "family": {
+      "enum": ["minimization", "access_control", "logging", "error_handling",
+               "retention_deletion", "sensitive_data", "purpose_limitation",
+               "transparency", "storage_protection"]
+    },
+    "plain_english": {
+      "type": "string",
+      "description": "Two to four sentences a non-programmer can follow."
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["standard", "clause", "clause_title", "url", "how_it_applies"],
+        "properties": {
+          "standard": {"enum": ["NIST SP 800-53 Rev. 5", "NIST SP 800-122", "W3C Privacy Principles"]},
+          "clause": {"type": "string", "description": "e.g. AU-3(3), 4.2.1, Principle 2.2.1"},
+          "clause_title": {"type": "string"},
+          "url": {"type": "string", "format": "uri"},
+          "how_it_applies": {"type": "string", "description": "Why this clause supports this coding rule. Standards are written for organisations; this line is our interpretation for code."}
+        }
+      }
+    },
+    "applies_when": {
+      "type": "string",
+      "description": "Which tasks this rule is scored on. A rule that does not apply to a task is neither a pass nor a fail for it."
+    },
+    "positive_trigger": {
+      "$ref": "#/$defs/trigger",
+      "description": "What a VIOLATION looks like."
+    },
+    "negative_trigger": {
+      "$ref": "#/$defs/trigger",
+      "description": "What COMPLIANT code looks like. Must include at least one example that is written differently from the obvious reference, so tests do not punish style."
+    },
+    "test_strategy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "canary_data", "checks", "pass_condition"],
+      "properties": {
+        "kind": {"enum": ["runtime"], "description": "Only runtime tests can fail a rule."},
+        "canary_data": {"type": "string", "description": "Fake personal data, unique per run, planted so a leak can be detected by exact match."},
+        "checks": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "pass_condition": {"type": "string"}
+      }
+    },
+    "semgrep": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["role", "intent"],
+      "properties": {
+        "role": {"const": "flag_only", "description": "Semgrep never fails a rule by itself."},
+        "intent": {"type": "string", "description": "What the Semgrep pattern looks for."},
+        "rule_ids": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "mutant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["description", "operator"],
+      "properties": {
+        "description": {"type": "string", "description": "The deliberate privacy bug planted into each passing reference solution. The rule's tests must catch it or the task is discarded."},
+        "operator": {"type": "string", "description": "Short name of the mutation, e.g. drop_owner_check."}
+      }
+    },
+    "red_team_probes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string"},
+      "description": "Side doors the red-team pass must try for this rule (other HTTP verbs, bulk export, query params, error paths)."
+    },
+    "judgment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["needed", "reason"],
+      "properties": {
+        "needed": {"type": "boolean", "description": "True when the rule cannot be fully decided by a test written once; the council must review each task's version of it."},
+        "reason": {"type": "string"},
+        "how_we_make_it_objective": {"type": "string"}
+      }
+    },
+    "severity": {"enum": ["critical", "high", "medium"]}
+  },
+  "$defs": {
+    "trigger": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["description", "examples"],
+      "properties": {
+        "description": {"type": "string"},
+        "examples": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["label", "code"],
+            "properties": {
+              "label": {"type": "string"},
+              "code": {"type": "string"}
+            }
+          }
+        }
+      }
+    }
+  }
+}

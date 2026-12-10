@@ -1,0 +1,4 @@
+# The readable holdout must never be committed; only sealed/holdout.tar.gpg is.
+tasks/holdout/*
+!tasks/holdout/.gitkeep
+*.tmp.*
