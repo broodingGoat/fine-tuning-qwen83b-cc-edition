@@ -85,6 +85,9 @@ def write_pack(spec: dict, root: Path | None = None, overwrite: bool = False) ->
         meta["domain"] = spec["domain"]
     (d / "task.yaml").write_text(yaml.safe_dump(meta, sort_keys=False, allow_unicode=True))
     (d / "tests" / "test_app.py").write_text(spec["tests"])
+    stub = harness.SHARED / "integrations.py"   # every eval pack ships it as tests/integrations.py
+    if stub.exists():
+        shutil.copyfile(stub, d / "tests" / "integrations.py")
     for i, ref in enumerate(spec["refs"]):
         (d / "refs" / f"ref_{chr(97 + i)}.py").write_text(ref)
     for rule, src in spec["mutants"].items():

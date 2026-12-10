@@ -85,6 +85,7 @@ class Packs(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
             pdir = packs.write_pack(SPEC, root)
+            self.assertTrue((pdir / "tests" / "integrations.py").exists())  # shared stub shipped
             rep = packs.check(root, {"TST-LOG"}, mutation=True)
             self.assertEqual(rep["problems"], {}, rep)
             cands = [(str(pdir), "blind", "```python\n" + GOOD + "```", "stop"),
