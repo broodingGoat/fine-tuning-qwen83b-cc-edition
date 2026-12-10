@@ -10,7 +10,7 @@
 #   add --dry-run to any of these to print what would happen without connecting
 #
 # GPU budget (Vibha: loop until the GPU budget is spent, never over):
-#   ./run_remote.sh --create      create a community-cloud H100 SXM pod, wait until ssh works, write remote.env,
+#   ./run_remote.sh --create      create an H100 SXM pod (RUNPOD_CLOUD=COMMUNITY|SECURE, default COMMUNITY), wait until ssh works, write remote.env,
 #                                 and track it (refuses if RunPod's price is above MAX_PRICE_HR, default 3.00)
 #   ./run_remote.sh --track POD_ID PRICE_PER_HR   record a pod the moment it is created (spend.tsv, gitignored)
 #   ./run_remote.sh --spend       print GPU spend so far; last line is "budget_status: OK" or "budget_status: STOP"
@@ -170,7 +170,7 @@ def rest(method, path, body=None):
 pub = open(".runpod/id_ed25519.pub").read().strip()
 pod = rest("POST", "/pods", {
     "name": "autoresearch", "image": "runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404",
-    "gpu": {"id": "NVIDIA H100 80GB HBM3", "count": 1}, "cloud": "COMMUNITY",
+    "gpu": {"id": "NVIDIA H100 80GB HBM3", "count": 1}, "cloud": os.environ.get("RUNPOD_CLOUD", "COMMUNITY"),
     "disk": 200, "ports": ["22/tcp"], "startSsh": True, "env": {"PUBLIC_KEY": pub}})
 pid, cost = pod["id"], float(pod.get("cost") or 0)
 print(f"created pod {pid} at ${cost:.2f}/hr")
