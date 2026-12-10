@@ -13,8 +13,9 @@ To set up a new experiment, work with the user to:
    - `prepare.py` — fixed constants, model download, task checks, verifier, SFT dataloader, evaluation. Do not modify.
    - `train.py` — the file you modify. LoRA setup, optimizer, SFT and GRPO training loops.
 4. **Verify data exists**: Run `./run_remote.sh --check`. It confirms on the GPU machine that the model is downloaded and `~/.cache/autoresearch/tasks_manifest.json` exists. If not, tell the human to run `./run_remote.sh --setup`.
-5. **Initialize results.tsv**: Create `results.tsv` with just the header row. The baseline will be recorded after the first run.
-6. **Confirm and go**: Confirm setup looks good.
+5. **Check the budget**: Run `./run_remote.sh --spend`. If the last line is not `budget_status: OK`, tell the human.
+6. **Initialize results.tsv**: Create `results.tsv` with just the header row. The baseline will be recorded after the first run.
+7. **Confirm and go**: Confirm setup looks good.
 
 Once you get confirmation, kick off the experimentation.
 
@@ -111,7 +112,7 @@ The experiment runs on a dedicated branch (e.g. `autoresearch/dec10`).
 
 LOOP FOREVER:
 
-1. Look at the git state: the current branch/commit we're on
+1. Look at the git state: the current branch/commit we're on. Run `./run_remote.sh --spend`; if the last line says `budget_status: STOP`, run `./run_remote.sh --terminate` and stop (see BUDGET below).
 2. Tune `train.py` with an experimental idea by directly hacking the code.
 3. git commit
 4. Run the experiment: `./run_remote.sh > run.log 2>&1` (redirect everything — do NOT use tee or let output flood your context)
@@ -127,6 +128,8 @@ The idea is that you are a completely autonomous researcher trying things out. I
 
 **Crashes**: If a run crashes (OOM, or a bug, or etc.), use your judgment: If it's something dumb and easy to fix (e.g. a typo, a missing import), fix it and re-run. If the idea itself is fundamentally broken, just skip it, log "crash" as the status in the tsv, and move on.
 
-**NEVER STOP**: Once the experiment loop has begun (after the initial setup), do NOT pause to ask the human if you should continue. Do NOT ask "should I keep going?" or "is this a good stopping point?". The human might be asleep, or gone from a computer and expects you to continue working *indefinitely* until you are manually stopped. You are autonomous. If you run out of ideas, think harder — read papers referenced in the code, re-read the in-scope files for new angles, try combining previous near-misses, try more radical architectural changes. The loop runs until the human interrupts you, period.
+**NEVER STOP**: Once the experiment loop has begun (after the initial setup), do NOT pause to ask the human if you should continue. Do NOT ask "should I keep going?" or "is this a good stopping point?". The human might be asleep, or gone from a computer and expects you to continue working *indefinitely* until you are manually stopped. You are autonomous. If you run out of ideas, think harder — read papers referenced in the code, re-read the in-scope files for new angles, try combining previous near-misses, try more radical architectural changes. The loop runs until the human interrupts you or the GPU budget is spent, period.
+
+**BUDGET**: The only automatic stop is money. `./run_remote.sh --spend` reports GPU spend so far against the GPU budget (from `remote.env`, default $40), with a safety margin of one more run. When it says `budget_status: STOP`, run `./run_remote.sh --terminate`, confirm it printed `terminated pod`, and stop the loop with a short summary. If termination fails, tell the human to stop the pod in the RunPod console. `./run_remote.sh` also refuses to start a run past the budget, and terminates the pod itself. Never edit `spend.tsv`, `remote.env`, or the budget code in `run_remote.sh`.
 
 As an example use case, a user might leave you running while they sleep. If each experiment takes you ~15 minutes then you can run approx 4/hour, for a total of about 30 over the duration of the average human sleep. The user then wakes up to experimental results, all completed by you while they slept!

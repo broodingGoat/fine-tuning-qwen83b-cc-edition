@@ -9,6 +9,15 @@
 #   ./run_remote.sh --holdout ADAPTER   locked holdout eval (human only, never the agent)
 #   add --dry-run to any of these to print what would happen without connecting
 #
+# GPU budget (Vibha: loop until the GPU budget is spent, never over):
+#   ./run_remote.sh --track POD_ID PRICE_PER_HR   record a pod the moment it is created (spend.tsv, gitignored)
+#   ./run_remote.sh --spend       print GPU spend so far; last line is "budget_status: OK" or "budget_status: STOP"
+#   ./run_remote.sh --terminate   terminate RUNPOD_POD_ID and record its stop time
+# Spend is the larger of (a) the ledger: each tracked pod's running time x its hourly price, and
+# (b) the drop in the RunPod account balance since the first tracked pod. A run is refused, and the
+# pod terminated, once spend + SPEND_MARGIN reaches GPU_BUDGET. Defaults: GPU_BUDGET=40,
+# SPEND_MARGIN = 0.75 h of the pod's price (one more run of up to 25 min, plus slack).
+#
 # Connection settings live in remote.env (never committed):
 #   RUNPOD_HOST=1.2.3.4
 #   RUNPOD_PORT=22
@@ -31,6 +40,9 @@ while [ $# -gt 0 ]; do
     --setup) MODE=setup ;;
     --check) MODE=check ;;
     --holdout) MODE=holdout; ADAPTER="${2:?--holdout needs an adapter path or 'base'}"; shift ;;
+    --spend) MODE=spend ;;
+    --terminate) MODE=terminate ;;
+    --track) MODE=track; TRACK_POD="${2:?--track needs POD_ID PRICE}"; TRACK_PRICE="${3:?--track needs POD_ID PRICE}"; shift 2 ;;
     --dry-run) DRY=1 ;;
     *) echo "unknown option: $1" >&2; exit 2 ;;
   esac
@@ -38,6 +50,85 @@ while [ $# -gt 0 ]; do
 done
 
 [ -f remote.env ] && source remote.env
+
+# Budget accounting runs locally. RUNPOD_API_KEY is read from the environment by Python and sent
+# only in an HTTP header, never on a command line.
+budget() {  # budget <spend|terminate|track> [pod] [price]
+  GPU_BUDGET="${GPU_BUDGET:-40}" SPEND_MARGIN="${SPEND_MARGIN:-}" RUNPOD_POD_ID="${RUNPOD_POD_ID:-}" \
+  python3 - "$@" <<'PY'
+import json, os, sys, time, urllib.request
+LEDGER = "spend.tsv"   # pod_id  price_per_hr  start_epoch  stop_epoch(blank while running)  balance_at_start
+def gql(query):
+    key = os.environ.get("RUNPOD_API_KEY", "")
+    if not key:
+        raise RuntimeError("RUNPOD_API_KEY not set")
+    req = urllib.request.Request("https://api.runpod.io/graphql", data=json.dumps({"query": query}).encode(),
+                                 headers={"Content-Type": "application/json", "Authorization": f"Bearer {key}"})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        d = json.load(r)
+    if d.get("errors"):
+        raise RuntimeError(d["errors"][0].get("message", "graphql error"))
+    return d["data"]
+def balance():
+    try:
+        return float(gql("{ myself { clientBalance } }")["myself"]["clientBalance"])
+    except Exception as e:
+        print(f"balance_check:    unavailable ({type(e).__name__})")
+        return None
+def rows():
+    if not os.path.exists(LEDGER):
+        return []
+    return [l.rstrip("\n").split("\t") for l in open(LEDGER) if l.strip() and not l.startswith("pod_id")]
+def write(rs):
+    with open(LEDGER, "w") as f:
+        f.write("pod_id\tprice_per_hr\tstart_epoch\tstop_epoch\tbalance_at_start\n")
+        for r in rs:
+            f.write("\t".join(r) + "\n")
+mode, now = sys.argv[1], time.time()
+pod = os.environ["RUNPOD_POD_ID"]
+if mode == "track":
+    rs = rows()
+    b = balance()
+    rs.append([sys.argv[2], f"{float(sys.argv[3]):.4f}", f"{now:.0f}", "", "" if b is None else f"{b:.4f}"])
+    write(rs); print(f"tracked pod {sys.argv[2]} at ${float(sys.argv[3]):.2f}/hr"); sys.exit(0)
+if mode == "terminate":
+    if not pod:
+        sys.exit("set RUNPOD_POD_ID in remote.env")
+    gql('mutation { podTerminate(input: {podId: "%s"}) }' % pod)
+    rs = rows()
+    for r in rs:
+        if r[0] == pod and not r[3]:
+            r[3] = f"{now:.0f}"
+    write(rs); print(f"terminated pod {pod}")
+# spend (also printed after terminate)
+rs = rows()
+ledger = sum(float(r[1]) * ((float(r[3]) if r[3] else now) - float(r[2])) / 3600 for r in rs)
+drop = None
+starts = [float(r[4]) for r in rs if r[4]]
+if starts:
+    b = balance()
+    if b is not None:
+        drop = starts[0] - b
+spend = max(ledger, drop or 0.0)
+price = next((float(r[1]) for r in reversed(rs) if r[0] == pod), max([float(r[1]) for r in rs], default=3.0))
+budget_ = float(os.environ["GPU_BUDGET"])
+margin = float(os.environ["SPEND_MARGIN"]) if os.environ["SPEND_MARGIN"] else 0.75 * price
+print(f"gpu_spend_ledger: ${ledger:.2f}")
+print(f"gpu_spend_balance: " + ("n/a" if drop is None else f"${drop:.2f}"))
+print(f"gpu_spend:        ${spend:.2f} of ${budget_:.2f} (stop at ${budget_ - margin:.2f}, margin ${margin:.2f})")
+tracked = any(r[0] == pod for r in rs)
+if mode == "spend" and not tracked:
+    print("budget_status: STOP (RUNPOD_POD_ID is not in spend.tsv; run --track first)"); sys.exit(3)
+if spend + margin >= budget_:
+    print("budget_status: STOP"); sys.exit(3)
+print("budget_status: OK")
+PY
+}
+case "$MODE" in
+  spend) budget spend; exit $? ;;
+  track) budget track "$TRACK_POD" "$TRACK_PRICE"; exit $? ;;
+  terminate) budget terminate || true; exit 0 ;;
+esac
 RUNPOD_PORT="${RUNPOD_PORT:-22}"
 RUNPOD_USER="${RUNPOD_USER:-root}"
 RUNPOD_KEY="${RUNPOD_KEY:-$HOME/.ssh/id_ed25519}"
@@ -55,10 +146,19 @@ if [ "$MODE" = run ] && [ -n "$(git status --porcelain -- train.py prepare.py py
 fi
 COMMIT="$(git rev-parse --short=7 HEAD)"
 
+# Hard budget guard: no run starts once the GPU budget (minus margin) is reached; the pod is terminated.
+if [ "$MODE" = run ] && [ $DRY -eq 0 ]; then
+  if ! budget spend; then
+    echo "GPU budget reached: terminating the pod and refusing to run." >&2
+    budget terminate || echo "terminate FAILED: stop the pod in the RunPod console now" >&2
+    exit 4
+  fi
+fi
+
 SSH=(ssh -p "$RUNPOD_PORT" -i "$RUNPOD_KEY" -o StrictHostKeyChecking=accept-new -o ServerAliveInterval=30
      "$RUNPOD_USER@$RUNPOD_HOST")
 RSYNC=(rsync -az --delete -e "ssh -p $RUNPOD_PORT -i $RUNPOD_KEY -o StrictHostKeyChecking=accept-new"
-       --exclude .git --exclude .venv --exclude dev/ --exclude adapters/ --exclude __pycache__ --exclude remote.env
+       --exclude .git --exclude .venv --exclude dev/ --exclude adapters/ --exclude __pycache__ --exclude remote.env --exclude spend.tsv
        --exclude results.tsv --exclude run.log --exclude '*.ipynb' --exclude progress.png
        ./ "$RUNPOD_USER@$RUNPOD_HOST:$REMOTE_DIR/")
 

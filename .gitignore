@@ -25,6 +25,7 @@ results.tsv
 # Remote runs (connection details, logs)
 remote.env
 run.log
+spend.tsv
 prepare.log
 adapters/
 
