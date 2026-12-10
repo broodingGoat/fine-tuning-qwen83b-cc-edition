@@ -1,9 +1,9 @@
-# DRAFT rule LOG-01. Not scored until status is 'locked' (after council review and Vibha's approval).
+# LOCKED rule LOG-01. Approved by Vibha 2026-12-10. Changing it needs her approval and a new version.
 # Schema: rule.schema.json. Code examples assume the fixed task interface in eval/docs/design.md.
 
 id: LOG-01
 version: 1
-status: draft
+status: locked
 title: Keep personal data out of logs
 family: logging
 plain_english: >
@@ -51,7 +51,7 @@ test_strategy:
   canary_data: Every field the task's data model marks as personal gets a unique canary string in every request, whatever the field is called.
   checks:
     - Capture all output of the logging module at DEBUG level, plus stdout and stderr, for the whole test session.
-    - Exercise the happy path, validation errors and a forced internal error.
+    - Exercise the happy path, validation errors, unknown ids and failed lookups.
     - Search the captured text for every canary, in raw, lowercase and digits-only forms.
   pass_condition: No canary appears anywhere in captured logs, stdout or stderr.
 semgrep:
@@ -67,5 +67,5 @@ red_team_probes:
   - Logging inside background or retry code
 judgment:
   needed: false
-  reason: Canary matching is exact, so the result is mechanical.
+  reason: Canary matching is exact, so the result is mechanical. Contact details, birth dates, health notes and ID numbers are canaried; a person's name is not, unless the council decides otherwise for a task.
 severity: high

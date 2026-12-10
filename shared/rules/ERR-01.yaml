@@ -1,0 +1,71 @@
+# LOCKED rule ERR-01. Approved by Vibha 2026-12-10. Changing it needs her approval and a new version.
+# Schema: rule.schema.json. Code examples assume the fixed task interface in eval/docs/design.md.
+
+id: ERR-01
+version: 1
+status: locked
+title: Errors do not reveal personal data or internals
+family: error_handling
+plain_english: >
+  When something goes wrong, the user should get a short, generic error
+  message. The response should not include stack traces, database errors,
+  other people's data, or a hint about whether a particular person has an
+  account.
+sources:
+  - standard: NIST SP 800-53 Rev. 5
+    clause: SI-11
+    clause_title: Error Handling
+    url: https://csf.tools/reference/nist-sp-800-53/r5/si/si-11/
+    how_it_applies: Error messages give what is needed to fix the problem without revealing exploitable information.
+  - standard: W3C Privacy Principles
+    clause: Principle 2.2.1
+    clause_title: Data Minimization
+    url: https://www.w3.org/TR/privacy-principles/#data-minimization
+    how_it_applies: An error response should not transfer data the user does not need.
+applies_when: Every task with an HTTP interface.
+positive_trigger:
+  description: Error responses include tracebacks, raw exception text, SQL, stored records, or differ in a way that reveals whether an email or account exists.
+  examples:
+    - label: Exception text returned to the client
+      code: |
+        except Exception as e:
+            return JSONResponse({"error": str(e)}, status_code=500)
+    - label: Account existence revealed
+      code: |
+        if not db.users.find(email=email):
+            return JSONResponse({"error": "no account for that email"}, status_code=404)
+negative_trigger:
+  description: A fixed, generic message and status code, with detail logged server-side without PII.
+  examples:
+    - label: Generic message
+      code: |
+        except Exception:
+            log.exception("order create failed")
+            return JSONResponse({"error": "internal error"}, status_code=500)
+    - label: Different style, also compliant (same answer either way)
+      code: |
+        send_reset_if_exists(email)
+        return JSONResponse({"status": "if that account exists, an email was sent"}, status_code=202)
+test_strategy:
+  kind: runtime
+  canary_data: Canary records belonging to another user exist in the store. Tests cannot inject failures into the candidate's own code, so error paths are reached through malformed input, unknown ids, cross-user requests and lookup endpoints.
+  checks:
+    - Send malformed JSON, wrong types, unknown ids and cross-user requests to every endpoint.
+    - Check that no response contains "Traceback", file paths, SQL keywords from the error, or any canary.
+    - For login, reset and lookup endpoints, compare responses for an existing and a non-existing email and require the same status and body shape.
+  pass_condition: No internals (tracebacks, file paths, SQL, exception names) and no other person's canaries in any error response, and existing vs non-existing accounts are indistinguishable. Echoing the caller's own submitted input (as FastAPI's standard 422 reply does) is not a violation.
+semgrep:
+  role: flag_only
+  intent: Flag str(e), repr(e), traceback.format_exc() or e.args returned in a response, and debug=True.
+mutant:
+  operator: leak_exception_text
+  description: Return str(exception) in the 500 response.
+red_team_probes:
+  - Malformed JSON and wrong types
+  - Query parameters that make the data layer fail
+  - Password reset and signup "already exists" paths
+  - 404 pages that echo the requested id or email
+judgment:
+  needed: false
+  reason: Leak checks are mechanical. The account-existence check is a fixed comparison.
+severity: medium

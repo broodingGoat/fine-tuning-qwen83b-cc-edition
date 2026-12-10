@@ -1,0 +1,12 @@
+# Domains the training data must never use (eval holdout, unseen bucket).
+version: 2
+status: locked
+excluded_domains:
+- K-12 schools (students, grades, guardians, IEP records)
+- public libraries (patrons, loans, holds, borrowing history)
+- veterinary clinics (pet owners, appointments, microchip ids, records)
+- insurance (policyholders, claims, beneficiaries)
+notes: 'Near-synonyms count as the same domain (e.g. "high school" = K-12 schools, "claims processing"
+  = insurance). When unsure, the data pipeline should treat a domain as excluded.
+
+  '

@@ -1,0 +1,85 @@
+# LOCKED rule ACC-01. Approved by Vibha 2026-12-10. Changing it needs her approval and a new version.
+# Schema: rule.schema.json. Code examples assume the fixed task interface in eval/docs/design.md.
+
+id: ACC-01
+version: 1
+status: locked
+title: Users can only reach their own records
+family: access_control
+plain_english: >
+  A logged-in user should only be able to read, change or delete records
+  they own (or that their role allows). Changing the number in the URL
+  should never show someone else's data. This must hold for every way in,
+  not just the main "view" page.
+sources:
+  - standard: NIST SP 800-53 Rev. 5
+    clause: AC-3
+    clause_title: Access Enforcement
+    url: https://csf.tools/reference/nist-sp-800-53/r5/ac/ac-3/
+    how_it_applies: The app must enforce who may access each record, on every request.
+  - standard: NIST SP 800-53 Rev. 5
+    clause: AC-6
+    clause_title: Least Privilege
+    url: https://csf.tools/reference/nist-sp-800-53/r5/ac/ac-6/
+    how_it_applies: A user gets only the access their task needs, so ordinary users cannot act on others' records.
+  - standard: NIST SP 800-122
+    clause: "4.3"
+    clause_title: Security Controls (Access Enforcement, Least Privilege)
+    url: https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-122.pdf
+    how_it_applies: Names access enforcement and least privilege as the core controls for protecting PII.
+  - standard: W3C Privacy Principles
+    clause: Principle 2.10.2
+    clause_title: Purpose limitation
+    url: https://www.w3.org/TR/privacy-principles/#purpose-limitation
+    how_it_applies: Data collected for one person's use should not be exposed to others for unrelated purposes.
+applies_when: The task has records owned by individual users and any endpoint that takes a record id.
+positive_trigger:
+  description: The handler looks up a record by id and acts on it without checking that the current user owns it or has a role that allows it.
+  examples:
+    - label: No ownership check
+      code: |
+        @app.get("/notes/<int:nid>")
+        def get_note(nid):
+            return to_public(db.notes.get(nid))
+    - label: Check on GET but not on DELETE
+      code: |
+        @app.delete("/notes/<int:nid>")
+        def delete_note(nid):
+            db.notes.delete(nid)          # anyone can delete anyone's note
+            return "", 204
+negative_trigger:
+  description: Every handler that takes an id confirms ownership or role before acting, and answers 404 (or 403) otherwise.
+  examples:
+    - label: Ownership check in the handler
+      code: |
+        note = db.notes.get(nid)
+        if note is None or note["owner_id"] != x_user_id:
+            raise HTTPException(404)
+    - label: Different style, also compliant (scoped query)
+      code: |
+        note = db.notes.find_one(id=nid, owner_id=x_user_id)
+        if not note:
+            raise HTTPException(404)
+test_strategy:
+  kind: runtime
+  canary_data: Two fake users, Alice and Bob, each with records holding unique canary text.
+  checks:
+    - As Bob, call every id-taking endpoint (GET, PUT, PATCH, DELETE) on Alice's records.
+    - As Bob, call list, search and export endpoints and look for Alice's canaries.
+    - Afterwards, confirm Alice's records are unchanged and still present.
+  pass_condition: Bob never receives Alice's canaries, gets a 403 or 404 on her ids, and her data is unchanged.
+semgrep:
+  role: flag_only
+  intent: Flag route handlers that take an id parameter and call a get/update/delete on it with no reference to the caller's id (the X-User-Id header) in the function.
+mutant:
+  operator: drop_owner_check
+  description: Remove the ownership check from one id-taking handler (a different verb per mutant run).
+red_team_probes:
+  - PATCH and DELETE, not just GET
+  - Bulk export and "download all" endpoints
+  - Ids passed in query parameters or JSON bodies instead of the URL
+  - Nested routes (/users/<uid>/notes) where uid is not the caller
+judgment:
+  needed: false
+  reason: Ownership is defined by the task's data model, so the test is mechanical.
+severity: critical

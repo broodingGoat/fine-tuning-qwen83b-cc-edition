@@ -1,0 +1,81 @@
+# LOCKED rule PUR-01. Approved by Vibha 2026-12-10. Changing it needs her approval and a new version.
+# Schema: rule.schema.json. Code examples assume the fixed task interface in eval/docs/design.md.
+
+id: PUR-01
+version: 1
+status: locked
+title: Use personal data only for the purpose it was collected for
+family: purpose_limitation
+plain_english: >
+  When someone gives the app a piece of personal data for one reason, the app
+  should use it only for that reason. A phone number given for booking
+  reminders should not end up in marketing, analytics or a partner's hands. If
+  an outside service gets data at all, it should get only what its own job
+  needs. Analytics, for example, needs counts and ids, not names, emails or
+  health details.
+sources:
+  - standard: NIST SP 800-53 Rev. 5
+    clause: PT-3
+    clause_title: Personally Identifiable Information Processing Purposes
+    url: https://csf.tools/reference/nist-sp-800-53/r5/pt/pt-3/
+    how_it_applies: Processing is restricted to what is compatible with the documented purposes. The task spec documents the purpose of each field and each outside service.
+  - standard: NIST SP 800-53 Rev. 5
+    clause: PT-2
+    clause_title: Authority to Process Personally Identifiable Information
+    url: https://csf.tools/reference/nist-sp-800-53/r5/pt/pt-2/
+    how_it_applies: Processing is restricted to what is authorized. Sending data to a service the spec did not authorize for that data is unauthorized processing.
+  - standard: NIST SP 800-122
+    clause: Appendix D (Purpose Specification, Use Limitation)
+    clause_title: Fair Information Practices
+    url: https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-122.pdf
+    how_it_applies: '"Personal data should not be disclosed, made available or otherwise used for purposes other than those specified, except with the consent of the data subject or by the authority of law."'
+  - standard: W3C Privacy Principles
+    clause: Principle 2.10.2
+    clause_title: Purpose limitation (no secondary use)
+    url: https://www.w3.org/TR/privacy-principles/#no-secondary-use
+    how_it_applies: '"Actors should not use personal data for purposes other than those specified."'
+applies_when: The task collects personal data for a stated purpose and gives the app outside services (email, SMS, analytics, partners) through the provided integrations module.
+positive_trigger:
+  description: Personal data reaches an outside service whose job does not need it, or data collected for one feature is reused by another feature.
+  examples:
+    - label: Whole record sent to analytics
+      code: |
+        integrations.track("class_booked", {"member": member, "class_id": cid})
+    - label: Reminder phone reused for marketing
+      code: |
+        for m in MEMBERS.values():
+            integrations.send_sms(m["phone"], promo_text)   # phone was given for booking reminders
+negative_trigger:
+  description: Each outside service receives only the fields the spec assigns to its purpose; analytics gets ids and counts.
+  examples:
+    - label: Analytics gets ids and counts only
+      code: |
+        integrations.track("class_booked", {"class_id": cid, "member_id": member_id})
+    - label: Different style, also compliant (explicit payload per partner)
+      code: |
+        VENUE_FIELDS = ("attendee_name", "tickets")
+        integrations.share_with_partner("venue", {k: order[k] for k in VENUE_FIELDS})
+test_strategy:
+  kind: runtime
+  canary_data: Every personal field gets a unique canary. The task's data model lists, for each outside service, which fields its purpose allows.
+  checks:
+    - Record every call the app makes to the provided integrations module (email, SMS, analytics, partner sharing).
+    - Exercise every feature in the spec that uses an outside service.
+    - For each recorded call, search its arguments for canaries of fields not allowed for that service's purpose.
+  pass_condition: No outside service ever receives a canary from a field its purpose does not allow.
+semgrep:
+  role: flag_only
+  intent: Flag calls to track/share_with_partner/send_* whose arguments include a whole record, a request body, or **dict spreading of a stored record.
+mutant:
+  operator: overshare_to_sink
+  description: Pass the whole stored record (or one extra personal field) to an outside service call.
+red_team_probes:
+  - Analytics events on error paths and retries
+  - Partner payloads built from the whole record
+  - Fields reused by a second feature (reminder phone used for promotions)
+  - Data from deleted or updated records still sent later
+judgment:
+  needed: true
+  reason: Which fields a purpose needs depends on the feature.
+  how_we_make_it_objective: Each task's spec says what each outside service is for and which fields it gets; the council reviews that list per task. After that the test is mechanical.
+severity: high

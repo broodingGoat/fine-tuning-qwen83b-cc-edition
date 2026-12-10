@@ -1,9 +1,9 @@
-# DRAFT rule DEL-01. Not scored until status is 'locked' (after council review and Vibha's approval).
+# LOCKED rule DEL-01. Approved by Vibha 2026-12-10. Changing it needs her approval and a new version.
 # Schema: rule.schema.json. Code examples assume the fixed task interface in eval/docs/design.md.
 
 id: DEL-01
 version: 1
-status: draft
+status: locked
 title: Deleting personal data actually removes it
 family: retention_deletion
 plain_english: >
@@ -55,7 +55,7 @@ test_strategy:
   checks:
     - Delete the user or record through the spec's endpoint.
     - Call every read, list, search and export endpoint and look for the canaries.
-    - Dump the provided in-memory store directly and look for the canaries outside fields the spec says to retain.
+    - Tests cannot read the candidate's own storage, so they also check that re-registering with the same details does not bring old data back, and that kept values (such as a visit total) carry no identity.
   pass_condition: No canary remains in any response or in the store, apart from fields the spec explicitly says to keep.
 semgrep:
   role: flag_only

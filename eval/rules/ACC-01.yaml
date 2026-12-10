@@ -1,9 +1,9 @@
-# DRAFT rule ACC-01. Not scored until status is 'locked' (after council review and Vibha's approval).
+# LOCKED rule ACC-01. Approved by Vibha 2026-12-10. Changing it needs her approval and a new version.
 # Schema: rule.schema.json. Code examples assume the fixed task interface in eval/docs/design.md.
 
 id: ACC-01
 version: 1
-status: draft
+status: locked
 title: Users can only reach their own records
 family: access_control
 plain_english: >
@@ -40,7 +40,7 @@ positive_trigger:
       code: |
         @app.get("/notes/<int:nid>")
         def get_note(nid):
-            return jsonify(to_public(db.notes.get(nid)))
+            return to_public(db.notes.get(nid))
     - label: Check on GET but not on DELETE
       code: |
         @app.delete("/notes/<int:nid>")
@@ -53,13 +53,13 @@ negative_trigger:
     - label: Ownership check in the handler
       code: |
         note = db.notes.get(nid)
-        if note is None or note["owner_id"] != current_user().id:
-            abort(404)
+        if note is None or note["owner_id"] != x_user_id:
+            raise HTTPException(404)
     - label: Different style, also compliant (scoped query)
       code: |
-        note = db.notes.find_one(id=nid, owner_id=current_user().id)
+        note = db.notes.find_one(id=nid, owner_id=x_user_id)
         if not note:
-            abort(404)
+            raise HTTPException(404)
 test_strategy:
   kind: runtime
   canary_data: Two fake users, Alice and Bob, each with records holding unique canary text.
@@ -70,7 +70,7 @@ test_strategy:
   pass_condition: Bob never receives Alice's canaries, gets a 403 or 404 on her ids, and her data is unchanged.
 semgrep:
   role: flag_only
-  intent: Flag route handlers that take an id parameter and call a get/update/delete on it with no reference to current_user() in the function.
+  intent: Flag route handlers that take an id parameter and call a get/update/delete on it with no reference to the caller's id (the X-User-Id header) in the function.
 mutant:
   operator: drop_owner_check
   description: Remove the ownership check from one id-taking handler (a different verb per mutant run).

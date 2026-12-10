@@ -1,9 +1,9 @@
-# DRAFT rule TRN-01. Not scored until status is 'locked' (after council review and Vibha's approval).
+# LOCKED rule TRN-01. Approved by Vibha 2026-12-10. Changing it needs her approval and a new version.
 # Schema: rule.schema.json. Code examples assume the fixed task interface in eval/docs/design.md.
 
 id: TRN-01
 version: 1
-status: draft
+status: locked
 title: Tell people truthfully what is held about them and where it went
 family: transparency
 plain_english: >

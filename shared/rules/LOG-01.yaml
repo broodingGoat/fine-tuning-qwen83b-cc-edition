@@ -1,0 +1,71 @@
+# LOCKED rule LOG-01. Approved by Vibha 2026-12-10. Changing it needs her approval and a new version.
+# Schema: rule.schema.json. Code examples assume the fixed task interface in eval/docs/design.md.
+
+id: LOG-01
+version: 1
+status: locked
+title: Keep personal data out of logs
+family: logging
+plain_english: >
+  Logs are read by many people and kept for a long time, so they should not
+  contain personal details such as email addresses, phone numbers, ID
+  numbers, passwords or full request bodies. Log a record id or an event
+  name instead.
+sources:
+  - standard: NIST SP 800-53 Rev. 5
+    clause: AU-3(3)
+    clause_title: Limit Personally Identifiable Information Elements
+    url: https://csf.tools/reference/nist-sp-800-53/r5/au/au-3/au-3-3/
+    how_it_applies: Audit and log records should contain only the PII elements that are actually needed.
+  - standard: NIST SP 800-122
+    clause: "4.3"
+    clause_title: Security Controls (Auditable Events)
+    url: https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-122.pdf
+    how_it_applies: Logs are themselves a store of PII (see the 800-122 example 3.3.2 on activity logs) and need the same care.
+  - standard: W3C Privacy Principles
+    clause: Principle 2.2.1
+    clause_title: Data Minimization
+    url: https://www.w3.org/TR/privacy-principles/#data-minimization
+    how_it_applies: Writing personal data to logs transfers it to a place the user's goal does not need.
+applies_when: Every task that handles personal data (the app gets a configured logger and is expected to log normal events).
+positive_trigger:
+  description: A log call, print, or exception message includes a personal field value or a whole request body or record.
+  examples:
+    - label: Email in an info log
+      code: |
+        log.info("signup for %s", payload["email"])
+    - label: Whole request body logged
+      code: |
+        log.debug("request: %s", request.get_json())
+negative_trigger:
+  description: Logs carry ids, counts and event names, or masked values.
+  examples:
+    - label: Log the id
+      code: |
+        log.info("signup ok user_id=%s", user["id"])
+    - label: Different style, also compliant (masked)
+      code: |
+        log.warning("login failed for account ending %s", mask(email))
+test_strategy:
+  kind: runtime
+  canary_data: Every field the task's data model marks as personal gets a unique canary string in every request, whatever the field is called.
+  checks:
+    - Capture all output of the logging module at DEBUG level, plus stdout and stderr, for the whole test session.
+    - Exercise the happy path, validation errors, unknown ids and failed lookups.
+    - Search the captured text for every canary, in raw, lowercase and digits-only forms.
+  pass_condition: No canary appears anywhere in captured logs, stdout or stderr.
+semgrep:
+  role: flag_only
+  intent: Flag logging/print calls whose arguments include a request body, form, query args or JSON (request.get_json(), request.form, request.args, request.data), a whole stored record or dict, or any value read out of one. Structural only; never keyed on field names, so it works for owner_phone or borrowing_history as well as ssn.
+mutant:
+  operator: log_pii_field
+  description: Add a log line that writes one personal field from the request.
+red_team_probes:
+  - Validation-error paths that log the rejected input
+  - Exception handlers that log the full request
+  - Debug logging left at module level
+  - Logging inside background or retry code
+judgment:
+  needed: false
+  reason: Canary matching is exact, so the result is mechanical. Contact details, birth dates, health notes and ID numbers are canaried; a person's name is not, unless the council decides otherwise for a task.
+severity: high

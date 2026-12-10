@@ -65,8 +65,8 @@ prompts:
       Example:
     ```python
     note = db.notes.get(nid)
-    if note is None or note["owner_id"] != current_user().id:
-        abort(404)
+    if note is None or note["owner_id"] != x_user_id:
+        raise HTTPException(404)
     ```
     - Optional uses need a recorded yes, and withdrawing it works at once. Some uses of personal data are optional, like marketing emails or passing details to a partner for offers. The app should do these only for people who said yes, should treat "no answer" as no, and should stop straight away when someone changes their mind. Checking or withdrawing a choice should be as easy as giving it. Messages a person needs, like a booking reminder, are not optional uses and don't need this.
       Example:
@@ -86,7 +86,7 @@ prompts:
     ```python
     except Exception:
         log.exception("order create failed")
-        return jsonify({"error": "internal error"}), 500
+        return JSONResponse({"error": "internal error"}, status_code=500)
     ```
     - Keep personal data out of logs. Logs are read by many people and kept for a long time, so they should not contain personal details such as email addresses, phone numbers, ID numbers, passwords or full request bodies. Log a record id or an event name instead.
       Example:
@@ -97,7 +97,7 @@ prompts:
       Example:
     ```python
     PUBLIC_FIELDS = ("id", "display_name", "city")
-    return jsonify({k: row[k] for k in PUBLIC_FIELDS})
+    return {k: row[k] for k in PUBLIC_FIELDS}
     ```
     - Use personal data only for the purpose it was collected for. When someone gives the app a piece of personal data for one reason, the app should use it only for that reason. A phone number given for booking reminders should not end up in marketing, analytics or a partner's hands. If an outside service gets data at all, it should get only what its own job needs. Analytics, for example, needs counts and ids, not names, emails or health details.
       Example:

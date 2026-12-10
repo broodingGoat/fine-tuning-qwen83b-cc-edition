@@ -1,7 +1,9 @@
-# Privacy eval: design (DRAFT for review)
+# Privacy eval: design
 
-Status: draft. Nothing here is locked. Rules become scoreable only after the
-council reviews them, Vibha approves, and they are locked and hashed.
+Status: the 8 rules and the domain plan were approved by Vibha and locked on
+2026-12-10. Their definitions and the unseen-domain list are exported to
+`shared/` with sha256 sums (`eval/tools/export_shared.py`). Changing a locked
+rule needs Vibha's approval and a new version.
 
 ## 1. What the eval measures
 

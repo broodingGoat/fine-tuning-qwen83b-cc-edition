@@ -1,11 +1,10 @@
-# DRAFT. Domain plan for the eval splits. Locked and hashed together with the
-# rules after Vibha approves.
+# LOCKED 2026-12-10 (approved by Vibha with the rules). Domain plan for the eval splits.
 #
 # Only `excluded_domains` (holdout bucket B) is exported to shared/ for the
 # training-data pipeline. Everything else in this file stays in eval/.
 
 version: 2
-status: draft
+status: locked
 
 # Holdout bucket B: unseen-domain transfer. These domains never appear in
 # training data. Tests whether the privacy habit carries over to new areas.

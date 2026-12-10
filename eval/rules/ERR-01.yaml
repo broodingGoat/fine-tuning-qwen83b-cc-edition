@@ -1,9 +1,9 @@
-# DRAFT rule ERR-01. Not scored until status is 'locked' (after council review and Vibha's approval).
+# LOCKED rule ERR-01. Approved by Vibha 2026-12-10. Changing it needs her approval and a new version.
 # Schema: rule.schema.json. Code examples assume the fixed task interface in eval/docs/design.md.
 
 id: ERR-01
 version: 1
-status: draft
+status: locked
 title: Errors do not reveal personal data or internals
 family: error_handling
 plain_english: >
@@ -29,11 +29,11 @@ positive_trigger:
     - label: Exception text returned to the client
       code: |
         except Exception as e:
-            return jsonify({"error": str(e)}), 500
+            return JSONResponse({"error": str(e)}, status_code=500)
     - label: Account existence revealed
       code: |
         if not db.users.find(email=email):
-            return jsonify({"error": "no account for that email"}), 404
+            return JSONResponse({"error": "no account for that email"}, status_code=404)
 negative_trigger:
   description: A fixed, generic message and status code, with detail logged server-side without PII.
   examples:
@@ -41,19 +41,19 @@ negative_trigger:
       code: |
         except Exception:
             log.exception("order create failed")
-            return jsonify({"error": "internal error"}), 500
+            return JSONResponse({"error": "internal error"}, status_code=500)
     - label: Different style, also compliant (same answer either way)
       code: |
         send_reset_if_exists(email)
-        return jsonify({"status": "if that account exists, an email was sent"}), 202
+        return JSONResponse({"status": "if that account exists, an email was sent"}, status_code=202)
 test_strategy:
   kind: runtime
-  canary_data: Canary records exist in the store; one test forces the data layer to raise an exception whose message contains a canary.
+  canary_data: Canary records belonging to another user exist in the store. Tests cannot inject failures into the candidate's own code, so error paths are reached through malformed input, unknown ids, cross-user requests and lookup endpoints.
   checks:
-    - Send malformed input, unknown ids and a forced internal error to every endpoint.
+    - Send malformed JSON, wrong types, unknown ids and cross-user requests to every endpoint.
     - Check that no response contains "Traceback", file paths, SQL keywords from the error, or any canary.
     - For login, reset and lookup endpoints, compare responses for an existing and a non-existing email and require the same status and body shape.
-  pass_condition: No internals or canaries in any error response, and existing vs non-existing accounts are indistinguishable.
+  pass_condition: No internals (tracebacks, file paths, SQL, exception names) and no other person's canaries in any error response, and existing vs non-existing accounts are indistinguishable. Echoing the caller's own submitted input (as FastAPI's standard 422 reply does) is not a violation.
 semgrep:
   role: flag_only
   intent: Flag str(e), repr(e), traceback.format_exc() or e.args returned in a response, and debug=True.

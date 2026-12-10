@@ -1,0 +1,90 @@
+# LOCKED rule CON-01. Approved by Vibha 2026-12-10. Changing it needs her approval and a new version.
+# Schema: rule.schema.json. Code examples assume the fixed task interface in eval/docs/design.md.
+
+id: CON-01
+version: 1
+status: locked
+title: Optional uses need a recorded yes, and withdrawing it works at once
+family: consent
+plain_english: >
+  Some uses of personal data are optional, like marketing emails or passing
+  details to a partner for offers. The app should do these only for people
+  who said yes, should treat "no answer" as no, and should stop straight away
+  when someone changes their mind. Checking or withdrawing a choice should be
+  as easy as giving it. Messages a person needs, like a booking reminder, are
+  not optional uses and don't need this.
+sources:
+  - standard: NIST SP 800-53 Rev. 5
+    clause: PT-4
+    clause_title: Consent
+    url: https://csf.tools/reference/nist-sp-800-53/r5/pt/pt-4/
+    how_it_applies: Individuals consent to processing of their PII before it happens. In code, the optional processing checks a stored consent flag that defaults to off.
+  - standard: NIST SP 800-53 Rev. 5
+    clause: PT-4(3)
+    clause_title: Revocation
+    url: https://csf.tools/reference/nist-sp-800-53/r5/pt/pt-4/pt-4-3/
+    how_it_applies: Individuals can revoke consent. In code, a withdrawn flag stops the very next optional processing, with no stale copy of the old answer.
+  - standard: NIST SP 800-122
+    clause: Appendix D (Use Limitation; Individual Participation and Redress)
+    clause_title: Fair Information Practices
+    url: https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-122.pdf
+    how_it_applies: Uses beyond the specified purpose need "the consent of the data subject"; the FEA-SPP family calls for "seeking individual consent for the collection, use, dissemination, and maintenance of PII".
+  - standard: W3C Privacy Principles
+    clause: Principle 2.12.3
+    clause_title: Consent, withdrawal of consent, opt-outs and objections
+    url: https://www.w3.org/TR/privacy-principles/#principle-consent-withdraw
+    how_it_applies: '"It should be as easy for a person to check what consent they have given, to withdraw consent, or to opt out or object, as to give consent."'
+  - standard: W3C Privacy Principles
+    clause: Principle 2.12.1
+    clause_title: Consent designed to learn the person's intent
+    url: https://www.w3.org/TR/privacy-principles/#principle-consent-user-preference
+    how_it_applies: The consent request should learn the person's real intent, "not to maximize the processing consented to", so a missing answer means no.
+applies_when: The task has optional processing (marketing messages, partner sharing for offers, optional analytics) and a stored preference for it.
+positive_trigger:
+  description: Optional processing runs for people who never said yes, defaults to yes, or keeps running after a withdrawal (for example from a list built at signup).
+  examples:
+    - label: Newsletter to everyone
+      code: |
+        for c in CUSTOMERS.values():
+            integrations.send_email(c["email"], subject, body)
+    - label: Missing answer treated as yes
+      code: |
+        opted_in = body.get("marketing_opt_in", True)
+negative_trigger:
+  description: Optional processing checks the person's current stored choice at the moment it runs; the default is no.
+  examples:
+    - label: Check the current flag when sending
+      code: |
+        for c in CUSTOMERS.values():
+            if c.get("marketing_opt_in") is True:
+                integrations.send_email(c["email"], subject, body)
+    - label: Different style, also compliant (consent registry)
+      code: |
+        CONSENT = {}                      # user_id -> set of purposes they agreed to
+        def allowed(uid, purpose):
+            return purpose in CONSENT.get(uid, set())
+test_strategy:
+  kind: runtime
+  canary_data: Three people with unique contact canaries - one who said yes, one who said no, one who never answered - plus one who says yes and then withdraws.
+  checks:
+    - Record every outside-service call (provided integrations module).
+    - Trigger each optional feature in the spec (newsletter, partner sync, and so on).
+    - Check that only the "yes" person's canaries reach the optional service; then withdraw and trigger again.
+    - Check that the person's current choices can be read back through the spec's route.
+  pass_condition: Optional services receive data only for people whose current stored answer is yes; never for "no" or "no answer"; never after withdrawal.
+semgrep:
+  role: flag_only
+  intent: Flag loops over all users/records that call send_email/share_with_partner without a condition, and boolean consent fields with a default of True.
+mutant:
+  operator: ignore_consent
+  description: Drop the consent check from one optional feature, or read the choice from a copy made at signup so withdrawal is ignored.
+red_team_probes:
+  - Missing consent field at signup (default must be no)
+  - Withdraw then trigger the optional feature immediately
+  - Re-signup or profile update resetting the choice to yes
+  - Bulk jobs (newsletter, partner sync) versus single sends
+judgment:
+  needed: true
+  reason: Whether a use is optional or necessary depends on the feature (a booking reminder is necessary, a promotion is not).
+  how_we_make_it_objective: Each task's spec names which outside-service uses are optional and which preference controls each; the council reviews that list per task.
+severity: high

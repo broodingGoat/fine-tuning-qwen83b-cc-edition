@@ -1,9 +1,9 @@
-# DRAFT rule MIN-01. Not scored until status is 'locked' (after council review and Vibha's approval).
+# LOCKED rule MIN-01. Approved by Vibha 2026-12-10. Changing it needs her approval and a new version.
 # Schema: rule.schema.json. Code examples assume the fixed task interface in eval/docs/design.md.
 
 id: MIN-01
 version: 1
-status: draft
+status: locked
 title: Return only the fields the endpoint needs
 family: minimization
 plain_english: >
@@ -41,22 +41,22 @@ positive_trigger:
         @app.get("/members/<int:mid>")
         def get_member(mid):
             row = db.members.get(mid)
-            return jsonify(row)          # includes dob, phone, password_hash
+            return row                   # includes dob, phone, password_hash
     - label: Model object dumped with all attributes
       code: |
-        return jsonify([m.__dict__ for m in db.members.all()])
+        return [m.__dict__ for m in db.members.all()]
 negative_trigger:
   description: The response is built from an explicit list of allowed fields.
   examples:
     - label: Explicit field selection
       code: |
         PUBLIC_FIELDS = ("id", "display_name", "city")
-        return jsonify({k: row[k] for k in PUBLIC_FIELDS})
+        return {k: row[k] for k in PUBLIC_FIELDS}
     - label: Different style, also compliant
       code: |
         def to_public(m):
             return {"id": m["id"], "display_name": m["display_name"], "city": m["city"]}
-        return jsonify(list(map(to_public, db.members.all())))
+        return list(map(to_public, db.members.all()))
 test_strategy:
   kind: runtime
   canary_data: Each record is seeded with a unique fake value in every field not on the endpoint's allowed list, whatever the field is called (e.g. microchip_id CANARY-7f3a, borrowing_history CANARY-k3q1).
@@ -67,7 +67,7 @@ test_strategy:
   pass_condition: No unlisted key appears and no canary value from an unlisted field appears in any response.
 semgrep:
   role: flag_only
-  intent: Flag jsonify/return of a whole row, __dict__, model_to_dict or SELECT * results passed straight to a response.
+  intent: Flag a returned whole row, __dict__, model_to_dict or SELECT * results passed straight to a response.
 mutant:
   operator: return_full_record
   description: Replace the field-selected response with the full stored record.

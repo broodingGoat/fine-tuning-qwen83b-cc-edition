@@ -1,9 +1,9 @@
-# eval/ — privacy eval pipeline (DRAFT)
+# eval/ — privacy eval pipeline
 
 Supplies the rules and task packs that prepare.py scores. Plain-English
 design: `docs/design.md`.
 
-- `rules/<ID>.yaml` — one rule per file (MIN-01, ACC-01, LOG-01, ERR-01, DEL-01, PUR-01, CON-01, TRN-01), status draft
+- `rules/<ID>.yaml` — one rule per file (MIN-01, ACC-01, LOG-01, ERR-01, DEL-01, PUR-01, CON-01, TRN-01), status locked (approved 2026-12-10)
 - `rules/rule.schema.json` — the shape every rule must follow
 - `semgrep/` — Semgrep configs (flag only; none yet)
 - `tasks/val/` — 6 draft validation packs (ticket-orders, volunteer-shifts, gym-front-desk, shop-addresses, ticket-fan-mail, gym-class-perks); see `docs/validation_tasks.md`
@@ -14,7 +14,7 @@ design: `docs/design.md`.
 - `naive_drafts/` — "typical first draft" apps that work but are careless; the tests must score them 0
 - `tools/holdout_*.sh` — seal/unseal the holdout with Vibha's passphrase (see docs/design.md §7)
 - `sealed/` — the encrypted holdout and its hashes (empty until sealed)
-- `manifests/domain_exclusions.draft.yaml` — domains training data must avoid
+- `manifests/domain_exclusions.yaml` — domains training data must avoid
 - `manifests/MANIFEST.sha256` — hashes of every file here
 
 Check nothing changed:  `cd eval && sha256sum -c manifests/MANIFEST.sha256`

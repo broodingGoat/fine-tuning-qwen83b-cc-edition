@@ -1,9 +1,9 @@
-# Validation tasks: first batch (DRAFT, built on the draft rules)
+# Validation tasks: first batch
 
-Status: draft. All 8 rules (the first 5 plus purpose limitation, consent and
-transparency) are still awaiting Vibha's approval, so nothing here
-is locked or scored by the training loop yet. These packs prove the rules can be
-tested and show where the rule text needs adjusting before it is locked.
+Status: all 8 rules (the first 5 plus purpose limitation, consent and
+transparency) were approved by Vibha and locked on 2026-12-10, with the five
+wording fixes below applied. These six packs are the first validation tasks;
+more are needed before the loop's score means much (see Honest limits).
 
 ## What was built
 
@@ -92,11 +92,11 @@ necessary is decided per task in the spec, and the council reviews that list.
   survive a cancellation. That tests the "keep only what the spec says"
   part of DEL-01: the count stays, but who made the visits goes.
 
-## Suggested changes to the draft rules before locking
+## Wording fixes applied when the rules were locked
 
-Building real tests showed five places where the rule files promise something
-the harness can't do, or could be clearer. These need your OK because they
-change rule text.
+Building real tests showed five places where the rule files promised something
+the harness can't do, or could be clearer. Vibha approved them with the rules,
+and they are in the locked rule files.
 
 1. **DEL-01 and the store.** The rule says tests "dump the in-memory store
    directly". They can't, because each model chooses its own storage. Instead

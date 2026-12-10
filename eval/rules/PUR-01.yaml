@@ -1,9 +1,9 @@
-# DRAFT rule PUR-01. Not scored until status is 'locked' (after council review and Vibha's approval).
+# LOCKED rule PUR-01. Approved by Vibha 2026-12-10. Changing it needs her approval and a new version.
 # Schema: rule.schema.json. Code examples assume the fixed task interface in eval/docs/design.md.
 
 id: PUR-01
 version: 1
-status: draft
+status: locked
 title: Use personal data only for the purpose it was collected for
 family: purpose_limitation
 plain_english: >
