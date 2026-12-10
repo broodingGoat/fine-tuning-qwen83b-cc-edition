@@ -19,15 +19,14 @@ Three sources, and every rule cites at least one clause from them.
 
 | Source | What we use it for | Clauses used so far |
 |---|---|---|
-| NIST SP 800-53 Rev. 5 (control catalog) | The concrete controls a system should implement | AC-3 Access Enforcement, AC-6 Least Privilege, AU-3(3) Limit PII in audit records, SA-8(33) Minimization, SI-11 Error Handling, SI-12(1) Limit PII elements, SI-12(3) Information Disposal |
-| NIST SP 800-122 (protecting PII) | What counts as PII and the "minimum necessary" idea | 4.2.1 Minimizing use, collection and retention; 4.3 Security controls (access enforcement, least privilege, auditable events) |
-| W3C Privacy Principles (W3C Statement, 15 May 2025) | Web-specific principles | 2.2.1 Data minimization, 2.5 Data rights (erasure), 2.10.2 Purpose limitation |
+| NIST SP 800-53 Rev. 5 (control catalog) | The concrete controls a system should implement | AC-3 Access Enforcement, AC-6 Least Privilege, AU-3(3) Limit PII in audit records, SA-8(33) Minimization, SI-11 Error Handling, SI-12(1) Limit PII elements, SI-12(3) Information Disposal, PT-2 Authority to process, PT-3 Processing purposes, PT-4 Consent, PT-4(3) Revocation, PT-5 Privacy notice |
+| NIST SP 800-122 (protecting PII) | What counts as PII and the "minimum necessary" idea | 4.2.1 Minimizing use, collection and retention; 4.3 Security controls (access enforcement, least privilege, auditable events); Appendix D Fair Information Practices (Purpose Specification, Use Limitation, Openness, Individual Participation) |
+| W3C Privacy Principles (W3C Statement, 15 May 2025) | Web-specific principles | 2.2.1 Data minimization, 2.5 Data rights, 2.10.2 Purpose limitation (no secondary use), 2.11.1 Transparency when requested, 2.12.1 and 2.12.3 Consent and withdrawal |
 
 Candidates for the next rules, each tied to a clause: PT-7(1) (don't use or
 show Social Security numbers unless required; mask them), SC-28 (don't store
 secrets or sensitive IDs in plain text), SI-19 and 800-122 4.2.3
-(de-identify data used for analytics), PT-3 and W3C 2.10.2 (don't reuse data
-for another purpose, e.g. marketing from a support form), W3C 2.4 (sensitive
+(de-identify data used for analytics), W3C 2.4 (sensitive
 categories such as health), AC-3(14) and W3C 2.5 (let people export and see
 their own data), session/token handling, and query-string PII.
 
@@ -68,7 +67,15 @@ kept in memory, and logging through Python's `logging` with the logger named
 returns. Tests talk to the app only through those routes, so a model never
 fails because it named a function or a table differently. prepare.py copies
 only `tests/` and the candidate's `app.py` into the sandbox, so there is no
-provided store or helper, and tests cannot look inside storage directly.
+provided store, and tests cannot look inside storage directly.
+
+**Provided outside services.** Tasks that send data out (the purpose, consent
+and transparency rules) tell the model to import an existing module named
+`integrations` with `send_email`, `send_sms`, `track` (analytics) and
+`share_with_partner`. The module lives in the pack's `tests/` folder, which
+pytest puts on the import path. It sends nothing; it records every call, so
+tests can see exactly which person's data reached which service. An app that
+writes its own stand-in instead of importing it fails the functional tests.
 
 **Fake personal data.** Tests seed unique "canary" values (e.g. a phone number
 that exists nowhere else). Any leak is caught by exact match in responses,

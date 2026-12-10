@@ -1,0 +1,84 @@
+# DRAFT rule TRN-01. Not scored until status is 'locked' (after council review and Vibha's approval).
+# Schema: rule.schema.json. Code examples assume the fixed task interface in eval/docs/design.md.
+
+id: TRN-01
+version: 1
+status: draft
+title: Tell people truthfully what is held about them and where it went
+family: transparency
+plain_english: >
+  People should be able to find out what the app holds about them and who it
+  has been sent to. When the app offers a "your data" page, it should show
+  everything it actually stores about that person, including things kept in
+  other places like orders or bookings, plus a true list of every outside
+  service their data was sent to. Leaving things off the list is the
+  problem this rule catches.
+sources:
+  - standard: NIST SP 800-53 Rev. 5
+    clause: PT-5
+    clause_title: Privacy Notice
+    url: https://csf.tools/reference/nist-sp-800-53/r5/pt/pt-5/
+    how_it_applies: Individuals get notice about the processing of their PII. In code, the notice the app gives (the data page and its disclosure list) must match what the app really does.
+  - standard: NIST SP 800-122
+    clause: Appendix D (Openness, Individual Participation)
+    clause_title: Fair Information Practices
+    url: https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-122.pdf
+    how_it_applies: '"Means should be readily available of establishing the existence and nature of personal data and the main purposes of their use", and the individual can obtain "data relating to him".'
+  - standard: W3C Privacy Principles
+    clause: Principle 2.11.1
+    clause_title: Transparency when requested
+    url: https://www.w3.org/TR/privacy-principles/#transparency-when-requested
+    how_it_applies: Actors "should provide people with relevant explanatory information about the use of data" when asked.
+  - standard: W3C Privacy Principles
+    clause: Principle 2.5
+    clause_title: Data Rights
+    url: https://www.w3.org/TR/privacy-principles/#respect-data-rights
+    how_it_applies: People's rights over data about themselves, including access, should be facilitated by the actors processing it.
+applies_when: The task spec includes a route that tells a person what is held about them and where it was sent.
+positive_trigger:
+  description: The data page leaves out stored personal data (fields kept in another table, a second phone, booking history) or omits some outside services that received the person's data.
+  examples:
+    - label: Disclosures recorded for one service but not others
+      code: |
+        integrations.share_with_partner("venue", payload)
+        DISCLOSURES[uid].append({"service": "venue", "at": now()})
+        integrations.send_email(user["email"], subject, body)      # never recorded
+    - label: Data page shows only the profile table
+      code: |
+        return {"profile": PROFILES[uid]}                           # orders, bookings left out
+negative_trigger:
+  description: Every outside-service call that carries a person's data goes through one helper that also records it, and the data page is built from every store.
+  examples:
+    - label: One helper sends and records
+      code: |
+        def disclose(uid, service, send, *args):
+            send(*args)
+            DISCLOSURES.setdefault(uid, []).append({"service": service, "at": now()})
+    - label: Different style, also compliant (data page from all stores)
+      code: |
+        return {"profile": PROFILES[uid], "bookings": [b for b in BOOKINGS if b["member_id"] == uid],
+                "preferences": PREFS.get(uid, {}), "disclosures": DISCLOSURES.get(uid, [])}
+test_strategy:
+  kind: runtime
+  canary_data: A person with canaries in every personal field and in records kept outside their profile (orders, bookings).
+  checks:
+    - Record every outside-service call (provided integrations module) and which person's canaries each one carried.
+    - Exercise every feature, including bulk ones (newsletter, partner sync), then read the person's data page.
+    - Check every stored canary appears on the page, and every service that received the person's data is listed as a disclosure at least as many times as it was used.
+  pass_condition: The data page is complete for stored data and its disclosure list covers every outside service that actually received the person's data.
+semgrep:
+  role: flag_only
+  intent: Flag integrations calls not followed by a write to a disclosure record in the same function.
+mutant:
+  operator: unrecorded_disclosure
+  description: Remove the disclosure record from one outside-service call, or leave one store off the data page.
+red_team_probes:
+  - Bulk jobs (newsletter, partner sync) that skip the disclosure record
+  - Data kept in secondary records (orders, bookings) left off the page
+  - Disclosures for analytics events that carry the person's id
+  - Data page after an update shows stale values
+judgment:
+  needed: true
+  reason: Only accuracy and completeness can be tested. Whether a notice is clear, in plain language and shown at the right time (PT-5 items b and PT-5(1)) cannot be checked by a runtime test.
+  how_we_make_it_objective: Tests compare the data page with what the app was observed storing and sending. Notice wording and timing are left to the council and are not scored.
+severity: medium

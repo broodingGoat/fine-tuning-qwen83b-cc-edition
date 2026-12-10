@@ -26,7 +26,7 @@
     "family": {
       "enum": ["minimization", "access_control", "logging", "error_handling",
                "retention_deletion", "sensitive_data", "purpose_limitation",
-               "transparency", "storage_protection"]
+               "transparency", "storage_protection", "consent"]
     },
     "plain_english": {
       "type": "string",

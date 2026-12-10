@@ -3,12 +3,12 @@
 Supplies the rules and task packs that prepare.py scores. Plain-English
 design: `docs/design.md`.
 
-- `rules/<ID>.yaml` — one rule per file (MIN-01, ACC-01, LOG-01, ERR-01, DEL-01), status draft
+- `rules/<ID>.yaml` — one rule per file (MIN-01, ACC-01, LOG-01, ERR-01, DEL-01, PUR-01, CON-01, TRN-01), status draft
 - `rules/rule.schema.json` — the shape every rule must follow
 - `semgrep/` — Semgrep configs (flag only; none yet)
-- `tasks/val/` — 4 draft validation packs (ticket-orders, volunteer-shifts, gym-front-desk, shop-addresses); see `docs/validation_tasks.md`
+- `tasks/val/` — 6 draft validation packs (ticket-orders, volunteer-shifts, gym-front-desk, shop-addresses, ticket-fan-mail, gym-class-perks); see `docs/validation_tasks.md`
 - `tasks/holdout/` — holdout packs (none yet; sealed with a passphrase once built)
-- `tasks/_common/probes.py` — shared test helpers; `tools/sync_common.py` copies it into each pack
+- `tasks/_common/` — shared test helpers (probes.py) and the provided outside-services module (integrations.py); `tools/sync_common.py` copies them into each pack
 - `tools/render_tiers.py` — writes the guidance and guidance + examples prompts from the blind prompt
 - `tools/pack_report.py` — per-rule pass/fail for every reference, planted bug and extra candidate
 - `naive_drafts/` — "typical first draft" apps that work but are careless; the tests must score them 0
