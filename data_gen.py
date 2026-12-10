@@ -11,6 +11,9 @@ the outputs prepare.py and train.py expect, so the pipeline and the harness agre
                                   {"task_id": "<train task id>",
                                    "messages": [{"role": "user", "content": <build_messages() text>},
                                                 {"role": "assistant", "content": <answer with one ```python block>}]}
+                                  No system message. The assistant content is the answer only, with no
+                                  <think> block: Qwen3 runs in non-thinking mode and the template adds the
+                                  empty think block itself.
 
 Rules the outputs must follow (prepare.py enforces them):
   - nothing copied or closely paraphrased from eval/ (the leak check rejects it)

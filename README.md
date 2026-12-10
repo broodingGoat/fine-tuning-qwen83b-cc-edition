@@ -1,6 +1,6 @@
 # autoresearch
 
-> **This fork:** the same autoresearch loop, pointed at fine-tuning instead of pretraining. The agent edits `train.py` (LoRA SFT, then optional GRPO, on `Qwen/Qwen2.5-Coder-7B-Instruct`) to make the model write working code that protects people's data by default. The metric is `val_score` from a locked pytest + Semgrep verifier, higher is better, measured on prompts that never mention privacy. Standards: NIST SP 800-53 Rev. 5, NIST SP 800-122, W3C Privacy Principles. All code and git stay local; every run executes on a remote H100 via `run_remote.sh`. Karpathy's original README follows, with the parts that changed updated.
+> **This fork:** the same autoresearch loop, pointed at fine-tuning instead of pretraining. The agent edits `train.py` (LoRA SFT, then optional GRPO, on `Qwen/Qwen3-8B` in non-thinking mode) to make the model write working code that protects people's data by default. The metric is `val_score` from a locked pytest + Semgrep verifier, higher is better, measured on prompts that never mention privacy. Standards: NIST SP 800-53 Rev. 5, NIST SP 800-122, W3C Privacy Principles. All code and git stay local; every run executes on a remote H100 via `run_remote.sh`. Karpathy's original README follows, with the parts that changed updated.
 
 ![teaser](progress.png)
 

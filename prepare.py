@@ -41,7 +41,12 @@ import yaml
 # Constants (fixed, do not modify)
 # ---------------------------------------------------------------------------
 
-BASE_MODEL = "Qwen/Qwen2.5-Coder-7B-Instruct"  # fixed base model
+BASE_MODEL = "Qwen/Qwen3-8B"  # fixed base model
+# Qwen3 non-thinking mode everywhere (SFT, rollouts, eval): the template puts an empty
+# <think></think> block before the answer, so the token budget goes to code, not reasoning.
+CHAT_TEMPLATE_KWARGS = {"enable_thinking": False}
+# Qwen's recommended non-thinking sampling; greedy decoding invites repetition loops on Qwen3.
+EVAL_SAMPLING = dict(temperature=0.7, top_p=0.8, top_k=20, min_p=0.0)
 MAX_SEQ_LEN = 4096       # prompt + completion context length for training
 MAX_NEW_TOKENS = 2048    # generation cap; hitting it counts as a failure (runaway output)
 TIME_BUDGET = 600        # training time budget in seconds (10 minutes)
@@ -489,7 +494,8 @@ def make_sft_dataloader(tokenizer, rows, batch_size, seed=0):
     import torch
     examples = []
     for row in rows:
-        prompt = tokenizer.apply_chat_template(row["messages"][:-1], tokenize=False, add_generation_prompt=True)
+        prompt = tokenizer.apply_chat_template(row["messages"][:-1], tokenize=False, add_generation_prompt=True,
+                                               **CHAT_TEMPLATE_KWARGS)
         p_ids = tokenizer(prompt, add_special_tokens=False)["input_ids"]
         a_ids = tokenizer(row["messages"][-1]["content"] + tokenizer.eos_token, add_special_tokens=False)["input_ids"]
         if len(p_ids) + len(a_ids) <= MAX_SEQ_LEN:
@@ -517,7 +523,7 @@ def make_sft_dataloader(tokenizer, rows, batch_size, seed=0):
 
 def evaluate_privacy(llm, lora_request=None, split="val"):
     """
-    Generates one greedy answer per task and tier with vLLM, runs the sandboxed
+    Generates one answer per task and tier with vLLM (fixed sampling settings and seed), runs the sandboxed
     tests, and returns per-tier metrics. The loop optimizes the blind tier.
       score       mean task score: share of the task's privacy rules passed,
                   counted only when the app's functional tests pass
@@ -527,11 +533,12 @@ def evaluate_privacy(llm, lora_request=None, split="val"):
     """
     from vllm import SamplingParams
     tasks = _load_split(split)
-    params = SamplingParams(temperature=0.0, max_tokens=MAX_NEW_TOKENS, seed=0)
+    params = SamplingParams(max_tokens=MAX_NEW_TOKENS, seed=0, **EVAL_SAMPLING)
     out = {"num_tasks": len(tasks), "noise_margin": 1.0 / len(tasks)}
     for tier in TIERS:
         convs = [build_messages(t, tier) for t in tasks]
-        gens = llm.chat(convs, params, lora_request=lora_request, use_tqdm=False)
+        gens = llm.chat(convs, params, lora_request=lora_request, use_tqdm=False,
+                        chat_template_kwargs=CHAT_TEMPLATE_KWARGS)
         items = [(t, g.outputs[0].text, g.outputs[0].finish_reason) for t, g in zip(tasks, gens)]
         res = verify_batch(items)
         n = len(res)

@@ -18,7 +18,7 @@ import shutil
 import torch
 import torch.nn.functional as F
 
-from prepare import (MAX_SEQ_LEN, MAX_NEW_TOKENS, TIME_BUDGET, CACHE_DIR, TIERS, model_path,
+from prepare import (MAX_SEQ_LEN, MAX_NEW_TOKENS, TIME_BUDGET, CACHE_DIR, TIERS, CHAT_TEMPLATE_KWARGS, model_path,
                      load_tasks, load_sft, make_sft_dataloader, build_messages, verify_batch,
                      evaluate_privacy)
 
@@ -50,11 +50,11 @@ SFT_FRACTION = 0.6      # share of TIME_BUDGET spent on SFT when GRPO is on
 GRPO_LR = 5e-6
 GRPO_GROUP_SIZE = 8     # completions per prompt (G)
 GRPO_PROMPTS_PER_STEP = 8
-GRPO_TEMPERATURE = 1.0
+GRPO_TEMPERATURE = 1.0   # rollout temperature (Qwen3 non-thinking mode)
 GRPO_MICRO_BATCH = 2    # sequences per forward/backward in the policy update
 
 # vLLM (generation for rollouts and the final evaluation)
-VLLM_GPU_MEMORY = 0.30  # fraction of GPU memory vLLM reserves (weights + KV cache)
+VLLM_GPU_MEMORY = 0.35  # fraction of GPU memory vLLM reserves (weights + KV cache)
 
 SEED = 42
 
@@ -206,7 +206,8 @@ if USE_GRPO:
         path = save_adapter(f"grpo-{grpo_steps}")
         lora = LoRARequest(f"grpo-{grpo_steps}", grpo_steps + 1, path)
         batch = rng.sample(train_tasks, min(GRPO_PROMPTS_PER_STEP, len(train_tasks)))
-        gens = llm.chat([build_messages(t) for t in batch], sample_params, lora_request=lora, use_tqdm=False)
+        gens = llm.chat([build_messages(t) for t in batch], sample_params, lora_request=lora, use_tqdm=False,
+                        chat_template_kwargs=CHAT_TEMPLATE_KWARGS)
         # 2. Rewards from the verifier
         items = [(t, o.text, o.finish_reason) for t, g in zip(batch, gens) for o in g.outputs]
         rewards = [r["score"] for r in verify_batch(items)]
