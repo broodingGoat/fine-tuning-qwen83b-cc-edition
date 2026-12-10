@@ -11,18 +11,21 @@ CONTENT_SUM="$EVAL_DIR/sealed/holdout.contents.sha256" # hash of the plaintext t
 # --no-symkey-cache stops gpg-agent from remembering it after the command ends.
 GPG_OPTS=(--no-batch --no-symkey-cache --pinentry-mode loopback --quiet)
 
+# The empty placeholder git keeps in the folder. It is never sealed, hashed or deleted.
+KEEP=".gitkeep"
+
 # Deterministic tar, so the same files always give the same content hash.
 holdout_tar() {
   tar --sort=name --mtime=@0 --owner=0 --group=0 --numeric-owner \
-      -C "$TASKS_DIR" -cf - holdout
+      --exclude="holdout/$KEEP" -C "$TASKS_DIR" -cf - holdout
 }
 
 holdout_has_files() {
-  [ -d "$HOLDOUT_DIR" ] && [ -n "$(find "$HOLDOUT_DIR" -type f -print -quit)" ]
+  [ -d "$HOLDOUT_DIR" ] && [ -n "$(find "$HOLDOUT_DIR" -type f ! -path "$HOLDOUT_DIR/$KEEP" -print -quit)" ]
 }
 
 clear_holdout_plaintext() {
-  find "$HOLDOUT_DIR" -mindepth 1 -delete
+  find "$HOLDOUT_DIR" -mindepth 1 ! -path "$HOLDOUT_DIR/$KEEP" -delete
 }
 
 need_tty() {

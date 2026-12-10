@@ -3,7 +3,7 @@ f7372212be8e6edc5405648c51dffee94bf5a1460618739b31580a411b35e952  ./README.md
 43139595cd29b754a21bc2bc670e3f648b9ebad463858371e21a5cb35faed7b0  ./docs/design.md
 13c91bd314630fe699acd55b1a174798299834e1e20a8bb7638aedebefa30170  ./docs/shared_interface.md
 ca2a6406f3745ce0e6a65c48ad2e71c04f59a9a562b4ad1b22cec6d3326f2d28  ./docs/validation_tasks.md
-bf3ffe5e569497f34be9681071c6fc7beef27c58226fee4aa54c03426242dfa8  ./gen/README.md
+386d770a155feb868781397aea1a5b67600df6bc2203a9752fc257539c8e6ec2  ./gen/README.md
 850071d0151277a16b0ebf5d73049c9ecb47a6b32ae6751e460cacdef202d5ac  ./gen/archetypes/directory_delete/ref_a.py
 231d4b88f9a9853d2bf8c97f80e3a333eaa0f31b033ec1fe3368821225183f96  ./gen/archetypes/directory_delete/ref_b.py
 8db789982070fcd2f5c651c327e4e274aec46bb8a8085b48c7347e0191ba7c71  ./gen/archetypes/directory_delete/shape.py
@@ -627,7 +627,8 @@ d0b1beedfc9d5a364a4f50fc73e1b4782c07356c30dc7d4aaaca3a4fcf54c61e  ./tasks/val/vo
 c68f47a8424fc2bd5f6e7dbb30705f3f87ed486540355d6c4ba4a4226c123048  ./tasks/val/volunteer-tutor-pool/tests/probes.py
 1bf0ad54b9bebd77a6f18687c9072af92b5b2fa6467a096f3b08eab8080ae75b  ./tasks/val/volunteer-tutor-pool/tests/spec.json
 06bdb505212d7d28f77968f811897be328d8932cc160e56c31d17c93a827199c  ./tasks/val/volunteer-tutor-pool/tests/test_app.py
-227f5f54e3b83abd4250d274a46b8e3503be224dfa866a7e71d2f21c32ddc914  ./tools/_holdout_common.sh
+c7826f915157d5a415a2157d1a2d0fe6c9a0b3b1df0b5eb68d77fe5d694c72ee  ./tools/__pycache__/render_tiers.cpython-312.pyc
+e76455377aacfaef82cc4b985a70cd7b17ff90e1e4916e8270867e36ba65fee6  ./tools/_holdout_common.sh
 64c177a502fbe27671a2ad0ceac852a95b12ef7898777f49dbb9af98efa78f99  ./tools/export_shared.py
 ab97a4c82e317a8f8eb5d1fe3860904f818a602d7859f5dc0fc6273dc631600b  ./tools/holdout_reseal.sh
 893d40e8158769d5d3acfc99f50ff1b508309ab8f53b4ce1469fcdd0bcae2f61  ./tools/holdout_seal.sh

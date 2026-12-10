@@ -29,4 +29,4 @@ pack as `refs/ref_council.py`, so the selftest keeps checking it.
 If a shape's tests or prompt change, the holdout packs built from it are out
 of date until the holdout is unsealed, rebuilt and resealed (Vibha's
 passphrase: `holdout_unseal.sh`, `build.py eval/tasks/holdout/_specs --split
-holdout`, `holdout_reseal.sh`).
+holdout`, then `holdout_seal.sh --replace`, which encrypts the new version. `holdout_reseal.sh` only removes an UNCHANGED readable copy after a checkpoint run; it refuses a rebuilt one).
