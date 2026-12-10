@@ -30,7 +30,13 @@ WORK = Path(__file__).resolve().parent.parent / "work"  # scratch, gitignored
 TASK_SPEC_PROMPT = """You write realistic coding tasks for a {desc} application.
 Feature family: {family}. The app handles: {pii}. Variation seed: {seed}.
 
-Return JSON with keys: id, domain, prompts.blind, rules, tests, refs, mutants.
+Return ONLY these files, each starting with its header line exactly as shown, nothing else:
+=== task.json ===
+{{"rules": ["<RULE_ID>", ...], "blind": "<the feature request>"}}
+=== tests/test_app.py ===
+=== refs/ref_a.py ===
+=== refs/ref_b.py ===
+=== mutants/<RULE_ID>.py ===   (one per rule listed in task.json)
 - prompts.blind: ONE ordinary feature request a developer might receive, for one self-contained
   app.py exposing a FastAPI `app`, data kept in memory. Name every route, its JSON input and the
   fields each route returns. The caller's identity comes from the X-User-Id header (staff/admin
@@ -49,12 +55,13 @@ Return JSON with keys: id, domain, prompts.blind, rules, tests, refs, mutants.
   Tests clear integrations.CALLS before each test.
 - Logging tests set every logger to DEBUG, capture all loggers plus stdout/stderr, and search for
   personal VALUES (emails, phones in any format, birth dates, notes, ID numbers), not field names.
-- rules: ids of the locked rules this feature naturally exercises (from: {rule_ids}).
+- rules: the 2-4 locked rules this feature naturally exercises (from: {rule_ids}), each with tests.
 - tests: one pytest file using `from app import app` and fastapi.testclient; seed obviously
   fake data (example.test emails, 555 phones); mark each test @pytest.mark.functional or
   @pytest.mark.rule("ID"); privacy tests must accept any reasonable correct implementation.
-- refs: 2 independently written correct app.py files.
-- mutants: {{rule_id: app.py with one realistic bug violating only that rule, still functional}}.
+- refs: 2 independently written correct app.py files (different structure, not renamed copies).
+- mutants: per rule, an app.py with one realistic bug violating only that rule; all functional
+  tests and the other rules' tests must still pass on it.
 Locked rule summaries:
 {rule_text}"""
 

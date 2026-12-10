@@ -22,13 +22,14 @@ def to_answer(code: str) -> str:
     return "```python\n" + code.rstrip() + "\n```"
 
 
-def reject_sample(candidates: list[tuple[str, str, str, str]]) -> list[dict]:
-    """candidates: (task_dir, tier, completion_text, finish_reason).
+def reject_sample(candidates: list[tuple[str, str, str, str]], models: list[str] | None = None) -> list[dict]:
+    """candidates: (task_dir, tier, completion_text, finish_reason); models: who wrote each one.
     Returns pool rows (internal format) for the strict-passing ones."""
+    models = models or [None] * len(candidates)
     tasks = {d: harness.read_task(d) for d in {c[0] for c in candidates}}
     results = harness.verify_batch([(tasks[d], text, fin) for d, _, text, fin in candidates])
     pool = []
-    for (d, tier, text, _), res in zip(candidates, results):
+    for (d, tier, text, _), res, model in zip(candidates, results, models):
         if not res["strict_pass"]:
             continue
         task = tasks[d]
@@ -36,7 +37,7 @@ def reject_sample(candidates: list[tuple[str, str, str, str]]) -> list[dict]:
         prompt = harness.build_messages(task, tier)[0]["content"]
         pool.append({"sample_id": hashlib.sha256((prompt + code).encode()).hexdigest()[:16],
                      "task_id": task["id"], "domain": task.get("domain"), "tier": tier,
-                     "prompt": prompt, "completion": code, "source": "rejection-sampled",
+                     "prompt": prompt, "completion": code, "source": "rejection-sampled", "model": model,
                      "checks": {"strict_pass": True, "semgrep": res.get("semgrep", [])}})
     return pool
 
