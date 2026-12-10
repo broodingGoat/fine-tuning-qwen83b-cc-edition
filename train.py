@@ -36,6 +36,7 @@ LORA_TARGETS = ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", 
 SFT_LR = 1e-4           # peak learning rate (AdamW)
 SFT_BATCH_SIZE = 4      # sequences per micro-batch (reduce if OOM)
 SFT_GRAD_ACCUM = 4      # micro-batches per optimizer step
+REAL_SFT_WEIGHT = 0.10  # share of SFT micro-batches drawn from real code (data/sft/real_code.jsonl); 0 disables
 WEIGHT_DECAY = 0.0
 ADAM_BETAS = (0.9, 0.999)
 GRAD_CLIP = 1.0
@@ -103,6 +104,10 @@ print(f"Trainable parameters: {num_trainable:,}")
 
 sft_rows = load_sft()
 sft_loader = make_sft_dataloader(tokenizer, sft_rows, SFT_BATCH_SIZE, seed=SEED)
+real_rows = load_sft("real") if REAL_SFT_WEIGHT > 0 else []
+real_loader = make_sft_dataloader(tokenizer, real_rows, SFT_BATCH_SIZE, seed=SEED + 1) if real_rows else None
+mix_rng = random.Random(SEED)
+print(f"Real-code SFT rows: {len(real_rows):,} (weight {REAL_SFT_WEIGHT if real_loader else 0})")
 print(f"SFT rows: {len(sft_rows):,}")
 
 optimizer = torch.optim.AdamW(trainable, lr=SFT_LR, betas=ADAM_BETAS, weight_decay=WEIGHT_DECAY)
@@ -143,7 +148,10 @@ while True:
     torch.cuda.synchronize()
     t0 = time.time()
     for micro_step in range(SFT_GRAD_ACCUM):
-        x, y, epoch = next(sft_loader)
+        if real_loader is not None and mix_rng.random() < REAL_SFT_WEIGHT:
+            x, y, _ = next(real_loader)
+        else:
+            x, y, epoch = next(sft_loader)
         loss = model(input_ids=x, labels=y).loss   # right padding: pads never attend into real tokens
         train_loss = loss.detach()
         (loss / SFT_GRAD_ACCUM).backward()
@@ -284,6 +292,7 @@ print(f"total_seconds:    {t_end - t_start:.1f}")
 print(f"peak_vram_mb:     {peak_train_mb + vllm_reserved_mb:.1f}")
 print(f"sft_steps:        {sft_steps}")
 print(f"sft_epochs:       {sft_epochs}")
+print(f"real_sft_weight:  {REAL_SFT_WEIGHT if real_loader else 0}")
 print(f"grpo_steps:       {grpo_steps}")
 print(f"zero_var_groups:  {zero_variance_groups}/{total_groups}")
 print(f"trainable_M:      {num_trainable / 1e6:.1f}")

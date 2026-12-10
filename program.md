@@ -24,7 +24,7 @@ Once you get confirmation, kick off the experimentation.
 Each experiment runs on a single remote GPU (never on this machine's GPU). The training script runs for a **fixed time budget of 10 minutes** (wall clock training time, excluding startup and the final evaluation). You launch it simply as: `./run_remote.sh`. It copies the committed code to the GPU machine, runs `uv run train.py` there, and prints the output here.
 
 **What you CAN do:**
-- Modify `train.py` — this is the only file you edit. Everything is fair game: LoRA rank and targets, optimizer, learning rates, schedules, batch sizes, the SFT/GRPO split, the GRPO algorithm, etc.
+- Modify `train.py` — this is the only file you edit. Everything is fair game: LoRA rank and targets, optimizer, learning rates, schedules, batch sizes, the SFT/GRPO split, the share of real-code SFT rows (`REAL_SFT_WEIGHT`, 0 disables), the GRPO algorithm, etc.
 
 **What you CANNOT do:**
 - Modify `prepare.py`. It is read-only. It contains the fixed evaluation, data loading, tokenizer, and training constants (time budget, sequence length, etc).

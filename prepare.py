@@ -75,6 +75,7 @@ HOLDOUT_DIR = os.path.join(EVAL_DIR, "tasks", "holdout")
 DATA_DIR = os.path.join(ROOT, "data")
 TRAIN_DIR = os.path.join(DATA_DIR, "tasks", "train")
 SFT_PATH = os.path.join(DATA_DIR, "sft", "train.jsonl")
+REAL_SFT_PATH = os.path.join(DATA_DIR, "sft", "real_code.jsonl")   # optional second source: real permissive-licensed code
 
 HOLDOUT_SEALED = os.path.join(EVAL_DIR, "sealed", "holdout.tar.gpg")   # encrypted holdout (eval pipeline)
 HOLDOUT_BUCKETS = ("seen_domain", "unseen_domain")
@@ -528,17 +529,55 @@ def semantic_leak_check(eval_tasks, train_tasks):
     worst = sims.max(dim=1).values
     return {t["id"] for t, w in zip(train_tasks, worst) if float(w) > SEMANTIC_LEAK_THRESHOLD}, lines
 
+
+def semantic_leak_rows(eval_tasks, rows):
+    """Ids of real-code SFT rows whose request is too close to any eval prompt, or whose answer is too
+    close to any eval reference solution (cosine above SEMANTIC_LEAK_THRESHOLD). Counts only, no content."""
+    if not rows:
+        return set()
+    prompts = [t["prompts"][tier] for t in eval_tasks for tier in TIERS if t["prompts"].get(tier)]
+    refs = []
+    for t in eval_tasks:
+        refs_dir = os.path.join(t["dir"], "refs")
+        for ref in sorted(f for f in os.listdir(refs_dir) if f.endswith(".py")):
+            with open(os.path.join(refs_dir, ref)) as f:
+                refs.append(f.read())
+    drop = set()
+    for idx, texts in ((0, prompts), (-1, refs)):
+        if texts:
+            sims = _embed([r["messages"][idx]["content"] for r in rows]) @ _embed(texts).T
+            drop |= {r["id"] for r, w in zip(rows, sims.max(dim=1).values) if float(w) > SEMANTIC_LEAK_THRESHOLD}
+    return drop
+
 # ---------------------------------------------------------------------------
 # Runtime utilities (imported by train.py)
 # ---------------------------------------------------------------------------
 
-def load_sft():
+def load_sft(source="synthetic"):
     """
+    source="real" returns the rows of data/sft/real_code.jsonl that passed the leak checks at setup
+    ([] if the file does not exist). Rows: {"id", "repo", "commit", "license", "language", "path",
+    "messages": [user, assistant with one ```<lang> block]}. They have no tests and are never scored.
+
+    source="synthetic" (default):
     SFT rows from data/sft/train.jsonl, one JSON object per line:
       {"task_id": str, "messages": [{"role": "user", "content": build_messages(task)[0]["content"]},
                                     {"role": "assistant", "content": answer with one ```python block}]}
     No system message, and no <think> block in the answer (the template adds the empty one).
     """
+    if source == "real":
+        if not os.path.exists(REAL_SFT_PATH):
+            return []
+        with open(MANIFEST_PATH) as f:
+            real = json.load(f).get("real_sft")
+        assert real and real["sha256"] == _hash_file(REAL_SFT_PATH), \
+            "data/sft/real_code.jsonl changed since setup: run ./run_remote.sh --setup again"
+        kept, rows = set(real["kept"]), []
+        for r in _read_jsonl(REAL_SFT_PATH):          # first valid row per id, as at setup
+            if _real_sft_ok(r) and r["id"] in kept:
+                kept.discard(r["id"]); rows.append(r)
+        return rows
+    assert source == "synthetic", source
     assert os.path.exists(SFT_PATH), f"No SFT data at {SFT_PATH}"
     rows = _read_sft()
     with open(MANIFEST_PATH) as f:
@@ -551,12 +590,27 @@ def load_sft():
 
 
 def _read_sft():
+    return _read_jsonl(SFT_PATH)
+
+
+def _read_jsonl(path):
     rows = []
-    with open(SFT_PATH) as f:
+    with open(path) as f:
         for line in f:
             if line.strip():
                 rows.append(json.loads(line))
     return rows
+
+
+def _hash_file(path):
+    with open(path, "rb") as f:
+        return hashlib.sha256(f.read()).hexdigest()
+
+
+def _real_sft_ok(row):
+    m = row.get("messages")
+    return (isinstance(row.get("id"), str) and isinstance(m, list) and len(m) == 2
+            and [x.get("role") for x in m] == ["user", "assistant"] and all(isinstance(x.get("content"), str) for x in m))
 
 
 def make_sft_dataloader(tokenizer, rows, batch_size, seed=0):
@@ -759,6 +813,25 @@ if __name__ == "__main__":
     except ImportError:
         semantic = False
         print("Semantic leak check: SKIPPED (needs the gpu extra; it runs in ./run_remote.sh --setup)")
+    # Real-code SFT rows (optional): leaks and bad rows are dropped, not fatal; counts only.
+    real_manifest = None
+    if os.path.exists(REAL_SFT_PATH):
+        raw = _read_jsonl(REAL_SFT_PATH)
+        seen, real_rows = set(), []
+        for r in raw:
+            if _real_sft_ok(r) and r["id"] not in seen:
+                seen.add(r["id"]); real_rows.append(r)
+        bad_or_dup = len(raw) - len(real_rows)
+        ngram = {real_rows[int(x.split()[2])]["id"] for x in leak_check(tasks["val"] + tasks["holdout"], [], real_rows)}
+        try:
+            sem = semantic_leak_rows(tasks["val"] + tasks["holdout"], [r for r in real_rows if r["id"] not in ngram])
+            sem_note = f"{len(sem)} semantic"
+        except ImportError:
+            sem, sem_note = set(), "semantic SKIPPED"
+        kept = [r["id"] for r in real_rows if r["id"] not in ngram and r["id"] not in sem]
+        print(f"Real-code SFT: {len(raw)} rows, dropped {bad_or_dup} malformed/duplicate, "
+              f"{len(ngram)} 8-gram/exact leaks, {sem_note}; kept {len(kept)}")
+        real_manifest = {"sha256": _hash_file(REAL_SFT_PATH), "rows": len(raw), "kept": kept}
     print()
 
     if problems or leaks or dupes:
@@ -767,6 +840,7 @@ if __name__ == "__main__":
 
     manifest = {"base_model": BASE_MODEL, "created": time.strftime("%Y-%m-%dT%H:%M:%S"),
                 "semantic_leak_check": semantic,
+                "real_sft": real_manifest,
                 "tasks": {f"{s}/{t['id']}": _hash_dir(t["dir"]) for s, ts in tasks.items() for t in ts}}
     with open(MANIFEST_PATH, "w") as f:
         json.dump(manifest, f, indent=1)
