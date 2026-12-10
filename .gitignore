@@ -27,3 +27,13 @@ remote.env
 run.log
 prepare.log
 adapters/
+
+# Secrets and model weights never go to git
+.env
+*.env
+*.safetensors
+*.bin
+*.pt
+*.gguf
+*.pem
+*.key
