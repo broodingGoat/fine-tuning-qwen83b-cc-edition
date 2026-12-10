@@ -1,6 +1,7 @@
 c3589ca5237593c1a89245fd165c38472fffceac470337550d33b46b6e1468b8  ./.gitignore
 5444d1621ec641719a2995b6603c30d1ebd9baa830e48ebba160a21a8ec3b7a8  ./README.md
 43139595cd29b754a21bc2bc670e3f648b9ebad463858371e21a5cb35faed7b0  ./docs/design.md
+13c91bd314630fe699acd55b1a174798299834e1e20a8bb7638aedebefa30170  ./docs/shared_interface.md
 456e82ae0e1a3992acbc56a7bd3010bb4d53774884cd9d5cfb674292c5db178d  ./docs/validation_tasks.md
 d823827323c81fa342c58e26d273f4620a7d3a3b22ef208968f8bc582f179899  ./manifests/domain_exclusions.yaml
 ed4dd875ce4b485b05b41c20cb6111d4023ca8656b12dbfdac8a44adc42258c9  ./naive_drafts/README.md
@@ -75,7 +76,7 @@ e2353328bbab170e0863080c7d1771a9dcddadb80646a642110de250238dd14b  ./tasks/val/vo
 c68f47a8424fc2bd5f6e7dbb30705f3f87ed486540355d6c4ba4a4226c123048  ./tasks/val/volunteer-shifts/tests/probes.py
 a7285e694f7dfcfac1e78ac61733fc6bc9c95ea182256989f980f13962ff81dd  ./tasks/val/volunteer-shifts/tests/test_app.py
 227f5f54e3b83abd4250d274a46b8e3503be224dfa866a7e71d2f21c32ddc914  ./tools/_holdout_common.sh
-087bbb9ec10aa8c9d7fa9903dc0d378ff7cbd9b3c778914fd03d0382bad73793  ./tools/export_shared.py
+64c177a502fbe27671a2ad0ceac852a95b12ef7898777f49dbb9af98efa78f99  ./tools/export_shared.py
 ab97a4c82e317a8f8eb5d1fe3860904f818a602d7859f5dc0fc6273dc631600b  ./tools/holdout_reseal.sh
 893d40e8158769d5d3acfc99f50ff1b508309ab8f53b4ce1469fcdd0bcae2f61  ./tools/holdout_seal.sh
 1baf89e369d8e5ab040fb2a97204644e833b3eac32857570e11f6683b75a9d79  ./tools/holdout_unseal.sh

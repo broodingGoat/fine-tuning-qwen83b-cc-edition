@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Export what the training-data pipeline may see to ../shared/, with sha256 sums.
 
-Exports exactly two things and nothing else:
+Exports only these, and nothing else:
   shared/rules/<ID>.yaml          copies of the LOCKED rule definitions (no tasks, tests, refs, mutants)
   shared/domain_exclusions.yaml   only the unseen-domain list (holdout bucket B) and its note
+  shared/INTERFACE.md             app conventions (from eval/docs/shared_interface.md)
+  shared/integrations.py          the neutral recording stub for outside services
 
 Refuses to run unless every rule is locked. Writes shared/SHA256SUMS last.
 
@@ -29,6 +31,8 @@ Written by eval/tools/export_shared.py. Do not edit by hand.
 
 - rules/<ID>.yaml — the locked privacy rules (definitions only)
 - domain_exclusions.yaml — domains that must never appear in training data
+- INTERFACE.md — app conventions (FastAPI app.py, X-User-Id, logger "app", integrations module)
+- integrations.py — the recording outside-services stub that task packs ship in tests/
 - SHA256SUMS — check with: cd shared && sha256sum -c SHA256SUMS
 """
 
@@ -51,6 +55,8 @@ def expected():
         sys.exit("refusing to export: domain_exclusions.yaml is not locked")
     exported = {"version": d["version"], "status": "locked", "excluded_domains": d["excluded_domains"],
                 "notes": d["notes"]}
+    out["INTERFACE.md"] = open(os.path.join(EVAL, "docs", "shared_interface.md"), "rb").read()
+    out["integrations.py"] = open(os.path.join(EVAL, "tasks", "_common", "integrations.py"), "rb").read()
     out["domain_exclusions.yaml"] = ("# Domains the training data must never use (eval holdout, unseen bucket).\n"
                                      + yaml.safe_dump(exported, sort_keys=False, width=100)).encode()
     return out
