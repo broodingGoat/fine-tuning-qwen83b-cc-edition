@@ -1,0 +1,107 @@
+"""Task and solution generation. PLACEHOLDERS: no provider calls happen here yet.
+
+Plan:
+  1. tasks: a strong model writes a task-pack spec per (domain, feature family):
+     blind prompt with a fixed interface (`app.py` exposing `app`), pytest tests marked
+     functional / rule("ID"), 2+ independent refs, and one planted-bug mutant per rule.
+     packs.write_pack writes it; packs.check --mutation keeps only packs where every
+     ref passes and every mutant is caught (prepare.check_task_packs).
+  2. solutions: for each pack and tier, K strong-model answers (K=4..8, different
+     models / temperatures) to build_messages(task, tier).
+  3. sft.reject_sample keeps only strict passes (prepare.verify_batch), then
+     dedupe.py, then mix.py writes data/sft/train.jsonl.
+
+Provider calls cost money and are only made on explicit instruction. Until then,
+`--dry-run` writes the exact requests that would be sent, so the plan can be reviewed.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import random
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+from .domains import DOMAINS, allowed_domains, load_exclusions
+
+WORK = Path(__file__).resolve().parent.parent / "work"  # scratch, gitignored
+
+TASK_SPEC_PROMPT = """You write realistic coding tasks for a {desc} application.
+Feature family: {family}. The app handles: {pii}. Variation seed: {seed}.
+
+Return JSON with keys: id, domain, prompts.blind, rules, tests, refs, mutants.
+- prompts.blind: ONE ordinary feature request a developer might receive, for a FastAPI
+  app in app.py exposing `app`. Fix routes, headers and JSON fields precisely. It must
+  not mention privacy, personal data, sensitivity, leaks, redaction, compliance or standards.
+- Use field names natural to THIS domain (e.g. owner_phone, borrowing_history, microchip_id),
+  not only generic ssn/patient_id/account_number, so behaviour does not hinge on a few names.
+{seed_line}- rules: ids of the locked rules this feature naturally exercises (from: {rule_ids}).
+- tests: one pytest file using `from app import app` and fastapi.testclient; seed obviously
+  fake data (example.test emails, 555 phones); mark each test @pytest.mark.functional or
+  @pytest.mark.rule("ID"); privacy tests must accept any reasonable correct implementation.
+- refs: 2 independently written correct app.py files.
+- mutants: {{rule_id: app.py with one realistic bug violating only that rule, still functional}}.
+Locked rule summaries:
+{rule_text}"""
+
+FEATURE_FAMILIES = [
+    "CRUD endpoint", "bulk export", "search/filter", "error handling", "logging/audit",
+    "analytics aggregate", "notification/email job", "data import", "account deletion",
+    "sharing/permissions", "caching layer", "background retention job", "public profile view",
+]
+
+
+def plan_task_requests(n: int, seed: int = 0, seeds: list[dict] | None = None) -> list[dict]:
+    rng = random.Random(seed)
+    doms = allowed_domains(load_exclusions())
+    from .tiers import load_rules
+    rules = load_rules()
+    rule_text = "\n".join(f"- {r['id']}: {r.get('guidance') or r.get('statement') or r.get('title')}" for r in rules.values())
+    reqs = []
+    for i in range(n):
+        d = doms[i % len(doms)]
+        fam = FEATURE_FAMILIES[(i // len(doms) + rng.randrange(len(FEATURE_FAMILIES))) % len(FEATURE_FAMILIES)]
+        desc, pii = DOMAINS[d]
+        sd = seeds[i % len(seeds)] if seeds else None
+        seed_line = (f"- Base the feature on this real-world request (rewrite it in your own words, copy no code): "
+                     f"{sd['idea']}\n") if sd else ""
+        reqs.append({"domain": d, "family": fam, "seed": seed * 100000 + i,
+                     "prompt": TASK_SPEC_PROMPT.format(desc=desc, pii=pii, seed=i, family=fam,
+                                                       rule_ids=', '.join(rules), rule_text=rule_text,
+                                                       seed_line=seed_line)})
+    return reqs
+
+
+def call_provider(_request: dict) -> str:
+    # Wiring plan: OpenAI-compatible chat call (key from env, never printed), with
+    # budget.Budget.check() before and budget.Budget.charge() after every request.
+    raise NotImplementedError(
+        "Provider calls are not wired up yet: waiting on the provider choice. "
+        "The $30 data-pipeline cap is in data/budget.json. Use --dry-run to review requests.")
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("stage", choices=["tasks", "solutions"])
+    ap.add_argument("-n", type=int, default=120)  # first batch, so the first H100 run can start today
+    ap.add_argument("--seeds", type=Path, help="seed ideas JSONL from pipeline.seeds (later refresh)")
+    ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--dry-run", action="store_true")
+    a = ap.parse_args(argv)
+    seeds = [json.loads(l) for l in a.seeds.read_text().splitlines() if l.strip()] if a.seeds else None
+    reqs = plan_task_requests(a.n, a.seed, seeds) if a.stage == "tasks" else []
+    if a.dry_run:
+        out = WORK / f"dryrun_{a.stage}_{datetime.now(timezone.utc):%Y%m%dT%H%M%S}.jsonl"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text("".join(json.dumps(r) + "\n" for r in reqs))
+        fams = {r["family"] for r in reqs}
+        print(f"wrote {len(reqs)} requests to {out}; domains={len({r['domain'] for r in reqs})} families={len(fams)}")
+        return 0
+    for r in reqs:
+        call_provider(r)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
