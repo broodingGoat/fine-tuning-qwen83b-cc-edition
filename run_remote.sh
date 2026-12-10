@@ -15,7 +15,7 @@
 #   RUNPOD_KEY=~/.ssh/id_ed25519
 #   RUNPOD_USER=root
 #   REMOTE_DIR=/workspace/autoresearch
-#   HF_REPO=<namespace>/<repo>      private Hugging Face repo that keeps every trained adapter
+#   HF_REPO=SamvibhaOpen/<repo>     public Hugging Face repo that keeps every trained adapter
 #
 # After each run the adapter is uploaded from the GPU machine to HF_REPO under <commit>/
 # (the canonical copy) and downloaded to ./adapters/<commit>/ (gitignored, never pushed).
@@ -76,7 +76,7 @@ if [ -d "$ADAPTER" ] && [ -n "$HF_REPO" ]; then
 import os
 from huggingface_hub import HfApi
 api, repo, c = HfApi(token=os.environ[\"HF_TOKEN\"]), os.environ[\"HF_REPO\"], os.environ[\"AUTORESEARCH_COMMIT\"]
-api.create_repo(repo, private=True, exist_ok=True)
+api.create_repo(repo, private=False, exist_ok=True)
 api.upload_folder(folder_path=os.environ[\"ADAPTER\"], repo_id=repo, path_in_repo=c, commit_message=f\"adapter {c}\")
 print(f\"hf_upload:        {repo}/{c}\")
 " || echo "hf_upload:        FAILED"
