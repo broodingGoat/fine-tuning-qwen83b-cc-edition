@@ -8,6 +8,7 @@ dependencies = [
     # CPU side: verifier, task checks, analysis (works on the local machine).
     # Semgrep conflicts with vLLM's pins, so it is a separate tool:
     #   uv tool install semgrep==1.187.0
+    "email-validator==2.4.0",  # Pydantic EmailStr in generated apps
     "fastapi==0.136.3",
     "httpx==0.28.1",
     "matplotlib>=3.10.8",
