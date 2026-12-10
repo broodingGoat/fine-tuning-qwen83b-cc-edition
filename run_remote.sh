@@ -237,17 +237,26 @@ fi
 
 SSH=(ssh -p "$RUNPOD_PORT" -i "$RUNPOD_KEY" -o StrictHostKeyChecking=accept-new -o ServerAliveInterval=30
      "$RUNPOD_USER@$RUNPOD_HOST")
+# The GPU machine gets exactly the committed tree (git archive HEAD), so files other threads are still
+# writing never reach a run, and the manifest always matches a commit. The plaintext holdout (gitignored)
+# is added only for --setup (leak check) and --holdout, and setup deletes it from the pod when done.
+STAGE="$(mktemp -d)"
+trap 'rm -rf -- "$STAGE"' EXIT
+git archive HEAD | tar -x -C "$STAGE"
+if { [ "$MODE" = setup ] || [ "$MODE" = holdout ]; } && [ -n "$(ls -A eval/tasks/holdout 2>/dev/null)" ]; then
+  mkdir -p "$STAGE/eval/tasks/holdout" && cp -a eval/tasks/holdout/. "$STAGE/eval/tasks/holdout/"
+fi
 RSYNC=(rsync -az --delete -e "ssh -p $RUNPOD_PORT -i $RUNPOD_KEY -o StrictHostKeyChecking=accept-new"
-       --exclude .git --exclude .venv --exclude dev/ --exclude adapters/ --exclude __pycache__ --exclude remote.env --exclude spend.tsv --exclude .spend_balance0 --exclude .runpod/
-       --exclude results.tsv --exclude run.log --exclude '*.ipynb' --exclude progress.png
-       ./ "$RUNPOD_USER@$RUNPOD_HOST:$REMOTE_DIR/")
+       --exclude .venv "$STAGE/" "$RUNPOD_USER@$RUNPOD_HOST:$REMOTE_DIR/")
 
 case "$MODE" in
   setup) STEPS='command -v uv >/dev/null || curl -LsSf https://astral.sh/uv/install.sh | sh
 export PATH="$HOME/.local/bin:$PATH"
 uv sync --extra gpu
 command -v semgrep >/dev/null || uv tool install semgrep==1.187.0
-uv run prepare.py' ;;
+status=0; uv run prepare.py || status=$?
+find eval/tasks/holdout -mindepth 1 -delete 2>/dev/null || true
+exit $status' ;;
   check) STEPS='uv run python -c "import os, prepare; prepare.model_path(); assert os.path.exists(prepare.MANIFEST_PATH), \"no manifest\"; print(\"remote ready\")"' ;;
   run) STEPS='timeout 1500 uv run train.py
 ADAPTER="$HOME/.cache/autoresearch/adapters/$AUTORESEARCH_COMMIT/final"
@@ -263,7 +272,9 @@ print(f\"hf_upload:        {repo}/{c}\")
 elif [ -d "$ADAPTER" ]; then
   echo "hf_upload:        skipped (set HF_REPO in remote.env)"
 fi' ;;
-  holdout) STEPS="uv run prepare.py --holdout $(printf %q "$ADAPTER")" ;;
+  holdout) STEPS="status=0; uv run prepare.py --holdout $(printf %q "$ADAPTER") || status=\$?
+find eval/tasks/holdout -mindepth 1 -delete 2>/dev/null || true
+exit \$status" ;;
 esac
 
 remote_script() {
