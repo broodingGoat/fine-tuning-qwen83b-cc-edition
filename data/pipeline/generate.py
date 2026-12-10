@@ -19,6 +19,7 @@ from __future__ import annotations
 import argparse
 import json
 import random
+import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -103,9 +104,20 @@ def plan_task_requests(n: int, seed: int = 0, seeds: list[dict] | None = None) -
         fam = FEATURE_FAMILIES[(i // len(doms) + rng.randrange(len(FEATURE_FAMILIES))) % len(FEATURE_FAMILIES)]
         desc, pii = DOMAINS[d]
         sd = seeds[i % len(seeds)] if seeds else None
-        seed_line = (f"- Base the feature on this real-world request (rewrite it in your own words, copy no code): "
-                     f"{sd['idea']}\n") if sd else ""
+        seed_line = ""
+        if sd:
+            # Repo-seeded task: the seed's own app type and data replace the catalog domain,
+            # and its rules lead the assignment (topped up to 2-3 rules).
+            desc, pii = sd.get("app_type") or desc, sd.get("data_handled") or pii
+            d = "repo-" + re.sub(r"[^a-z0-9]+", "-", desc.lower()).strip("-")[:40]
+            fam = "feature from a real-world app"
+            sr = [r for r in sd.get("rules", []) if r in rules][:3]
+            if sr:
+                assigned = sr + [r for r in assigned if r not in sr][:max(0, 2 - len(sr))]
+            seed_line = (f"- Base the feature on this real-world idea (rewrite it in your own words, copy no code): "
+                         f"{sd['idea']}\n")
         reqs.append({"domain": d, "family": fam, "seed": seed * 100000 + i, "rules": assigned,
+                     "source": sd.get("source") if sd else None,
                      "prompt": TASK_SPEC_PROMPT.format(desc=desc, pii=pii, seed=i, family=fam,
                                                        rule_ids=', '.join(rules), rule_text=rule_text, excluded=excluded,
                                                        assigned=', '.join(assigned),
