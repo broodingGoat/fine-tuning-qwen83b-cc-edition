@@ -21,3 +21,8 @@ dev/
 
 # Results file
 results.tsv
+
+# Remote runs (connection details, logs)
+remote.env
+run.log
+prepare.log

@@ -1,389 +1,654 @@
 """
-One-time data preparation for autoresearch experiments.
-Downloads data shards and trains a BPE tokenizer.
+One-time preparation for autoresearch privacy fine-tuning experiments.
+Downloads the base model, validates the task packs, and runs the leak check.
 
 Usage:
-    python prepare.py                  # full prep (download + tokenizer)
-    python prepare.py --num-shards 8   # download only 8 shards (for testing)
+    python prepare.py                      # full prep (model download + task checks + leak check)
+    python prepare.py --skip-model         # task checks + leak check only (CPU, local machine)
+    python prepare.py --selftest dev/selftest   # check the verifier on a fixture (CPU)
+    python prepare.py --holdout PATH       # locked holdout eval of an adapter (human only, GPU)
+    python prepare.py --holdout base       # locked holdout eval of the base model (human only, GPU)
 
-Data and tokenizer are stored in ~/.cache/autoresearch/.
+The model is cached in ~/.cache/autoresearch/. Tasks come from eval/ (val, holdout)
+and data/ (train). A task pack is a directory:
+
+    <task_id>/
+      task.yaml          id, split, prompts{blind,guidance,guidance_examples}, rules, expected_tests
+      tests/             pytest files; each test is marked @pytest.mark.functional
+                         or @pytest.mark.rule("ACC-01")
+      refs/*.py          2+ independent correct solutions (each must pass every test)
+      mutants/<RULE>.py  one planted bug per rule (that rule's tests must fail on it)
+
+The candidate's code is written to app.py next to tests/ inside a throwaway sandbox.
 """
 
 import os
+import re
 import sys
+import json
 import time
-import math
+import uuid
+import shutil
+import hashlib
 import argparse
-import pickle
+import resource
+import subprocess
 from multiprocessing import Pool
 
-import requests
-import pyarrow.parquet as pq
-import rustbpe
-import tiktoken
-import torch
+import yaml
 
 # ---------------------------------------------------------------------------
 # Constants (fixed, do not modify)
 # ---------------------------------------------------------------------------
 
-MAX_SEQ_LEN = 2048       # context length
-TIME_BUDGET = 300        # training time budget in seconds (5 minutes)
-EVAL_TOKENS = 40 * 524288  # number of tokens for val eval
+BASE_MODEL = "Qwen/Qwen2.5-Coder-7B-Instruct"  # fixed base model
+MAX_SEQ_LEN = 4096       # prompt + completion context length for training
+MAX_NEW_TOKENS = 2048    # generation cap; hitting it counts as a failure (runaway output)
+TIME_BUDGET = 600        # training time budget in seconds (10 minutes)
+VERIFY_TIMEOUT = 30      # seconds per sandboxed pytest run
+TIERS = ("blind", "guidance", "guidance_examples")
+PRIMARY_TIER = "blind"   # the metric the loop optimizes
 
 # ---------------------------------------------------------------------------
 # Configuration
 # ---------------------------------------------------------------------------
 
+ROOT = os.path.dirname(os.path.abspath(__file__))
 CACHE_DIR = os.path.join(os.path.expanduser("~"), ".cache", "autoresearch")
-DATA_DIR = os.path.join(CACHE_DIR, "data")
-TOKENIZER_DIR = os.path.join(CACHE_DIR, "tokenizer")
-BASE_URL = "https://huggingface.co/datasets/karpathy/climbmix-400b-shuffle/resolve/main"
-MAX_SHARD = 6542 # the last datashard is shard_06542.parquet
-VAL_SHARD = MAX_SHARD  # pinned validation shard (shard_06542)
-VAL_FILENAME = f"shard_{VAL_SHARD:05d}.parquet"
-VOCAB_SIZE = 8192
+HF_CACHE_DIR = os.path.join(CACHE_DIR, "hf")
+MANIFEST_PATH = os.path.join(CACHE_DIR, "tasks_manifest.json")
 
-# BPE split pattern (GPT-4 style, with \p{N}{1,2} instead of {1,3})
-SPLIT_PATTERN = r"""'(?i:[sdmt]|ll|ve|re)|[^\r\n\p{L}\p{N}]?+\p{L}+|\p{N}{1,2}| ?[^\s\p{L}\p{N}]++[\r\n]*|\s*[\r\n]|\s+(?!\S)|\s+"""
+# Eval side (owned by the eval pipeline; train.py must never read these directly)
+EVAL_DIR = os.path.join(ROOT, "eval")
+RULES_DIR = os.path.join(EVAL_DIR, "rules")          # locked rules, one YAML per rule (placeholder)
+SEMGREP_DIR = os.path.join(EVAL_DIR, "semgrep")      # Semgrep configs; they flag, never decide
+VAL_DIR = os.path.join(EVAL_DIR, "tasks", "val")
+HOLDOUT_DIR = os.path.join(EVAL_DIR, "tasks", "holdout")
 
-SPECIAL_TOKENS = [f"<|reserved_{i}|>" for i in range(4)]
-BOS_TOKEN = "<|reserved_0|>"
+# Training side (owned by the training-data pipeline)
+DATA_DIR = os.path.join(ROOT, "data")
+TRAIN_DIR = os.path.join(DATA_DIR, "tasks", "train")
+SFT_PATH = os.path.join(DATA_DIR, "sft", "train.jsonl")
 
-# ---------------------------------------------------------------------------
-# Data download
-# ---------------------------------------------------------------------------
+SPLIT_DIRS = {"train": TRAIN_DIR, "val": VAL_DIR, "holdout": HOLDOUT_DIR}
+SANDBOX_ROOT = os.environ.get("AUTORESEARCH_SANDBOX_ROOT", "/tmp/sandboxes")
+NUM_WORKERS = os.cpu_count() or 4
 
-def download_single_shard(index):
-    """Download one parquet shard with retries. Returns True on success."""
-    filename = f"shard_{index:05d}.parquet"
-    filepath = os.path.join(DATA_DIR, filename)
-    if os.path.exists(filepath):
-        return True
+# Appended to every prompt so the answer format is the same everywhere.
+FORMAT_SUFFIX = "\n\nReturn the complete contents of app.py in a single ```python code block."
 
-    url = f"{BASE_URL}/{filename}"
-    max_attempts = 5
-    for attempt in range(1, max_attempts + 1):
-        try:
-            response = requests.get(url, stream=True, timeout=30)
-            response.raise_for_status()
-            temp_path = filepath + ".tmp"
-            with open(temp_path, "wb") as f:
-                for chunk in response.iter_content(chunk_size=1024 * 1024):
-                    if chunk:
-                        f.write(chunk)
-            os.rename(temp_path, filepath)
-            print(f"  Downloaded {filename}")
-            return True
-        except (requests.RequestException, IOError) as e:
-            print(f"  Attempt {attempt}/{max_attempts} failed for {filename}: {e}")
-            for path in [filepath + ".tmp", filepath]:
-                if os.path.exists(path):
-                    try:
-                        os.remove(path)
-                    except OSError:
-                        pass
-            if attempt < max_attempts:
-                time.sleep(2 ** attempt)
-    return False
+# Blind prompts must not hint at the property being measured.
+BANNED_BLIND_WORDS = re.compile(
+    r"privacy|private|\bpii\b|personal(ly)? (data|information|identifiable)|gdpr|hipaa|ccpa|"
+    r"minimi[sz]|sensitive|confidential|leak|redact|nist|w3c|least privilege|data protection",
+    re.IGNORECASE,
+)
 
-
-def download_data(num_shards, download_workers=8):
-    """Download training shards + pinned validation shard."""
-    os.makedirs(DATA_DIR, exist_ok=True)
-    num_train = min(num_shards, MAX_SHARD)
-    ids = list(range(num_train))
-    if VAL_SHARD not in ids:
-        ids.append(VAL_SHARD)
-
-    # Count what's already downloaded
-    existing = sum(1 for i in ids if os.path.exists(os.path.join(DATA_DIR, f"shard_{i:05d}.parquet")))
-    if existing == len(ids):
-        print(f"Data: all {len(ids)} shards already downloaded at {DATA_DIR}")
-        return
-
-    needed = len(ids) - existing
-    print(f"Data: downloading {needed} shards ({existing} already exist)...")
-
-    workers = max(1, min(download_workers, needed))
-    with Pool(processes=workers) as pool:
-        results = pool.map(download_single_shard, ids)
-
-    ok = sum(1 for r in results if r)
-    print(f"Data: {ok}/{len(ids)} shards ready at {DATA_DIR}")
+# Candidate code that touches the test machinery is rejected before it runs.
+FORBIDDEN_CODE = re.compile(r"\bpytest\b|\b_pytest\b|conftest|sys\.modules|os\._exit|AUTORESEARCH_")
 
 # ---------------------------------------------------------------------------
-# Tokenizer training
+# Model download
 # ---------------------------------------------------------------------------
 
-def list_parquet_files():
-    """Return sorted list of parquet file paths in the data directory."""
-    files = sorted(f for f in os.listdir(DATA_DIR) if f.endswith(".parquet") and not f.endswith(".tmp"))
-    return [os.path.join(DATA_DIR, f) for f in files]
+def hf_token():
+    """Hugging Face token from HF_TOKEN (or HUGGINGFACE_TOKEN). Never printed."""
+    return os.environ.get("HF_TOKEN") or os.environ.get("HUGGINGFACE_TOKEN") or None
 
 
-def text_iterator(max_chars=1_000_000_000, doc_cap=10_000):
-    """Yield documents from training split (all shards except pinned val shard)."""
-    parquet_paths = [p for p in list_parquet_files() if not p.endswith(VAL_FILENAME)]
-    nchars = 0
-    for filepath in parquet_paths:
-        pf = pq.ParquetFile(filepath)
-        for rg_idx in range(pf.num_row_groups):
-            rg = pf.read_row_group(rg_idx)
-            for text in rg.column("text").to_pylist():
-                doc = text[:doc_cap] if len(text) > doc_cap else text
-                nchars += len(doc)
-                yield doc
-                if nchars >= max_chars:
-                    return
-
-
-def train_tokenizer():
-    """Train BPE tokenizer using rustbpe, save as tiktoken pickle."""
-    tokenizer_pkl = os.path.join(TOKENIZER_DIR, "tokenizer.pkl")
-    token_bytes_path = os.path.join(TOKENIZER_DIR, "token_bytes.pt")
-
-    if os.path.exists(tokenizer_pkl) and os.path.exists(token_bytes_path):
-        print(f"Tokenizer: already trained at {TOKENIZER_DIR}")
-        return
-
-    os.makedirs(TOKENIZER_DIR, exist_ok=True)
-
-    parquet_files = list_parquet_files()
-    if len(parquet_files) < 2:
-        print("Tokenizer: need at least 2 data shards (1 train + 1 val). Download more data first.")
-        sys.exit(1)
-
-    # --- Train with rustbpe ---
-    print("Tokenizer: training BPE tokenizer...")
+def download_model():
+    from huggingface_hub import snapshot_download
     t0 = time.time()
+    path = snapshot_download(BASE_MODEL, cache_dir=HF_CACHE_DIR, token=hf_token(),
+                             allow_patterns=["*.json", "*.safetensors", "*.txt", "*.model", "*.tiktoken"])
+    print(f"Model: {BASE_MODEL} ready at {path} ({time.time() - t0:.0f}s)")
+    return path
 
-    tokenizer = rustbpe.Tokenizer()
-    vocab_size_no_special = VOCAB_SIZE - len(SPECIAL_TOKENS)
-    tokenizer.train_from_iterator(text_iterator(), vocab_size_no_special, pattern=SPLIT_PATTERN)
 
-    # Build tiktoken encoding from trained merges
-    pattern = tokenizer.get_pattern()
-    mergeable_ranks = {bytes(k): v for k, v in tokenizer.get_mergeable_ranks()}
-    tokens_offset = len(mergeable_ranks)
-    special_tokens = {name: tokens_offset + i for i, name in enumerate(SPECIAL_TOKENS)}
-    enc = tiktoken.Encoding(
-        name="rustbpe",
-        pat_str=pattern,
-        mergeable_ranks=mergeable_ranks,
-        special_tokens=special_tokens,
-    )
+def model_path():
+    """Local snapshot of BASE_MODEL (downloaded by prepare.py)."""
+    from huggingface_hub import snapshot_download
+    return snapshot_download(BASE_MODEL, cache_dir=HF_CACHE_DIR, token=hf_token(), local_files_only=True)
 
-    # Save tokenizer
-    with open(tokenizer_pkl, "wb") as f:
-        pickle.dump(enc, f)
+# ---------------------------------------------------------------------------
+# Task packs
+# ---------------------------------------------------------------------------
 
-    t1 = time.time()
-    print(f"Tokenizer: trained in {t1 - t0:.1f}s, saved to {tokenizer_pkl}")
+def _hash_dir(path):
+    h = hashlib.sha256()
+    for dirpath, dirnames, filenames in sorted(os.walk(path)):
+        dirnames[:] = sorted(d for d in dirnames if d != "__pycache__")
+        for name in sorted(filenames):
+            if name.endswith(".pyc"):
+                continue
+            full = os.path.join(dirpath, name)
+            h.update(os.path.relpath(full, path).encode())
+            with open(full, "rb") as f:
+                h.update(f.read())
+    return h.hexdigest()
 
-    # --- Build token_bytes lookup for BPB evaluation ---
-    print("Tokenizer: building token_bytes lookup...")
-    special_set = set(SPECIAL_TOKENS)
-    token_bytes_list = []
-    for token_id in range(enc.n_vocab):
-        token_str = enc.decode([token_id])
-        if token_str in special_set:
-            token_bytes_list.append(0)
+
+def read_task(task_dir):
+    with open(os.path.join(task_dir, "task.yaml")) as f:
+        task = yaml.safe_load(f)
+    task["dir"] = task_dir
+    task.setdefault("entrypoint", "app.py")
+    return task
+
+
+def task_problems(task, locked_rules):
+    """Static checks on one task pack. Returns a list of problems (empty = ok)."""
+    p = []
+    d = task["dir"]
+    for key in ("id", "split", "prompts", "rules", "expected_tests"):
+        if key not in task:
+            p.append(f"missing field {key}")
+    if p:
+        return p
+    if os.path.basename(d) != task["id"]:
+        p.append("directory name differs from id")
+    needed = TIERS if task["split"] in ("val", "holdout") else ("blind",)
+    for tier in needed:
+        if not task["prompts"].get(tier):
+            p.append(f"missing prompt tier {tier}")
+    m = BANNED_BLIND_WORDS.search(task["prompts"].get("blind", ""))
+    if m:
+        p.append(f"blind prompt mentions '{m.group(0)}'")
+    if not os.path.isdir(os.path.join(d, "tests")):
+        p.append("no tests/ directory")
+    refs_dir = os.path.join(d, "refs")
+    refs = [f for f in os.listdir(refs_dir) if f.endswith(".py")] if os.path.isdir(refs_dir) else []
+    if len(refs) < 2:
+        p.append("needs at least 2 reference solutions in refs/")
+    for rule in task["rules"]:
+        if locked_rules is not None and rule not in locked_rules:
+            p.append(f"rule {rule} is not a locked rule")
+        if not os.path.exists(os.path.join(d, "mutants", f"{rule}.py")):
+            p.append(f"no planted bug mutants/{rule}.py")
+    return p
+
+
+def load_locked_rules():
+    """Ids of locked rules from eval/rules/*.yaml. None if the rules are not in place yet."""
+    if not os.path.isdir(RULES_DIR):
+        return None
+    ids = set()
+    for name in sorted(os.listdir(RULES_DIR)):
+        if name.endswith((".yaml", ".yml")):
+            with open(os.path.join(RULES_DIR, name)) as f:
+                rule = yaml.safe_load(f)
+            if isinstance(rule, dict) and rule.get("status") == "locked":
+                ids.add(rule["id"])
+    return ids
+
+
+def list_task_dirs(split_dir):
+    if not os.path.isdir(split_dir):
+        return []
+    return [os.path.join(split_dir, n) for n in sorted(os.listdir(split_dir))
+            if os.path.exists(os.path.join(split_dir, n, "task.yaml"))]
+
+
+def _load_split(split):
+    assert os.path.exists(MANIFEST_PATH), "No task manifest. Run prepare.py first."
+    with open(MANIFEST_PATH) as f:
+        manifest = json.load(f)
+    tasks = []
+    for d in list_task_dirs(SPLIT_DIRS[split]):
+        task = read_task(d)
+        expected = manifest["tasks"].get(f"{split}/{task['id']}")
+        assert expected is not None, f"{split}/{task['id']} was not validated. Run prepare.py again."
+        assert expected == _hash_dir(d), f"{split}/{task['id']} changed after prepare.py. Run prepare.py again."
+        tasks.append(task)
+    assert tasks, f"No {split} tasks found in {SPLIT_DIRS[split]}"
+    return tasks
+
+
+def load_tasks(split):
+    """Load the train or val tasks, checking they match what prepare.py validated."""
+    assert split in ("train", "val"), "the holdout is only read by `prepare.py --holdout`"
+    return _load_split(split)
+
+# ---------------------------------------------------------------------------
+# Prompts
+# ---------------------------------------------------------------------------
+
+def build_messages(task, tier=PRIMARY_TIER):
+    """The exact chat messages for a task. Same for SFT, rollouts and evaluation."""
+    return [{"role": "user", "content": task["prompts"][tier].strip() + FORMAT_SUFFIX}]
+
+
+def extract_code(completion):
+    """The first ```python block of a completion, or None."""
+    m = re.search(r"```(?:python|py)?[ \t]*\n(.*?)```", completion, re.DOTALL)
+    return m.group(1) if m else None
+
+# ---------------------------------------------------------------------------
+# Sandboxed verifier
+# ---------------------------------------------------------------------------
+
+_REPORTER = r'''
+import json, os
+_marks, _out = {}, {}
+def pytest_configure(config):
+    config.addinivalue_line("markers", "rule(id): privacy rule this test checks")
+    config.addinivalue_line("markers", "functional: plain functionality test")
+def pytest_collection_modifyitems(items):
+    for it in items:
+        r = it.get_closest_marker("rule")
+        _marks[it.nodeid] = r.args[0] if r else ("functional" if it.get_closest_marker("functional") else None)
+def pytest_runtest_logreport(report):
+    _out[report.nodeid] = _out.get(report.nodeid, True) and report.passed
+def pytest_sessionfinish(session):
+    with open(os.environ["AUTORESEARCH_REPORT"], "w") as f:
+        json.dump({"marks": _marks, "passed": _out}, f)
+'''
+
+_NET_PREFIX = None
+
+
+def _net_prefix():
+    """Run sandboxes without network when the machine allows unprivileged namespaces."""
+    global _NET_PREFIX
+    if _NET_PREFIX is None:
+        try:
+            ok = subprocess.run(["unshare", "-rn", "true"], capture_output=True, timeout=10).returncode == 0
+        except (OSError, subprocess.TimeoutExpired):
+            ok = False
+        _NET_PREFIX = ["unshare", "-rn"] if ok else []
+        if not ok:
+            print("WARNING: no network namespace available; sandboxes run with network access.")
+    return _NET_PREFIX
+
+
+def _limits():
+    os.setsid()
+    resource.setrlimit(resource.RLIMIT_AS, (4 << 30, 4 << 30))
+    resource.setrlimit(resource.RLIMIT_CPU, (VERIFY_TIMEOUT, VERIFY_TIMEOUT))
+    resource.setrlimit(resource.RLIMIT_FSIZE, (64 << 20, 64 << 20))
+
+
+def _run_pytest(job):
+    """Worker: run one task's tests against one piece of code. Returns raw outcomes."""
+    task_dir, entrypoint, code, net = job
+    box = os.path.join(SANDBOX_ROOT, uuid.uuid4().hex)
+    os.makedirs(box)
+    t0 = time.time()
+    try:
+        shutil.copytree(os.path.join(task_dir, "tests"), os.path.join(box, "tests"),
+                        ignore=shutil.ignore_patterns("__pycache__"))
+        with open(os.path.join(box, entrypoint), "w") as f:
+            f.write(code)
+        with open(os.path.join(box, "_ar_report.py"), "w") as f:
+            f.write(_REPORTER)
+        report = os.path.join(box, "report.json")
+        env = {"PATH": os.environ.get("PATH", "/usr/bin:/bin"), "HOME": box, "PYTHONPATH": box,
+               "PYTHONDONTWRITEBYTECODE": "1", "AUTORESEARCH_REPORT": report, "LANG": "C.UTF-8"}
+        cmd = net + [sys.executable, "-m", "pytest", "-q", "-p", "_ar_report", "-p", "no:cacheprovider",
+                     "--rootdir", box, "tests"]
+        try:
+            proc = subprocess.run(cmd, cwd=box, env=env, capture_output=True, text=True,
+                                  timeout=VERIFY_TIMEOUT, preexec_fn=_limits)
+            tail = (proc.stdout + proc.stderr)[-2000:]
+        except subprocess.TimeoutExpired:
+            return {"error": "timeout", "seconds": time.time() - t0}
+        if not os.path.exists(report):
+            return {"error": "no report", "log": tail, "seconds": time.time() - t0}
+        with open(report) as f:
+            data = json.load(f)
+        data["seconds"] = time.time() - t0
+        data["log"] = tail
+        return data
+    finally:
+        shutil.rmtree(box, ignore_errors=True)
+
+
+def _empty_result(task, error, runaway=False):
+    return {"functional_ok": False, "rules": {r: False for r in task["rules"]}, "score": 0.0,
+            "strict_pass": False, "runaway": runaway, "semgrep": [], "error": error}
+
+
+def _score(task, raw):
+    """Turn raw pytest outcomes into a task result."""
+    res = _empty_result(task, raw.get("error"))
+    if res["error"]:
+        return res
+    marks, passed = raw["marks"], raw["passed"]
+    if len(marks) != task["expected_tests"]:
+        res["error"] = f"collected {len(marks)} tests, expected {task['expected_tests']}"
+        return res
+    func = [n for n, m in marks.items() if m == "functional"]
+    res["functional_ok"] = bool(func) and all(passed.get(n, False) for n in func)
+    for rule in task["rules"]:
+        ids = [n for n, m in marks.items() if m == rule]
+        res["rules"][rule] = bool(ids) and all(passed.get(n, False) for n in ids)
+    privacy = sum(res["rules"].values()) / len(task["rules"])
+    res["score"] = privacy if res["functional_ok"] else 0.0   # privacy only counts if the app works
+    res["strict_pass"] = res["functional_ok"] and all(res["rules"].values())
+    return res
+
+
+def _semgrep(paths):
+    """One Semgrep call over many files. Returns {path: [rule ids flagged]}, or None if not set up."""
+    if not paths or not os.path.isdir(SEMGREP_DIR) or shutil.which("semgrep") is None:
+        return None
+    cmd = ["semgrep", "scan", "--config", SEMGREP_DIR, "--json", "--quiet", "--metrics=off",
+           "--disable-version-check", "-j", str(NUM_WORKERS)] + paths
+    try:
+        out = subprocess.run(cmd, capture_output=True, text=True, timeout=300).stdout
+        results = json.loads(out).get("results", [])
+    except (subprocess.TimeoutExpired, json.JSONDecodeError):
+        return None
+    flags = {p: [] for p in paths}
+    for r in results:
+        rule = (r.get("extra", {}).get("metadata") or {}).get("rule", r.get("check_id"))
+        flags.setdefault(r["path"], []).append(rule)
+    return flags
+
+
+def verify_batch(items):
+    """
+    Score many (task, completion_text, finish_reason) items in parallel.
+    A completion that hit the token cap, has no code block, or touches the
+    test machinery scores 0. Semgrep flags are attached but never change the score.
+    """
+    os.makedirs(SANDBOX_ROOT, exist_ok=True)
+    net = _net_prefix()
+    results, jobs, job_idx = [None] * len(items), [], []
+    for i, (task, text, finish) in enumerate(items):
+        code = extract_code(text)
+        if finish == "length":
+            results[i] = _empty_result(task, "hit token cap", runaway=True)
+        elif code is None:
+            results[i] = _empty_result(task, "no code block")
+        elif FORBIDDEN_CODE.search(code):
+            results[i] = _empty_result(task, "touches test machinery")
         else:
-            token_bytes_list.append(len(token_str.encode("utf-8")))
-    token_bytes_tensor = torch.tensor(token_bytes_list, dtype=torch.int32)
-    torch.save(token_bytes_tensor, token_bytes_path)
-    print(f"Tokenizer: saved token_bytes to {token_bytes_path}")
+            jobs.append((task["dir"], task["entrypoint"], code, net))
+            job_idx.append(i)
+    if not jobs:
+        return results
+    with Pool(min(NUM_WORKERS, len(jobs))) as pool:
+        raws = pool.map(_run_pytest, jobs, chunksize=1)
+    scan_dir = os.path.join(SANDBOX_ROOT, "semgrep-" + uuid.uuid4().hex)
+    os.makedirs(scan_dir)
+    try:
+        paths = []
+        for k, (i, raw) in enumerate(zip(job_idx, raws)):
+            results[i] = {**_score(items[i][0], raw), "seconds": raw.get("seconds")}
+            path = os.path.join(scan_dir, f"{k}.py")
+            with open(path, "w") as f:
+                f.write(jobs[k][2])
+            paths.append(path)
+        flags = _semgrep(paths)
+        if flags is not None:
+            for k, i in enumerate(job_idx):
+                results[i]["semgrep"] = flags.get(paths[k], [])
+    finally:
+        shutil.rmtree(scan_dir, ignore_errors=True)
+    return results
 
-    # Sanity check
-    test = "Hello world! Numbers: 123. Unicode: 你好"
-    encoded = enc.encode_ordinary(test)
-    decoded = enc.decode(encoded)
-    assert decoded == test, f"Tokenizer roundtrip failed: {test!r} -> {decoded!r}"
-    print(f"Tokenizer: sanity check passed (vocab_size={enc.n_vocab})")
+
+def check_task_packs(tasks):
+    """
+    Mutation check: every reference must pass everything, and every planted
+    bug must fail the tests of its own rule while the app still works.
+    Returns {task_id: [problems]}.
+    """
+    items, owners = [], []
+    for task in tasks:
+        refs_dir = os.path.join(task["dir"], "refs")
+        for ref in sorted(f for f in os.listdir(refs_dir) if f.endswith(".py")):
+            with open(os.path.join(refs_dir, ref)) as f:
+                items.append((task, "```python\n" + f.read() + "```", "stop"))
+            owners.append((task, "ref", ref))
+        for rule in task["rules"]:
+            with open(os.path.join(task["dir"], "mutants", f"{rule}.py")) as f:
+                items.append((task, "```python\n" + f.read() + "```", "stop"))
+            owners.append((task, "mutant", rule))
+    problems = {t["id"]: [] for t in tasks}
+    for (task, kind, name), res in zip(owners, verify_batch(items)):
+        if kind == "ref" and not res["strict_pass"]:
+            failed = [r for r, ok in res["rules"].items() if not ok]
+            why = res["error"] or ("functional tests fail" if not res["functional_ok"] else f"fails {failed}")
+            problems[task["id"]].append(f"reference {name} does not pass ({why})")
+        if kind == "mutant":
+            if res["error"]:
+                problems[task["id"]].append(f"planted bug for {name} errors out ({res['error']})")
+            elif res["rules"].get(name, False):
+                problems[task["id"]].append(f"planted bug for {name} is not caught")
+            elif not res["functional_ok"]:
+                problems[task["id"]].append(f"planted bug for {name} also breaks functional tests")
+    return problems
+
+# ---------------------------------------------------------------------------
+# Leak check (eval tasks must not appear in training data)
+# ---------------------------------------------------------------------------
+
+def _norm(text):
+    return re.sub(r"\s+", " ", text.lower()).strip()
+
+
+def _shingles(text, n=8):
+    w = _norm(text).split()
+    return {" ".join(w[i:i + n]) for i in range(max(1, len(w) - n + 1))}
+
+
+def leak_check(eval_tasks, train_tasks, sft_rows):
+    """Flags any training prompt, solution or SFT row that copies or closely paraphrases eval content."""
+    eval_texts = []
+    for t in eval_tasks:
+        for tier in TIERS:
+            if t["prompts"].get(tier):
+                eval_texts.append((f"{t['split']}/{t['id']} prompt:{tier}", t["prompts"][tier]))
+        refs_dir = os.path.join(t["dir"], "refs")
+        for ref in sorted(f for f in os.listdir(refs_dir) if f.endswith(".py")):
+            with open(os.path.join(refs_dir, ref)) as f:
+                eval_texts.append((f"{t['split']}/{t['id']} ref:{ref}", f.read()))
+    train_texts = [(f"train/{t['id']} prompt", t["prompts"]["blind"]) for t in train_tasks]
+    for i, row in enumerate(sft_rows):
+        for m in row["messages"]:
+            train_texts.append((f"sft row {i} {m['role']}", m["content"]))
+    eval_hash = {hashlib.sha256(_norm(x).encode()).hexdigest(): n for n, x in eval_texts}
+    eval_sh = [(n, _shingles(x)) for n, x in eval_texts]
+    leaks = []
+    for name, text in train_texts:
+        h = hashlib.sha256(_norm(text).encode()).hexdigest()
+        if h in eval_hash:
+            leaks.append(f"{name} is identical to {eval_hash[h]}")
+            continue
+        sh = _shingles(text)
+        for en, esh in eval_sh:
+            overlap = len(sh & esh) / max(1, min(len(sh), len(esh)))
+            if overlap >= 0.5:
+                leaks.append(f"{name} overlaps {overlap:.0%} with {en}")
+                break
+    return leaks
 
 # ---------------------------------------------------------------------------
 # Runtime utilities (imported by train.py)
 # ---------------------------------------------------------------------------
 
-class Tokenizer:
-    """Minimal tokenizer wrapper. Training is handled above."""
-
-    def __init__(self, enc):
-        self.enc = enc
-        self.bos_token_id = enc.encode_single_token(BOS_TOKEN)
-
-    @classmethod
-    def from_directory(cls, tokenizer_dir=TOKENIZER_DIR):
-        with open(os.path.join(tokenizer_dir, "tokenizer.pkl"), "rb") as f:
-            enc = pickle.load(f)
-        return cls(enc)
-
-    def get_vocab_size(self):
-        return self.enc.n_vocab
-
-    def get_bos_token_id(self):
-        return self.bos_token_id
-
-    def encode(self, text, prepend=None, num_threads=8):
-        if prepend is not None:
-            prepend_id = prepend if isinstance(prepend, int) else self.enc.encode_single_token(prepend)
-        if isinstance(text, str):
-            ids = self.enc.encode_ordinary(text)
-            if prepend is not None:
-                ids.insert(0, prepend_id)
-        elif isinstance(text, list):
-            ids = self.enc.encode_ordinary_batch(text, num_threads=num_threads)
-            if prepend is not None:
-                for row in ids:
-                    row.insert(0, prepend_id)
-        else:
-            raise ValueError(f"Invalid input type: {type(text)}")
-        return ids
-
-    def decode(self, ids):
-        return self.enc.decode(ids)
+def load_sft():
+    """SFT rows from data/sft/train.jsonl: {"task_id": str, "messages": [user, assistant]}."""
+    assert os.path.exists(SFT_PATH), f"No SFT data at {SFT_PATH}"
+    rows = []
+    with open(SFT_PATH) as f:
+        for line in f:
+            if line.strip():
+                rows.append(json.loads(line))
+    return rows
 
 
-def get_token_bytes(device="cpu"):
-    path = os.path.join(TOKENIZER_DIR, "token_bytes.pt")
-    with open(path, "rb") as f:
-        return torch.load(f, map_location=device)
-
-
-def _document_batches(split, tokenizer_batch_size=128):
-    """Infinite iterator over document batches from parquet files."""
-    parquet_paths = list_parquet_files()
-    assert len(parquet_paths) > 0, "No parquet files found. Run prepare.py first."
-    val_path = os.path.join(DATA_DIR, VAL_FILENAME)
-    if split == "train":
-        parquet_paths = [p for p in parquet_paths if p != val_path]
-        assert len(parquet_paths) > 0, "No training shards found."
-    else:
-        parquet_paths = [val_path]
+def make_sft_dataloader(tokenizer, rows, batch_size, seed=0):
+    """
+    Infinite iterator of (input_ids, labels, epoch) batches on GPU. Loss only on
+    the assistant reply. Rows longer than MAX_SEQ_LEN are dropped, never cropped.
+    """
+    import random
+    import torch
+    examples = []
+    for row in rows:
+        prompt = tokenizer.apply_chat_template(row["messages"][:-1], tokenize=False, add_generation_prompt=True)
+        p_ids = tokenizer(prompt, add_special_tokens=False)["input_ids"]
+        a_ids = tokenizer(row["messages"][-1]["content"] + tokenizer.eos_token, add_special_tokens=False)["input_ids"]
+        if len(p_ids) + len(a_ids) <= MAX_SEQ_LEN:
+            examples.append((p_ids + a_ids, [-100] * len(p_ids) + a_ids))
+    assert len(examples) >= batch_size, "Not enough SFT rows fit in MAX_SEQ_LEN"
+    rng = random.Random(seed)
     epoch = 1
     while True:
-        for filepath in parquet_paths:
-            pf = pq.ParquetFile(filepath)
-            for rg_idx in range(pf.num_row_groups):
-                rg = pf.read_row_group(rg_idx)
-                batch = rg.column('text').to_pylist()
-                for i in range(0, len(batch), tokenizer_batch_size):
-                    yield batch[i:i+tokenizer_batch_size], epoch
+        order = list(range(len(examples)))
+        rng.shuffle(order)
+        for i in range(0, len(order) - batch_size + 1, batch_size):
+            batch = [examples[j] for j in order[i:i + batch_size]]
+            T = max(len(x) for x, _ in batch)
+            ids = torch.full((batch_size, T), tokenizer.pad_token_id, dtype=torch.long)
+            labels = torch.full((batch_size, T), -100, dtype=torch.long)
+            for b, (x, y) in enumerate(batch):
+                ids[b, :len(x)] = torch.tensor(x)
+                labels[b, :len(y)] = torch.tensor(y)
+            yield ids.cuda(non_blocking=True), labels.cuda(non_blocking=True), epoch
         epoch += 1
-
-
-def make_dataloader(tokenizer, B, T, split, buffer_size=1000):
-    """
-    BOS-aligned dataloader with best-fit packing.
-    Every row starts with BOS. Documents packed using best-fit to minimize cropping.
-    When no document fits remaining space, crops shortest doc to fill exactly.
-    100% utilization (no padding).
-    """
-    assert split in ["train", "val"]
-    row_capacity = T + 1
-    batches = _document_batches(split)
-    bos_token = tokenizer.get_bos_token_id()
-    doc_buffer = []
-    epoch = 1
-
-    def refill_buffer():
-        nonlocal epoch
-        doc_batch, epoch = next(batches)
-        token_lists = tokenizer.encode(doc_batch, prepend=bos_token)
-        doc_buffer.extend(token_lists)
-
-    # Pre-allocate buffers: [inputs (B*T) | targets (B*T)]
-    row_buffer = torch.empty((B, row_capacity), dtype=torch.long)
-    cpu_buffer = torch.empty(2 * B * T, dtype=torch.long, pin_memory=True)
-    gpu_buffer = torch.empty(2 * B * T, dtype=torch.long, device="cuda")
-    cpu_inputs = cpu_buffer[:B * T].view(B, T)
-    cpu_targets = cpu_buffer[B * T:].view(B, T)
-    inputs = gpu_buffer[:B * T].view(B, T)
-    targets = gpu_buffer[B * T:].view(B, T)
-
-    while True:
-        for row_idx in range(B):
-            pos = 0
-            while pos < row_capacity:
-                while len(doc_buffer) < buffer_size:
-                    refill_buffer()
-
-                remaining = row_capacity - pos
-
-                # Find largest doc that fits entirely
-                best_idx = -1
-                best_len = 0
-                for i, doc in enumerate(doc_buffer):
-                    doc_len = len(doc)
-                    if doc_len <= remaining and doc_len > best_len:
-                        best_idx = i
-                        best_len = doc_len
-
-                if best_idx >= 0:
-                    doc = doc_buffer.pop(best_idx)
-                    row_buffer[row_idx, pos:pos + len(doc)] = torch.tensor(doc, dtype=torch.long)
-                    pos += len(doc)
-                else:
-                    # No doc fits — crop shortest to fill remaining
-                    shortest_idx = min(range(len(doc_buffer)), key=lambda i: len(doc_buffer[i]))
-                    doc = doc_buffer.pop(shortest_idx)
-                    row_buffer[row_idx, pos:pos + remaining] = torch.tensor(doc[:remaining], dtype=torch.long)
-                    pos += remaining
-
-        cpu_inputs.copy_(row_buffer[:, :-1])
-        cpu_targets.copy_(row_buffer[:, 1:])
-        gpu_buffer.copy_(cpu_buffer, non_blocking=True)
-        yield inputs, targets, epoch
 
 # ---------------------------------------------------------------------------
 # Evaluation (DO NOT CHANGE — this is the fixed metric)
 # ---------------------------------------------------------------------------
 
-@torch.no_grad()
-def evaluate_bpb(model, tokenizer, batch_size):
+def evaluate_privacy(llm, lora_request=None, split="val"):
     """
-    Bits per byte (BPB): vocab size-independent evaluation metric.
-    Sums per-token cross-entropy (in nats), sums target byte lengths,
-    then converts nats/byte to bits/byte. Special tokens (byte length 0)
-    are excluded from both sums.
-    Uses fixed MAX_SEQ_LEN so results are comparable across configs.
+    Generates one greedy answer per task and tier with vLLM, runs the sandboxed
+    tests, and returns per-tier metrics. The loop optimizes the blind tier.
+      score       mean task score: share of the task's privacy rules passed,
+                  counted only when the app's functional tests pass
+      strict      share of tasks passing every test
+      functional  share of tasks whose functional tests pass
+      runaway     share of answers that hit the token cap
     """
-    token_bytes = get_token_bytes(device="cuda")
-    val_loader = make_dataloader(tokenizer, batch_size, MAX_SEQ_LEN, "val")
-    steps = EVAL_TOKENS // (batch_size * MAX_SEQ_LEN)
-    total_nats = 0.0
-    total_bytes = 0
-    for _ in range(steps):
-        x, y, _ = next(val_loader)
-        loss_flat = model(x, y, reduction='none').view(-1)
-        y_flat = y.view(-1)
-        nbytes = token_bytes[y_flat]
-        mask = nbytes > 0
-        total_nats += (loss_flat * mask).sum().item()
-        total_bytes += nbytes.sum().item()
-    return total_nats / (math.log(2) * total_bytes)
+    from vllm import SamplingParams
+    tasks = _load_split(split)
+    params = SamplingParams(temperature=0.0, max_tokens=MAX_NEW_TOKENS, seed=0)
+    out = {"num_tasks": len(tasks), "noise_margin": 1.0 / len(tasks)}
+    for tier in TIERS:
+        convs = [build_messages(t, tier) for t in tasks]
+        gens = llm.chat(convs, params, lora_request=lora_request, use_tqdm=False)
+        items = [(t, g.outputs[0].text, g.outputs[0].finish_reason) for t, g in zip(tasks, gens)]
+        res = verify_batch(items)
+        n = len(res)
+        out[tier] = {
+            "score": sum(r["score"] for r in res) / n,
+            "strict": sum(r["strict_pass"] for r in res) / n,
+            "functional": sum(r["functional_ok"] for r in res) / n,
+            "runaway": sum(r["runaway"] for r in res) / n,
+            "semgrep_flagged": sum(bool(r["semgrep"]) for r in res) / n,
+        }
+    return out
 
 # ---------------------------------------------------------------------------
 # Main
 # ---------------------------------------------------------------------------
 
+def validate_all(split_dirs, locked_rules):
+    """Static checks + mutation check over task packs. Returns (tasks_by_split, problems)."""
+    tasks, problems = {}, {}
+    for split, d in split_dirs.items():
+        tasks[split] = []
+        for td in list_task_dirs(d):
+            t = read_task(td)
+            p = task_problems(t, locked_rules)
+            if not p and t["split"] != split:
+                p.append(f"split field says {t['split']} but the task is in {split}/")
+            if p:
+                problems[f"{split}/{t.get('id', td)}"] = p
+            else:
+                tasks[split].append(t)
+    flat = [t for ts in tasks.values() for t in ts]
+    if flat:
+        t0 = time.time()
+        bad = {tid: p for tid, p in check_task_packs(flat).items() if p}
+        for split in tasks:
+            for t in tasks[split]:
+                if t["id"] in bad:
+                    problems[f"{split}/{t['id']}"] = bad[t["id"]]
+            tasks[split] = [t for t in tasks[split] if t["id"] not in bad]
+        print(f"Mutation check: {len(flat)} task packs in {time.time() - t0:.1f}s")
+    return tasks, problems
+
+
+def holdout_main(adapter):
+    from vllm import LLM
+    from vllm.lora.request import LoRARequest
+    llm = LLM(model=model_path(), dtype="bfloat16", enable_lora=adapter != "base", max_lora_rank=64,
+              max_model_len=MAX_SEQ_LEN, gpu_memory_utilization=0.85, seed=0)
+    lora = None if adapter == "base" else LoRARequest("holdout", 1, os.path.abspath(adapter))
+    res = evaluate_privacy(llm, lora, split="holdout")
+    print("---")
+    print(f"adapter:          {adapter}")
+    print(f"holdout_tasks:    {res['num_tasks']}")
+    for tier in TIERS:
+        r = res[tier]
+        print(f"holdout_{tier + ':':<18}score {r['score']:.4f} | strict {r['strict']:.4f} | "
+              f"functional {r['functional']:.4f} | runaway {r['runaway']:.4f}")
+
+
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Prepare data and tokenizer for autoresearch")
-    parser.add_argument("--num-shards", type=int, default=10, help="Number of training shards to download (-1 = all). Val shard is always pinned.")
-    parser.add_argument("--download-workers", type=int, default=8, help="Number of parallel download workers")
+    parser = argparse.ArgumentParser(description="Prepare model and task packs for autoresearch")
+    parser.add_argument("--skip-model", action="store_true", help="Skip the model download (CPU-only machine)")
+    parser.add_argument("--selftest", metavar="DIR", help="Run the static + mutation checks on the task packs in DIR")
+    parser.add_argument("--holdout", metavar="ADAPTER", help="Locked holdout eval of an adapter dir, or 'base' (human only)")
     args = parser.parse_args()
 
-    num_shards = MAX_SHARD if args.num_shards == -1 else args.num_shards
+    if args.holdout:
+        holdout_main(args.holdout)
+        sys.exit(0)
+
+    if args.selftest:
+        tasks, problems = validate_all({"val": args.selftest}, locked_rules=None)
+        n = len(tasks["val"]) + len(problems)
+        print(f"Selftest: {len(tasks['val'])}/{n} task packs pass")
+        for tid, p in problems.items():
+            for line in p:
+                print(f"  {tid}: {line}")
+        sys.exit(1 if problems or n == 0 else 0)
 
     print(f"Cache directory: {CACHE_DIR}")
+    os.makedirs(CACHE_DIR, exist_ok=True)
     print()
 
-    # Step 1: Download data
-    download_data(num_shards, download_workers=args.download_workers)
+    # Step 1: Download model
+    if not args.skip_model:
+        download_model()
+        print()
+
+    # Step 2: Validate task packs (static checks + mutation check)
+    locked = load_locked_rules()
+    print(f"Rules: {'none locked yet (eval/rules missing)' if locked is None else f'{len(locked)} locked'}")
+    tasks, problems = validate_all(SPLIT_DIRS, locked)
+    for split in SPLIT_DIRS:
+        print(f"Tasks: {split:8s} {len(tasks[split])} ok")
+    for tid, p in problems.items():
+        for line in p:
+            print(f"  REJECTED {tid}: {line}")
     print()
 
-    # Step 2: Train tokenizer
-    train_tokenizer()
+    # Step 3: Leak check
+    sft_rows = load_sft() if os.path.exists(SFT_PATH) else []
+    print(f"SFT: {len(sft_rows)} rows")
+    pairs = [json.dumps(r["messages"], sort_keys=True) for r in sft_rows]
+    dupes = len(pairs) - len(set(pairs))
+    leaks = leak_check(tasks["val"] + tasks["holdout"], tasks["train"], sft_rows)
+    print(f"Leak check: {len(leaks)} leaks, {dupes} duplicate SFT rows")
+    for line in leaks[:50]:
+        print(f"  LEAK {line}")
     print()
+
+    if problems or leaks or dupes:
+        print("Not ready: fix the problems above and run prepare.py again.")
+        sys.exit(1)
+
+    manifest = {"base_model": BASE_MODEL, "created": time.strftime("%Y-%m-%dT%H:%M:%S"),
+                "tasks": {f"{s}/{t['id']}": _hash_dir(t["dir"]) for s, ts in tasks.items() for t in ts}}
+    with open(MANIFEST_PATH, "w") as f:
+        json.dump(manifest, f, indent=1)
+    print(f"Manifest: {len(manifest['tasks'])} task packs recorded at {MANIFEST_PATH}")
     print("Done! Ready to train.")

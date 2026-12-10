@@ -1,27 +1,32 @@
 [project]
 name = "autoresearch"
 version = "0.1.0"
-description = "Autonomous pretraining research swarm"
+description = "Autonomous fine-tuning research: privacy-by-default code generation"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11,<3.13"
 dependencies = [
-    "kernels>=0.11.7",
+    # CPU side: verifier, task checks, analysis (works on the local machine).
+    # Semgrep conflicts with vLLM's pins, so it is a separate tool:
+    #   uv tool install semgrep==1.187.0
+    "fastapi==0.136.3",
+    "httpx==0.28.1",
     "matplotlib>=3.10.8",
     "numpy>=2.2.6",
     "pandas>=2.3.3",
-    "pyarrow>=21.0.0",
-    "requests>=2.32.0",
-    "rustbpe>=0.1.0",
-    "tiktoken>=0.11.0",
-    "torch==2.9.1",
+    "pytest==9.2.0",
+    "pyyaml==6.0.4",
 ]
 
-[tool.uv.sources]
-torch = [
-    { index = "pytorch-cu128" },
+[project.optional-dependencies]
+# GPU side: installed only on the RunPod machine (uv sync --extra gpu)
+gpu = [
+    "accelerate==1.16.0",
+    "huggingface-hub",
+    "peft==0.22.0",
+    "torch==2.14.0",
+    "transformers==5.22.2",
+    "vllm==0.34.0",
 ]
 
-[[tool.uv.index]]
-name = "pytorch-cu128"
-url = "https://download.pytorch.org/whl/cu128"
-explicit = true
+[tool.uv]
+environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]

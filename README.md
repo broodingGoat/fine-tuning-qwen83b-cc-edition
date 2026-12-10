@@ -1,5 +1,7 @@
 # autoresearch
 
+> **This fork:** the same autoresearch loop, pointed at fine-tuning instead of pretraining. The agent edits `train.py` (LoRA SFT, then optional GRPO, on `Qwen/Qwen2.5-Coder-7B-Instruct`) to make the model write working code that protects people's data by default. The metric is `val_score` from a locked pytest + Semgrep verifier, higher is better, measured on prompts that never mention privacy. Standards: NIST SP 800-53 Rev. 5, NIST SP 800-122, W3C Privacy Principles. All code and git stay local; every run executes on a remote H100 via `run_remote.sh`. Karpathy's original README follows, with the parts that changed updated.
+
 ![teaser](progress.png)
 
 *One day, frontier AI research used to be done by meat computers in between eating, sleeping, having other fun, and synchronizing once in a while using sound wave interconnect in the ritual of "group meeting". That era is long gone. Research is now entirely the domain of autonomous swarms of AI agents running across compute cluster megastructures in the skies. The agents claim that we are now in the 10,205th generation of the code base, in any case no one could tell if that's right or wrong as the "code" is now a self-modifying binary that has grown beyond human comprehension. This repo is the story of how it all began. -@karpathy, March 2026*.
@@ -10,31 +12,32 @@ The idea: give an AI agent a small but real LLM training setup and let it experi
 
 The repo is deliberately kept small and only really has three files that matter:
 
-- **`prepare.py`** — fixed constants, one-time data prep (downloads training data, trains a BPE tokenizer), and runtime utilities (dataloader, evaluation). Not modified.
-- **`train.py`** — the single file the agent edits. Contains the full GPT model, optimizer (Muon + AdamW), and training loop. Everything is fair game: architecture, hyperparameters, optimizer, batch size, etc. **This file is edited and iterated on by the agent**.
+- **`prepare.py`** — fixed constants, one-time prep (downloads the base model, validates task packs with a mutation check, runs the eval/train leak check), and runtime utilities (SFT dataloader, sandboxed pytest + Semgrep verifier, evaluation). Not modified.
+- **`train.py`** — the single file the agent edits. LoRA setup, optimizer, SFT loop and GRPO loop. Everything is fair game: LoRA rank, learning rates, batch sizes, the SFT/GRPO split, etc. **This file is edited and iterated on by the agent**.
 - **`program.md`** — baseline instructions for one agent. Point your agent here and let it go. **This file is edited and iterated on by the human**.
 
-By design, training runs for a **fixed 5-minute time budget** (wall clock, excluding startup/compilation), regardless of the details of your compute. The metric is **val_bpb** (validation bits per byte) — lower is better, and vocab-size-independent so architectural changes are fairly compared.
+By design, training runs for a **fixed 10-minute time budget** (wall clock, excluding startup and the final evaluation). The metric is **val_score** — higher is better: for each validation task, the share of its privacy rules whose tests pass, counted only when the app's functional tests pass, averaged over tasks, on blind prompts. The same tasks are also scored with basic guidance and with guidance plus examples, reported separately.
 
 If you are new to neural networks, this ["Dummy's Guide"](https://x.com/hooeem/status/2030720614752039185) looks pretty good for a lot more context.
 
 ## Quick start
 
-**Requirements:** A single NVIDIA GPU (tested on H100), Python 3.10+, [uv](https://docs.astral.sh/uv/).
+**Requirements:** a local machine for code and git (no GPU used), a remote machine with one NVIDIA H100 80GB reachable over ssh, Python 3.11+, [uv](https://docs.astral.sh/uv/).
 
 ```bash
-
-# 1. Install uv project manager (if you don't already have it)
-curl -LsSf https://astral.sh/uv/install.sh | sh
-
-# 2. Install dependencies
+# 1. Local: CPU-only dependencies (verifier, checks, analysis) and Semgrep as a separate tool
 uv sync
+uv tool install semgrep==1.187.0
 
-# 3. Download data and train tokenizer (one-time, ~2 min)
-uv run prepare.py
+# 2. Local: check the verifier on the tiny fixture (no GPU, no model)
+uv run prepare.py --selftest dev/selftest
 
-# 4. Manually run a single training experiment (~5 min)
-uv run train.py
+# 3. Put the remote machine's ssh details in remote.env (see run_remote.sh), then one-time remote setup:
+#    installs GPU dependencies, downloads the model, validates tasks, runs the leak check
+./run_remote.sh --setup
+
+# 4. Run a single training experiment remotely (~15 min)
+./run_remote.sh
 ```
 
 If the above commands all work ok, your setup is working and you can go into autonomous research mode.
@@ -52,16 +55,20 @@ The `program.md` file is essentially a super lightweight "skill".
 ## Project structure
 
 ```
-prepare.py      — constants, data prep + runtime utilities (do not modify)
-train.py        — model, optimizer, training loop (agent modifies this)
+prepare.py      — constants, model download, task checks, verifier, evaluation (do not modify)
+train.py        — LoRA, optimizer, SFT + GRPO loops (agent modifies this)
 program.md      — agent instructions
-pyproject.toml  — dependencies
+pyproject.toml  — dependencies (GPU ones under the `gpu` extra, installed only remotely)
+run_remote.sh   — runs train.py on the remote GPU machine
+data_gen.py     — names the training-data outputs; the data pipeline lives in data/
+eval/           — rules, Semgrep configs, val + locked holdout tasks (built separately)
+data/           — training tasks and SFT data (built separately; never copies eval/)
 ```
 
 ## Design choices
 
 - **Single file to modify.** The agent only touches `train.py`. This keeps the scope manageable and diffs reviewable.
-- **Fixed time budget.** Training always runs for exactly 5 minutes, regardless of your specific platform. This means you can expect approx 12 experiments/hour and approx 100 experiments while you sleep. There are two upsides of this design decision. First, this makes experiments directly comparable regardless of what the agent changes (model size, batch size, architecture, etc). Second, this means that autoresearch will find the most optimal model for your platform in that time budget. The downside is that your runs (and results) become not comparable to other people running on other compute platforms.
+- **Fixed time budget.** Training always runs for exactly 10 minutes, regardless of your specific platform. This means you can expect approx 4 experiments/hour and approx 30 experiments while you sleep. There are two upsides of this design decision. First, this makes experiments directly comparable regardless of what the agent changes (model size, batch size, architecture, etc). Second, this means that autoresearch will find the most optimal model for your platform in that time budget. The downside is that your runs (and results) become not comparable to other people running on other compute platforms.
 - **Self-contained.** No external dependencies beyond PyTorch and a few small packages. No distributed training, no complex configs. One GPU, one file, one metric.
 
 ## Platform support
