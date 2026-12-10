@@ -27,3 +27,4 @@ task_problems = prepare.task_problems
 check_task_packs = prepare.check_task_packs
 verify_batch = prepare.verify_batch
 extract_code = prepare.extract_code
+prepare = prepare  # for run._ref_failure_log (internal pytest runner)

@@ -24,6 +24,7 @@ from .budget import Budget, DATA
 COUNCIL_URL = os.environ.get("COUNCIL_URL", "http://localhost:8001")
 MUSE = "ollama:muse-spark-open:cloud"
 OPENAI = "openai:gpt-6-sol"
+GEMMA = "ollama:gemma3:4b"   # local Ollama via the council; $0
 CALL_DIR = DATA / "work" / "calls"
 
 # Worst-case output tokens assumed by the pre-call budget check (the council sets no max_tokens).
@@ -42,7 +43,8 @@ def approx_tokens(text: str) -> int:
 # OpenAI chat completions (OPENAI_API_KEY from the environment, never printed or logged; no
 # temperature, since gpt-6-sol only accepts the default and the council's preflight sends 0.0),
 # or the local Ollama daemon for Muse (needs `ollama signin`).
-ROUTE = {OPENAI: os.environ.get("OPENAI_ROUTE", "direct"), MUSE: os.environ.get("MUSE_ROUTE", "direct")}
+ROUTE = {OPENAI: os.environ.get("OPENAI_ROUTE", "direct"), MUSE: os.environ.get("MUSE_ROUTE", "direct"),
+         GEMMA: os.environ.get("GEMMA_ROUTE", "council")}
 MAX_OUT = 32_000
 
 

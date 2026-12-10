@@ -64,6 +64,16 @@ class RunBudget:
         return r
 
 
+def _ref_failure_log(d: Path) -> str:
+    """pytest tail for ref_a, so the repair round sees the actual assertion."""
+    try:
+        code = (d / "refs" / "ref_a.py").read_text()
+        raw = harness.prepare._run_pytest((str(d), "app.py", code, harness.prepare._net_prefix()))
+        return (raw.get("log") or raw.get("error") or "")[-1500:]
+    except Exception as e:
+        return f"(could not run: {e})"
+
+
 def make_pack(req: dict, model: str, rb: RunBudget, rules: dict, staging: Path, log: list) -> Path | None:
     task_id = f"{req['domain']}-{req['seed']:06d}"
     prompt = req["prompt"]
@@ -84,6 +94,7 @@ def make_pack(req: dict, model: str, rb: RunBudget, rules: dict, staging: Path, 
         except Exception as e:  # parse error, bad JSON, failed static check
             probs = [f"{type(e).__name__}: {str(e)[:400]}"]
         log.append({"task": task_id, "attempt": attempt, "problems": probs})
+        tail = _ref_failure_log(staging / task_id) if probs and any("reference" in x for x in probs) else ""
         if not probs:
             dest = harness.TRAIN_DIR / task_id
             if dest.exists():
@@ -92,6 +103,7 @@ def make_pack(req: dict, model: str, rb: RunBudget, rules: dict, staging: Path, 
             return dest
         prompt = (req["prompt"] + "\n\nYour previous answer:\n" + r["text"] +
                   "\n\nIt failed these checks:\n- " + "\n- ".join(probs) +
+                  (f"\n\npytest output for refs/ref_a.py:\n{tail}" if tail else "") +
                   "\nReturn ALL files again, corrected, in the same format.")
     return None
 
@@ -100,6 +112,8 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("-n", type=int, default=5)
     ap.add_argument("--seed", type=int, default=1)
+    ap.add_argument("--start", type=int, default=0, help="slice start in the planned requests (parallel shards)")
+    ap.add_argument("--plan", type=int, default=0, help="total planned requests (default: -n)")
     ap.add_argument("--tag", default="pilot")
     ap.add_argument("--max-usd", type=float, default=3.0)
     ap.add_argument("--spec-model", default=provider.OPENAI)
@@ -115,15 +129,16 @@ def main(argv=None) -> int:
     rb = RunBudget(a.max_usd)
     log, made, stopped = [], [], None
     t0 = time.time()
-    reqs = plan_task_requests(a.n, a.seed)
+    reqs = plan_task_requests(max(a.plan, a.start + a.n), a.seed)[a.start:a.start + a.n]
+    cands, attempts = [], {}
+    # Interleave spec and solve per task, so a budget stop still leaves solved tasks.
     try:
         for req in reqs:
             d = make_pack(req, a.spec_model, rb, rules, staging, log)
             print(f"[spec] {req['domain']}: {'ok' if d else 'rejected'}  run ${rb.spent:.3f}", flush=True)
-            if d:
-                made.append(d)
-        cands, attempts = [], {}
-        for d in made:
+            if not d:
+                continue
+            made.append(d)
             task = harness.read_task(str(d))
             for tier in tiers:
                 p = harness.build_messages(task, tier)[0]["content"]
@@ -140,8 +155,6 @@ def main(argv=None) -> int:
     except BudgetExceeded as e:
         stopped = str(e)
         print(f"[stop] {e}", flush=True)
-        cands = locals().get("cands", [])
-        attempts = locals().get("attempts", {})
 
     pool = sft.reject_sample([c[:4] for c in cands], models=[c[4] for c in cands]) if cands else []
     with (out / "pool.jsonl").open("a") as f:
