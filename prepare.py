@@ -135,11 +135,13 @@ def hf_token():
     return os.environ.get("HF_TOKEN") or os.environ.get("HUGGINGFACE_TOKEN") or None
 
 
+MODEL_FILES = ["*.json", "*.safetensors", "*.txt", "*.model", "*.tiktoken"]   # weights, config, tokenizer
+
+
 def download_model():
     from huggingface_hub import snapshot_download
     t0 = time.time()
-    path = snapshot_download(BASE_MODEL, cache_dir=HF_CACHE_DIR, token=hf_token(),
-                             allow_patterns=["*.json", "*.safetensors", "*.txt", "*.model", "*.tiktoken"])
+    path = snapshot_download(BASE_MODEL, cache_dir=HF_CACHE_DIR, token=hf_token(), allow_patterns=MODEL_FILES)
     print(f"Model: {BASE_MODEL} ready at {path} ({time.time() - t0:.0f}s)")
     return path
 
@@ -147,7 +149,8 @@ def download_model():
 def model_path():
     """Local snapshot of BASE_MODEL (downloaded by prepare.py)."""
     from huggingface_hub import snapshot_download
-    return snapshot_download(BASE_MODEL, cache_dir=HF_CACHE_DIR, token=hf_token(), local_files_only=True)
+    return snapshot_download(BASE_MODEL, cache_dir=HF_CACHE_DIR, token=hf_token(), local_files_only=True,
+                             allow_patterns=MODEL_FILES)
 
 # ---------------------------------------------------------------------------
 # Task packs
