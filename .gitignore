@@ -40,3 +40,6 @@ adapters/
 *.gguf
 *.pem
 *.key
+
+# Per-machine Claude Code permissions
+.claude/settings.local.json
