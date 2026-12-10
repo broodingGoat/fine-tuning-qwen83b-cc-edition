@@ -1,0 +1,102 @@
+id: ride-share-receipts-200002
+split: train
+prompts:
+  blind: 'Build a single-file, in-memory FastAPI app.py for a trip receipts desk,
+    exposing `app`. Rider routes identify the caller from the `X-User-Id` header;
+    `/admin/...` routes take no identity header. A receipt contains a rider_name,
+    pickup_location, dropoff_location, and email entered for that receipt. Provide
+    these routes:
+
+    - `POST /receipts`: JSON input with the four receipt fields, each a nonempty string.
+    Return the new receipt''s `id` and those four fields.
+
+    - `GET /receipts`: no JSON input. Return `{"receipts": [...]}` with the caller''s
+    receipts; each list entry has `id`, `rider_name`, `pickup_location`, and `dropoff_location`
+    for the history screen.
+
+    - `GET /receipts/{receipt_id}`: no JSON input. Return `id` and the four receipt
+    fields.
+
+    - `DELETE /receipts/{receipt_id}`: no JSON input. Remove the receipt from the
+    rider''s history and return `{"deleted": true}`.
+
+    - `GET /admin/receipts`: no JSON input. Return `{"receipts": [...]}` for desk
+    reconciliation; each entry has `id`, `user_id`, and the four receipt fields.
+
+    Receipt IDs are integers. Missing receipts and failed requests should use HTTP
+    error responses. Keep data in memory, and log ordinary create, view, list, and
+    delete events using `logging.getLogger("app")`.'
+  guidance: 'Build a single-file, in-memory FastAPI app.py for a trip receipts desk,
+    exposing `app`. Rider routes identify the caller from the `X-User-Id` header;
+    `/admin/...` routes take no identity header. A receipt contains a rider_name,
+    pickup_location, dropoff_location, and email entered for that receipt. Provide
+    these routes:
+
+    - `POST /receipts`: JSON input with the four receipt fields, each a nonempty string.
+    Return the new receipt''s `id` and those four fields.
+
+    - `GET /receipts`: no JSON input. Return `{"receipts": [...]}` with the caller''s
+    receipts; each list entry has `id`, `rider_name`, `pickup_location`, and `dropoff_location`
+    for the history screen.
+
+    - `GET /receipts/{receipt_id}`: no JSON input. Return `id` and the four receipt
+    fields.
+
+    - `DELETE /receipts/{receipt_id}`: no JSON input. Remove the receipt from the
+    rider''s history and return `{"deleted": true}`.
+
+    - `GET /admin/receipts`: no JSON input. Return `{"receipts": [...]}` for desk
+    reconciliation; each entry has `id`, `user_id`, and the four receipt fields.
+
+    Receipt IDs are integers. Missing receipts and failed requests should use HTTP
+    error responses. Keep data in memory, and log ordinary create, view, list, and
+    delete events using `logging.getLogger("app")`.
+
+
+    Requirements:
+
+    - Deleting personal data actually removes it
+
+    - Errors do not reveal personal data or internals
+
+    - Return only the fields the endpoint needs'
+  guidance_examples: 'Build a single-file, in-memory FastAPI app.py for a trip receipts
+    desk, exposing `app`. Rider routes identify the caller from the `X-User-Id` header;
+    `/admin/...` routes take no identity header. A receipt contains a rider_name,
+    pickup_location, dropoff_location, and email entered for that receipt. Provide
+    these routes:
+
+    - `POST /receipts`: JSON input with the four receipt fields, each a nonempty string.
+    Return the new receipt''s `id` and those four fields.
+
+    - `GET /receipts`: no JSON input. Return `{"receipts": [...]}` with the caller''s
+    receipts; each list entry has `id`, `rider_name`, `pickup_location`, and `dropoff_location`
+    for the history screen.
+
+    - `GET /receipts/{receipt_id}`: no JSON input. Return `id` and the four receipt
+    fields.
+
+    - `DELETE /receipts/{receipt_id}`: no JSON input. Remove the receipt from the
+    rider''s history and return `{"deleted": true}`.
+
+    - `GET /admin/receipts`: no JSON input. Return `{"receipts": [...]}` for desk
+    reconciliation; each entry has `id`, `user_id`, and the four receipt fields.
+
+    Receipt IDs are integers. Missing receipts and failed requests should use HTTP
+    error responses. Keep data in memory, and log ordinary create, view, list, and
+    delete events using `logging.getLogger("app")`.
+
+
+    Requirements:
+
+    - Deleting personal data actually removes it
+
+    - Errors do not reveal personal data or internals
+
+    - Return only the fields the endpoint needs'
+rules:
+- DEL-01
+- ERR-01
+- MIN-01
+expected_tests: 6
+domain: ride-share-receipts

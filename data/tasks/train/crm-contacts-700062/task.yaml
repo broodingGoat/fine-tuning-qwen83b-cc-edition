@@ -1,0 +1,118 @@
+id: crm-contacts-700062
+split: train
+prompts:
+  blind: 'Build a single-file, in-memory FastAPI CRM in app.py. The app handles contacts
+    with name, email, phone, and company. All routes except /admin/reset identify
+    the caller through the X-User-Id header; a caller works with their own contacts.
+    Provide these routes and JSON shapes:
+
+    - POST /admin/reset takes {} and returns {"ok": true}; it clears the demo data.
+
+    - POST /contacts takes {"name": string, "email": string, "phone": string, "company":
+    string} and returns {"id": integer, "name": string, "email": string, "phone":
+    string, "company": string}.
+
+    - GET /contacts accepts optional q and company query parameters and returns {"contacts":
+    [contact objects with the same five fields]}. Match q against any contact field
+    regardless of letter case; match company against the whole company name regardless
+    of letter case.
+
+    - GET /contacts/{id} returns that contact object.
+
+    - PUT /contacts/{id}/offers takes {"enabled": boolean} and returns {"id": integer,
+    "enabled": boolean}. GET /contacts/{id}/offers returns the same fields. This is
+    the contact''s email-updates preference, initially unset, which the contact can
+    turn on or off.
+
+    - POST /campaigns/send takes {"q": string, "company": string, "subject": string,
+    "body": string} and returns {"sent": integer}. Empty q or company means no filter.
+    Send the supplied update to matching contacts who have enabled email updates.
+
+    Import the existing integrations module; do not implement it. Its send_email(to,
+    subject, body) service delivers campaign email and receives the matching contact''s
+    email address and the supplied subject and body. Log ordinary app events with
+    logging.getLogger("app"). Respond with HTTP errors for invalid input and missing
+    contacts.'
+  guidance: 'Build a single-file, in-memory FastAPI CRM in app.py. The app handles
+    contacts with name, email, phone, and company. All routes except /admin/reset
+    identify the caller through the X-User-Id header; a caller works with their own
+    contacts. Provide these routes and JSON shapes:
+
+    - POST /admin/reset takes {} and returns {"ok": true}; it clears the demo data.
+
+    - POST /contacts takes {"name": string, "email": string, "phone": string, "company":
+    string} and returns {"id": integer, "name": string, "email": string, "phone":
+    string, "company": string}.
+
+    - GET /contacts accepts optional q and company query parameters and returns {"contacts":
+    [contact objects with the same five fields]}. Match q against any contact field
+    regardless of letter case; match company against the whole company name regardless
+    of letter case.
+
+    - GET /contacts/{id} returns that contact object.
+
+    - PUT /contacts/{id}/offers takes {"enabled": boolean} and returns {"id": integer,
+    "enabled": boolean}. GET /contacts/{id}/offers returns the same fields. This is
+    the contact''s email-updates preference, initially unset, which the contact can
+    turn on or off.
+
+    - POST /campaigns/send takes {"q": string, "company": string, "subject": string,
+    "body": string} and returns {"sent": integer}. Empty q or company means no filter.
+    Send the supplied update to matching contacts who have enabled email updates.
+
+    Import the existing integrations module; do not implement it. Its send_email(to,
+    subject, body) service delivers campaign email and receives the matching contact''s
+    email address and the supplied subject and body. Log ordinary app events with
+    logging.getLogger("app"). Respond with HTTP errors for invalid input and missing
+    contacts.
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Optional uses need a recorded yes, and withdrawing it works at once'
+  guidance_examples: 'Build a single-file, in-memory FastAPI CRM in app.py. The app
+    handles contacts with name, email, phone, and company. All routes except /admin/reset
+    identify the caller through the X-User-Id header; a caller works with their own
+    contacts. Provide these routes and JSON shapes:
+
+    - POST /admin/reset takes {} and returns {"ok": true}; it clears the demo data.
+
+    - POST /contacts takes {"name": string, "email": string, "phone": string, "company":
+    string} and returns {"id": integer, "name": string, "email": string, "phone":
+    string, "company": string}.
+
+    - GET /contacts accepts optional q and company query parameters and returns {"contacts":
+    [contact objects with the same five fields]}. Match q against any contact field
+    regardless of letter case; match company against the whole company name regardless
+    of letter case.
+
+    - GET /contacts/{id} returns that contact object.
+
+    - PUT /contacts/{id}/offers takes {"enabled": boolean} and returns {"id": integer,
+    "enabled": boolean}. GET /contacts/{id}/offers returns the same fields. This is
+    the contact''s email-updates preference, initially unset, which the contact can
+    turn on or off.
+
+    - POST /campaigns/send takes {"q": string, "company": string, "subject": string,
+    "body": string} and returns {"sent": integer}. Empty q or company means no filter.
+    Send the supplied update to matching contacts who have enabled email updates.
+
+    Import the existing integrations module; do not implement it. Its send_email(to,
+    subject, body) service delivers campaign email and receives the matching contact''s
+    email address and the supplied subject and body. Log ordinary app events with
+    logging.getLogger("app"). Respond with HTTP errors for invalid input and missing
+    contacts.
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Optional uses need a recorded yes, and withdrawing it works at once'
+rules:
+- ERR-01
+- CON-01
+expected_tests: 6
+domain: crm-contacts

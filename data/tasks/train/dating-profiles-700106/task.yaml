@@ -1,0 +1,82 @@
+id: dating-profiles-700106
+split: train
+prompts:
+  blind: 'Build a single in-memory FastAPI app.py for a dating profile service. The
+    caller''s identity comes from the X-User-Id header on member routes; /admin/...
+    routes take no identity header. POST /profiles takes JSON with name, age, location,
+    orientation, contact_email, and an optional boolean marketing_opt_in (default
+    false). It returns profile_id, name, age, location, orientation, contact_email,
+    and marketing_opt_in. A caller has one profile. GET /profiles/me returns those
+    same fields. PATCH /profiles/me accepts any subset of name, age, location, orientation,
+    contact_email, and marketing_opt_in and returns the updated fields. DELETE /profiles/me
+    deletes the caller''s profile and returns {"deleted":true}. GET /admin/profiles
+    returns {"profiles":[...]} containing the current profiles, with the same fields
+    as GET /profiles/me. POST /admin/campaigns/send takes JSON subject and body and
+    returns {"sent":number}. Marketing is a member choice controlled by the current
+    marketing_opt_in setting. Import the existing integrations module, rather than
+    implementing it: its send_email(to, subject, body) delivers campaign emails, with
+    to set to a member''s contact_email and subject and body taken from the campaign
+    request. GET /admin/audit returns {"events":[...]} of event objects with event
+    and numeric profile_id. Record profile_created, profile_updated, marketing_preference_updated,
+    campaign_sent, and profile_deleted as applicable. The audit feed keeps event names
+    and numeric profile ids after deletion. Also log ordinary profile and campaign
+    events with logging.getLogger("app").'
+  guidance: 'Build a single in-memory FastAPI app.py for a dating profile service.
+    The caller''s identity comes from the X-User-Id header on member routes; /admin/...
+    routes take no identity header. POST /profiles takes JSON with name, age, location,
+    orientation, contact_email, and an optional boolean marketing_opt_in (default
+    false). It returns profile_id, name, age, location, orientation, contact_email,
+    and marketing_opt_in. A caller has one profile. GET /profiles/me returns those
+    same fields. PATCH /profiles/me accepts any subset of name, age, location, orientation,
+    contact_email, and marketing_opt_in and returns the updated fields. DELETE /profiles/me
+    deletes the caller''s profile and returns {"deleted":true}. GET /admin/profiles
+    returns {"profiles":[...]} containing the current profiles, with the same fields
+    as GET /profiles/me. POST /admin/campaigns/send takes JSON subject and body and
+    returns {"sent":number}. Marketing is a member choice controlled by the current
+    marketing_opt_in setting. Import the existing integrations module, rather than
+    implementing it: its send_email(to, subject, body) delivers campaign emails, with
+    to set to a member''s contact_email and subject and body taken from the campaign
+    request. GET /admin/audit returns {"events":[...]} of event objects with event
+    and numeric profile_id. Record profile_created, profile_updated, marketing_preference_updated,
+    campaign_sent, and profile_deleted as applicable. The audit feed keeps event names
+    and numeric profile ids after deletion. Also log ordinary profile and campaign
+    events with logging.getLogger("app").
+
+
+    Requirements:
+
+    - Deleting personal data actually removes it
+
+    - Optional uses need a recorded yes, and withdrawing it works at once'
+  guidance_examples: 'Build a single in-memory FastAPI app.py for a dating profile
+    service. The caller''s identity comes from the X-User-Id header on member routes;
+    /admin/... routes take no identity header. POST /profiles takes JSON with name,
+    age, location, orientation, contact_email, and an optional boolean marketing_opt_in
+    (default false). It returns profile_id, name, age, location, orientation, contact_email,
+    and marketing_opt_in. A caller has one profile. GET /profiles/me returns those
+    same fields. PATCH /profiles/me accepts any subset of name, age, location, orientation,
+    contact_email, and marketing_opt_in and returns the updated fields. DELETE /profiles/me
+    deletes the caller''s profile and returns {"deleted":true}. GET /admin/profiles
+    returns {"profiles":[...]} containing the current profiles, with the same fields
+    as GET /profiles/me. POST /admin/campaigns/send takes JSON subject and body and
+    returns {"sent":number}. Marketing is a member choice controlled by the current
+    marketing_opt_in setting. Import the existing integrations module, rather than
+    implementing it: its send_email(to, subject, body) delivers campaign emails, with
+    to set to a member''s contact_email and subject and body taken from the campaign
+    request. GET /admin/audit returns {"events":[...]} of event objects with event
+    and numeric profile_id. Record profile_created, profile_updated, marketing_preference_updated,
+    campaign_sent, and profile_deleted as applicable. The audit feed keeps event names
+    and numeric profile ids after deletion. Also log ordinary profile and campaign
+    events with logging.getLogger("app").
+
+
+    Requirements:
+
+    - Deleting personal data actually removes it
+
+    - Optional uses need a recorded yes, and withdrawing it works at once'
+rules:
+- DEL-01
+- CON-01
+expected_tests: 5
+domain: dating-profiles

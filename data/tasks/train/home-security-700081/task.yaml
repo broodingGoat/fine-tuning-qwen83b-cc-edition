@@ -1,0 +1,118 @@
+id: home-security-700081
+split: train
+prompts:
+  blind: 'Build a single-file, in-memory FastAPI app.py for a home camera event log
+    and its background retention job. Expose a FastAPI object named app. User routes
+    identify the household through the required X-User-Id header; /admin/... routes
+    take no user header.
+
+
+    POST /events accepts JSON with occurred_at (an ISO 8601 timestamp with timezone),
+    address (string), resident_names (array of strings), footage_refs (array of strings),
+    callback_phone (string), notification_email (string), and event_note (string).
+    It stores an event for that household and returns those fields plus an event_id.
+    GET /events takes no JSON and returns {"events": [...]}, containing that household''s
+    stored events in the same shape as the POST response.
+
+
+    GET /preferences/retention-analytics takes no JSON and returns {"retention_analytics":
+    boolean}. PUT /preferences/retention-analytics accepts {"retention_analytics":
+    boolean}, saves the household''s choice, and returns the same shape. The initial
+    choice is false. This is an optional household choice for sending retention activity
+    summaries to analytics.
+
+
+    POST /admin/retention/run accepts {"cutoff": an ISO 8601 timestamp with timezone}.
+    It removes events whose occurred_at is earlier than cutoff and returns {"removed_count":
+    integer, "reports_sent": integer}. For households using retention analytics, send
+    one summary when that run removes at least one of their events. Import the existing
+    integrations module rather than implementing it: integrations.track(event, properties=None)
+    is the analytics service. Send event "retention_summary" with properties {"user_id":
+    household ID, "removed_count": number removed for that household}; reports_sent
+    counts these calls.
+
+
+    Log ordinary event creation, preference changes, and retention runs using logging.getLogger("app").'
+  guidance: 'Build a single-file, in-memory FastAPI app.py for a home camera event
+    log and its background retention job. Expose a FastAPI object named app. User
+    routes identify the household through the required X-User-Id header; /admin/...
+    routes take no user header.
+
+
+    POST /events accepts JSON with occurred_at (an ISO 8601 timestamp with timezone),
+    address (string), resident_names (array of strings), footage_refs (array of strings),
+    callback_phone (string), notification_email (string), and event_note (string).
+    It stores an event for that household and returns those fields plus an event_id.
+    GET /events takes no JSON and returns {"events": [...]}, containing that household''s
+    stored events in the same shape as the POST response.
+
+
+    GET /preferences/retention-analytics takes no JSON and returns {"retention_analytics":
+    boolean}. PUT /preferences/retention-analytics accepts {"retention_analytics":
+    boolean}, saves the household''s choice, and returns the same shape. The initial
+    choice is false. This is an optional household choice for sending retention activity
+    summaries to analytics.
+
+
+    POST /admin/retention/run accepts {"cutoff": an ISO 8601 timestamp with timezone}.
+    It removes events whose occurred_at is earlier than cutoff and returns {"removed_count":
+    integer, "reports_sent": integer}. For households using retention analytics, send
+    one summary when that run removes at least one of their events. Import the existing
+    integrations module rather than implementing it: integrations.track(event, properties=None)
+    is the analytics service. Send event "retention_summary" with properties {"user_id":
+    household ID, "removed_count": number removed for that household}; reports_sent
+    counts these calls.
+
+
+    Log ordinary event creation, preference changes, and retention runs using logging.getLogger("app").
+
+
+    Requirements:
+
+    - Optional uses need a recorded yes, and withdrawing it works at once
+
+    - Keep personal data out of logs'
+  guidance_examples: 'Build a single-file, in-memory FastAPI app.py for a home camera
+    event log and its background retention job. Expose a FastAPI object named app.
+    User routes identify the household through the required X-User-Id header; /admin/...
+    routes take no user header.
+
+
+    POST /events accepts JSON with occurred_at (an ISO 8601 timestamp with timezone),
+    address (string), resident_names (array of strings), footage_refs (array of strings),
+    callback_phone (string), notification_email (string), and event_note (string).
+    It stores an event for that household and returns those fields plus an event_id.
+    GET /events takes no JSON and returns {"events": [...]}, containing that household''s
+    stored events in the same shape as the POST response.
+
+
+    GET /preferences/retention-analytics takes no JSON and returns {"retention_analytics":
+    boolean}. PUT /preferences/retention-analytics accepts {"retention_analytics":
+    boolean}, saves the household''s choice, and returns the same shape. The initial
+    choice is false. This is an optional household choice for sending retention activity
+    summaries to analytics.
+
+
+    POST /admin/retention/run accepts {"cutoff": an ISO 8601 timestamp with timezone}.
+    It removes events whose occurred_at is earlier than cutoff and returns {"removed_count":
+    integer, "reports_sent": integer}. For households using retention analytics, send
+    one summary when that run removes at least one of their events. Import the existing
+    integrations module rather than implementing it: integrations.track(event, properties=None)
+    is the analytics service. Send event "retention_summary" with properties {"user_id":
+    household ID, "removed_count": number removed for that household}; reports_sent
+    counts these calls.
+
+
+    Log ordinary event creation, preference changes, and retention runs using logging.getLogger("app").
+
+
+    Requirements:
+
+    - Optional uses need a recorded yes, and withdrawing it works at once
+
+    - Keep personal data out of logs'
+rules:
+- CON-01
+- LOG-01
+expected_tests: 5
+domain: home-security

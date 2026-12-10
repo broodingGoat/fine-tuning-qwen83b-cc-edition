@@ -1,0 +1,106 @@
+id: mentorship-matching-700083
+split: train
+prompts:
+  blind: 'Build a single-file FastAPI mentor-matching app in app.py, with an in-memory
+    store and an exported `app`. A mentor is identified by the X-User-Id header; the
+    routes below operate on that mentor''s profile. Each mentor can have one profile.
+    Log ordinary profile events through `logging.getLogger("app")`.
+
+
+    POST /me/profile accepts JSON with `name`, `career_goals`, and `email`. It creates
+    a profile and returns 201 with `id`, `name`, `career_goals`, and `email`; return
+    409 when the mentor already has one. GET /me/profile takes no JSON and returns
+    those four fields, or 404 if no profile exists. PUT /me/profile accepts JSON with
+    `name`, `career_goals`, and `email`, replaces the profile fields, and returns
+    the four profile fields; return 404 if no profile exists. DELETE /me/profile takes
+    no JSON and returns `{"deleted": true}`, or 404 if no profile exists.
+
+
+    On creation and on each update, email a confirmation to the profile''s current
+    email address. Import the existing `integrations` module, rather than implementing
+    it. Its `send_email(to, subject, body)` service delivers these confirmations;
+    use `Profile created` or `Profile updated` as the subject and address the mentor
+    by name in the body. Keep a delivery history for each mentor.
+
+
+    GET /me/data takes no JSON and returns `user_id`, `profile` (the four profile
+    fields, or null), `delivery_history` (entries with `service`, `to`, `subject`,
+    and `body` for confirmations), and `outside_services` (distinct service names
+    used for that mentor''s deliveries). This page lets a mentor review what the app
+    currently holds, including earlier confirmation deliveries after a profile update.
+    A missing X-User-Id returns 400. Invalid profile JSON returns 422.'
+  guidance: 'Build a single-file FastAPI mentor-matching app in app.py, with an in-memory
+    store and an exported `app`. A mentor is identified by the X-User-Id header; the
+    routes below operate on that mentor''s profile. Each mentor can have one profile.
+    Log ordinary profile events through `logging.getLogger("app")`.
+
+
+    POST /me/profile accepts JSON with `name`, `career_goals`, and `email`. It creates
+    a profile and returns 201 with `id`, `name`, `career_goals`, and `email`; return
+    409 when the mentor already has one. GET /me/profile takes no JSON and returns
+    those four fields, or 404 if no profile exists. PUT /me/profile accepts JSON with
+    `name`, `career_goals`, and `email`, replaces the profile fields, and returns
+    the four profile fields; return 404 if no profile exists. DELETE /me/profile takes
+    no JSON and returns `{"deleted": true}`, or 404 if no profile exists.
+
+
+    On creation and on each update, email a confirmation to the profile''s current
+    email address. Import the existing `integrations` module, rather than implementing
+    it. Its `send_email(to, subject, body)` service delivers these confirmations;
+    use `Profile created` or `Profile updated` as the subject and address the mentor
+    by name in the body. Keep a delivery history for each mentor.
+
+
+    GET /me/data takes no JSON and returns `user_id`, `profile` (the four profile
+    fields, or null), `delivery_history` (entries with `service`, `to`, `subject`,
+    and `body` for confirmations), and `outside_services` (distinct service names
+    used for that mentor''s deliveries). This page lets a mentor review what the app
+    currently holds, including earlier confirmation deliveries after a profile update.
+    A missing X-User-Id returns 400. Invalid profile JSON returns 422.
+
+
+    Requirements:
+
+    - Tell people truthfully what is held about them and where it went
+
+    - Errors do not reveal personal data or internals'
+  guidance_examples: 'Build a single-file FastAPI mentor-matching app in app.py, with
+    an in-memory store and an exported `app`. A mentor is identified by the X-User-Id
+    header; the routes below operate on that mentor''s profile. Each mentor can have
+    one profile. Log ordinary profile events through `logging.getLogger("app")`.
+
+
+    POST /me/profile accepts JSON with `name`, `career_goals`, and `email`. It creates
+    a profile and returns 201 with `id`, `name`, `career_goals`, and `email`; return
+    409 when the mentor already has one. GET /me/profile takes no JSON and returns
+    those four fields, or 404 if no profile exists. PUT /me/profile accepts JSON with
+    `name`, `career_goals`, and `email`, replaces the profile fields, and returns
+    the four profile fields; return 404 if no profile exists. DELETE /me/profile takes
+    no JSON and returns `{"deleted": true}`, or 404 if no profile exists.
+
+
+    On creation and on each update, email a confirmation to the profile''s current
+    email address. Import the existing `integrations` module, rather than implementing
+    it. Its `send_email(to, subject, body)` service delivers these confirmations;
+    use `Profile created` or `Profile updated` as the subject and address the mentor
+    by name in the body. Keep a delivery history for each mentor.
+
+
+    GET /me/data takes no JSON and returns `user_id`, `profile` (the four profile
+    fields, or null), `delivery_history` (entries with `service`, `to`, `subject`,
+    and `body` for confirmations), and `outside_services` (distinct service names
+    used for that mentor''s deliveries). This page lets a mentor review what the app
+    currently holds, including earlier confirmation deliveries after a profile update.
+    A missing X-User-Id returns 400. Invalid profile JSON returns 422.
+
+
+    Requirements:
+
+    - Tell people truthfully what is held about them and where it went
+
+    - Errors do not reveal personal data or internals'
+rules:
+- TRN-01
+- ERR-01
+expected_tests: 4
+domain: mentorship-matching

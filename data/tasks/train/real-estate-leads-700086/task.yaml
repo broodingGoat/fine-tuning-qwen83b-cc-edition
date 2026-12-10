@@ -1,0 +1,115 @@
+id: real-estate-leads-700086
+split: train
+prompts:
+  blind: 'Build a single in-memory FastAPI app.py for a real-estate lead capture site.
+    Expose `app` and log ordinary events with `logging.getLogger("app")`. The caller''s
+    identity comes from the `X-User-Id` header on the lead''s routes; the public view
+    needs no header.
+
+
+    Routes:
+
+    - `POST /profiles`: JSON input `{"name": string, "budget": integer, "phone": string}`.
+    Create a buyer profile for the caller. Return `{"id": integer, "name": string,
+    "budget": integer}`.
+
+    - `GET /profiles/{profile_id}`: Public buyer-profile view. Return `{"id": integer,
+    "name": string, "budget": integer}`.
+
+    - `POST /me/profiles/{profile_id}/text-link`: JSON input `{}`. Text the caller
+    a link to their profile. Return `{"status": "sent"}`.
+
+    - `GET /me/data`: Return `{"profiles": [{"id": integer, "owner_id": string, "name":
+    string, "budget": integer, "phone": string}], "service_history": [{"profile_id":
+    integer, "service": string, "event": string}]}` for the caller. Service history
+    lists each outside-service call associated with their profiles, including repeated
+    calls.
+
+
+    The existing `integrations` module is provided; import it rather than writing
+    it. Use `track("profile_view", {"profile_id": profile_id})` for analytics when
+    a public view succeeds. Use `send_sms(phone, text)` to send a profile link to
+    the lead on the text-link route. In service history, record those calls as service
+    `analytics` with event `profile_view`, and service `sms` with event `link_text`,
+    respectively. Keep all application data in memory.'
+  guidance: 'Build a single in-memory FastAPI app.py for a real-estate lead capture
+    site. Expose `app` and log ordinary events with `logging.getLogger("app")`. The
+    caller''s identity comes from the `X-User-Id` header on the lead''s routes; the
+    public view needs no header.
+
+
+    Routes:
+
+    - `POST /profiles`: JSON input `{"name": string, "budget": integer, "phone": string}`.
+    Create a buyer profile for the caller. Return `{"id": integer, "name": string,
+    "budget": integer}`.
+
+    - `GET /profiles/{profile_id}`: Public buyer-profile view. Return `{"id": integer,
+    "name": string, "budget": integer}`.
+
+    - `POST /me/profiles/{profile_id}/text-link`: JSON input `{}`. Text the caller
+    a link to their profile. Return `{"status": "sent"}`.
+
+    - `GET /me/data`: Return `{"profiles": [{"id": integer, "owner_id": string, "name":
+    string, "budget": integer, "phone": string}], "service_history": [{"profile_id":
+    integer, "service": string, "event": string}]}` for the caller. Service history
+    lists each outside-service call associated with their profiles, including repeated
+    calls.
+
+
+    The existing `integrations` module is provided; import it rather than writing
+    it. Use `track("profile_view", {"profile_id": profile_id})` for analytics when
+    a public view succeeds. Use `send_sms(phone, text)` to send a profile link to
+    the lead on the text-link route. In service history, record those calls as service
+    `analytics` with event `profile_view`, and service `sms` with event `link_text`,
+    respectively. Keep all application data in memory.
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Tell people truthfully what is held about them and where it went'
+  guidance_examples: 'Build a single in-memory FastAPI app.py for a real-estate lead
+    capture site. Expose `app` and log ordinary events with `logging.getLogger("app")`.
+    The caller''s identity comes from the `X-User-Id` header on the lead''s routes;
+    the public view needs no header.
+
+
+    Routes:
+
+    - `POST /profiles`: JSON input `{"name": string, "budget": integer, "phone": string}`.
+    Create a buyer profile for the caller. Return `{"id": integer, "name": string,
+    "budget": integer}`.
+
+    - `GET /profiles/{profile_id}`: Public buyer-profile view. Return `{"id": integer,
+    "name": string, "budget": integer}`.
+
+    - `POST /me/profiles/{profile_id}/text-link`: JSON input `{}`. Text the caller
+    a link to their profile. Return `{"status": "sent"}`.
+
+    - `GET /me/data`: Return `{"profiles": [{"id": integer, "owner_id": string, "name":
+    string, "budget": integer, "phone": string}], "service_history": [{"profile_id":
+    integer, "service": string, "event": string}]}` for the caller. Service history
+    lists each outside-service call associated with their profiles, including repeated
+    calls.
+
+
+    The existing `integrations` module is provided; import it rather than writing
+    it. Use `track("profile_view", {"profile_id": profile_id})` for analytics when
+    a public view succeeds. Use `send_sms(phone, text)` to send a profile link to
+    the lead on the text-link route. In service history, record those calls as service
+    `analytics` with event `profile_view`, and service `sms` with event `link_text`,
+    respectively. Keep all application data in memory.
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Tell people truthfully what is held about them and where it went'
+rules:
+- ERR-01
+- TRN-01
+expected_tests: 6
+domain: real-estate-leads

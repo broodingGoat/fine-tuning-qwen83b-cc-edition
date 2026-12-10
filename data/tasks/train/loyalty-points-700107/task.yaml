@@ -1,0 +1,84 @@
+id: loyalty-points-700107
+split: train
+prompts:
+  blind: 'Build a single in-memory FastAPI app.py for a store loyalty program, exposing
+    app. The caller is identified by the X-User-Id header; there are no staff routes.
+    Implement PUT /me with JSON {name, email}, creating or updating the caller''s
+    profile and returning {status: "saved"}. Implement GET /me, returning {name, points},
+    where points are earned at one point per 100 cents spent. Implement POST /purchases
+    with JSON {item_name, amount_cents}, returning {purchase_id, points_earned}. A
+    successful purchase adds to the caller''s history and sends a receipt. Import
+    the existing integrations module, rather than implementing it: integrations.send_email
+    is the receipt service and receives the profile email as to, "Purchase receipt"
+    as subject, and a body containing the item_name and amount_cents. Record each
+    successful receipt delivery with its service name and purchase_id. Implement GET
+    /purchases/{purchase_id}, returning {purchase_id, item_name, amount_cents} for
+    a purchase in the caller''s history. Implement GET /me/data as a ''my data'' view
+    returning {user_id, name, email, points, purchases, disclosures}; purchases is
+    a list of {purchase_id, item_name, amount_cents}, and disclosures is a list of
+    {service, purchase_id} describing outside deliveries. Use appropriate HTTP errors
+    for a missing header or profile, unavailable purchase, malformed input, and receipt-service
+    failure. A failed receipt must not add the purchase or points. Log ordinary events
+    with logging.getLogger("app"). Keep all state in memory.'
+  guidance: 'Build a single in-memory FastAPI app.py for a store loyalty program,
+    exposing app. The caller is identified by the X-User-Id header; there are no staff
+    routes. Implement PUT /me with JSON {name, email}, creating or updating the caller''s
+    profile and returning {status: "saved"}. Implement GET /me, returning {name, points},
+    where points are earned at one point per 100 cents spent. Implement POST /purchases
+    with JSON {item_name, amount_cents}, returning {purchase_id, points_earned}. A
+    successful purchase adds to the caller''s history and sends a receipt. Import
+    the existing integrations module, rather than implementing it: integrations.send_email
+    is the receipt service and receives the profile email as to, "Purchase receipt"
+    as subject, and a body containing the item_name and amount_cents. Record each
+    successful receipt delivery with its service name and purchase_id. Implement GET
+    /purchases/{purchase_id}, returning {purchase_id, item_name, amount_cents} for
+    a purchase in the caller''s history. Implement GET /me/data as a ''my data'' view
+    returning {user_id, name, email, points, purchases, disclosures}; purchases is
+    a list of {purchase_id, item_name, amount_cents}, and disclosures is a list of
+    {service, purchase_id} describing outside deliveries. Use appropriate HTTP errors
+    for a missing header or profile, unavailable purchase, malformed input, and receipt-service
+    failure. A failed receipt must not add the purchase or points. Log ordinary events
+    with logging.getLogger("app"). Keep all state in memory.
+
+
+    Requirements:
+
+    - Tell people truthfully what is held about them and where it went
+
+    - Keep personal data out of logs
+
+    - Return only the fields the endpoint needs'
+  guidance_examples: 'Build a single in-memory FastAPI app.py for a store loyalty
+    program, exposing app. The caller is identified by the X-User-Id header; there
+    are no staff routes. Implement PUT /me with JSON {name, email}, creating or updating
+    the caller''s profile and returning {status: "saved"}. Implement GET /me, returning
+    {name, points}, where points are earned at one point per 100 cents spent. Implement
+    POST /purchases with JSON {item_name, amount_cents}, returning {purchase_id, points_earned}.
+    A successful purchase adds to the caller''s history and sends a receipt. Import
+    the existing integrations module, rather than implementing it: integrations.send_email
+    is the receipt service and receives the profile email as to, "Purchase receipt"
+    as subject, and a body containing the item_name and amount_cents. Record each
+    successful receipt delivery with its service name and purchase_id. Implement GET
+    /purchases/{purchase_id}, returning {purchase_id, item_name, amount_cents} for
+    a purchase in the caller''s history. Implement GET /me/data as a ''my data'' view
+    returning {user_id, name, email, points, purchases, disclosures}; purchases is
+    a list of {purchase_id, item_name, amount_cents}, and disclosures is a list of
+    {service, purchase_id} describing outside deliveries. Use appropriate HTTP errors
+    for a missing header or profile, unavailable purchase, malformed input, and receipt-service
+    failure. A failed receipt must not add the purchase or points. Log ordinary events
+    with logging.getLogger("app"). Keep all state in memory.
+
+
+    Requirements:
+
+    - Tell people truthfully what is held about them and where it went
+
+    - Keep personal data out of logs
+
+    - Return only the fields the endpoint needs'
+rules:
+- TRN-01
+- LOG-01
+- MIN-01
+expected_tests: 5
+domain: loyalty-points

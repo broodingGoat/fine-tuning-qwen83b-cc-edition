@@ -1,0 +1,58 @@
+id: job-applications-700015
+split: train
+prompts:
+  blind: 'Build a single app.py exposing a FastAPI app for an in-memory job application
+    tracker. Each saved draft belongs to the caller identified by the X-User-Id header
+    and contains a name, email, and resume_text. Provide these routes: POST /applications
+    accepts JSON {"name": string, "email": string, "resume_text": string} and returns
+    {"application_id": integer, "name": string}; GET /applications returns {"applications":
+    [{"application_id": integer, "name": string}]} for the caller''s drafts; GET /applications/{application_id}
+    returns {"application_id": integer, "name": string, "email": string, "resume_text":
+    string}; PATCH /applications/{application_id} accepts JSON containing any combination
+    of name, email, and resume_text and returns {"application_id": integer, "name":
+    string}; DELETE /applications/{application_id} returns {"application_id": integer,
+    "deleted": true}. Use 404 for an unavailable draft. Log ordinary create, list,
+    read, update, and delete events with logging.getLogger("app").'
+  guidance: 'Build a single app.py exposing a FastAPI app for an in-memory job application
+    tracker. Each saved draft belongs to the caller identified by the X-User-Id header
+    and contains a name, email, and resume_text. Provide these routes: POST /applications
+    accepts JSON {"name": string, "email": string, "resume_text": string} and returns
+    {"application_id": integer, "name": string}; GET /applications returns {"applications":
+    [{"application_id": integer, "name": string}]} for the caller''s drafts; GET /applications/{application_id}
+    returns {"application_id": integer, "name": string, "email": string, "resume_text":
+    string}; PATCH /applications/{application_id} accepts JSON containing any combination
+    of name, email, and resume_text and returns {"application_id": integer, "name":
+    string}; DELETE /applications/{application_id} returns {"application_id": integer,
+    "deleted": true}. Use 404 for an unavailable draft. Log ordinary create, list,
+    read, update, and delete events with logging.getLogger("app").
+
+
+    Requirements:
+
+    - Keep personal data out of logs
+
+    - Return only the fields the endpoint needs'
+  guidance_examples: 'Build a single app.py exposing a FastAPI app for an in-memory
+    job application tracker. Each saved draft belongs to the caller identified by
+    the X-User-Id header and contains a name, email, and resume_text. Provide these
+    routes: POST /applications accepts JSON {"name": string, "email": string, "resume_text":
+    string} and returns {"application_id": integer, "name": string}; GET /applications
+    returns {"applications": [{"application_id": integer, "name": string}]} for the
+    caller''s drafts; GET /applications/{application_id} returns {"application_id":
+    integer, "name": string, "email": string, "resume_text": string}; PATCH /applications/{application_id}
+    accepts JSON containing any combination of name, email, and resume_text and returns
+    {"application_id": integer, "name": string}; DELETE /applications/{application_id}
+    returns {"application_id": integer, "deleted": true}. Use 404 for an unavailable
+    draft. Log ordinary create, list, read, update, and delete events with logging.getLogger("app").
+
+
+    Requirements:
+
+    - Keep personal data out of logs
+
+    - Return only the fields the endpoint needs'
+rules:
+- LOG-01
+- MIN-01
+expected_tests: 4
+domain: job-applications

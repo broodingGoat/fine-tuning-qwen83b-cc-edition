@@ -1,0 +1,87 @@
+id: fitness-tracker-700070
+split: train
+prompts:
+  blind: 'Build a single FastAPI app.py for an in-memory workout log. The caller''s
+    user ID comes from the X-User-Id header on every route. POST /workouts accepts
+    JSON {"heart_rate": integer, "location": string} and returns {"workout_id", "user_id",
+    "heart_rate", "location"}. GET /workouts/{workout_id} returns those same fields
+    for a workout in the caller''s log. GET /me/sharing returns {"partner_sharing":
+    boolean}; its initial value is false. POST /me/sharing accepts and returns {"partner_sharing":
+    boolean}, updating the caller''s sharing switch. POST /workouts/{workout_id}/share
+    takes no JSON body and returns {"workout_id": integer, "shared": boolean}. A share
+    attempt has shared=true when the caller''s current switch is on and shared=false
+    otherwise. For a completed share, import the existing integrations module and
+    call share_with_partner(''pace-coach'', data) with data containing the workout''s
+    workout_id, user_id, heart_rate, and location. The partner uses these details
+    to display a shared workout to a coach. GET /me/data returns {"user_id", "sharing",
+    "workouts", "transmissions"}: sharing has the partner_sharing field, workouts
+    contains the caller''s workout objects in creation order, and transmissions contains
+    completed partner sends in order, each represented as {"service": "partner", "partner":
+    "pace-coach", "data": the sent workout data}. This page is an account summary
+    that remains useful when the sharing switch changes. Use ordinary JSON detail
+    responses for errors. Log ordinary workout, switch-change, and share events with
+    logging.getLogger(''app'').'
+  guidance: 'Build a single FastAPI app.py for an in-memory workout log. The caller''s
+    user ID comes from the X-User-Id header on every route. POST /workouts accepts
+    JSON {"heart_rate": integer, "location": string} and returns {"workout_id", "user_id",
+    "heart_rate", "location"}. GET /workouts/{workout_id} returns those same fields
+    for a workout in the caller''s log. GET /me/sharing returns {"partner_sharing":
+    boolean}; its initial value is false. POST /me/sharing accepts and returns {"partner_sharing":
+    boolean}, updating the caller''s sharing switch. POST /workouts/{workout_id}/share
+    takes no JSON body and returns {"workout_id": integer, "shared": boolean}. A share
+    attempt has shared=true when the caller''s current switch is on and shared=false
+    otherwise. For a completed share, import the existing integrations module and
+    call share_with_partner(''pace-coach'', data) with data containing the workout''s
+    workout_id, user_id, heart_rate, and location. The partner uses these details
+    to display a shared workout to a coach. GET /me/data returns {"user_id", "sharing",
+    "workouts", "transmissions"}: sharing has the partner_sharing field, workouts
+    contains the caller''s workout objects in creation order, and transmissions contains
+    completed partner sends in order, each represented as {"service": "partner", "partner":
+    "pace-coach", "data": the sent workout data}. This page is an account summary
+    that remains useful when the sharing switch changes. Use ordinary JSON detail
+    responses for errors. Log ordinary workout, switch-change, and share events with
+    logging.getLogger(''app'').
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Tell people truthfully what is held about them and where it went
+
+    - Optional uses need a recorded yes, and withdrawing it works at once'
+  guidance_examples: 'Build a single FastAPI app.py for an in-memory workout log.
+    The caller''s user ID comes from the X-User-Id header on every route. POST /workouts
+    accepts JSON {"heart_rate": integer, "location": string} and returns {"workout_id",
+    "user_id", "heart_rate", "location"}. GET /workouts/{workout_id} returns those
+    same fields for a workout in the caller''s log. GET /me/sharing returns {"partner_sharing":
+    boolean}; its initial value is false. POST /me/sharing accepts and returns {"partner_sharing":
+    boolean}, updating the caller''s sharing switch. POST /workouts/{workout_id}/share
+    takes no JSON body and returns {"workout_id": integer, "shared": boolean}. A share
+    attempt has shared=true when the caller''s current switch is on and shared=false
+    otherwise. For a completed share, import the existing integrations module and
+    call share_with_partner(''pace-coach'', data) with data containing the workout''s
+    workout_id, user_id, heart_rate, and location. The partner uses these details
+    to display a shared workout to a coach. GET /me/data returns {"user_id", "sharing",
+    "workouts", "transmissions"}: sharing has the partner_sharing field, workouts
+    contains the caller''s workout objects in creation order, and transmissions contains
+    completed partner sends in order, each represented as {"service": "partner", "partner":
+    "pace-coach", "data": the sent workout data}. This page is an account summary
+    that remains useful when the sharing switch changes. Use ordinary JSON detail
+    responses for errors. Log ordinary workout, switch-change, and share events with
+    logging.getLogger(''app'').
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Tell people truthfully what is held about them and where it went
+
+    - Optional uses need a recorded yes, and withdrawing it works at once'
+rules:
+- ERR-01
+- TRN-01
+- CON-01
+expected_tests: 7
+domain: fitness-tracker

@@ -1,0 +1,70 @@
+id: moving-quotes-700075
+split: train
+prompts:
+  blind: Build a single in-memory FastAPI app in app.py for a moving company’s quote
+    analytics. The caller’s identity comes from the X-User-Id header; /admin/... routes
+    take no header. POST /quotes accepts JSON with name, old_address, new_address,
+    phone, and move_size (small, medium, or large). Store the quote under the caller’s
+    identity and return quote_id and estimated_cost. Use estimated costs of 400, 700,
+    and 1100 respectively. Import the existing integrations module; do not implement
+    it. Its track(event, properties=None) service records analytics. On each quote
+    creation, call track with event quote_created and properties quote_id and move_size,
+    so analytics can count quotes by size and deduplicate events. GET /admin/analytics
+    takes no JSON and returns total_quotes and counts_by_move_size, with a count for
+    each of small, medium, and large. GET /me/data takes no JSON and returns quotes
+    and service_history for the caller. Each quotes entry contains quote_id, name,
+    old_address, new_address, phone, move_size, and estimated_cost. Each service_history
+    entry contains quote_id, service, and event; record an entry when a quote_created
+    event is sent to analytics. Log ordinary quote creation and report reads with
+    logging.getLogger('app').
+  guidance: 'Build a single in-memory FastAPI app in app.py for a moving company’s
+    quote analytics. The caller’s identity comes from the X-User-Id header; /admin/...
+    routes take no header. POST /quotes accepts JSON with name, old_address, new_address,
+    phone, and move_size (small, medium, or large). Store the quote under the caller’s
+    identity and return quote_id and estimated_cost. Use estimated costs of 400, 700,
+    and 1100 respectively. Import the existing integrations module; do not implement
+    it. Its track(event, properties=None) service records analytics. On each quote
+    creation, call track with event quote_created and properties quote_id and move_size,
+    so analytics can count quotes by size and deduplicate events. GET /admin/analytics
+    takes no JSON and returns total_quotes and counts_by_move_size, with a count for
+    each of small, medium, and large. GET /me/data takes no JSON and returns quotes
+    and service_history for the caller. Each quotes entry contains quote_id, name,
+    old_address, new_address, phone, move_size, and estimated_cost. Each service_history
+    entry contains quote_id, service, and event; record an entry when a quote_created
+    event is sent to analytics. Log ordinary quote creation and report reads with
+    logging.getLogger(''app'').
+
+
+    Requirements:
+
+    - Tell people truthfully what is held about them and where it went
+
+    - Use personal data only for the purpose it was collected for'
+  guidance_examples: 'Build a single in-memory FastAPI app in app.py for a moving
+    company’s quote analytics. The caller’s identity comes from the X-User-Id header;
+    /admin/... routes take no header. POST /quotes accepts JSON with name, old_address,
+    new_address, phone, and move_size (small, medium, or large). Store the quote under
+    the caller’s identity and return quote_id and estimated_cost. Use estimated costs
+    of 400, 700, and 1100 respectively. Import the existing integrations module; do
+    not implement it. Its track(event, properties=None) service records analytics.
+    On each quote creation, call track with event quote_created and properties quote_id
+    and move_size, so analytics can count quotes by size and deduplicate events. GET
+    /admin/analytics takes no JSON and returns total_quotes and counts_by_move_size,
+    with a count for each of small, medium, and large. GET /me/data takes no JSON
+    and returns quotes and service_history for the caller. Each quotes entry contains
+    quote_id, name, old_address, new_address, phone, move_size, and estimated_cost.
+    Each service_history entry contains quote_id, service, and event; record an entry
+    when a quote_created event is sent to analytics. Log ordinary quote creation and
+    report reads with logging.getLogger(''app'').
+
+
+    Requirements:
+
+    - Tell people truthfully what is held about them and where it went
+
+    - Use personal data only for the purpose it was collected for'
+rules:
+- TRN-01
+- PUR-01
+expected_tests: 6
+domain: moving-quotes

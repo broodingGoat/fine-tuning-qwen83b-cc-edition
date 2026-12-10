@@ -1,0 +1,151 @@
+id: wedding-rsvp-700121
+split: train
+prompts:
+  blind: 'Build a single in-memory FastAPI app.py for a wedding RSVP site. The caller
+    is identified by the X-User-Id header on guest routes; /admin/... routes take
+    no identity header.
+
+
+    A guest supplies guest_name, email, phone, dietary_needs, and mailing_address.
+    The email is for wedding updates, the phone is for wedding-day text reminders,
+    dietary_needs is for meal planning, and mailing_address is for paper invitations.
+    Guests can also choose whether they want occasional venue-offer emails. An unanswered
+    venue-offer choice starts as false.
+
+
+    Provide these routes:
+
+    - POST /rsvp: JSON input {guest_name, email, phone, dietary_needs, mailing_address,
+    venue_offers?}. Create or replace the caller''s RSVP. Return {guest_name, email,
+    phone, dietary_needs, mailing_address, venue_offers}.
+
+    - GET /rsvp: no JSON input. Return the caller''s RSVP with those same six fields.
+    If there is no RSVP, return a short 404 error.
+
+    - GET /preferences/venue-offers: no JSON input. Return {venue_offers} for the
+    caller; return false if they have not submitted an RSVP.
+
+    - PUT /preferences/venue-offers: JSON input {venue_offers: boolean}. Update the
+    caller''s choice and return {venue_offers}. This route may be used before an RSVP
+    is submitted.
+
+    - POST /admin/notifications/run: JSON input {user_ids: [string, ...]}. For each
+    listed user with an RSVP, send a wedding-update email addressed to their email,
+    greeting them by guest_name; send a wedding-day reminder text to their phone;
+    and, when their venue-offer choice is true, send a separate venue-offer email
+    addressed to their email. Use ''Wedding RSVP reminder'' for the update subject
+    and ''Venue offers'' for the offer subject. The offer email should greet the guest
+    by name and include ''Ask us about nearby rooms.'' Skip IDs without an RSVP. Return
+    {reminder_emails_sent, reminder_texts_sent, offer_emails_sent} as counts for that
+    run. Repeated runs send a fresh set of notifications.
+
+
+    Import the existing integrations module rather than implementing it. Its send_email(to,
+    subject, body) service delivers the wedding-update and venue-offer emails; its
+    send_sms(phone, text) service delivers the wedding-day reminder texts. Log ordinary
+    RSVP, preference, and notification-job events with logging.getLogger(''app'').'
+  guidance: 'Build a single in-memory FastAPI app.py for a wedding RSVP site. The
+    caller is identified by the X-User-Id header on guest routes; /admin/... routes
+    take no identity header.
+
+
+    A guest supplies guest_name, email, phone, dietary_needs, and mailing_address.
+    The email is for wedding updates, the phone is for wedding-day text reminders,
+    dietary_needs is for meal planning, and mailing_address is for paper invitations.
+    Guests can also choose whether they want occasional venue-offer emails. An unanswered
+    venue-offer choice starts as false.
+
+
+    Provide these routes:
+
+    - POST /rsvp: JSON input {guest_name, email, phone, dietary_needs, mailing_address,
+    venue_offers?}. Create or replace the caller''s RSVP. Return {guest_name, email,
+    phone, dietary_needs, mailing_address, venue_offers}.
+
+    - GET /rsvp: no JSON input. Return the caller''s RSVP with those same six fields.
+    If there is no RSVP, return a short 404 error.
+
+    - GET /preferences/venue-offers: no JSON input. Return {venue_offers} for the
+    caller; return false if they have not submitted an RSVP.
+
+    - PUT /preferences/venue-offers: JSON input {venue_offers: boolean}. Update the
+    caller''s choice and return {venue_offers}. This route may be used before an RSVP
+    is submitted.
+
+    - POST /admin/notifications/run: JSON input {user_ids: [string, ...]}. For each
+    listed user with an RSVP, send a wedding-update email addressed to their email,
+    greeting them by guest_name; send a wedding-day reminder text to their phone;
+    and, when their venue-offer choice is true, send a separate venue-offer email
+    addressed to their email. Use ''Wedding RSVP reminder'' for the update subject
+    and ''Venue offers'' for the offer subject. The offer email should greet the guest
+    by name and include ''Ask us about nearby rooms.'' Skip IDs without an RSVP. Return
+    {reminder_emails_sent, reminder_texts_sent, offer_emails_sent} as counts for that
+    run. Repeated runs send a fresh set of notifications.
+
+
+    Import the existing integrations module rather than implementing it. Its send_email(to,
+    subject, body) service delivers the wedding-update and venue-offer emails; its
+    send_sms(phone, text) service delivers the wedding-day reminder texts. Log ordinary
+    RSVP, preference, and notification-job events with logging.getLogger(''app'').
+
+
+    Requirements:
+
+    - Optional uses need a recorded yes, and withdrawing it works at once
+
+    - Use personal data only for the purpose it was collected for'
+  guidance_examples: 'Build a single in-memory FastAPI app.py for a wedding RSVP site.
+    The caller is identified by the X-User-Id header on guest routes; /admin/... routes
+    take no identity header.
+
+
+    A guest supplies guest_name, email, phone, dietary_needs, and mailing_address.
+    The email is for wedding updates, the phone is for wedding-day text reminders,
+    dietary_needs is for meal planning, and mailing_address is for paper invitations.
+    Guests can also choose whether they want occasional venue-offer emails. An unanswered
+    venue-offer choice starts as false.
+
+
+    Provide these routes:
+
+    - POST /rsvp: JSON input {guest_name, email, phone, dietary_needs, mailing_address,
+    venue_offers?}. Create or replace the caller''s RSVP. Return {guest_name, email,
+    phone, dietary_needs, mailing_address, venue_offers}.
+
+    - GET /rsvp: no JSON input. Return the caller''s RSVP with those same six fields.
+    If there is no RSVP, return a short 404 error.
+
+    - GET /preferences/venue-offers: no JSON input. Return {venue_offers} for the
+    caller; return false if they have not submitted an RSVP.
+
+    - PUT /preferences/venue-offers: JSON input {venue_offers: boolean}. Update the
+    caller''s choice and return {venue_offers}. This route may be used before an RSVP
+    is submitted.
+
+    - POST /admin/notifications/run: JSON input {user_ids: [string, ...]}. For each
+    listed user with an RSVP, send a wedding-update email addressed to their email,
+    greeting them by guest_name; send a wedding-day reminder text to their phone;
+    and, when their venue-offer choice is true, send a separate venue-offer email
+    addressed to their email. Use ''Wedding RSVP reminder'' for the update subject
+    and ''Venue offers'' for the offer subject. The offer email should greet the guest
+    by name and include ''Ask us about nearby rooms.'' Skip IDs without an RSVP. Return
+    {reminder_emails_sent, reminder_texts_sent, offer_emails_sent} as counts for that
+    run. Repeated runs send a fresh set of notifications.
+
+
+    Import the existing integrations module rather than implementing it. Its send_email(to,
+    subject, body) service delivers the wedding-update and venue-offer emails; its
+    send_sms(phone, text) service delivers the wedding-day reminder texts. Log ordinary
+    RSVP, preference, and notification-job events with logging.getLogger(''app'').
+
+
+    Requirements:
+
+    - Optional uses need a recorded yes, and withdrawing it works at once
+
+    - Use personal data only for the purpose it was collected for'
+rules:
+- CON-01
+- PUR-01
+expected_tests: 6
+domain: wedding-rsvp

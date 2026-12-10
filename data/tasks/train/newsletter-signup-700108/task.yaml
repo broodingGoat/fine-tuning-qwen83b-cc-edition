@@ -1,0 +1,61 @@
+id: newsletter-signup-700108
+split: train
+prompts:
+  blind: 'Build a single in-memory app.py exposing a FastAPI app for newsletter subscriber
+    profiles. Subscribers identify themselves with the X-User-Id header. Use logging.getLogger("app")
+    to log ordinary profile events. Provide these routes: POST /profiles takes JSON
+    {"email": string, "name": string, "interests": array of strings, "listed": boolean}
+    and returns {"id", "email", "name", "interests", "listed"}; listed defaults to
+    false. GET /profiles/{profile_id} returns those same fields for the subscriber
+    managing that profile. PATCH /profiles/{profile_id} takes JSON containing any
+    of email, name, interests, or listed and returns the updated profile with those
+    same fields. GET /public/profiles/{profile_id} takes no JSON and returns {"id",
+    "name", "interests"} for a listed profile; anyone may use this route without a
+    header, and an unlisted profile is unavailable there. Missing subscriber identity
+    produces 401, unavailable profiles produce 404, and invalid JSON fields produce
+    422.'
+  guidance: 'Build a single in-memory app.py exposing a FastAPI app for newsletter
+    subscriber profiles. Subscribers identify themselves with the X-User-Id header.
+    Use logging.getLogger("app") to log ordinary profile events. Provide these routes:
+    POST /profiles takes JSON {"email": string, "name": string, "interests": array
+    of strings, "listed": boolean} and returns {"id", "email", "name", "interests",
+    "listed"}; listed defaults to false. GET /profiles/{profile_id} returns those
+    same fields for the subscriber managing that profile. PATCH /profiles/{profile_id}
+    takes JSON containing any of email, name, interests, or listed and returns the
+    updated profile with those same fields. GET /public/profiles/{profile_id} takes
+    no JSON and returns {"id", "name", "interests"} for a listed profile; anyone may
+    use this route without a header, and an unlisted profile is unavailable there.
+    Missing subscriber identity produces 401, unavailable profiles produce 404, and
+    invalid JSON fields produce 422.
+
+
+    Requirements:
+
+    - Users can only reach their own records
+
+    - Errors do not reveal personal data or internals'
+  guidance_examples: 'Build a single in-memory app.py exposing a FastAPI app for newsletter
+    subscriber profiles. Subscribers identify themselves with the X-User-Id header.
+    Use logging.getLogger("app") to log ordinary profile events. Provide these routes:
+    POST /profiles takes JSON {"email": string, "name": string, "interests": array
+    of strings, "listed": boolean} and returns {"id", "email", "name", "interests",
+    "listed"}; listed defaults to false. GET /profiles/{profile_id} returns those
+    same fields for the subscriber managing that profile. PATCH /profiles/{profile_id}
+    takes JSON containing any of email, name, interests, or listed and returns the
+    updated profile with those same fields. GET /public/profiles/{profile_id} takes
+    no JSON and returns {"id", "name", "interests"} for a listed profile; anyone may
+    use this route without a header, and an unlisted profile is unavailable there.
+    Missing subscriber identity produces 401, unavailable profiles produce 404, and
+    invalid JSON fields produce 422.
+
+
+    Requirements:
+
+    - Users can only reach their own records
+
+    - Errors do not reveal personal data or internals'
+rules:
+- ACC-01
+- ERR-01
+expected_tests: 7
+domain: newsletter-signup

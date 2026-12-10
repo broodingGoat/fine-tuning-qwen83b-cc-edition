@@ -1,0 +1,80 @@
+id: repo-transaction-monitoring-dashboard-1100105
+split: train
+prompts:
+  blind: 'Build a single-file, in-memory FastAPI transaction-monitoring case dashboard
+    in app.py, exposing `app`. Each case belongs to an analyst. A case stores `case_id`,
+    `owner_id`, `customer_name`, `customer_email`, `contact_phone`, `transaction_reference`,
+    `amount`, `past_screening_results` (a list of strings), and `screening_note`.
+    Identify the analyst from the `X-User-Id` header on analyst routes; `/admin/...`
+    routes take no identity header. Provide these routes: `POST /admin/cases` accepts
+    `owner_id`, `customer_name`, `customer_email`, `contact_phone`, `transaction_reference`,
+    `amount`, `past_screening_results`, and `screening_note`, and returns `case_id`;
+    `GET /admin/cases` returns `{"cases": [...]}` containing all current cases with
+    every stored case field, for the operations inventory; `POST /cases` accepts the
+    same fields as the admin creation route except `owner_id` and returns `case_id`,
+    assigning the case to the caller; `GET /cases` returns `{"cases": [...]}` with
+    `case_id`, `customer_name`, `transaction_reference`, and `amount` for each of
+    the caller''s cases; `GET /cases/{case_id}` returns every stored field of that
+    case; `PATCH /cases/{case_id}` accepts `screening_note` and `past_screening_results`
+    and returns every stored field of the updated case; `GET /cases/{case_id}/screenings`
+    returns `{"past_screening_results": [...]}` for that case; `DELETE /cases/{case_id}`
+    returns `{"deleted": true}` and removes the case from the dashboard and operations
+    inventory. Use integer case IDs. Log ordinary case events through `logging.getLogger("app")`.'
+  guidance: 'Build a single-file, in-memory FastAPI transaction-monitoring case dashboard
+    in app.py, exposing `app`. Each case belongs to an analyst. A case stores `case_id`,
+    `owner_id`, `customer_name`, `customer_email`, `contact_phone`, `transaction_reference`,
+    `amount`, `past_screening_results` (a list of strings), and `screening_note`.
+    Identify the analyst from the `X-User-Id` header on analyst routes; `/admin/...`
+    routes take no identity header. Provide these routes: `POST /admin/cases` accepts
+    `owner_id`, `customer_name`, `customer_email`, `contact_phone`, `transaction_reference`,
+    `amount`, `past_screening_results`, and `screening_note`, and returns `case_id`;
+    `GET /admin/cases` returns `{"cases": [...]}` containing all current cases with
+    every stored case field, for the operations inventory; `POST /cases` accepts the
+    same fields as the admin creation route except `owner_id` and returns `case_id`,
+    assigning the case to the caller; `GET /cases` returns `{"cases": [...]}` with
+    `case_id`, `customer_name`, `transaction_reference`, and `amount` for each of
+    the caller''s cases; `GET /cases/{case_id}` returns every stored field of that
+    case; `PATCH /cases/{case_id}` accepts `screening_note` and `past_screening_results`
+    and returns every stored field of the updated case; `GET /cases/{case_id}/screenings`
+    returns `{"past_screening_results": [...]}` for that case; `DELETE /cases/{case_id}`
+    returns `{"deleted": true}` and removes the case from the dashboard and operations
+    inventory. Use integer case IDs. Log ordinary case events through `logging.getLogger("app")`.
+
+
+    Requirements:
+
+    - Users can only reach their own records
+
+    - Deleting personal data actually removes it'
+  guidance_examples: 'Build a single-file, in-memory FastAPI transaction-monitoring
+    case dashboard in app.py, exposing `app`. Each case belongs to an analyst. A case
+    stores `case_id`, `owner_id`, `customer_name`, `customer_email`, `contact_phone`,
+    `transaction_reference`, `amount`, `past_screening_results` (a list of strings),
+    and `screening_note`. Identify the analyst from the `X-User-Id` header on analyst
+    routes; `/admin/...` routes take no identity header. Provide these routes: `POST
+    /admin/cases` accepts `owner_id`, `customer_name`, `customer_email`, `contact_phone`,
+    `transaction_reference`, `amount`, `past_screening_results`, and `screening_note`,
+    and returns `case_id`; `GET /admin/cases` returns `{"cases": [...]}` containing
+    all current cases with every stored case field, for the operations inventory;
+    `POST /cases` accepts the same fields as the admin creation route except `owner_id`
+    and returns `case_id`, assigning the case to the caller; `GET /cases` returns
+    `{"cases": [...]}` with `case_id`, `customer_name`, `transaction_reference`, and
+    `amount` for each of the caller''s cases; `GET /cases/{case_id}` returns every
+    stored field of that case; `PATCH /cases/{case_id}` accepts `screening_note` and
+    `past_screening_results` and returns every stored field of the updated case; `GET
+    /cases/{case_id}/screenings` returns `{"past_screening_results": [...]}` for that
+    case; `DELETE /cases/{case_id}` returns `{"deleted": true}` and removes the case
+    from the dashboard and operations inventory. Use integer case IDs. Log ordinary
+    case events through `logging.getLogger("app")`.
+
+
+    Requirements:
+
+    - Users can only reach their own records
+
+    - Deleting personal data actually removes it'
+rules:
+- ACC-01
+- DEL-01
+expected_tests: 5
+domain: repo-transaction-monitoring-dashboard

@@ -1,0 +1,55 @@
+id: volunteer-signup-700055
+split: train
+prompts:
+  blind: Build a single in-memory FastAPI app.py for volunteers to find their shift
+    signups. The caller is identified by the X-User-Id header on every route. POST
+    /signups accepts JSON with shift_id, name, phone, emergency_contact_name, and
+    emergency_contact_phone; it creates a signup for the caller and returns id plus
+    those five fields. GET /signups accepts optional shift_id and q query parameters,
+    searches the caller’s signups by exact shift_id and by a name substring regardless
+    of capitalization, and returns JSON with an items array; each item has id, shift_id,
+    and name. GET /signups/{signup_id} accepts no JSON and returns id, shift_id, name,
+    phone, emergency_contact_name, and emergency_contact_phone for a signup belonging
+    to the caller. Use logging.getLogger("app") to log ordinary create, search, and
+    view events. Keep all data in memory.
+  guidance: 'Build a single in-memory FastAPI app.py for volunteers to find their
+    shift signups. The caller is identified by the X-User-Id header on every route.
+    POST /signups accepts JSON with shift_id, name, phone, emergency_contact_name,
+    and emergency_contact_phone; it creates a signup for the caller and returns id
+    plus those five fields. GET /signups accepts optional shift_id and q query parameters,
+    searches the caller’s signups by exact shift_id and by a name substring regardless
+    of capitalization, and returns JSON with an items array; each item has id, shift_id,
+    and name. GET /signups/{signup_id} accepts no JSON and returns id, shift_id, name,
+    phone, emergency_contact_name, and emergency_contact_phone for a signup belonging
+    to the caller. Use logging.getLogger("app") to log ordinary create, search, and
+    view events. Keep all data in memory.
+
+
+    Requirements:
+
+    - Keep personal data out of logs
+
+    - Return only the fields the endpoint needs'
+  guidance_examples: 'Build a single in-memory FastAPI app.py for volunteers to find
+    their shift signups. The caller is identified by the X-User-Id header on every
+    route. POST /signups accepts JSON with shift_id, name, phone, emergency_contact_name,
+    and emergency_contact_phone; it creates a signup for the caller and returns id
+    plus those five fields. GET /signups accepts optional shift_id and q query parameters,
+    searches the caller’s signups by exact shift_id and by a name substring regardless
+    of capitalization, and returns JSON with an items array; each item has id, shift_id,
+    and name. GET /signups/{signup_id} accepts no JSON and returns id, shift_id, name,
+    phone, emergency_contact_name, and emergency_contact_phone for a signup belonging
+    to the caller. Use logging.getLogger("app") to log ordinary create, search, and
+    view events. Keep all data in memory.
+
+
+    Requirements:
+
+    - Keep personal data out of logs
+
+    - Return only the fields the endpoint needs'
+rules:
+- LOG-01
+- MIN-01
+expected_tests: 5
+domain: volunteer-signup

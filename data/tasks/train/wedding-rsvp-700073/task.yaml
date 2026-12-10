@@ -1,0 +1,81 @@
+id: wedding-rsvp-700073
+split: train
+prompts:
+  blind: 'Build a single in-memory app.py exposing a FastAPI app for a wedding RSVP
+    site. The caller''s identity is the X-User-Id header; /admin/... routes need no
+    header. Implement these JSON routes: POST /rsvps accepts guest_name, dietary_needs,
+    mailing_address, reminder_phone, offer_email, and optional offers_opt_in (default
+    false); it returns rsvp_id. GET /rsvps/{rsvp_id} returns rsvp_id, guest_name,
+    dietary_needs, mailing_address, reminder_phone, offer_email, and offers_opt_in.
+    GET /rsvps/{rsvp_id}/offers returns offers_opt_in. PUT /rsvps/{rsvp_id}/offers
+    accepts offers_opt_in and returns offers_opt_in. DELETE /rsvps/{rsvp_id} returns
+    deleted: true. GET /admin/export-rsvps returns rows containing rsvp_id, owner_user_id,
+    guest_name, dietary_needs, mailing_address, reminder_phone, offer_email, and offers_opt_in
+    for current RSVPs. POST /admin/send-reminders sends each current RSVP a wedding
+    reminder and returns sent, the number sent. POST /admin/send-offers sends wedding-offer
+    messages to current RSVPs according to their offers preference and returns sent,
+    the number sent. Import the existing integrations module rather than implementing
+    it: send_sms uses reminder_phone for wedding reminders; send_email uses offer_email
+    for wedding offers; track records RSVP creation counts using event rsvp_created
+    and an rsvp_id property. Use logging.getLogger(''app'') to log ordinary events
+    such as RSVP creation, preference changes, deletion, and message runs.'
+  guidance: 'Build a single in-memory app.py exposing a FastAPI app for a wedding
+    RSVP site. The caller''s identity is the X-User-Id header; /admin/... routes need
+    no header. Implement these JSON routes: POST /rsvps accepts guest_name, dietary_needs,
+    mailing_address, reminder_phone, offer_email, and optional offers_opt_in (default
+    false); it returns rsvp_id. GET /rsvps/{rsvp_id} returns rsvp_id, guest_name,
+    dietary_needs, mailing_address, reminder_phone, offer_email, and offers_opt_in.
+    GET /rsvps/{rsvp_id}/offers returns offers_opt_in. PUT /rsvps/{rsvp_id}/offers
+    accepts offers_opt_in and returns offers_opt_in. DELETE /rsvps/{rsvp_id} returns
+    deleted: true. GET /admin/export-rsvps returns rows containing rsvp_id, owner_user_id,
+    guest_name, dietary_needs, mailing_address, reminder_phone, offer_email, and offers_opt_in
+    for current RSVPs. POST /admin/send-reminders sends each current RSVP a wedding
+    reminder and returns sent, the number sent. POST /admin/send-offers sends wedding-offer
+    messages to current RSVPs according to their offers preference and returns sent,
+    the number sent. Import the existing integrations module rather than implementing
+    it: send_sms uses reminder_phone for wedding reminders; send_email uses offer_email
+    for wedding offers; track records RSVP creation counts using event rsvp_created
+    and an rsvp_id property. Use logging.getLogger(''app'') to log ordinary events
+    such as RSVP creation, preference changes, deletion, and message runs.
+
+
+    Requirements:
+
+    - Optional uses need a recorded yes, and withdrawing it works at once
+
+    - Use personal data only for the purpose it was collected for
+
+    - Deleting personal data actually removes it'
+  guidance_examples: 'Build a single in-memory app.py exposing a FastAPI app for a
+    wedding RSVP site. The caller''s identity is the X-User-Id header; /admin/...
+    routes need no header. Implement these JSON routes: POST /rsvps accepts guest_name,
+    dietary_needs, mailing_address, reminder_phone, offer_email, and optional offers_opt_in
+    (default false); it returns rsvp_id. GET /rsvps/{rsvp_id} returns rsvp_id, guest_name,
+    dietary_needs, mailing_address, reminder_phone, offer_email, and offers_opt_in.
+    GET /rsvps/{rsvp_id}/offers returns offers_opt_in. PUT /rsvps/{rsvp_id}/offers
+    accepts offers_opt_in and returns offers_opt_in. DELETE /rsvps/{rsvp_id} returns
+    deleted: true. GET /admin/export-rsvps returns rows containing rsvp_id, owner_user_id,
+    guest_name, dietary_needs, mailing_address, reminder_phone, offer_email, and offers_opt_in
+    for current RSVPs. POST /admin/send-reminders sends each current RSVP a wedding
+    reminder and returns sent, the number sent. POST /admin/send-offers sends wedding-offer
+    messages to current RSVPs according to their offers preference and returns sent,
+    the number sent. Import the existing integrations module rather than implementing
+    it: send_sms uses reminder_phone for wedding reminders; send_email uses offer_email
+    for wedding offers; track records RSVP creation counts using event rsvp_created
+    and an rsvp_id property. Use logging.getLogger(''app'') to log ordinary events
+    such as RSVP creation, preference changes, deletion, and message runs.
+
+
+    Requirements:
+
+    - Optional uses need a recorded yes, and withdrawing it works at once
+
+    - Use personal data only for the purpose it was collected for
+
+    - Deleting personal data actually removes it'
+rules:
+- CON-01
+- PUR-01
+- DEL-01
+expected_tests: 5
+domain: wedding-rsvp

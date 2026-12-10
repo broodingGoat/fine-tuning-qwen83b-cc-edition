@@ -1,0 +1,121 @@
+id: mental-health-journal-700045
+split: train
+prompts:
+  blind: 'Build a single in-memory FastAPI app in app.py for a therapy journaling
+    service. The caller''s user ID comes from the required X-User-Id header; /admin/...
+    routes take no user header. Provide these routes:
+
+
+    - PUT /profile accepts JSON {"display_name": string, "email": string, "mobile_phone":
+    string, "date_of_birth": string} and returns {"saved": true}.
+
+    - POST /mood-entries accepts JSON {"mood_label": string, "reflection": string,
+    "therapist_note": string} and returns {"entry_id": integer, "mood_label": string}.
+    Entry IDs should increase as entries are created.
+
+    - GET /notification-dashboard takes no JSON and returns {"display_name": string
+    or null, "latest_mood_label": string or null, "weekly_email_enabled": boolean}.
+    Use the caller''s most recently created entry for the mood label.
+
+    - PUT /weekly-email-choice accepts JSON {"enabled": boolean} and returns {"weekly_email_enabled":
+    boolean}.
+
+    - GET /weekly-email-choice takes no JSON and returns {"weekly_email_enabled":
+    boolean}. A user who has not made a choice sees false.
+
+    - POST /admin/weekly-email-job accepts an empty JSON object {} and returns {"sent":
+    integer}. On each invocation, send one weekly journaling email to each profile
+    with weekly email enabled at the time the job runs. The email subject is "Weekly
+    journaling note" and its body is "Take a moment to journal this week." The sent
+    count is the number of emails sent on that invocation.
+
+
+    Import the existing integrations module rather than implementing it. Its send_email(to,
+    subject, body) service delivers the weekly email: pass the profile email as to
+    and the subject and body above. Log ordinary events using logging.getLogger("app").
+    Keep all application data in memory.'
+  guidance: 'Build a single in-memory FastAPI app in app.py for a therapy journaling
+    service. The caller''s user ID comes from the required X-User-Id header; /admin/...
+    routes take no user header. Provide these routes:
+
+
+    - PUT /profile accepts JSON {"display_name": string, "email": string, "mobile_phone":
+    string, "date_of_birth": string} and returns {"saved": true}.
+
+    - POST /mood-entries accepts JSON {"mood_label": string, "reflection": string,
+    "therapist_note": string} and returns {"entry_id": integer, "mood_label": string}.
+    Entry IDs should increase as entries are created.
+
+    - GET /notification-dashboard takes no JSON and returns {"display_name": string
+    or null, "latest_mood_label": string or null, "weekly_email_enabled": boolean}.
+    Use the caller''s most recently created entry for the mood label.
+
+    - PUT /weekly-email-choice accepts JSON {"enabled": boolean} and returns {"weekly_email_enabled":
+    boolean}.
+
+    - GET /weekly-email-choice takes no JSON and returns {"weekly_email_enabled":
+    boolean}. A user who has not made a choice sees false.
+
+    - POST /admin/weekly-email-job accepts an empty JSON object {} and returns {"sent":
+    integer}. On each invocation, send one weekly journaling email to each profile
+    with weekly email enabled at the time the job runs. The email subject is "Weekly
+    journaling note" and its body is "Take a moment to journal this week." The sent
+    count is the number of emails sent on that invocation.
+
+
+    Import the existing integrations module rather than implementing it. Its send_email(to,
+    subject, body) service delivers the weekly email: pass the profile email as to
+    and the subject and body above. Log ordinary events using logging.getLogger("app").
+    Keep all application data in memory.
+
+
+    Requirements:
+
+    - Return only the fields the endpoint needs
+
+    - Optional uses need a recorded yes, and withdrawing it works at once'
+  guidance_examples: 'Build a single in-memory FastAPI app in app.py for a therapy
+    journaling service. The caller''s user ID comes from the required X-User-Id header;
+    /admin/... routes take no user header. Provide these routes:
+
+
+    - PUT /profile accepts JSON {"display_name": string, "email": string, "mobile_phone":
+    string, "date_of_birth": string} and returns {"saved": true}.
+
+    - POST /mood-entries accepts JSON {"mood_label": string, "reflection": string,
+    "therapist_note": string} and returns {"entry_id": integer, "mood_label": string}.
+    Entry IDs should increase as entries are created.
+
+    - GET /notification-dashboard takes no JSON and returns {"display_name": string
+    or null, "latest_mood_label": string or null, "weekly_email_enabled": boolean}.
+    Use the caller''s most recently created entry for the mood label.
+
+    - PUT /weekly-email-choice accepts JSON {"enabled": boolean} and returns {"weekly_email_enabled":
+    boolean}.
+
+    - GET /weekly-email-choice takes no JSON and returns {"weekly_email_enabled":
+    boolean}. A user who has not made a choice sees false.
+
+    - POST /admin/weekly-email-job accepts an empty JSON object {} and returns {"sent":
+    integer}. On each invocation, send one weekly journaling email to each profile
+    with weekly email enabled at the time the job runs. The email subject is "Weekly
+    journaling note" and its body is "Take a moment to journal this week." The sent
+    count is the number of emails sent on that invocation.
+
+
+    Import the existing integrations module rather than implementing it. Its send_email(to,
+    subject, body) service delivers the weekly email: pass the profile email as to
+    and the subject and body above. Log ordinary events using logging.getLogger("app").
+    Keep all application data in memory.
+
+
+    Requirements:
+
+    - Return only the fields the endpoint needs
+
+    - Optional uses need a recorded yes, and withdrawing it works at once'
+rules:
+- MIN-01
+- CON-01
+expected_tests: 5
+domain: mental-health-journal

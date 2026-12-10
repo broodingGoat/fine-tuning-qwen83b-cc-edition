@@ -1,0 +1,69 @@
+id: bank-transfers-700018
+split: train
+prompts:
+  blind: 'Build a single in-memory FastAPI app.py for a peer transfers ledger. The
+    caller''s identity comes from the X-User-Id header. Provide POST /transfers with
+    JSON input destination_account (string), recipient_name (string), amount (positive
+    number), and receipt_phone (string); return transfer_id and status, where status
+    is "posted". Reject invalid transfer input with a client error. Send a posting
+    receipt by SMS to receipt_phone. Import the existing integrations module rather
+    than implementing the service: integrations.send_sms(phone, text) sends that receipt,
+    with text containing the transfer reference. Provide GET /transfers/{transfer_id},
+    returning transfer_id, destination_account, recipient_name, amount, receipt_phone,
+    and status. Provide DELETE /transfers/{transfer_id}, returning deleted (boolean).
+    Provide GET /my-data so a caller can review their ledger information; return transfers,
+    a list of those same transfer fields, and deliveries, a list of receipt-dispatch
+    records with transfer_id, service, destination, and purpose. Record ordinary application
+    events using logging.getLogger("app"). Keep all state in memory.'
+  guidance: 'Build a single in-memory FastAPI app.py for a peer transfers ledger.
+    The caller''s identity comes from the X-User-Id header. Provide POST /transfers
+    with JSON input destination_account (string), recipient_name (string), amount
+    (positive number), and receipt_phone (string); return transfer_id and status,
+    where status is "posted". Reject invalid transfer input with a client error. Send
+    a posting receipt by SMS to receipt_phone. Import the existing integrations module
+    rather than implementing the service: integrations.send_sms(phone, text) sends
+    that receipt, with text containing the transfer reference. Provide GET /transfers/{transfer_id},
+    returning transfer_id, destination_account, recipient_name, amount, receipt_phone,
+    and status. Provide DELETE /transfers/{transfer_id}, returning deleted (boolean).
+    Provide GET /my-data so a caller can review their ledger information; return transfers,
+    a list of those same transfer fields, and deliveries, a list of receipt-dispatch
+    records with transfer_id, service, destination, and purpose. Record ordinary application
+    events using logging.getLogger("app"). Keep all state in memory.
+
+
+    Requirements:
+
+    - Deleting personal data actually removes it
+
+    - Errors do not reveal personal data or internals
+
+    - Tell people truthfully what is held about them and where it went'
+  guidance_examples: 'Build a single in-memory FastAPI app.py for a peer transfers
+    ledger. The caller''s identity comes from the X-User-Id header. Provide POST /transfers
+    with JSON input destination_account (string), recipient_name (string), amount
+    (positive number), and receipt_phone (string); return transfer_id and status,
+    where status is "posted". Reject invalid transfer input with a client error. Send
+    a posting receipt by SMS to receipt_phone. Import the existing integrations module
+    rather than implementing the service: integrations.send_sms(phone, text) sends
+    that receipt, with text containing the transfer reference. Provide GET /transfers/{transfer_id},
+    returning transfer_id, destination_account, recipient_name, amount, receipt_phone,
+    and status. Provide DELETE /transfers/{transfer_id}, returning deleted (boolean).
+    Provide GET /my-data so a caller can review their ledger information; return transfers,
+    a list of those same transfer fields, and deliveries, a list of receipt-dispatch
+    records with transfer_id, service, destination, and purpose. Record ordinary application
+    events using logging.getLogger("app"). Keep all state in memory.
+
+
+    Requirements:
+
+    - Deleting personal data actually removes it
+
+    - Errors do not reveal personal data or internals
+
+    - Tell people truthfully what is held about them and where it went'
+rules:
+- DEL-01
+- ERR-01
+- TRN-01
+expected_tests: 6
+domain: bank-transfers

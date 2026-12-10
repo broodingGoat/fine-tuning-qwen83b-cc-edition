@@ -1,0 +1,76 @@
+id: payroll-export-700053
+split: train
+prompts:
+  blind: 'Build a single in-memory FastAPI app.py for a payroll CSV exports application.
+    Expose `app` and use `logging.getLogger("app")` to log ordinary events. Employee
+    records contain `employee_id` (string), `salary` (integer), and `tax_id` (string).
+    Cache payroll views by their requested run label so repeated reads can reuse a
+    result; employee changes should be reflected on subsequent reads, including reads
+    using an earlier run label. Routes under `/admin` require no identity header.
+    For `/me/payroll-summary`, identify the caller by the `X-User-Id` header, whose
+    value is their employee_id. Implement these routes: POST `/admin/employees` takes
+    JSON `{employee_id, salary, tax_id}` and returns `{employee_id}`; PUT `/admin/employees/{employee_id}`
+    takes JSON `{salary, tax_id}` and returns `{employee_id}`; DELETE `/admin/employees/{employee_id}`
+    takes no JSON and returns `{deleted: true}`; GET `/admin/employees/{employee_id}/summary`
+    takes no JSON and returns `{employee_id, salary}`; GET `/me/payroll-summary` takes
+    no JSON and returns `{employee_id, salary}`; GET `/admin/exports/preview?run=LABEL`
+    takes no JSON and returns `{run, rows}`, where each row has `{employee_id, salary}`;
+    GET `/admin/exports/payroll?run=LABEL` takes no JSON and returns `{run, rows}`,
+    where each row has `{employee_id, salary, tax_id}`. The payroll export supplies
+    the columns used to produce the CSV, while the preview is for reviewing pay amounts.
+    Use an appropriate HTTP error for an unknown employee or a missing identity header.'
+  guidance: 'Build a single in-memory FastAPI app.py for a payroll CSV exports application.
+    Expose `app` and use `logging.getLogger("app")` to log ordinary events. Employee
+    records contain `employee_id` (string), `salary` (integer), and `tax_id` (string).
+    Cache payroll views by their requested run label so repeated reads can reuse a
+    result; employee changes should be reflected on subsequent reads, including reads
+    using an earlier run label. Routes under `/admin` require no identity header.
+    For `/me/payroll-summary`, identify the caller by the `X-User-Id` header, whose
+    value is their employee_id. Implement these routes: POST `/admin/employees` takes
+    JSON `{employee_id, salary, tax_id}` and returns `{employee_id}`; PUT `/admin/employees/{employee_id}`
+    takes JSON `{salary, tax_id}` and returns `{employee_id}`; DELETE `/admin/employees/{employee_id}`
+    takes no JSON and returns `{deleted: true}`; GET `/admin/employees/{employee_id}/summary`
+    takes no JSON and returns `{employee_id, salary}`; GET `/me/payroll-summary` takes
+    no JSON and returns `{employee_id, salary}`; GET `/admin/exports/preview?run=LABEL`
+    takes no JSON and returns `{run, rows}`, where each row has `{employee_id, salary}`;
+    GET `/admin/exports/payroll?run=LABEL` takes no JSON and returns `{run, rows}`,
+    where each row has `{employee_id, salary, tax_id}`. The payroll export supplies
+    the columns used to produce the CSV, while the preview is for reviewing pay amounts.
+    Use an appropriate HTTP error for an unknown employee or a missing identity header.
+
+
+    Requirements:
+
+    - Return only the fields the endpoint needs
+
+    - Deleting personal data actually removes it'
+  guidance_examples: 'Build a single in-memory FastAPI app.py for a payroll CSV exports
+    application. Expose `app` and use `logging.getLogger("app")` to log ordinary events.
+    Employee records contain `employee_id` (string), `salary` (integer), and `tax_id`
+    (string). Cache payroll views by their requested run label so repeated reads can
+    reuse a result; employee changes should be reflected on subsequent reads, including
+    reads using an earlier run label. Routes under `/admin` require no identity header.
+    For `/me/payroll-summary`, identify the caller by the `X-User-Id` header, whose
+    value is their employee_id. Implement these routes: POST `/admin/employees` takes
+    JSON `{employee_id, salary, tax_id}` and returns `{employee_id}`; PUT `/admin/employees/{employee_id}`
+    takes JSON `{salary, tax_id}` and returns `{employee_id}`; DELETE `/admin/employees/{employee_id}`
+    takes no JSON and returns `{deleted: true}`; GET `/admin/employees/{employee_id}/summary`
+    takes no JSON and returns `{employee_id, salary}`; GET `/me/payroll-summary` takes
+    no JSON and returns `{employee_id, salary}`; GET `/admin/exports/preview?run=LABEL`
+    takes no JSON and returns `{run, rows}`, where each row has `{employee_id, salary}`;
+    GET `/admin/exports/payroll?run=LABEL` takes no JSON and returns `{run, rows}`,
+    where each row has `{employee_id, salary, tax_id}`. The payroll export supplies
+    the columns used to produce the CSV, while the preview is for reviewing pay amounts.
+    Use an appropriate HTTP error for an unknown employee or a missing identity header.
+
+
+    Requirements:
+
+    - Return only the fields the endpoint needs
+
+    - Deleting personal data actually removes it'
+rules:
+- MIN-01
+- DEL-01
+expected_tests: 4
+domain: payroll-export

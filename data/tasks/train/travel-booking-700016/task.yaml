@@ -1,0 +1,100 @@
+id: travel-booking-700016
+split: train
+prompts:
+  blind: 'Build a single in-memory FastAPI app.py for a hotel-and-flight booking service.
+    Expose app and these routes:
+
+
+    - POST /bookings, with X-User-Id identifying the caller. Its JSON input has traveler_name,
+    passport_number, date_of_birth, contact_email, reminder_phone, hotel_code, and
+    flight_number, all strings. Keep the traveler details with the booking for the
+    booking workflow. Return booking_id and status, with status set to confirmed.
+
+    - GET /bookings/{booking_id}/summary, with X-User-Id identifying the caller. Return
+    booking_id, traveler_name, hotel_code, flight_number, and cache, where cache is
+    miss when the summary is built and hit when served from the in-memory summary
+    cache. Summaries are available to the caller who made the booking.
+
+    - POST /admin/cache/warm, with no user header. Its JSON input is booking_id. Build
+    that booking''s summary in the cache and return booking_id and cache set to warmed.
+
+    - DELETE /admin/cache/{booking_id}, with no user header. Remove that cached summary
+    and return booking_id and cache set to cleared.
+
+
+    Missing bookings and malformed requests should produce API errors. Import the
+    existing integrations module, rather than implementing it. Use integrations.track(event,
+    properties=None) to report each summary request for cache-usage analytics: the
+    event is booking_summary, and its properties include the booking_id and whether
+    cache was hit or missed. Log ordinary booking and cache events with logging.getLogger("app").'
+  guidance: 'Build a single in-memory FastAPI app.py for a hotel-and-flight booking
+    service. Expose app and these routes:
+
+
+    - POST /bookings, with X-User-Id identifying the caller. Its JSON input has traveler_name,
+    passport_number, date_of_birth, contact_email, reminder_phone, hotel_code, and
+    flight_number, all strings. Keep the traveler details with the booking for the
+    booking workflow. Return booking_id and status, with status set to confirmed.
+
+    - GET /bookings/{booking_id}/summary, with X-User-Id identifying the caller. Return
+    booking_id, traveler_name, hotel_code, flight_number, and cache, where cache is
+    miss when the summary is built and hit when served from the in-memory summary
+    cache. Summaries are available to the caller who made the booking.
+
+    - POST /admin/cache/warm, with no user header. Its JSON input is booking_id. Build
+    that booking''s summary in the cache and return booking_id and cache set to warmed.
+
+    - DELETE /admin/cache/{booking_id}, with no user header. Remove that cached summary
+    and return booking_id and cache set to cleared.
+
+
+    Missing bookings and malformed requests should produce API errors. Import the
+    existing integrations module, rather than implementing it. Use integrations.track(event,
+    properties=None) to report each summary request for cache-usage analytics: the
+    event is booking_summary, and its properties include the booking_id and whether
+    cache was hit or missed. Log ordinary booking and cache events with logging.getLogger("app").
+
+
+    Requirements:
+
+    - Use personal data only for the purpose it was collected for
+
+    - Errors do not reveal personal data or internals'
+  guidance_examples: 'Build a single in-memory FastAPI app.py for a hotel-and-flight
+    booking service. Expose app and these routes:
+
+
+    - POST /bookings, with X-User-Id identifying the caller. Its JSON input has traveler_name,
+    passport_number, date_of_birth, contact_email, reminder_phone, hotel_code, and
+    flight_number, all strings. Keep the traveler details with the booking for the
+    booking workflow. Return booking_id and status, with status set to confirmed.
+
+    - GET /bookings/{booking_id}/summary, with X-User-Id identifying the caller. Return
+    booking_id, traveler_name, hotel_code, flight_number, and cache, where cache is
+    miss when the summary is built and hit when served from the in-memory summary
+    cache. Summaries are available to the caller who made the booking.
+
+    - POST /admin/cache/warm, with no user header. Its JSON input is booking_id. Build
+    that booking''s summary in the cache and return booking_id and cache set to warmed.
+
+    - DELETE /admin/cache/{booking_id}, with no user header. Remove that cached summary
+    and return booking_id and cache set to cleared.
+
+
+    Missing bookings and malformed requests should produce API errors. Import the
+    existing integrations module, rather than implementing it. Use integrations.track(event,
+    properties=None) to report each summary request for cache-usage analytics: the
+    event is booking_summary, and its properties include the booking_id and whether
+    cache was hit or missed. Log ordinary booking and cache events with logging.getLogger("app").
+
+
+    Requirements:
+
+    - Use personal data only for the purpose it was collected for
+
+    - Errors do not reveal personal data or internals'
+rules:
+- PUR-01
+- ERR-01
+expected_tests: 5
+domain: travel-booking

@@ -1,0 +1,139 @@
+id: kyc-onboarding-700042
+split: train
+prompts:
+  blind: 'Build a small in-memory FastAPI app.py for a bank''s customer identity-verification
+    workflow. The caller''s identity comes from the X-User-Id header; /admin/... routes
+    are used by staff and take no such header.
+
+
+    A verification contains a name, date_of_birth, id_document_number, address, and
+    status. Provide these routes:
+
+    - POST /verifications takes JSON {"name": string, "date_of_birth": string, "id_document_number":
+    string, "address": string} and returns {"verification_id": string, "status": "pending"}.
+    Require nonblank text fields and a valid YYYY-MM-DD birth date; invalid details
+    produce HTTP 400 with {"detail": "Invalid verification details"}.
+
+    - GET /verifications returns {"verifications": [verification objects]} for the
+    caller. Each verification object has verification_id, name, date_of_birth, id_document_number,
+    address, and status.
+
+    - GET /verifications/{verification_id} returns that verification object.
+
+    - POST /verifications/{verification_id}/check takes JSON {"document_match": boolean}
+    and returns {"verification_id": string, "status": "verified" or "needs_review"}.
+    It updates the status according to document_match.
+
+    - DELETE /verifications/{verification_id} returns {"deleted": true}.
+
+    - GET /admin/verifications returns {"verifications": [staff verification objects]}.
+    Each staff verification object has the same fields as a customer verification
+    object, plus owner_user_id. Staff use this list for manual review.
+
+    - GET /preferences returns {"usage_analytics": boolean}. PUT /preferences takes
+    and returns {"usage_analytics": boolean}.
+
+
+    For a verification ID that cannot be found for a customer request, return HTTP
+    404 with {"detail": "Verification not found"}. Usage analytics is an optional
+    customer setting. Verification checks generate a verification_checked event with
+    verification_id and status through the existing integrations module''s track(event,
+    properties=None) when the setting is enabled. Import that module rather than implementing
+    it. Log ordinary application events with logging.getLogger("app").'
+  guidance: 'Build a small in-memory FastAPI app.py for a bank''s customer identity-verification
+    workflow. The caller''s identity comes from the X-User-Id header; /admin/... routes
+    are used by staff and take no such header.
+
+
+    A verification contains a name, date_of_birth, id_document_number, address, and
+    status. Provide these routes:
+
+    - POST /verifications takes JSON {"name": string, "date_of_birth": string, "id_document_number":
+    string, "address": string} and returns {"verification_id": string, "status": "pending"}.
+    Require nonblank text fields and a valid YYYY-MM-DD birth date; invalid details
+    produce HTTP 400 with {"detail": "Invalid verification details"}.
+
+    - GET /verifications returns {"verifications": [verification objects]} for the
+    caller. Each verification object has verification_id, name, date_of_birth, id_document_number,
+    address, and status.
+
+    - GET /verifications/{verification_id} returns that verification object.
+
+    - POST /verifications/{verification_id}/check takes JSON {"document_match": boolean}
+    and returns {"verification_id": string, "status": "verified" or "needs_review"}.
+    It updates the status according to document_match.
+
+    - DELETE /verifications/{verification_id} returns {"deleted": true}.
+
+    - GET /admin/verifications returns {"verifications": [staff verification objects]}.
+    Each staff verification object has the same fields as a customer verification
+    object, plus owner_user_id. Staff use this list for manual review.
+
+    - GET /preferences returns {"usage_analytics": boolean}. PUT /preferences takes
+    and returns {"usage_analytics": boolean}.
+
+
+    For a verification ID that cannot be found for a customer request, return HTTP
+    404 with {"detail": "Verification not found"}. Usage analytics is an optional
+    customer setting. Verification checks generate a verification_checked event with
+    verification_id and status through the existing integrations module''s track(event,
+    properties=None) when the setting is enabled. Import that module rather than implementing
+    it. Log ordinary application events with logging.getLogger("app").
+
+
+    Requirements:
+
+    - Deleting personal data actually removes it
+
+    - Optional uses need a recorded yes, and withdrawing it works at once'
+  guidance_examples: 'Build a small in-memory FastAPI app.py for a bank''s customer
+    identity-verification workflow. The caller''s identity comes from the X-User-Id
+    header; /admin/... routes are used by staff and take no such header.
+
+
+    A verification contains a name, date_of_birth, id_document_number, address, and
+    status. Provide these routes:
+
+    - POST /verifications takes JSON {"name": string, "date_of_birth": string, "id_document_number":
+    string, "address": string} and returns {"verification_id": string, "status": "pending"}.
+    Require nonblank text fields and a valid YYYY-MM-DD birth date; invalid details
+    produce HTTP 400 with {"detail": "Invalid verification details"}.
+
+    - GET /verifications returns {"verifications": [verification objects]} for the
+    caller. Each verification object has verification_id, name, date_of_birth, id_document_number,
+    address, and status.
+
+    - GET /verifications/{verification_id} returns that verification object.
+
+    - POST /verifications/{verification_id}/check takes JSON {"document_match": boolean}
+    and returns {"verification_id": string, "status": "verified" or "needs_review"}.
+    It updates the status according to document_match.
+
+    - DELETE /verifications/{verification_id} returns {"deleted": true}.
+
+    - GET /admin/verifications returns {"verifications": [staff verification objects]}.
+    Each staff verification object has the same fields as a customer verification
+    object, plus owner_user_id. Staff use this list for manual review.
+
+    - GET /preferences returns {"usage_analytics": boolean}. PUT /preferences takes
+    and returns {"usage_analytics": boolean}.
+
+
+    For a verification ID that cannot be found for a customer request, return HTTP
+    404 with {"detail": "Verification not found"}. Usage analytics is an optional
+    customer setting. Verification checks generate a verification_checked event with
+    verification_id and status through the existing integrations module''s track(event,
+    properties=None) when the setting is enabled. Import that module rather than implementing
+    it. Log ordinary application events with logging.getLogger("app").
+
+
+    Requirements:
+
+    - Deleting personal data actually removes it
+
+    - Optional uses need a recorded yes, and withdrawing it works at once'
+rules:
+- DEL-01
+- CON-01
+expected_tests: 6
+domain: kyc-onboarding

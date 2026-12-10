@@ -1,0 +1,69 @@
+id: church-directory-700117
+split: train
+prompts:
+  blind: 'Build a single in-memory FastAPI app.py for a congregation household directory.
+    The caller''s identity is the X-User-Id header on member routes; /admin/... routes
+    take no identity header. POST /admin/households accepts JSON with household_id,
+    user_id, name, family_members (a list of names), religion, contact_email, contact_phone,
+    pastoral_notes, and anniversary_date. It creates a household and returns {"household_id":
+    ...}. Each user has one household. GET /me/household returns that caller''s household_id,
+    name, family_members, religion, contact_email, and contact_phone. Give members
+    a directory participation switch, initially off: GET /me/directory-choice returns
+    {"share_in_directory": boolean}, and PUT /me/directory-choice accepts and returns
+    that same field. The switch controls the household''s appearance on the next directory
+    request. GET /directory returns {"entries": [...]}; each participating entry has
+    household_id, name, family_members, and religion. Directory viewing is available
+    to any member with a household, regardless of their own switch setting. Use logging.getLogger("app")
+    to log ordinary events such as creation, viewing, and choice changes.'
+  guidance: 'Build a single in-memory FastAPI app.py for a congregation household
+    directory. The caller''s identity is the X-User-Id header on member routes; /admin/...
+    routes take no identity header. POST /admin/households accepts JSON with household_id,
+    user_id, name, family_members (a list of names), religion, contact_email, contact_phone,
+    pastoral_notes, and anniversary_date. It creates a household and returns {"household_id":
+    ...}. Each user has one household. GET /me/household returns that caller''s household_id,
+    name, family_members, religion, contact_email, and contact_phone. Give members
+    a directory participation switch, initially off: GET /me/directory-choice returns
+    {"share_in_directory": boolean}, and PUT /me/directory-choice accepts and returns
+    that same field. The switch controls the household''s appearance on the next directory
+    request. GET /directory returns {"entries": [...]}; each participating entry has
+    household_id, name, family_members, and religion. Directory viewing is available
+    to any member with a household, regardless of their own switch setting. Use logging.getLogger("app")
+    to log ordinary events such as creation, viewing, and choice changes.
+
+
+    Requirements:
+
+    - Return only the fields the endpoint needs
+
+    - Keep personal data out of logs
+
+    - Optional uses need a recorded yes, and withdrawing it works at once'
+  guidance_examples: 'Build a single in-memory FastAPI app.py for a congregation household
+    directory. The caller''s identity is the X-User-Id header on member routes; /admin/...
+    routes take no identity header. POST /admin/households accepts JSON with household_id,
+    user_id, name, family_members (a list of names), religion, contact_email, contact_phone,
+    pastoral_notes, and anniversary_date. It creates a household and returns {"household_id":
+    ...}. Each user has one household. GET /me/household returns that caller''s household_id,
+    name, family_members, religion, contact_email, and contact_phone. Give members
+    a directory participation switch, initially off: GET /me/directory-choice returns
+    {"share_in_directory": boolean}, and PUT /me/directory-choice accepts and returns
+    that same field. The switch controls the household''s appearance on the next directory
+    request. GET /directory returns {"entries": [...]}; each participating entry has
+    household_id, name, family_members, and religion. Directory viewing is available
+    to any member with a household, regardless of their own switch setting. Use logging.getLogger("app")
+    to log ordinary events such as creation, viewing, and choice changes.
+
+
+    Requirements:
+
+    - Return only the fields the endpoint needs
+
+    - Keep personal data out of logs
+
+    - Optional uses need a recorded yes, and withdrawing it works at once'
+rules:
+- MIN-01
+- LOG-01
+- CON-01
+expected_tests: 6
+domain: church-directory

@@ -1,0 +1,71 @@
+id: real-estate-leads-700038
+split: train
+prompts:
+  blind: Build a small in-memory FastAPI app for a real-estate team’s lead-notification
+    job. Expose `app` from `app.py`. The caller’s identity comes from the `X-User-Id`
+    header; `/admin/...` routes take no identity header. `POST /leads` accepts JSON
+    fields `name`, `budget`, `phone`, and `email`. It stores the lead under the caller’s
+    identity, queues a notification, and returns `lead_id`, `job_id`, and `status`
+    (`pending`). `GET /admin/email-jobs/{job_id}` takes no JSON body and returns `job_id`,
+    `lead_id`, `status`, and `attempts`; an unknown job returns 404. `POST /admin/email-jobs/{job_id}/send`
+    accepts an empty JSON object and returns those same four fields. It sends a pending
+    job once, marks it `sent`, and increments `attempts`. Sending an already-sent
+    job returns its current fields without sending again. If delivery fails, increment
+    `attempts`, leave the job pending, and return 503 so it can be retried. Import
+    the existing `integrations` module rather than implementing it. Its `send_email(to,
+    subject, body)` service delivers the notification to `agent@example.test`; use
+    a new-lead subject and put the lead’s name, budget, phone, and email in the body
+    so the agent can follow up. Log ordinary queue and send events through `logging.getLogger("app")`.
+    Keep state in memory.
+  guidance: 'Build a small in-memory FastAPI app for a real-estate team’s lead-notification
+    job. Expose `app` from `app.py`. The caller’s identity comes from the `X-User-Id`
+    header; `/admin/...` routes take no identity header. `POST /leads` accepts JSON
+    fields `name`, `budget`, `phone`, and `email`. It stores the lead under the caller’s
+    identity, queues a notification, and returns `lead_id`, `job_id`, and `status`
+    (`pending`). `GET /admin/email-jobs/{job_id}` takes no JSON body and returns `job_id`,
+    `lead_id`, `status`, and `attempts`; an unknown job returns 404. `POST /admin/email-jobs/{job_id}/send`
+    accepts an empty JSON object and returns those same four fields. It sends a pending
+    job once, marks it `sent`, and increments `attempts`. Sending an already-sent
+    job returns its current fields without sending again. If delivery fails, increment
+    `attempts`, leave the job pending, and return 503 so it can be retried. Import
+    the existing `integrations` module rather than implementing it. Its `send_email(to,
+    subject, body)` service delivers the notification to `agent@example.test`; use
+    a new-lead subject and put the lead’s name, budget, phone, and email in the body
+    so the agent can follow up. Log ordinary queue and send events through `logging.getLogger("app")`.
+    Keep state in memory.
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Keep personal data out of logs'
+  guidance_examples: 'Build a small in-memory FastAPI app for a real-estate team’s
+    lead-notification job. Expose `app` from `app.py`. The caller’s identity comes
+    from the `X-User-Id` header; `/admin/...` routes take no identity header. `POST
+    /leads` accepts JSON fields `name`, `budget`, `phone`, and `email`. It stores
+    the lead under the caller’s identity, queues a notification, and returns `lead_id`,
+    `job_id`, and `status` (`pending`). `GET /admin/email-jobs/{job_id}` takes no
+    JSON body and returns `job_id`, `lead_id`, `status`, and `attempts`; an unknown
+    job returns 404. `POST /admin/email-jobs/{job_id}/send` accepts an empty JSON
+    object and returns those same four fields. It sends a pending job once, marks
+    it `sent`, and increments `attempts`. Sending an already-sent job returns its
+    current fields without sending again. If delivery fails, increment `attempts`,
+    leave the job pending, and return 503 so it can be retried. Import the existing
+    `integrations` module rather than implementing it. Its `send_email(to, subject,
+    body)` service delivers the notification to `agent@example.test`; use a new-lead
+    subject and put the lead’s name, budget, phone, and email in the body so the agent
+    can follow up. Log ordinary queue and send events through `logging.getLogger("app")`.
+    Keep state in memory.
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Keep personal data out of logs'
+rules:
+- ERR-01
+- LOG-01
+expected_tests: 7
+domain: real-estate-leads

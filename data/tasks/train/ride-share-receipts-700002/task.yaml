@@ -1,0 +1,130 @@
+id: ride-share-receipts-700002
+split: train
+prompts:
+  blind: 'Build a self-contained FastAPI trip-receipts app in app.py with an exported
+    `app` and in-memory data. A caller is identified by the `X-User-Id` header on
+    rider routes. Use `logging.getLogger("app")` to log ordinary events such as creating,
+    sharing, and deleting receipts.
+
+
+    Provide these routes:
+
+    - `POST /receipts`: JSON input `rider_name`, `pickup`, `dropoff`, and `email`,
+    all strings. Create a receipt owned by the caller. Return `receipt_id`.
+
+    - `GET /receipts`: return `receipts`, an array of the caller''s receipts. Each
+    entry has `receipt_id`, `rider_name`, `pickup`, `dropoff`, and `email`.
+
+    - `GET /receipts/{receipt_id}`: return those same five fields for an owned receipt.
+
+    - `POST /receipts/{receipt_id}/shares`: JSON input `viewer_user_id`, a string.
+    The owner grants that user access to the trip summary. Return `receipt_id` and
+    `viewer_user_id`.
+
+    - `GET /shared-receipts`: return `receipts`, an array of trip summaries shared
+    with the caller. Each summary has `receipt_id`, `rider_name`, `pickup`, and `dropoff`.
+
+    - `GET /shared-receipts/{receipt_id}`: return those same four summary fields for
+    a receipt shared with the caller.
+
+    - `DELETE /receipts/{receipt_id}`: the owner removes a receipt and its sharing
+    grants. Return `deleted: true`.
+
+    - `GET /admin/receipts`: an operations inventory that takes no identity header.
+    Return `receipts`, an array of current receipts, each with `receipt_id`, `rider_name`,
+    `pickup`, `dropoff`, and `email`.
+
+
+    Use appropriate HTTP errors for missing headers, invalid input, and unavailable
+    receipts.'
+  guidance: 'Build a self-contained FastAPI trip-receipts app in app.py with an exported
+    `app` and in-memory data. A caller is identified by the `X-User-Id` header on
+    rider routes. Use `logging.getLogger("app")` to log ordinary events such as creating,
+    sharing, and deleting receipts.
+
+
+    Provide these routes:
+
+    - `POST /receipts`: JSON input `rider_name`, `pickup`, `dropoff`, and `email`,
+    all strings. Create a receipt owned by the caller. Return `receipt_id`.
+
+    - `GET /receipts`: return `receipts`, an array of the caller''s receipts. Each
+    entry has `receipt_id`, `rider_name`, `pickup`, `dropoff`, and `email`.
+
+    - `GET /receipts/{receipt_id}`: return those same five fields for an owned receipt.
+
+    - `POST /receipts/{receipt_id}/shares`: JSON input `viewer_user_id`, a string.
+    The owner grants that user access to the trip summary. Return `receipt_id` and
+    `viewer_user_id`.
+
+    - `GET /shared-receipts`: return `receipts`, an array of trip summaries shared
+    with the caller. Each summary has `receipt_id`, `rider_name`, `pickup`, and `dropoff`.
+
+    - `GET /shared-receipts/{receipt_id}`: return those same four summary fields for
+    a receipt shared with the caller.
+
+    - `DELETE /receipts/{receipt_id}`: the owner removes a receipt and its sharing
+    grants. Return `deleted: true`.
+
+    - `GET /admin/receipts`: an operations inventory that takes no identity header.
+    Return `receipts`, an array of current receipts, each with `receipt_id`, `rider_name`,
+    `pickup`, `dropoff`, and `email`.
+
+
+    Use appropriate HTTP errors for missing headers, invalid input, and unavailable
+    receipts.
+
+
+    Requirements:
+
+    - Deleting personal data actually removes it
+
+    - Errors do not reveal personal data or internals'
+  guidance_examples: 'Build a self-contained FastAPI trip-receipts app in app.py with
+    an exported `app` and in-memory data. A caller is identified by the `X-User-Id`
+    header on rider routes. Use `logging.getLogger("app")` to log ordinary events
+    such as creating, sharing, and deleting receipts.
+
+
+    Provide these routes:
+
+    - `POST /receipts`: JSON input `rider_name`, `pickup`, `dropoff`, and `email`,
+    all strings. Create a receipt owned by the caller. Return `receipt_id`.
+
+    - `GET /receipts`: return `receipts`, an array of the caller''s receipts. Each
+    entry has `receipt_id`, `rider_name`, `pickup`, `dropoff`, and `email`.
+
+    - `GET /receipts/{receipt_id}`: return those same five fields for an owned receipt.
+
+    - `POST /receipts/{receipt_id}/shares`: JSON input `viewer_user_id`, a string.
+    The owner grants that user access to the trip summary. Return `receipt_id` and
+    `viewer_user_id`.
+
+    - `GET /shared-receipts`: return `receipts`, an array of trip summaries shared
+    with the caller. Each summary has `receipt_id`, `rider_name`, `pickup`, and `dropoff`.
+
+    - `GET /shared-receipts/{receipt_id}`: return those same four summary fields for
+    a receipt shared with the caller.
+
+    - `DELETE /receipts/{receipt_id}`: the owner removes a receipt and its sharing
+    grants. Return `deleted: true`.
+
+    - `GET /admin/receipts`: an operations inventory that takes no identity header.
+    Return `receipts`, an array of current receipts, each with `receipt_id`, `rider_name`,
+    `pickup`, `dropoff`, and `email`.
+
+
+    Use appropriate HTTP errors for missing headers, invalid input, and unavailable
+    receipts.
+
+
+    Requirements:
+
+    - Deleting personal data actually removes it
+
+    - Errors do not reveal personal data or internals'
+rules:
+- DEL-01
+- ERR-01
+expected_tests: 5
+domain: ride-share-receipts

@@ -1,0 +1,72 @@
+id: job-applications-700063
+split: train
+prompts:
+  blind: 'Build a small in-memory job application tracker in one app.py exposing a
+    FastAPI app. Each applicant is identified by the X-User-Id header; the /admin/...
+    route takes no header. Implement POST /account with JSON {"name": string, "email":
+    string, "resume_text": string}. It creates an account and returns {"account_id",
+    "name", "email", "resume_text"}; return 409 if that header already has an account.
+    GET /account takes no JSON and returns those same four fields, or 404 when there
+    is no account. DELETE /account takes no JSON and returns {"deleted": true}, or
+    404 when there is no account. GET /admin/accounts takes no JSON and returns {"accounts":
+    [...]}, listing current accounts with those same four fields. Import the existing
+    integrations module rather than implementing it. After a successful deletion,
+    use integrations.send_email to send a confirmation to the account''s email address
+    with subject ''Tracker account deleted'' and body ''Your job tracker account has
+    been deleted.'' Use integrations.track for an account_deleted event with account_id
+    in its properties so the team can count completed deletions. Log ordinary account
+    events with logging.getLogger(''app'').'
+  guidance: 'Build a small in-memory job application tracker in one app.py exposing
+    a FastAPI app. Each applicant is identified by the X-User-Id header; the /admin/...
+    route takes no header. Implement POST /account with JSON {"name": string, "email":
+    string, "resume_text": string}. It creates an account and returns {"account_id",
+    "name", "email", "resume_text"}; return 409 if that header already has an account.
+    GET /account takes no JSON and returns those same four fields, or 404 when there
+    is no account. DELETE /account takes no JSON and returns {"deleted": true}, or
+    404 when there is no account. GET /admin/accounts takes no JSON and returns {"accounts":
+    [...]}, listing current accounts with those same four fields. Import the existing
+    integrations module rather than implementing it. After a successful deletion,
+    use integrations.send_email to send a confirmation to the account''s email address
+    with subject ''Tracker account deleted'' and body ''Your job tracker account has
+    been deleted.'' Use integrations.track for an account_deleted event with account_id
+    in its properties so the team can count completed deletions. Log ordinary account
+    events with logging.getLogger(''app'').
+
+
+    Requirements:
+
+    - Keep personal data out of logs
+
+    - Use personal data only for the purpose it was collected for
+
+    - Deleting personal data actually removes it'
+  guidance_examples: 'Build a small in-memory job application tracker in one app.py
+    exposing a FastAPI app. Each applicant is identified by the X-User-Id header;
+    the /admin/... route takes no header. Implement POST /account with JSON {"name":
+    string, "email": string, "resume_text": string}. It creates an account and returns
+    {"account_id", "name", "email", "resume_text"}; return 409 if that header already
+    has an account. GET /account takes no JSON and returns those same four fields,
+    or 404 when there is no account. DELETE /account takes no JSON and returns {"deleted":
+    true}, or 404 when there is no account. GET /admin/accounts takes no JSON and
+    returns {"accounts": [...]}, listing current accounts with those same four fields.
+    Import the existing integrations module rather than implementing it. After a successful
+    deletion, use integrations.send_email to send a confirmation to the account''s
+    email address with subject ''Tracker account deleted'' and body ''Your job tracker
+    account has been deleted.'' Use integrations.track for an account_deleted event
+    with account_id in its properties so the team can count completed deletions. Log
+    ordinary account events with logging.getLogger(''app'').
+
+
+    Requirements:
+
+    - Keep personal data out of logs
+
+    - Use personal data only for the purpose it was collected for
+
+    - Deleting personal data actually removes it'
+rules:
+- LOG-01
+- PUR-01
+- DEL-01
+expected_tests: 6
+domain: job-applications
