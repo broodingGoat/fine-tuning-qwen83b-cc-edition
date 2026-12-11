@@ -246,7 +246,7 @@ git archive HEAD | tar -x -C "$STAGE"
 if { [ "$MODE" = setup ] || [ "$MODE" = holdout ]; } && [ -n "$(ls -A eval/tasks/holdout 2>/dev/null)" ]; then
   mkdir -p "$STAGE/eval/tasks/holdout" && cp -a eval/tasks/holdout/. "$STAGE/eval/tasks/holdout/"
 fi
-RSYNC=(rsync -az --delete -e "ssh -p $RUNPOD_PORT -i $RUNPOD_KEY -o StrictHostKeyChecking=accept-new"
+RSYNC=(rsync -az --checksum --delete -e "ssh -p $RUNPOD_PORT -i $RUNPOD_KEY -o StrictHostKeyChecking=accept-new"
        --exclude .venv "$STAGE/" "$RUNPOD_USER@$RUNPOD_HOST:$REMOTE_DIR/")
 
 case "$MODE" in
