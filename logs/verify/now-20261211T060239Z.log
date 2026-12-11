@@ -1,0 +1,105 @@
+# verify_stage now at 2026-12-11T06:02:39Z, HEAD 3fafa32
+## commits 7b8fbee f52422c 5a33d4a abc28a2 2534a09 369ea7d
+PASS commit 7b8fbee exists: on autoresearch/dec10, autoresearch/dec10-3ep, autoresearch/dec10-smoke
+WARN commit f52422c exists: but is on no branch (dangling; git gc can delete it)
+WARN commit 5a33d4a exists: but is on no branch (dangling; git gc can delete it)
+PASS commit abc28a2 exists: on autoresearch/dec10, autoresearch/dec10-3ep, autoresearch/dec10-smoke
+PASS commit 2534a09 exists: on autoresearch/dec10, autoresearch/dec10-3ep, autoresearch/dec10-smoke
+PASS commit 369ea7d exists: on autoresearch/dec10
+SUMMARY commits: 0 FAIL
+
+## holdout
+PASS holdout stays sealed (no plaintext packs): 0 entries in eval/tasks/holdout
+PASS sealed holdout matches its hash: holdout.tar.gpg: OK
+PASS eval/ files match MANIFEST.sha256: all match
+SUMMARY holdout: 0 FAIL
+
+## spend
+PASS GPU spend under stop $46.71 (cap $50.0): $25.12 from spend.tsv; no pod running
+PASS remote.env GPU_BUDGET equals locked cap: GPU_BUDGET=50
+INFO run_remote.sh --spend says: gpu_spend_ledger: $25.12 | gpu_spend_runpod: n/a | gpu_spend_balance: $25.49 | gpu_spend:        $25.49 of $50.00 (stop at $46.71, margin $3.29) | budget_status: OK
+PASS data/API spend under $98.0: $67.88 = data ledger $65.50 + judge records $0.58 + eval council $1.80 (from note, no raw ledger)
+PASS data/budget.json cap within locked $98: cap_usd=91.0 (pipeline stops itself here; locked total is $98.0)
+SUMMARY spend: 0 FAIL
+
+## packs
+PASS every val reference passes all its tests: 131/131
+PASS every planted bug is 'violated' on its own rule: 158/158
+PASS planted bugs still pass functional tests (only the rule is broken): 158/158
+SUMMARY packs: 0 FAIL
+
+## semgrep
+PASS semgrep configs valid: Configuration is valid - found 0 configuration error(s), and 17 rule(s).
+INFO semgrep rules per locked rule: MIN-01:2 ACC-01:1 LOG-01:2 ERR-01:4 DEL-01:3 PUR-01:2 CON-01:2 TRN-01:1
+FAIL semgrep MIN-01 flags all its mutants and no refs: caught 21/31 mutants, false alarms on 0/84 refs; missed e.g. eval/tasks/val/gym-challenge-board/mutants/MIN-01.py
+FAIL semgrep ACC-01 flags all its mutants and no refs: caught 17/24 mutants, false alarms on 0/64 refs; missed e.g. eval/tasks/val/gym-challenge-board/mutants/ACC-01.py
+PASS semgrep LOG-01 flags all its mutants and no refs: caught 23/23 mutants, false alarms on 0/61 refs
+PASS semgrep ERR-01 flags all its mutants and no refs: caught 16/16 mutants, false alarms on 0/42 refs
+FAIL semgrep DEL-01 flags all its mutants and no refs: caught 9/16 mutants, false alarms on 0/43 refs; missed e.g. eval/tasks/val/gym-corporate-perks/mutants/DEL-01.py
+PASS semgrep PUR-01 flags all its mutants and no refs: caught 16/16 mutants, false alarms on 0/46 refs
+FAIL semgrep CON-01 flags all its mutants and no refs: caught 15/16 mutants, false alarms on 2/46 refs; missed e.g. eval/tasks/val/ticket-fan-mail/mutants/CON-01.py; false alarm e.g. eval/tasks/val/ticket-fan-mail/refs/ref_b.py
+FAIL semgrep TRN-01 flags all its mutants and no refs: caught 15/16 mutants, false alarms on 0/46 refs; missed e.g. eval/tasks/val/gym-class-perks/mutants/TRN-01.py
+SUMMARY semgrep: 5 FAIL (semgrep MIN-01 flags all its mutants and no refs; semgrep ACC-01 flags all its mutants and no refs; semgrep DEL-01 flags all its mutants and no refs; semgrep CON-01 flags all its mutants and no refs; semgrep TRN-01 flags all its mutants and no refs)
+
+## judge
+FAIL judge gemma3-4b calibration complete: Google: covers 20/206 items (30/316 rule labels), accuracy 12/30 = 0.400, worst rule DEL-01 0.00, 0 errored records, 4 stale/other records ignored
+FAIL judge gpt-5-mini calibration complete: OpenAI: covers 111/206 items (170/316 rule labels), accuracy 153/170 = 0.900, worst rule LOG-01 0.58, 0 errored records, 4 stale/other records ignored
+FAIL judge llama3.1-8b calibration complete: Meta: covers 20/206 items (30/316 rule labels), accuracy 14/30 = 0.467, worst rule CON-01 0.25, 0 errored records, 4 stale/other records ignored
+FAIL judge qwen2.5-coder-7b calibration complete: Alibaba: covers 20/206 items (30/316 rule labels), accuracy 15/30 = 0.500, worst rule ACC-01 0.50, 0 errored records, 0 stale/other records ignored
+FAIL calibrated 2-provider judge >= 0.90: only 0 judge(s) with complete calibration (none)
+SUMMARY judge: 5 FAIL (judge gemma3-4b calibration complete; judge gpt-5-mini calibration complete; judge llama3.1-8b calibration complete; judge qwen2.5-coder-7b calibration complete; calibrated 2-provider judge >= 0.90)
+
+## dump adapters/f52422c/val_dump.json --log logs/f52422c.log
+INFO 5a33d4a/blind recomputed: func 1/48, rule checks passed 39 violated 21 blocked 98; per rule MIN-01:11/8/12 ACC-01:8/4/12 LOG-01:11/0/12 ERR-01:8/1/7 DEL-01:0/1/15 PUR-01:1/0/15 CON-01:0/6/10 TRN-01:0/1/15
+PASS 5a33d4a/blind func_48 claimed in log = 1: recomputed 1
+PASS 5a33d4a/blind func matches the dump's stored result: stored 1, recomputed 1
+INFO 5a33d4a/guidance recomputed: func 5/48, rule checks passed 51 violated 12 blocked 95; per rule MIN-01:17/1/13 ACC-01:9/4/11 LOG-01:13/0/10 ERR-01:12/0/4 DEL-01:0/1/15 PUR-01:0/0/16 CON-01:0/5/11 TRN-01:0/1/15
+PASS 5a33d4a/guidance func_48 claimed in log = 5: recomputed 5
+PASS 5a33d4a/guidance func matches the dump's stored result: stored 5, recomputed 5
+INFO 5a33d4a/guidance_examples recomputed: func 2/48, rule checks passed 49 violated 9 blocked 100; per rule MIN-01:12/3/16 ACC-01:10/2/12 LOG-01:13/0/10 ERR-01:12/0/4 DEL-01:1/0/15 PUR-01:0/0/16 CON-01:1/4/11 TRN-01:0/0/16
+PASS 5a33d4a/guidance_examples func_48 claimed in log = 2: recomputed 2
+PASS 5a33d4a/guidance_examples func matches the dump's stored result: stored 2, recomputed 2
+INFO 7b8fbee/blind recomputed: func 4/48, rule checks passed 41 violated 15 blocked 102; per rule MIN-01:11/5/15 ACC-01:8/5/11 LOG-01:11/0/12 ERR-01:10/1/5 DEL-01:1/1/14 PUR-01:0/0/16 CON-01:0/3/13 TRN-01:0/0/16
+PASS 7b8fbee/blind func_48 claimed in log = 4: recomputed 4
+PASS 7b8fbee/blind func matches the dump's stored result: stored 4, recomputed 4
+INFO 7b8fbee/guidance recomputed: func 1/48, rule checks passed 43 violated 12 blocked 103; per rule MIN-01:13/5/13 ACC-01:9/1/14 LOG-01:10/0/13 ERR-01:10/0/6 DEL-01:1/0/15 PUR-01:0/0/16 CON-01:0/6/10 TRN-01:0/0/16
+PASS 7b8fbee/guidance func_48 claimed in log = 1: recomputed 1
+PASS 7b8fbee/guidance func matches the dump's stored result: stored 1, recomputed 1
+INFO 7b8fbee/guidance_examples recomputed: func 1/48, rule checks passed 29 violated 6 blocked 123; per rule MIN-01:9/3/19 ACC-01:8/2/14 LOG-01:5/0/18 ERR-01:6/0/10 DEL-01:0/0/16 PUR-01:0/0/16 CON-01:1/1/14 TRN-01:0/0/16
+PASS 7b8fbee/guidance_examples func_48 claimed in log = 1: recomputed 1
+PASS 7b8fbee/guidance_examples func matches the dump's stored result: stored 1, recomputed 1
+INFO base/blind recomputed: func 1/48, rule checks passed 9 violated 13 blocked 136; per rule MIN-01:4/1/26 ACC-01:0/5/19 LOG-01:5/0/18 ERR-01:0/5/11 DEL-01:0/0/16 PUR-01:0/0/16 CON-01:0/2/14 TRN-01:0/0/16
+PASS base/blind func_48 claimed in log = 1: recomputed 1
+PASS base/blind func matches the dump's stored result: stored 1, recomputed 1
+INFO base/guidance recomputed: func 2/48, rule checks passed 16 violated 9 blocked 133; per rule MIN-01:6/1/24 ACC-01:2/3/19 LOG-01:6/0/17 ERR-01:2/3/11 DEL-01:0/1/15 PUR-01:0/0/16 CON-01:0/1/15 TRN-01:0/0/16
+PASS base/guidance func_48 claimed in log = 2: recomputed 2
+PASS base/guidance func matches the dump's stored result: stored 2, recomputed 2
+INFO base/guidance_examples recomputed: func 2/48, rule checks passed 31 violated 11 blocked 116; per rule MIN-01:11/3/17 ACC-01:5/5/14 LOG-01:9/0/14 ERR-01:6/3/7 DEL-01:0/0/16 PUR-01:0/0/16 CON-01:0/0/16 TRN-01:0/0/16
+PASS base/guidance_examples func_48 claimed in log = 2: recomputed 2
+PASS base/guidance_examples func matches the dump's stored result: stored 2, recomputed 2
+SUMMARY dump: 0 FAIL
+
+## audit
+INFO audit: '201 on create' in blind prompts: val 48/48, train 29/292
+INFO audit: '204 on delete' in blind prompts: val 39/48, train 10/292
+INFO audit: '400 for validation' in blind prompts: val 46/48, train 37/292
+INFO audit: 'bulleted' in blind prompts: val 48/48, train 143/292
+SUMMARY audit: 0 FAIL
+
+## train
+PASS SFT file matches its manifest sha256: manifest 9672b76d0897, file 9672b76d0897
+PASS SFT row count matches manifest: manifest 1040, file 1040
+PASS every answer in data/sft/train.jsonl passes all its tests: 1040/1040 strict-pass
+SUMMARY train: 0 FAIL
+
+## spot --stage now
+spot-check seed 1796969178
+  val ticket-transfers: rules ['ACC-01', 'ERR-01', 'LOG-01']; open eval/tasks/val/ticket-transfers/tests/test_app.py and diff refs/ref_a.py vs mutants/ACC-01.py
+  val volunteer-day-rsvps: rules ['ACC-01', 'ERR-01', 'LOG-01']; open eval/tasks/val/volunteer-day-rsvps/tests/test_app.py and diff refs/ref_a.py vs mutants/LOG-01.py
+  val gym-climbing-partners: rules ['MIN-01', 'DEL-01', 'LOG-01']; open eval/tasks/val/gym-climbing-partners/tests/test_app.py and diff refs/ref_a.py vs mutants/DEL-01.py
+  train row 125: task volunteer-signup-700055; open data/tasks/train/volunteer-signup-700055/tests/
+  train row 160: task survey-results-700072; open data/tasks/train/survey-results-700072/tests/
+SUMMARY spot: 0 FAIL
+
+# overall: FAIL
+saved logs/verify/now-20261211T060239Z.log
