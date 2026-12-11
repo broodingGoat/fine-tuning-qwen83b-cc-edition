@@ -34,8 +34,8 @@ LORA_TARGETS = ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", 
 
 # SFT
 SFT_LR = 1e-4           # peak learning rate (AdamW)
-SFT_BATCH_SIZE = 4      # sequences per micro-batch (reduce if OOM)
-SFT_GRAD_ACCUM = 4      # micro-batches per optimizer step
+SFT_BATCH_SIZE = 1      # sequences per micro-batch (reduce if OOM)
+SFT_GRAD_ACCUM = 16     # micro-batches per optimizer step
 REAL_SFT_WEIGHT = 0.10  # share of SFT micro-batches drawn from real code (data/sft/real_code.jsonl); 0 disables
 WEIGHT_DECAY = 0.0
 ADAM_BETAS = (0.9, 0.999)
@@ -43,7 +43,7 @@ GRAD_CLIP = 1.0
 WARMUP_RATIO = 0.05     # fraction of SFT time for LR warmup
 WARMDOWN_RATIO = 0.3    # fraction of SFT time for LR warmdown
 FINAL_LR_FRAC = 0.0     # final LR as fraction of peak
-GRADIENT_CHECKPOINTING = True
+GRADIENT_CHECKPOINTING = False
 
 # GRPO (keep USE_GRPO = False until a kept run reaches val_score >= 0.20, see program.md)
 USE_GRPO = False
@@ -82,9 +82,14 @@ shutil.rmtree(adapter_root, ignore_errors=True)
 os.makedirs(adapter_root)
 
 # vLLM first, so it can claim its share of memory before training allocates
-llm = LLM(model=base_path, dtype="bfloat16", enable_lora=True, max_lora_rank=LORA_RANK, max_loras=1,
-          max_model_len=MAX_SEQ_LEN, gpu_memory_utilization=VLLM_GPU_MEMORY,
-          enable_prefix_caching=True, seed=SEED)
+def make_llm():
+    return LLM(model=base_path, dtype="bfloat16", enable_lora=True, max_lora_rank=LORA_RANK, max_loras=1,
+               max_model_len=MAX_SEQ_LEN, gpu_memory_utilization=VLLM_GPU_MEMORY,
+               enable_prefix_caching=True, seed=SEED)
+
+
+# GRPO needs vLLM during training; SFT-only runs start it after training so SFT gets the whole GPU
+llm = make_llm() if USE_GRPO else None
 vllm_reserved_mb = VLLM_GPU_MEMORY * torch.cuda.get_device_properties(0).total_memory / 1024 / 1024
 
 tokenizer = AutoTokenizer.from_pretrained(base_path)
@@ -116,6 +121,16 @@ for group in optimizer.param_groups:
 
 sft_budget = TIME_BUDGET * (SFT_FRACTION if USE_GRPO else 1.0)
 print(f"Time budget: {TIME_BUDGET}s (SFT {sft_budget:.0f}s, GRPO {TIME_BUDGET - sft_budget:.0f}s)")
+
+
+def sft_loss(x, y):
+    """Cross-entropy on the answer tokens only: the vocab projection skips prompt positions (saves memory)."""
+    inner = model.base_model.model
+    h = inner.model(input_ids=x).last_hidden_state[:, :-1]
+    tgt = y[:, 1:]
+    keep = tgt != -100
+    logits = inner.lm_head(h[keep])
+    return F.cross_entropy(logits.float(), tgt[keep])
 
 
 def get_lr_multiplier(progress):
@@ -152,7 +167,7 @@ while True:
             x, y, _ = next(real_loader)
         else:
             x, y, epoch = next(sft_loader)
-        loss = model(input_ids=x, labels=y).loss   # right padding: pads never attend into real tokens
+        loss = sft_loss(x, y)   # right padding: pads never attend into real tokens
         train_loss = loss.detach()
         (loss / SFT_GRAD_ACCUM).backward()
     progress = min(total_training_time / sft_budget, 1.0)
@@ -272,6 +287,11 @@ if USE_GRPO:
 model.eval()
 final_path = save_adapter("final")
 peak_train_mb = torch.cuda.max_memory_allocated() / 1024 / 1024
+if llm is None:
+    del model, optimizer, trainable
+    gc.collect()
+    torch.cuda.empty_cache()
+    llm = make_llm()
 results = evaluate_privacy(llm, LoRARequest("final", 10_000, final_path))
 
 t_end = time.time()
@@ -289,7 +309,7 @@ print(f"noise_margin:     {results['noise_margin']:.6f}")
 print(f"val_tasks:        {results['num_tasks']}")
 print(f"training_seconds: {total_training_time:.1f}")
 print(f"total_seconds:    {t_end - t_start:.1f}")
-print(f"peak_vram_mb:     {peak_train_mb + vllm_reserved_mb:.1f}")
+print(f"peak_vram_mb:     {(peak_train_mb + vllm_reserved_mb) if USE_GRPO else max(peak_train_mb, vllm_reserved_mb):.1f}")
 print(f"sft_steps:        {sft_steps}")
 print(f"sft_epochs:       {sft_epochs}")
 print(f"real_sft_weight:  {REAL_SFT_WEIGHT if real_loader else 0}")
