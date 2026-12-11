@@ -80,7 +80,8 @@ HOLDOUT_DIR = os.path.join(EVAL_DIR, "tasks", "holdout")
 DATA_DIR = os.path.join(ROOT, "data")
 TRAIN_DIR = os.path.join(DATA_DIR, "tasks", "train")
 SFT_PATH = os.path.join(DATA_DIR, "sft", "train.jsonl")
-REAL_SFT_PATH = os.path.join(DATA_DIR, "sft", "real_code.jsonl")   # optional second source: real permissive-licensed code
+REAL_SFT_PATH = os.path.join(DATA_DIR, "sft", "real_code.jsonl")
+LEAK_RECORD_PATH = os.path.join(ROOT, "leak_check_record.json")   # holdout leak check, reusable while sealed   # optional second source: real permissive-licensed code
 
 HOLDOUT_SEALED = os.path.join(EVAL_DIR, "sealed", "holdout.tar.gpg")   # encrypted holdout (eval pipeline)
 HOLDOUT_BUCKETS = ("seen_domain", "unseen_domain")
@@ -743,6 +744,54 @@ def holdout_is_sealed():
     return not list_task_dirs(HOLDOUT_DIR) and os.path.exists(HOLDOUT_SEALED)
 
 
+def _data_fingerprint():
+    """sha256 over everything the holdout leak check reads on the training side."""
+    h = hashlib.sha256()
+    for part in (_hash_dir(TRAIN_DIR) if os.path.isdir(TRAIN_DIR) else "none",
+                 _hash_file(SFT_PATH) if os.path.exists(SFT_PATH) else "none",
+                 _hash_file(REAL_SFT_PATH) if os.path.exists(REAL_SFT_PATH) else "none"):
+        h.update(part.encode())
+    return h.hexdigest()
+
+
+def matching_leak_record():
+    """The saved holdout leak check, if the training data and the sealed holdout are unchanged since it ran."""
+    if not (os.path.exists(LEAK_RECORD_PATH) and os.path.exists(HOLDOUT_SEALED)):
+        return None
+    with open(LEAK_RECORD_PATH) as f:
+        rec = json.load(f)
+    ok = rec.get("data_sha256") == _data_fingerprint() and rec.get("sealed_holdout_sha256") == _hash_file(HOLDOUT_SEALED)
+    return rec if ok else None
+
+
+def record_leak_check():
+    """Run with the holdout unsealed: validate the holdout packs, leak-check the training data against them
+    (exact, 8-gram and semantic), and save the outcome with both fingerprints. Content never goes in the file:
+    only holdout pack hashes (as the manifest already keeps) and the ids of training items to drop."""
+    if holdout_is_sealed() or not list_task_dirs(HOLDOUT_DIR):
+        print("Unseal the holdout first: bash eval/tools/holdout_unseal.sh"); sys.exit(1)
+    locked = load_locked_rules()
+    tasks, problems = validate_all({"holdout": HOLDOUT_DIR, "train": TRAIN_DIR}, locked)
+    if any(t.startswith("holdout/") for t in problems):
+        print("Holdout packs fail validation; not recording."); sys.exit(1)
+    hold, train = tasks["holdout"], tasks["train"]
+    sft_rows = _read_sft() if os.path.exists(SFT_PATH) else []
+    real = [r for r in (_read_jsonl(REAL_SFT_PATH) if os.path.exists(REAL_SFT_PATH) else []) if _real_sft_ok(r)]
+    leaks = leak_check(hold, train, sft_rows)
+    if leaks:
+        print(f"{len(leaks)} exact/8-gram leaks against the holdout; fix the data, not recording."); sys.exit(1)
+    sem_train, _ = semantic_leak_check(hold, train)
+    real_drop = {real[int(x.split()[2])]["id"] for x in leak_check(hold, [], real)} | semantic_leak_rows(hold, real)
+    rec = {"checked_at": time.strftime("%Y-%m-%dT%H:%M:%S"), "data_sha256": _data_fingerprint(),
+           "sealed_holdout_sha256": _hash_file(HOLDOUT_SEALED), "threshold": SEMANTIC_LEAK_THRESHOLD,
+           "holdout_exact_8gram_leaks": 0, "drop_train_tasks": sorted(sem_train), "drop_real_rows": sorted(real_drop),
+           "holdout_manifest": {f"holdout/{t['id']}": _hash_dir(t["dir"]) for t in hold}}
+    with open(LEAK_RECORD_PATH, "w") as f:
+        json.dump(rec, f, indent=1)
+    print(f"Recorded: {len(hold)} holdout packs valid, 0 exact/8-gram leaks, drop {len(sem_train)} train tasks "
+          f"and {len(real_drop)} real-code rows (semantic). Saved {LEAK_RECORD_PATH}.")
+
+
 SEALED_MESSAGE = ("The holdout is sealed. Run `bash eval/tools/holdout_unseal.sh` first (it asks for your "
                   "passphrase), then run this again, then `bash eval/tools/holdout_reseal.sh` afterwards.")
 
@@ -774,11 +823,17 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Prepare model and task packs for autoresearch")
     parser.add_argument("--skip-model", action="store_true", help="Skip the model download (CPU-only machine)")
     parser.add_argument("--selftest", metavar="DIR", help="Run the static + mutation checks on the task packs in DIR")
+    parser.add_argument("--record-leak-check", action="store_true",
+                        help="Holdout unsealed: save the holdout leak check so setup can reuse it while sealed")
     parser.add_argument("--holdout", metavar="ADAPTER", help="Locked holdout eval of an adapter dir, or 'base' (human only)")
     args = parser.parse_args()
 
     if args.holdout:
         holdout_main(args.holdout)
+        sys.exit(0)
+
+    if args.record_leak_check:
+        record_leak_check()
         sys.exit(0)
 
     if args.selftest:
@@ -800,14 +855,23 @@ if __name__ == "__main__":
         print()
 
     # Step 2: Validate task packs (static checks + mutation check)
+    record = None
     if holdout_is_sealed():
-        print("The leak check needs the holdout. " + SEALED_MESSAGE)
-        sys.exit(1)
+        record = matching_leak_record()
+        if record is None:
+            print("The leak check needs the holdout (no saved check matches this data and sealed holdout). "
+                  + SEALED_MESSAGE)
+            sys.exit(1)
+        print(f"Holdout sealed: reusing the holdout leak check from {record['checked_at']} "
+              f"(training data and sealed holdout fingerprints both match)")
     locked = load_locked_rules()
     print(f"Rules: {'none locked yet (eval/rules missing)' if locked is None else f'{len(locked)} locked'}")
-    tasks, problems = validate_all(SPLIT_DIRS, locked)
+    tasks, problems = validate_all({k: v for k, v in SPLIT_DIRS.items() if not (record and k == "holdout")}, locked)
+    if record:
+        tasks["holdout"] = []
     for split in SPLIT_DIRS:
-        print(f"Tasks: {split:8s} {len(tasks[split])} ok")
+        n = len(record["holdout_manifest"]) if record and split == "holdout" else len(tasks[split])
+        print(f"Tasks: {split:8s} {n} ok" + (" (from the saved check)" if record and split == "holdout" else ""))
     for tid, p in problems.items():
         for line in p:
             print(f"  REJECTED {tid}: {line}")
@@ -829,10 +893,15 @@ if __name__ == "__main__":
         for line in calibration:
             print(f"  {line}")
         print(f"  dropped {len(dropped)} of {len(tasks['train'])} train tasks")
+        if record:
+            dropped |= set(record["drop_train_tasks"])
+            print(f"  plus {len(record['drop_train_tasks'])} near holdout tasks (from the saved check)")
         tasks["train"] = [t for t in tasks["train"] if t["id"] not in dropped]
     except ImportError:
         semantic = False
         print("Semantic leak check: SKIPPED (needs the gpu extra; it runs in ./run_remote.sh --setup)")
+    if record:   # holdout-near train tasks from the saved check are dropped either way
+        tasks["train"] = [t for t in tasks["train"] if t["id"] not in set(record["drop_train_tasks"])]
     # Real-code SFT rows (optional): leaks and bad rows are dropped, not fatal; counts only.
     real_manifest = None
     if os.path.exists(REAL_SFT_PATH):
@@ -848,6 +917,8 @@ if __name__ == "__main__":
             sem_note = f"{len(sem)} semantic"
         except ImportError:
             sem, sem_note = set(), "semantic SKIPPED"
+        if record:
+            sem |= set(record["drop_real_rows"])
         kept = [r["id"] for r in real_rows if r["id"] not in ngram and r["id"] not in sem]
         print(f"Real-code SFT: {len(raw)} rows, dropped {bad_or_dup} malformed/duplicate, "
               f"{len(ngram)} 8-gram/exact leaks, {sem_note}; kept {len(kept)}")
@@ -861,7 +932,10 @@ if __name__ == "__main__":
     manifest = {"base_model": BASE_MODEL, "created": time.strftime("%Y-%m-%dT%H:%M:%S"),
                 "semantic_leak_check": semantic,
                 "real_sft": real_manifest,
+                "holdout_check": "saved " + record["checked_at"] if record else "live",
                 "tasks": {f"{s}/{t['id']}": _hash_dir(t["dir"]) for s, ts in tasks.items() for t in ts}}
+    if record:
+        manifest["tasks"].update(record["holdout_manifest"])
     with open(MANIFEST_PATH, "w") as f:
         json.dump(manifest, f, indent=1)
     print(f"Manifest: {len(manifest['tasks'])} task packs recorded at {MANIFEST_PATH}")
