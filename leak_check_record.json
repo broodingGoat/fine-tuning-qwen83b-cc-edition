@@ -1,10 +1,11 @@
 {
- "checked_at": "2026-12-10T23:24:47",
- "data_sha256": "90aba86731ea8bc4605ad1c511486ad9bedc99de95c93231eb2575b66c6cd848",
+ "checked_at": "2026-12-11T16:01:04",
+ "data_sha256": "96c5bc5cc79ccef0b3a932fa762c075b05dab08d2a6ae86d9fc16570fcfc27e2",
  "sealed_holdout_sha256": "32b732d5279af61584fdb985dd6dc5856529bf91ac947e9e524f5a4b1ceca51a",
  "threshold": 0.8,
  "holdout_exact_8gram_leaks": 0,
  "drop_train_tasks": [
+  "clinic-intake-3100004",
   "loan-origination-2100032",
   "moving-quotes-700123",
   "repo-healthcare-records-platform-1100115"
