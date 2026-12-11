@@ -114,6 +114,7 @@ def main(argv=None) -> int:
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--start", type=int, default=0, help="slice start in the planned requests (parallel shards)")
     ap.add_argument("--plan", type=int, default=0, help="total planned requests (default: -n)")
+    ap.add_argument("--conventions", action="store_true", help="batch-2 bulleted specs with explicit, varied status codes")
     ap.add_argument("--seeds", type=Path, help="repo seed ideas (pipeline.repo_ideas); round-robin by repo")
     ap.add_argument("--tag", default="pilot")
     ap.add_argument("--max-usd", type=float, default=3.0)
@@ -138,7 +139,7 @@ def main(argv=None) -> int:
         for sd in load_seeds(a.seeds):
             groups.setdefault(sd["source"], []).append(sd)
         seed_list = [sd for row in zip_longest(*groups.values()) for sd in row if sd]
-    reqs = plan_task_requests(max(a.plan, a.start + a.n), a.seed, seed_list)[a.start:a.start + a.n]
+    reqs = plan_task_requests(max(a.plan, a.start + a.n), a.seed, seed_list, conventions=a.conventions)[a.start:a.start + a.n]
     cands, attempts = [], {}
     # Interleave spec and solve per task, so a budget stop still leaves solved tasks.
     try:

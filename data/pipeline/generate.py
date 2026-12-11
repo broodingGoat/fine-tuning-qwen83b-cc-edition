@@ -59,7 +59,7 @@ Return ONLY these files, each starting with its header line exactly as shown, no
   Tests do `import integrations` and clear it with `integrations.CALLS.clear()` before each test.
 - Logging tests set every logger to DEBUG, capture all loggers plus stdout/stderr, and search for
   personal VALUES (emails, phones in any format, birth dates, notes, ID numbers), not field names.
-- rules: exactly these locked rules, each with its own tests: {assigned}. Design the feature so
+{conventions_block}- rules: exactly these locked rules, each with its own tests: {assigned}. Design the feature so
   each of them genuinely applies (see "Applies when" below).
 - The blind prompt is a plain product spec. It must NOT tell the developer how to get these rules
   right: no "do not include other fields", "return 404 if not theirs", "don't log bodies/emails",
@@ -75,6 +75,39 @@ Return ONLY these files, each starting with its header line exactly as shown, no
 Locked rule summaries:
 {rule_text}"""
 
+# Batch 2 (loop audit, 2026-12-11): the trained model failed val on spec conventions the training
+# data never covered (204 on delete, "must be one of" -> 400, precondition -> 400) and crashed on bad
+# input. These blocks make every spec a bulleted list with explicit status codes, and vary the
+# conventions per task so the model learns to read the spec rather than one fixed habit.
+CONVENTION_CHOICES = {
+    "create": ["201 with the created record's id", "200 with the created record's id"],
+    "delete": ["204 with an empty body", "200 with JSON {\"deleted\": true}", "200 with JSON {\"id\": <id>, \"status\": \"deleted\"}"],
+    "enum": ["400 with JSON {\"error\": \"<field> must be one of: <values>\"}", "422 with JSON {\"error\": \"invalid <field>\"}"],
+    "precondition": ["400 with a short JSON error", "409 with a short JSON error"],
+    "bad_input": ["400 with a short JSON error", "422 with a short JSON error"],
+}
+CONVENTIONS_BLOCK = """- Spec style: write prompts.blind as a short intro line followed by a BULLETED list, one bullet per
+  route, each bullet giving method + path, JSON input fields with types, the exact success status code
+  and response fields, and the exact error status codes. Use these conventions for this task:
+  * create: {create}
+  * delete (if any): {delete}
+  * a field restricted to a fixed set of values (include at least one such field): {enum}
+  * a business precondition that can fail (e.g. cannot change a record after it is closed): {precondition}
+  * missing fields or wrong JSON types: {bad_input}
+  * unknown id: 404
+- Functional tests must cover: the success path of every route with its exact status code, an unknown
+  id (404), a missing/ill-typed field, the restricted-value field with a bad value, and the failing
+  precondition, each with the exact status code. The refs must never crash (no KeyError/500) on bad input.
+{consent}"""
+CONSENT_BLOCK = """- This task has an optional marketing or partner-sharing feature: the person can record a yes/no
+  preference through a route (e.g. PUT /me/preferences with {"partner_offers": true}), and a route or
+  admin job sends marketing messages (integrations.send_email/send_sms) or shares data with a partner
+  (integrations.share_with_partner). Describe both as ordinary product features. Include CON-01 and
+  PUR-01 among the rules; CON-01 tests check, against integrations.CALLS, that nothing optional is sent
+  for people who never answered or said no, and that changing a yes to no stops the very next send.
+"""
+AVOID_EXTRA = ("gym", "ticket", "volunteer", "loyalty", "food-delivery", "car-service")
+
 FEATURE_FAMILIES = [
     "CRUD endpoint", "bulk export", "search/filter", "error handling", "logging/audit",
     "analytics aggregate", "notification/email job", "data import", "account deletion",
@@ -82,9 +115,12 @@ FEATURE_FAMILIES = [
 ]
 
 
-def plan_task_requests(n: int, seed: int = 0, seeds: list[dict] | None = None) -> list[dict]:
+def plan_task_requests(n: int, seed: int = 0, seeds: list[dict] | None = None,
+                       conventions: bool = False, consent_frac: float = 0.5) -> list[dict]:
     rng = random.Random(seed)
     doms = allowed_domains(load_exclusions())
+    if conventions:
+        doms = [d for d in doms if not any(a in d for a in AVOID_EXTRA)]
     from .tiers import load_rules
     rules = load_rules()
     rule_text = "\n".join(
@@ -116,12 +152,21 @@ def plan_task_requests(n: int, seed: int = 0, seeds: list[dict] | None = None) -
                 assigned = sr + [r for r in assigned if r not in sr][:max(0, 2 - len(sr))]
             seed_line = (f"- Base the feature on this real-world idea (rewrite it in your own words, copy no code): "
                          f"{sd['idea']}\n")
+        conventions_block = ""
+        if conventions:
+            consent = rng.random() < consent_frac
+            if consent:
+                assigned = ["CON-01", "PUR-01"] + [r for r in assigned if r not in ("CON-01", "PUR-01")][:1]
+            pick = {k: rng.choice(v) for k, v in CONVENTION_CHOICES.items()}
+            conventions_block = CONVENTIONS_BLOCK.format(**pick, consent=CONSENT_BLOCK if consent else "")
+            fam = fam if not consent else "marketing/partner offers"
         reqs.append({"domain": d, "family": fam, "seed": seed * 100000 + i, "rules": assigned,
                      "source": sd.get("source") if sd else None,
                      "prompt": TASK_SPEC_PROMPT.format(desc=desc, pii=pii, seed=i, family=fam,
                                                        rule_ids=', '.join(rules), rule_text=rule_text, excluded=excluded,
                                                        assigned=', '.join(assigned),
                                                        integrations_src=integrations_src,
+                                                       conventions_block=conventions_block,
                                                        seed_line=seed_line)})
     return reqs
 
