@@ -108,7 +108,10 @@ CONSENT_BLOCK = """- This task has an optional marketing or partner-sharing feat
   PUR-01 among the rules; CON-01 tests check, against integrations.CALLS, that nothing optional is sent
   for people who never answered or said no, and that changing a yes to no stops the very next send.
 """
-AVOID_EXTRA = ("gym", "ticket", "volunteer", "loyalty", "food-delivery", "car-service")
+# Val app families are gym, shop, ticket and volunteer (from the loop audit, not holdout content).
+# Matched against each catalog domain's id, description and data fields; my own near-synonym picks.
+AVOID_EXTRA = ("gym", "fitness", "workout", "ticket", "volunteer", "shop", "store", "order", "cart",
+               "commerce", "retail", "purchase", "loyalty", "food-delivery", "car-service")
 
 FEATURE_FAMILIES = [
     "CRUD endpoint", "bulk export", "search/filter", "error handling", "logging/audit",
@@ -122,7 +125,7 @@ def plan_task_requests(n: int, seed: int = 0, seeds: list[dict] | None = None,
     rng = random.Random(seed)
     doms = allowed_domains(load_exclusions())
     if conventions:
-        doms = [d for d in doms if not any(a in d for a in AVOID_EXTRA)]
+        doms = [d for d in doms if not any(a in " ".join([d, *DOMAINS[d]]).lower() for a in AVOID_EXTRA)]
     from .tiers import load_rules
     rules = load_rules()
     rule_text = "\n".join(
