@@ -44,6 +44,23 @@ Each experiment runs on a single remote GPU (never on this machine's GPU). The t
 
 **The first run**: Your very first run should always be to establish the baseline, so you will run the training script as is.
 
+## Research standards
+
+Hold to the standard of a peer-reviewed systems paper: own the outcome, earn every commit, make every run count.
+
+**Research mindset and debugging philosophy**
+
+- **Formulate a falsifiable hypothesis first.** Before a run starts, its `results.tsv` row has a hypothesis ("X should raise functional passes because Y") and a falsifier ("if func/48 does not rise by more than the seed noise, Y is wrong"). No row, no run.
+- **Diagnose symptoms before tuning.** When scores are flat or fall, look at why answers fail (failure categories, per-rule pass / violated / blocked) before changing hyperparameters. Spend at most one cheap diagnostic per regression: CPU analysis of saved answers, or one short run. If that does not find the cause, record it as unexplained and move on.
+- **Distrust noisy scalar wins.** val_score is higher-is-better, but a single run is not evidence. The measured seed noise is currently about ±2 functional passes of 48 (the same config scored 0.078 and 0.042 on two seeds). Call a result *inconclusive* only when it is within that noise, and say how you know (the seed spread you measured). Never claim a cause you did not test.
+- **Build institutional memory in results.tsv.** Every run, including crashes and failed ideas, gets a row with a one-line takeaway. Keep every run's full log in `logs/<commit>.log` (copy `run.log` there after each run; `logs/` is not committed).
+
+**Earn every commit.** Keep a change only if it beats the best kept run by more than the measured seed noise, the gain holds on a second seed, and a coherence check passes: no repetition loops or runaway answers (val_runaway stays 0) and the generated apps still run (functional passes do not fall). Otherwise reset.
+
+**Make every run count.** A failed or crashed run still gets its takeaway, so the next idea starts from what it taught.
+
+**Scope.** The base model (Qwen3-8B) and the GPU budget stop are fixed. Never touch the holdout in any way. Val may be analyzed by failure category and per-rule results, but never by reading the val test code or tuning to individual val tasks. If the diagnosis points outside `train.py` (training data, eval, prompts), stop the loop and report the evidence to the human instead of working around it.
+
 ## Output format
 
 Once the script finishes it prints a summary like this:
@@ -82,10 +99,10 @@ grep "^val_score:" run.log
 
 When an experiment is done, log it to `results.tsv` (tab-separated, NOT comma-separated — commas break in descriptions).
 
-The TSV has a header row and 7 columns:
+The TSV has a header row and 13 columns:
 
 ```
-commit	val_score	guided_score	examples_score	memory_gb	status	description
+commit	val_score	guided_score	examples_score	memory_gb	status	description	hypothesis	falsifier	func_48	rules	verdict	takeaway
 ```
 
 1. git commit hash (short, 7 chars)
@@ -94,7 +111,13 @@ commit	val_score	guided_score	examples_score	memory_gb	status	description
 4. examples_score — use 0.000000 for crashes
 5. peak memory in GB, round to .1f (e.g. 60.0 — divide peak_vram_mb by 1024) — use 0.0 for crashes
 6. status: `keep`, `discard`, or `crash`
-7. short text description of what this experiment tried
+7. short text description of what this experiment tried (include the SFT row count and seed)
+8. hypothesis: what the change should do and why (written before the run)
+9. falsifier: the result that would show the hypothesis wrong (written before the run)
+10. func_48: blind functional passes out of 48 (val_functional × 48)
+11. rules: per-rule pass/violated/blocked counts for the blind answers, e.g. `MIN 11/5/15 ACC 8/0/16 ...` (blocked = the rule's test never reached its privacy check because the app crashed or a setup call failed)
+12. verdict: `better`, `worse`, or `inconclusive` (within the measured seed noise; name the spread)
+13. takeaway: one line on what this run taught, also for crashes
 
 Example:
 
@@ -119,8 +142,8 @@ LOOP FOREVER:
 5. Read out the results: `grep "^val_score:\|^guided_score:\|^examples_score:\|^noise_margin:\|^peak_vram_mb:" run.log`
 6. If the grep output is empty, the run crashed. Run `tail -n 50 run.log` to read the Python stack trace and attempt a fix. If you can't get things to work after more than a few attempts, give up.
 7. Record the results in the tsv (NOTE: do not commit the results.tsv file, leave it untracked by git)
-8. If val_score beats the best kept val_score by at least `noise_margin` (one task's worth), you "advance" the branch, keeping the git commit
-9. If val_score is equal, worse, or better by less than `noise_margin`, you git reset back to where you started. Small differences are noise, and keeping them means keeping lucky runs.
+8. If val_score beats the best kept val_score by more than the measured seed noise, re-run the same commit on a second seed. If the gain holds and the coherence check passes (see Research standards), you "advance" the branch, keeping the git commit
+9. Otherwise, you git reset back to where you started. Small differences are noise, and keeping them means keeping lucky runs.
 
 The idea is that you are a completely autonomous researcher trying things out. If they work, keep. If they don't, discard. And you're advancing the branch so that you can iterate. If you feel like you're getting stuck in some way, you can rewind but you should probably do this very very sparingly (if ever).
 
@@ -128,8 +151,8 @@ The idea is that you are a completely autonomous researcher trying things out. I
 
 **Crashes**: If a run crashes (OOM, or a bug, or etc.), use your judgment: If it's something dumb and easy to fix (e.g. a typo, a missing import), fix it and re-run. If the idea itself is fundamentally broken, just skip it, log "crash" as the status in the tsv, and move on.
 
-**NEVER STOP**: Once the experiment loop has begun (after the initial setup), do NOT pause to ask the human if you should continue. Do NOT ask "should I keep going?" or "is this a good stopping point?". The human might be asleep, or gone from a computer and expects you to continue working *indefinitely* until you are manually stopped. You are autonomous. If you run out of ideas, think harder — read papers referenced in the code, re-read the in-scope files for new angles, try combining previous near-misses, try more radical architectural changes. The loop runs until the human interrupts you or the GPU budget is spent, period.
+**NEVER STOP**: Once the experiment loop has begun (after the initial setup), do NOT pause to ask the human if you should continue. Do NOT ask "should I keep going?" or "is this a good stopping point?". The human might be asleep, or gone from a computer and expects you to continue working *indefinitely* until you are manually stopped. You are autonomous. If you run out of ideas, think harder — read papers referenced in the code, re-read the in-scope files for new angles, try combining previous near-misses, try more radical architectural changes. The loop runs until the human interrupts you, the GPU budget is spent, or the diagnosis points outside `train.py` (see Research standards: then stop and report).
 
-**BUDGET**: The only automatic stop is money. `./run_remote.sh --spend` reports GPU spend so far against the GPU budget (from `remote.env`, default $40), with a safety margin of one more run. When it says `budget_status: STOP`, run `./run_remote.sh --terminate`, confirm it printed `terminated pod`, and stop the loop with a short summary. If termination fails, tell the human to stop the pod in the RunPod console. `./run_remote.sh` also refuses to start a run past the budget, and terminates the pod itself. Never edit `spend.tsv`, `remote.env`, or the budget code in `run_remote.sh`.
+**BUDGET**: The only automatic stop is money. `./run_remote.sh --spend` reports GPU spend so far against the GPU budget (from `remote.env`, default $50; Vibha raised it from $40 on 2026-12-11), with a safety margin of one more run. When it says `budget_status: STOP`, run `./run_remote.sh --terminate`, confirm it printed `terminated pod`, and stop the loop with a short summary. If termination fails, tell the human to stop the pod in the RunPod console. `./run_remote.sh` also refuses to start a run past the budget, and terminates the pod itself. Never edit `spend.tsv`, `remote.env`, or the budget code in `run_remote.sh`.
 
 As an example use case, a user might leave you running while they sleep. If each experiment takes you ~15 minutes then you can run approx 4/hour, for a total of about 30 over the duration of the average human sleep. The user then wakes up to experimental results, all completed by you while they slept!
