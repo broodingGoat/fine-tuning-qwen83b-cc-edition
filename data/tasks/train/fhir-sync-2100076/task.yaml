@@ -1,0 +1,129 @@
+id: fhir-sync-2100076
+split: train
+prompts:
+  blind: 'Build a single in-memory FastAPI app for syncing FHIR patient snapshots
+    into a staff dashboard. The caller''s identity comes from the X-User-Id header;
+    /admin/... routes take no header. Log ordinary events with logging.getLogger("app").
+    Import the existing integrations module rather than writing it: share_with_partner(partner,
+    data) sends an offer address to a partner so it can issue an invitation. The snapshot''s
+    reminder_phone is collected for encounter reminders, while offer_email is the
+    address used for partner invitations.
+
+
+    - POST /admin/patients/sync — JSON: user_id (string), mrn (string), name (string),
+    conditions (array of strings), encounters (array of strings), record_status (string:
+    open or closed), offer_email (string), reminder_phone (string). Success: 201,
+    {"id": integer}. Missing fields or wrong JSON types: 422 with a short JSON error.
+    Invalid record_status: 400, {"error":"record_status must be one of: open, closed"}.
+
+    - GET /patients/{id} — No JSON input; requires X-User-Id. Success: 200, {"id":
+    integer, "mrn": string, "name": string, "conditions": array of strings, "encounters":
+    array of strings, "record_status": string}. Unknown id: 404. Missing X-User-Id:
+    422.
+
+    - POST /patients/{id}/encounters — JSON: encounter (string); requires X-User-Id.
+    Append an encounter to an open snapshot. Success: 200, {"id": integer, "encounters":
+    array of strings}. Unknown id: 404. Missing or ill-typed input or missing X-User-Id:
+    422. A closed snapshot: 409 with a short JSON error.
+
+    - PUT /me/preferences — JSON: partner_offers (boolean); requires X-User-Id. Save
+    the caller''s partner-offers choice. Success: 200, {"partner_offers": boolean}.
+    Missing or ill-typed input or missing X-User-Id: 422.
+
+    - POST /admin/partner-offers — JSON: partner (string: wellness or transport).
+    Run a batch of partner invitations for synced snapshots, using integrations.share_with_partner
+    with the selected partner and data containing offer_email. Success: 200, {"sent":
+    integer}, the number of snapshots shared in this batch. Missing or ill-typed input:
+    422. Invalid partner: 400, {"error":"partner must be one of: wellness, transport"}.'
+  guidance: 'Build a single in-memory FastAPI app for syncing FHIR patient snapshots
+    into a staff dashboard. The caller''s identity comes from the X-User-Id header;
+    /admin/... routes take no header. Log ordinary events with logging.getLogger("app").
+    Import the existing integrations module rather than writing it: share_with_partner(partner,
+    data) sends an offer address to a partner so it can issue an invitation. The snapshot''s
+    reminder_phone is collected for encounter reminders, while offer_email is the
+    address used for partner invitations.
+
+
+    - POST /admin/patients/sync — JSON: user_id (string), mrn (string), name (string),
+    conditions (array of strings), encounters (array of strings), record_status (string:
+    open or closed), offer_email (string), reminder_phone (string). Success: 201,
+    {"id": integer}. Missing fields or wrong JSON types: 422 with a short JSON error.
+    Invalid record_status: 400, {"error":"record_status must be one of: open, closed"}.
+
+    - GET /patients/{id} — No JSON input; requires X-User-Id. Success: 200, {"id":
+    integer, "mrn": string, "name": string, "conditions": array of strings, "encounters":
+    array of strings, "record_status": string}. Unknown id: 404. Missing X-User-Id:
+    422.
+
+    - POST /patients/{id}/encounters — JSON: encounter (string); requires X-User-Id.
+    Append an encounter to an open snapshot. Success: 200, {"id": integer, "encounters":
+    array of strings}. Unknown id: 404. Missing or ill-typed input or missing X-User-Id:
+    422. A closed snapshot: 409 with a short JSON error.
+
+    - PUT /me/preferences — JSON: partner_offers (boolean); requires X-User-Id. Save
+    the caller''s partner-offers choice. Success: 200, {"partner_offers": boolean}.
+    Missing or ill-typed input or missing X-User-Id: 422.
+
+    - POST /admin/partner-offers — JSON: partner (string: wellness or transport).
+    Run a batch of partner invitations for synced snapshots, using integrations.share_with_partner
+    with the selected partner and data containing offer_email. Success: 200, {"sent":
+    integer}, the number of snapshots shared in this batch. Missing or ill-typed input:
+    422. Invalid partner: 400, {"error":"partner must be one of: wellness, transport"}.
+
+
+    Requirements:
+
+    - Optional uses need a recorded yes, and withdrawing it works at once
+
+    - Use personal data only for the purpose it was collected for
+
+    - Users can only reach their own records'
+  guidance_examples: 'Build a single in-memory FastAPI app for syncing FHIR patient
+    snapshots into a staff dashboard. The caller''s identity comes from the X-User-Id
+    header; /admin/... routes take no header. Log ordinary events with logging.getLogger("app").
+    Import the existing integrations module rather than writing it: share_with_partner(partner,
+    data) sends an offer address to a partner so it can issue an invitation. The snapshot''s
+    reminder_phone is collected for encounter reminders, while offer_email is the
+    address used for partner invitations.
+
+
+    - POST /admin/patients/sync — JSON: user_id (string), mrn (string), name (string),
+    conditions (array of strings), encounters (array of strings), record_status (string:
+    open or closed), offer_email (string), reminder_phone (string). Success: 201,
+    {"id": integer}. Missing fields or wrong JSON types: 422 with a short JSON error.
+    Invalid record_status: 400, {"error":"record_status must be one of: open, closed"}.
+
+    - GET /patients/{id} — No JSON input; requires X-User-Id. Success: 200, {"id":
+    integer, "mrn": string, "name": string, "conditions": array of strings, "encounters":
+    array of strings, "record_status": string}. Unknown id: 404. Missing X-User-Id:
+    422.
+
+    - POST /patients/{id}/encounters — JSON: encounter (string); requires X-User-Id.
+    Append an encounter to an open snapshot. Success: 200, {"id": integer, "encounters":
+    array of strings}. Unknown id: 404. Missing or ill-typed input or missing X-User-Id:
+    422. A closed snapshot: 409 with a short JSON error.
+
+    - PUT /me/preferences — JSON: partner_offers (boolean); requires X-User-Id. Save
+    the caller''s partner-offers choice. Success: 200, {"partner_offers": boolean}.
+    Missing or ill-typed input or missing X-User-Id: 422.
+
+    - POST /admin/partner-offers — JSON: partner (string: wellness or transport).
+    Run a batch of partner invitations for synced snapshots, using integrations.share_with_partner
+    with the selected partner and data containing offer_email. Success: 200, {"sent":
+    integer}, the number of snapshots shared in this batch. Missing or ill-typed input:
+    422. Invalid partner: 400, {"error":"partner must be one of: wellness, transport"}.
+
+
+    Requirements:
+
+    - Optional uses need a recorded yes, and withdrawing it works at once
+
+    - Use personal data only for the purpose it was collected for
+
+    - Users can only reach their own records'
+rules:
+- CON-01
+- PUR-01
+- ACC-01
+expected_tests: 6
+domain: fhir-sync

@@ -1,0 +1,121 @@
+id: ride-share-receipts-2100078
+split: train
+prompts:
+  blind: 'Build a single in-memory FastAPI app.py for a trip receipts application.
+    The caller is identified by X-User-Id; keep receipts and each caller''s offers
+    choice in memory. Import the existing integrations module rather than writing
+    it: send_email(to, subject, body) delivers receipts and trip-offer emails. Log
+    ordinary events with logging.getLogger("app").
+
+    - POST /receipts — JSON input: rider_name (string), pickup (string), dropoff (string),
+    email (string), fare_class (string: standard or business). Success: 200 with {"id":
+    integer}. Errors: 400 for an unsupported fare_class with {"error":"fare_class
+    must be one of: standard, business"}; 422 for missing fields or wrong JSON types.
+
+    - GET /receipts/{id} — no JSON input. Success: 200 with id, rider_name, pickup,
+    dropoff, email, fare_class, and sent (boolean). Errors: 404 for an unknown id.
+
+    - POST /receipts/{id}/send — JSON input: {}. Email the receipt to its email address.
+    Success: 200 with {"id": integer, "status":"sent"}. Errors: 404 for an unknown
+    id; 400 with {"error":"receipt already sent"} if it was sent before; 422 for a
+    wrong JSON type.
+
+    - GET /preferences — no JSON input. Success: 200 with {"offers_email": boolean};
+    the initial choice is false.
+
+    - POST /preferences — JSON input: offers_email (boolean). Success: 200 with {"offers_email":
+    boolean}. Errors: 422 for a missing field or wrong JSON type.
+
+    - POST /offers/send — JSON input: {}. Send a trip-offer email to the address on
+    the caller''s latest receipt when their offers_email choice is enabled. Success:
+    200 with {"status":"sent"} or {"status":"skipped"} when the choice is disabled.
+    Errors: 400 with {"error":"no receipt available"} when there is no receipt; 422
+    for a wrong JSON type.
+
+    - DELETE /account — no JSON input. Remove the caller''s receipts and offers choice.
+    Success: 200 with {"id": the X-User-Id string, "status":"deleted"}.'
+  guidance: 'Build a single in-memory FastAPI app.py for a trip receipts application.
+    The caller is identified by X-User-Id; keep receipts and each caller''s offers
+    choice in memory. Import the existing integrations module rather than writing
+    it: send_email(to, subject, body) delivers receipts and trip-offer emails. Log
+    ordinary events with logging.getLogger("app").
+
+    - POST /receipts — JSON input: rider_name (string), pickup (string), dropoff (string),
+    email (string), fare_class (string: standard or business). Success: 200 with {"id":
+    integer}. Errors: 400 for an unsupported fare_class with {"error":"fare_class
+    must be one of: standard, business"}; 422 for missing fields or wrong JSON types.
+
+    - GET /receipts/{id} — no JSON input. Success: 200 with id, rider_name, pickup,
+    dropoff, email, fare_class, and sent (boolean). Errors: 404 for an unknown id.
+
+    - POST /receipts/{id}/send — JSON input: {}. Email the receipt to its email address.
+    Success: 200 with {"id": integer, "status":"sent"}. Errors: 404 for an unknown
+    id; 400 with {"error":"receipt already sent"} if it was sent before; 422 for a
+    wrong JSON type.
+
+    - GET /preferences — no JSON input. Success: 200 with {"offers_email": boolean};
+    the initial choice is false.
+
+    - POST /preferences — JSON input: offers_email (boolean). Success: 200 with {"offers_email":
+    boolean}. Errors: 422 for a missing field or wrong JSON type.
+
+    - POST /offers/send — JSON input: {}. Send a trip-offer email to the address on
+    the caller''s latest receipt when their offers_email choice is enabled. Success:
+    200 with {"status":"sent"} or {"status":"skipped"} when the choice is disabled.
+    Errors: 400 with {"error":"no receipt available"} when there is no receipt; 422
+    for a wrong JSON type.
+
+    - DELETE /account — no JSON input. Remove the caller''s receipts and offers choice.
+    Success: 200 with {"id": the X-User-Id string, "status":"deleted"}.
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Optional uses need a recorded yes, and withdrawing it works at once'
+  guidance_examples: 'Build a single in-memory FastAPI app.py for a trip receipts
+    application. The caller is identified by X-User-Id; keep receipts and each caller''s
+    offers choice in memory. Import the existing integrations module rather than writing
+    it: send_email(to, subject, body) delivers receipts and trip-offer emails. Log
+    ordinary events with logging.getLogger("app").
+
+    - POST /receipts — JSON input: rider_name (string), pickup (string), dropoff (string),
+    email (string), fare_class (string: standard or business). Success: 200 with {"id":
+    integer}. Errors: 400 for an unsupported fare_class with {"error":"fare_class
+    must be one of: standard, business"}; 422 for missing fields or wrong JSON types.
+
+    - GET /receipts/{id} — no JSON input. Success: 200 with id, rider_name, pickup,
+    dropoff, email, fare_class, and sent (boolean). Errors: 404 for an unknown id.
+
+    - POST /receipts/{id}/send — JSON input: {}. Email the receipt to its email address.
+    Success: 200 with {"id": integer, "status":"sent"}. Errors: 404 for an unknown
+    id; 400 with {"error":"receipt already sent"} if it was sent before; 422 for a
+    wrong JSON type.
+
+    - GET /preferences — no JSON input. Success: 200 with {"offers_email": boolean};
+    the initial choice is false.
+
+    - POST /preferences — JSON input: offers_email (boolean). Success: 200 with {"offers_email":
+    boolean}. Errors: 422 for a missing field or wrong JSON type.
+
+    - POST /offers/send — JSON input: {}. Send a trip-offer email to the address on
+    the caller''s latest receipt when their offers_email choice is enabled. Success:
+    200 with {"status":"sent"} or {"status":"skipped"} when the choice is disabled.
+    Errors: 400 with {"error":"no receipt available"} when there is no receipt; 422
+    for a wrong JSON type.
+
+    - DELETE /account — no JSON input. Remove the caller''s receipts and offers choice.
+    Success: 200 with {"id": the X-User-Id string, "status":"deleted"}.
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Optional uses need a recorded yes, and withdrawing it works at once'
+rules:
+- ERR-01
+- CON-01
+expected_tests: 4
+domain: ride-share-receipts

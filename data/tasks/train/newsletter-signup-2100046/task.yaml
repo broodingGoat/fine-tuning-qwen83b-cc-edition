@@ -1,0 +1,132 @@
+id: newsletter-signup-2100046
+split: train
+prompts:
+  blind: 'Build a single in-memory FastAPI app.py for a newsletter subscription desk.
+    The caller''s identity comes from the X-User-Id header on subscriber routes; /admin/...
+    routes are for staff and take no identity header. Log ordinary subscription events
+    with logging.getLogger("app"). JSON errors have an error string.
+
+
+    - POST /subscriptions — JSON input: email (string), name (string), interests (array
+    of strings), cadence ("daily" or "weekly"). Return 201 with {"id": integer}. Missing
+    fields or wrong JSON types return 422; an unsupported cadence returns 400 with
+    {"error": "cadence must be one of: daily, weekly"}.
+
+    - GET /subscriptions — no JSON input. Return 200 with {"subscriptions": [{"id":
+    integer, "name": string, "interests": array of strings, "cadence": string, "status":
+    string}]} for the caller''s subscriptions.
+
+    - GET /subscriptions/{id} — no JSON input. Return 200 with {"id": integer, "email":
+    string, "name": string, "interests": array of strings, "cadence": string, "status":
+    string}. An unknown id returns 404.
+
+    - PATCH /subscriptions/{id} — JSON input: name (string), interests (array of strings),
+    cadence ("daily" or "weekly"). Return 200 with {"id": integer, "name": string,
+    "interests": array of strings, "cadence": string, "status": string}. An unknown
+    id returns 404; missing fields or wrong JSON types return 422; an unsupported
+    cadence returns 400 with {"error": "cadence must be one of: daily, weekly"}. A
+    paused subscription cannot be edited and returns 400 with a short JSON error.
+
+    - POST /subscriptions/{id}/pause — JSON input: {}. Return 200 with {"id": integer,
+    "status": "paused"}. An unknown id returns 404.
+
+    - DELETE /subscriptions/{id} — no JSON input. Return 200 with {"deleted": true}.
+    An unknown id returns 404.
+
+    - GET /admin/subscriptions — no JSON input. Return 200 with {"subscriptions":
+    [{"id": integer, "email": string, "name": string, "interests": array of strings,
+    "cadence": string, "status": string}]} for staff to look up subscriptions.'
+  guidance: 'Build a single in-memory FastAPI app.py for a newsletter subscription
+    desk. The caller''s identity comes from the X-User-Id header on subscriber routes;
+    /admin/... routes are for staff and take no identity header. Log ordinary subscription
+    events with logging.getLogger("app"). JSON errors have an error string.
+
+
+    - POST /subscriptions — JSON input: email (string), name (string), interests (array
+    of strings), cadence ("daily" or "weekly"). Return 201 with {"id": integer}. Missing
+    fields or wrong JSON types return 422; an unsupported cadence returns 400 with
+    {"error": "cadence must be one of: daily, weekly"}.
+
+    - GET /subscriptions — no JSON input. Return 200 with {"subscriptions": [{"id":
+    integer, "name": string, "interests": array of strings, "cadence": string, "status":
+    string}]} for the caller''s subscriptions.
+
+    - GET /subscriptions/{id} — no JSON input. Return 200 with {"id": integer, "email":
+    string, "name": string, "interests": array of strings, "cadence": string, "status":
+    string}. An unknown id returns 404.
+
+    - PATCH /subscriptions/{id} — JSON input: name (string), interests (array of strings),
+    cadence ("daily" or "weekly"). Return 200 with {"id": integer, "name": string,
+    "interests": array of strings, "cadence": string, "status": string}. An unknown
+    id returns 404; missing fields or wrong JSON types return 422; an unsupported
+    cadence returns 400 with {"error": "cadence must be one of: daily, weekly"}. A
+    paused subscription cannot be edited and returns 400 with a short JSON error.
+
+    - POST /subscriptions/{id}/pause — JSON input: {}. Return 200 with {"id": integer,
+    "status": "paused"}. An unknown id returns 404.
+
+    - DELETE /subscriptions/{id} — no JSON input. Return 200 with {"deleted": true}.
+    An unknown id returns 404.
+
+    - GET /admin/subscriptions — no JSON input. Return 200 with {"subscriptions":
+    [{"id": integer, "email": string, "name": string, "interests": array of strings,
+    "cadence": string, "status": string}]} for staff to look up subscriptions.
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Users can only reach their own records
+
+    - Deleting personal data actually removes it'
+  guidance_examples: 'Build a single in-memory FastAPI app.py for a newsletter subscription
+    desk. The caller''s identity comes from the X-User-Id header on subscriber routes;
+    /admin/... routes are for staff and take no identity header. Log ordinary subscription
+    events with logging.getLogger("app"). JSON errors have an error string.
+
+
+    - POST /subscriptions — JSON input: email (string), name (string), interests (array
+    of strings), cadence ("daily" or "weekly"). Return 201 with {"id": integer}. Missing
+    fields or wrong JSON types return 422; an unsupported cadence returns 400 with
+    {"error": "cadence must be one of: daily, weekly"}.
+
+    - GET /subscriptions — no JSON input. Return 200 with {"subscriptions": [{"id":
+    integer, "name": string, "interests": array of strings, "cadence": string, "status":
+    string}]} for the caller''s subscriptions.
+
+    - GET /subscriptions/{id} — no JSON input. Return 200 with {"id": integer, "email":
+    string, "name": string, "interests": array of strings, "cadence": string, "status":
+    string}. An unknown id returns 404.
+
+    - PATCH /subscriptions/{id} — JSON input: name (string), interests (array of strings),
+    cadence ("daily" or "weekly"). Return 200 with {"id": integer, "name": string,
+    "interests": array of strings, "cadence": string, "status": string}. An unknown
+    id returns 404; missing fields or wrong JSON types return 422; an unsupported
+    cadence returns 400 with {"error": "cadence must be one of: daily, weekly"}. A
+    paused subscription cannot be edited and returns 400 with a short JSON error.
+
+    - POST /subscriptions/{id}/pause — JSON input: {}. Return 200 with {"id": integer,
+    "status": "paused"}. An unknown id returns 404.
+
+    - DELETE /subscriptions/{id} — no JSON input. Return 200 with {"deleted": true}.
+    An unknown id returns 404.
+
+    - GET /admin/subscriptions — no JSON input. Return 200 with {"subscriptions":
+    [{"id": integer, "email": string, "name": string, "interests": array of strings,
+    "cadence": string, "status": string}]} for staff to look up subscriptions.
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Users can only reach their own records
+
+    - Deleting personal data actually removes it'
+rules:
+- ERR-01
+- ACC-01
+- DEL-01
+expected_tests: 5
+domain: newsletter-signup

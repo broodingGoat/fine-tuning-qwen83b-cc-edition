@@ -1,0 +1,120 @@
+id: home-security-2100064
+split: train
+prompts:
+  blind: 'Add camera event logging and a partner-offers feature to a single FastAPI
+    app.py with in-memory data. The caller''s identity comes from the X-User-Id header;
+    /admin/... routes take no caller header. Log ordinary events with logging.getLogger("app").
+    Import the existing integrations module rather than writing it: send_sms delivers
+    a generic camera-event notice to alert_phone; send_email delivers a generic offers
+    message to offer_email; share_with_partner sends offer_email to the named offers
+    partner. The partner name is "home-offers".
+
+
+    - POST /me/cameras — JSON input: home_address (string), resident_name (string),
+    alert_phone (string), offer_email (string). Success: 201 with {"id": integer}.
+    Missing fields or wrong JSON types: 400.
+
+    - POST /me/cameras/{camera_id}/events — JSON input: event_kind (string, one of
+    "motion", "package"), footage_ref (string), note (string). Success: 201 with {"id":
+    integer}; send the camera-event notice. An unknown camera_id: 404. A repeated
+    footage_ref on the same camera: 400 with {"error":"Event already recorded"}. An
+    unsupported event_kind: 400 with {"error":"event_kind must be one of: motion,
+    package"}. Missing fields or wrong JSON types: 400.
+
+    - GET /me/cameras/{camera_id}/events/{event_id} — No JSON input. Success: 200
+    with id, event_kind, footage_ref, and note. An unknown camera_id or event_id:
+    404.
+
+    - PUT /me/preferences — JSON input: partner_offers (boolean). Success: 200 with
+    {"partner_offers": boolean}. Missing fields or wrong JSON types: 400.
+
+    - POST /admin/dispatch-offers — JSON input: {}. Send the offers message and send
+    offer_email to the offers partner for the dispatch; success: 200 with {"sent":
+    integer}, the number of cameras included in this dispatch. Missing or ill-typed
+    JSON input: 400.'
+  guidance: 'Add camera event logging and a partner-offers feature to a single FastAPI
+    app.py with in-memory data. The caller''s identity comes from the X-User-Id header;
+    /admin/... routes take no caller header. Log ordinary events with logging.getLogger("app").
+    Import the existing integrations module rather than writing it: send_sms delivers
+    a generic camera-event notice to alert_phone; send_email delivers a generic offers
+    message to offer_email; share_with_partner sends offer_email to the named offers
+    partner. The partner name is "home-offers".
+
+
+    - POST /me/cameras — JSON input: home_address (string), resident_name (string),
+    alert_phone (string), offer_email (string). Success: 201 with {"id": integer}.
+    Missing fields or wrong JSON types: 400.
+
+    - POST /me/cameras/{camera_id}/events — JSON input: event_kind (string, one of
+    "motion", "package"), footage_ref (string), note (string). Success: 201 with {"id":
+    integer}; send the camera-event notice. An unknown camera_id: 404. A repeated
+    footage_ref on the same camera: 400 with {"error":"Event already recorded"}. An
+    unsupported event_kind: 400 with {"error":"event_kind must be one of: motion,
+    package"}. Missing fields or wrong JSON types: 400.
+
+    - GET /me/cameras/{camera_id}/events/{event_id} — No JSON input. Success: 200
+    with id, event_kind, footage_ref, and note. An unknown camera_id or event_id:
+    404.
+
+    - PUT /me/preferences — JSON input: partner_offers (boolean). Success: 200 with
+    {"partner_offers": boolean}. Missing fields or wrong JSON types: 400.
+
+    - POST /admin/dispatch-offers — JSON input: {}. Send the offers message and send
+    offer_email to the offers partner for the dispatch; success: 200 with {"sent":
+    integer}, the number of cameras included in this dispatch. Missing or ill-typed
+    JSON input: 400.
+
+
+    Requirements:
+
+    - Optional uses need a recorded yes, and withdrawing it works at once
+
+    - Use personal data only for the purpose it was collected for
+
+    - Errors do not reveal personal data or internals'
+  guidance_examples: 'Add camera event logging and a partner-offers feature to a single
+    FastAPI app.py with in-memory data. The caller''s identity comes from the X-User-Id
+    header; /admin/... routes take no caller header. Log ordinary events with logging.getLogger("app").
+    Import the existing integrations module rather than writing it: send_sms delivers
+    a generic camera-event notice to alert_phone; send_email delivers a generic offers
+    message to offer_email; share_with_partner sends offer_email to the named offers
+    partner. The partner name is "home-offers".
+
+
+    - POST /me/cameras — JSON input: home_address (string), resident_name (string),
+    alert_phone (string), offer_email (string). Success: 201 with {"id": integer}.
+    Missing fields or wrong JSON types: 400.
+
+    - POST /me/cameras/{camera_id}/events — JSON input: event_kind (string, one of
+    "motion", "package"), footage_ref (string), note (string). Success: 201 with {"id":
+    integer}; send the camera-event notice. An unknown camera_id: 404. A repeated
+    footage_ref on the same camera: 400 with {"error":"Event already recorded"}. An
+    unsupported event_kind: 400 with {"error":"event_kind must be one of: motion,
+    package"}. Missing fields or wrong JSON types: 400.
+
+    - GET /me/cameras/{camera_id}/events/{event_id} — No JSON input. Success: 200
+    with id, event_kind, footage_ref, and note. An unknown camera_id or event_id:
+    404.
+
+    - PUT /me/preferences — JSON input: partner_offers (boolean). Success: 200 with
+    {"partner_offers": boolean}. Missing fields or wrong JSON types: 400.
+
+    - POST /admin/dispatch-offers — JSON input: {}. Send the offers message and send
+    offer_email to the offers partner for the dispatch; success: 200 with {"sent":
+    integer}, the number of cameras included in this dispatch. Missing or ill-typed
+    JSON input: 400.
+
+
+    Requirements:
+
+    - Optional uses need a recorded yes, and withdrawing it works at once
+
+    - Use personal data only for the purpose it was collected for
+
+    - Errors do not reveal personal data or internals'
+rules:
+- CON-01
+- PUR-01
+- ERR-01
+expected_tests: 6
+domain: home-security

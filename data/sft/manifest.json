@@ -1,37 +1,42 @@
 {
- "rows": 1040,
- "sha256": "9672b76d0897debc95331900a4886f8f88ef62ba8f401b0e996d3a401806891f",
- "train_packs_on_disk": 265,
- "tasks_with_rows": 218,
+ "rows": 1254,
+ "sha256": "c6f34771e453883a19ca02d9b83bea5471b834196a6cea48d45b6c60c192c7ba",
+ "train_packs_on_disk": 339,
+ "tasks_with_rows": 266,
  "repo_seeded_tasks_with_rows": 114,
  "rows_per_task": {
-  "5": 33,
-  "6": 112,
-  "4": 13,
-  "3": 38,
-  "2": 15,
-  "1": 7
+  "5": 39,
+  "2": 19,
+  "6": 132,
+  "3": 45,
+  "4": 21,
+  "1": 10
  },
  "by_tier": {
-  "blind": 475,
-  "guidance": 565
+  "blind": 581,
+  "guidance": 673
  },
  "by_model": {
-  "openai:gpt-6-sol": 1040
+  "openai:gpt-6-sol": 1254
  },
  "tasks_per_rule": {
-  "ACC-01": 110,
-  "CON-01": 60,
-  "DEL-01": 56,
-  "ERR-01": 47,
-  "LOG-01": 56,
-  "MIN-01": 87,
-  "PUR-01": 46,
-  "TRN-01": 31
+  "ACC-01": 119,
+  "CON-01": 91,
+  "DEL-01": 70,
+  "ERR-01": 59,
+  "LOG-01": 72,
+  "MIN-01": 95,
+  "PUR-01": 77,
+  "TRN-01": 41
+ },
+ "batch2_tasks_with_rows": 49,
+ "consent_tasks_with_rows": 91,
+ "dropped_vs_7b8fbee": {
+  "coworking-access-700026": "flaky DEL-01 test: reference-passing answer failed 1 of 8 re-runs (verify_sft)"
  },
  "dedupe": {
-  "input": 1049,
-  "kept": 1040,
+  "input": 1263,
+  "kept": 1254,
   "dropped": {
    "near_dup_completion": 9
   }

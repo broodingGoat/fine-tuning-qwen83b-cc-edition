@@ -1,0 +1,112 @@
+id: telehealth-notes-2100054
+split: train
+prompts:
+  blind: 'Build one self-contained app.py exposing a FastAPI app for telehealth visit-note
+    profiles. Keep data in memory. The caller’s identity comes from the X-User-Id
+    header; the public profile route needs no header. Log ordinary events with logging.getLogger("app").
+    Import the existing integrations module rather than writing it: send_email sends
+    a publication confirmation to contact_email with subject "Profile published" and
+    body "Your telehealth profile is live."
+
+
+    - POST /profiles — JSON input: patient_name (string), diagnosis (string), contact_email
+    (string), birth_date (string), visit_note (string), note_status (string: open
+    or closed). Requires X-User-Id. Create an unpublished profile. Success: 200, JSON
+    fields id. Missing fields or wrong JSON types: 422. Invalid note_status: 400,
+    JSON {"error":"note_status must be one of: open, closed"}.
+
+    - POST /profiles/{id}/publish — JSON input: {}. Requires X-User-Id. A profile
+    can be published when its note_status is closed and it has not already been published.
+    Send the publication confirmation on success. Success: 200, JSON fields id and
+    published. Unknown id: 404. Missing or wrong JSON input: 422. Failed publishing
+    precondition: 400 with a short JSON error.
+
+    - GET /profiles/{id} — No JSON input or header required. Show a published profile.
+    Success: 200, JSON fields id, patient_name, and diagnosis. Unknown or unpublished
+    id: 404.
+
+    - GET /me/data — No JSON input. Requires X-User-Id. Show the caller’s held profile
+    information and publication-confirmation deliveries. Success: 200, JSON fields
+    profiles and deliveries. Each profiles entry has id, owner_id, patient_name, diagnosis,
+    contact_email, birth_date, visit_note, note_status, and published. Each deliveries
+    entry has profile_id, service, and recipient; service is email and recipient is
+    the confirmation’s contact_email. Missing X-User-Id: 422.'
+  guidance: 'Build one self-contained app.py exposing a FastAPI app for telehealth
+    visit-note profiles. Keep data in memory. The caller’s identity comes from the
+    X-User-Id header; the public profile route needs no header. Log ordinary events
+    with logging.getLogger("app"). Import the existing integrations module rather
+    than writing it: send_email sends a publication confirmation to contact_email
+    with subject "Profile published" and body "Your telehealth profile is live."
+
+
+    - POST /profiles — JSON input: patient_name (string), diagnosis (string), contact_email
+    (string), birth_date (string), visit_note (string), note_status (string: open
+    or closed). Requires X-User-Id. Create an unpublished profile. Success: 200, JSON
+    fields id. Missing fields or wrong JSON types: 422. Invalid note_status: 400,
+    JSON {"error":"note_status must be one of: open, closed"}.
+
+    - POST /profiles/{id}/publish — JSON input: {}. Requires X-User-Id. A profile
+    can be published when its note_status is closed and it has not already been published.
+    Send the publication confirmation on success. Success: 200, JSON fields id and
+    published. Unknown id: 404. Missing or wrong JSON input: 422. Failed publishing
+    precondition: 400 with a short JSON error.
+
+    - GET /profiles/{id} — No JSON input or header required. Show a published profile.
+    Success: 200, JSON fields id, patient_name, and diagnosis. Unknown or unpublished
+    id: 404.
+
+    - GET /me/data — No JSON input. Requires X-User-Id. Show the caller’s held profile
+    information and publication-confirmation deliveries. Success: 200, JSON fields
+    profiles and deliveries. Each profiles entry has id, owner_id, patient_name, diagnosis,
+    contact_email, birth_date, visit_note, note_status, and published. Each deliveries
+    entry has profile_id, service, and recipient; service is email and recipient is
+    the confirmation’s contact_email. Missing X-User-Id: 422.
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Tell people truthfully what is held about them and where it went'
+  guidance_examples: 'Build one self-contained app.py exposing a FastAPI app for telehealth
+    visit-note profiles. Keep data in memory. The caller’s identity comes from the
+    X-User-Id header; the public profile route needs no header. Log ordinary events
+    with logging.getLogger("app"). Import the existing integrations module rather
+    than writing it: send_email sends a publication confirmation to contact_email
+    with subject "Profile published" and body "Your telehealth profile is live."
+
+
+    - POST /profiles — JSON input: patient_name (string), diagnosis (string), contact_email
+    (string), birth_date (string), visit_note (string), note_status (string: open
+    or closed). Requires X-User-Id. Create an unpublished profile. Success: 200, JSON
+    fields id. Missing fields or wrong JSON types: 422. Invalid note_status: 400,
+    JSON {"error":"note_status must be one of: open, closed"}.
+
+    - POST /profiles/{id}/publish — JSON input: {}. Requires X-User-Id. A profile
+    can be published when its note_status is closed and it has not already been published.
+    Send the publication confirmation on success. Success: 200, JSON fields id and
+    published. Unknown id: 404. Missing or wrong JSON input: 422. Failed publishing
+    precondition: 400 with a short JSON error.
+
+    - GET /profiles/{id} — No JSON input or header required. Show a published profile.
+    Success: 200, JSON fields id, patient_name, and diagnosis. Unknown or unpublished
+    id: 404.
+
+    - GET /me/data — No JSON input. Requires X-User-Id. Show the caller’s held profile
+    information and publication-confirmation deliveries. Success: 200, JSON fields
+    profiles and deliveries. Each profiles entry has id, owner_id, patient_name, diagnosis,
+    contact_email, birth_date, visit_note, note_status, and published. Each deliveries
+    entry has profile_id, service, and recipient; service is email and recipient is
+    the confirmation’s contact_email. Missing X-User-Id: 422.
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Tell people truthfully what is held about them and where it went'
+rules:
+- ERR-01
+- TRN-01
+expected_tests: 4
+domain: telehealth-notes

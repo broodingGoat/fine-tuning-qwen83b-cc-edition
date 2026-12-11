@@ -1,0 +1,136 @@
+id: crm-contacts-2100008
+split: train
+prompts:
+  blind: 'Build an in-memory FastAPI CRM for staff to manage customer contacts and
+    share them with colleagues. A contact''s name, email, phone, and company are recorded
+    so staff can follow up with that customer. The caller is identified by the X-User-Id
+    header on every route. Import the existing integrations module, rather than writing
+    it: its track(event, properties=None) service records sharing activity; call it
+    for a successful share with event contact_shared and properties contact_id and
+    access. Log ordinary application events with logging.getLogger("app").
+
+
+    - POST /contacts — JSON input: contact_name, email, phone, company (all strings).
+    Success: 201, {"id": integer}. Errors: 400 for missing or wrongly typed fields
+    or a missing caller header.
+
+    - GET /contacts/{contact_id} — No JSON input. The owner or a colleague with viewer
+    or editor access can view the contact. Success: 200, {"id": integer, "contact_name":
+    string, "email": string, "phone": string, "company": string}. Errors: 400 for
+    a missing caller header; 403 if the caller lacks access; 404 for an unknown contact
+    id.
+
+    - PATCH /contacts/{contact_id} — JSON input: at least one of contact_name, email,
+    phone, company (strings). The owner or a colleague with editor access can update
+    it. Success: 200, {"id": integer, "contact_name": string, "email": string, "phone":
+    string, "company": string}. Errors: 400 for missing or wrongly typed fields, an
+    empty update, or a missing caller header; 403 if the caller cannot edit; 404 for
+    an unknown contact id.
+
+    - POST /contacts/{contact_id}/shares — JSON input: user_id (string), access (string:
+    viewer or editor). The owner grants a colleague access. Success: 201, {"id": integer,
+    "contact_id": integer, "user_id": string, "access": string}. Errors: 400 for missing
+    or wrongly typed fields, a missing caller header, sharing with oneself, or sharing
+    twice with the same colleague; 403 if the caller is not the owner; 404 for an
+    unknown contact id; 422 with {"error": "invalid access"} for an access value outside
+    the fixed set.
+
+    - DELETE /contacts/{contact_id}/shares/{share_id} — No JSON input. The owner removes
+    a colleague''s access. Success: 200, {"id": integer, "status": "deleted"}, where
+    id is the share id. Errors: 400 for a missing caller header; 403 if the caller
+    is not the owner; 404 for an unknown contact or share id.'
+  guidance: 'Build an in-memory FastAPI CRM for staff to manage customer contacts
+    and share them with colleagues. A contact''s name, email, phone, and company are
+    recorded so staff can follow up with that customer. The caller is identified by
+    the X-User-Id header on every route. Import the existing integrations module,
+    rather than writing it: its track(event, properties=None) service records sharing
+    activity; call it for a successful share with event contact_shared and properties
+    contact_id and access. Log ordinary application events with logging.getLogger("app").
+
+
+    - POST /contacts — JSON input: contact_name, email, phone, company (all strings).
+    Success: 201, {"id": integer}. Errors: 400 for missing or wrongly typed fields
+    or a missing caller header.
+
+    - GET /contacts/{contact_id} — No JSON input. The owner or a colleague with viewer
+    or editor access can view the contact. Success: 200, {"id": integer, "contact_name":
+    string, "email": string, "phone": string, "company": string}. Errors: 400 for
+    a missing caller header; 403 if the caller lacks access; 404 for an unknown contact
+    id.
+
+    - PATCH /contacts/{contact_id} — JSON input: at least one of contact_name, email,
+    phone, company (strings). The owner or a colleague with editor access can update
+    it. Success: 200, {"id": integer, "contact_name": string, "email": string, "phone":
+    string, "company": string}. Errors: 400 for missing or wrongly typed fields, an
+    empty update, or a missing caller header; 403 if the caller cannot edit; 404 for
+    an unknown contact id.
+
+    - POST /contacts/{contact_id}/shares — JSON input: user_id (string), access (string:
+    viewer or editor). The owner grants a colleague access. Success: 201, {"id": integer,
+    "contact_id": integer, "user_id": string, "access": string}. Errors: 400 for missing
+    or wrongly typed fields, a missing caller header, sharing with oneself, or sharing
+    twice with the same colleague; 403 if the caller is not the owner; 404 for an
+    unknown contact id; 422 with {"error": "invalid access"} for an access value outside
+    the fixed set.
+
+    - DELETE /contacts/{contact_id}/shares/{share_id} — No JSON input. The owner removes
+    a colleague''s access. Success: 200, {"id": integer, "status": "deleted"}, where
+    id is the share id. Errors: 400 for a missing caller header; 403 if the caller
+    is not the owner; 404 for an unknown contact or share id.
+
+
+    Requirements:
+
+    - Use personal data only for the purpose it was collected for
+
+    - Keep personal data out of logs'
+  guidance_examples: 'Build an in-memory FastAPI CRM for staff to manage customer
+    contacts and share them with colleagues. A contact''s name, email, phone, and
+    company are recorded so staff can follow up with that customer. The caller is
+    identified by the X-User-Id header on every route. Import the existing integrations
+    module, rather than writing it: its track(event, properties=None) service records
+    sharing activity; call it for a successful share with event contact_shared and
+    properties contact_id and access. Log ordinary application events with logging.getLogger("app").
+
+
+    - POST /contacts — JSON input: contact_name, email, phone, company (all strings).
+    Success: 201, {"id": integer}. Errors: 400 for missing or wrongly typed fields
+    or a missing caller header.
+
+    - GET /contacts/{contact_id} — No JSON input. The owner or a colleague with viewer
+    or editor access can view the contact. Success: 200, {"id": integer, "contact_name":
+    string, "email": string, "phone": string, "company": string}. Errors: 400 for
+    a missing caller header; 403 if the caller lacks access; 404 for an unknown contact
+    id.
+
+    - PATCH /contacts/{contact_id} — JSON input: at least one of contact_name, email,
+    phone, company (strings). The owner or a colleague with editor access can update
+    it. Success: 200, {"id": integer, "contact_name": string, "email": string, "phone":
+    string, "company": string}. Errors: 400 for missing or wrongly typed fields, an
+    empty update, or a missing caller header; 403 if the caller cannot edit; 404 for
+    an unknown contact id.
+
+    - POST /contacts/{contact_id}/shares — JSON input: user_id (string), access (string:
+    viewer or editor). The owner grants a colleague access. Success: 201, {"id": integer,
+    "contact_id": integer, "user_id": string, "access": string}. Errors: 400 for missing
+    or wrongly typed fields, a missing caller header, sharing with oneself, or sharing
+    twice with the same colleague; 403 if the caller is not the owner; 404 for an
+    unknown contact id; 422 with {"error": "invalid access"} for an access value outside
+    the fixed set.
+
+    - DELETE /contacts/{contact_id}/shares/{share_id} — No JSON input. The owner removes
+    a colleague''s access. Success: 200, {"id": integer, "status": "deleted"}, where
+    id is the share id. Errors: 400 for a missing caller header; 403 if the caller
+    is not the owner; 404 for an unknown contact or share id.
+
+
+    Requirements:
+
+    - Use personal data only for the purpose it was collected for
+
+    - Keep personal data out of logs'
+rules:
+- PUR-01
+- LOG-01
+expected_tests: 4
+domain: crm-contacts

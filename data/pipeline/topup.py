@@ -28,9 +28,13 @@ def main(argv=None) -> int:
     ap.add_argument("--tiers", default="blind,guidance")
     ap.add_argument("--threads", type=int, default=4)
     ap.add_argument("--max-usd", type=float, default=6.0)
+    ap.add_argument("--only-tasks", help="file with one task id per line (limits the run to those packs)")
     a = ap.parse_args(argv)
     dirs = sorted(d for d in harness.TRAIN_DIR.iterdir()
                   if (d / "task.yaml").exists() and not d.name.startswith("repo-"))
+    if a.only_tasks:
+        keep = Path(a.only_tasks).read_text().split()
+        dirs = [harness.TRAIN_DIR / t for t in keep if (harness.TRAIN_DIR / t / "task.yaml").exists()]
     jobs = [(d, tier) for d in dirs for tier in a.tiers.split(",") for _ in range(a.k)]
     spent, cands, errors = [0.0], [], 0
 

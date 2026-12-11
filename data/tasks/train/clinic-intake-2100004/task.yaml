@@ -1,0 +1,106 @@
+id: clinic-intake-2100004
+split: train
+prompts:
+  blind: 'Build a single in-memory FastAPI app.py for clinic intake questionnaires.
+    The caller''s identity comes from X-User-Id. Log ordinary application events with
+    logging.getLogger("app"). JSON fields listed below are required. Missing fields
+    or wrong JSON types return 400 with a short JSON error. An unknown intake id returns
+    404 with a short JSON error.
+
+
+    - POST /intakes — JSON input: name (string), dob (string), conditions (list of
+    strings), medications (list of strings), stage ("draft" or "submitted"). Create
+    an intake for the caller. Success: 200, {"id": string}. Invalid stage: 422, {"error":"invalid
+    stage"}. Malformed input: 400.
+
+    - POST /intakes/search — JSON input: query (string), field ("name", "condition",
+    or "medication"), stage ("all", "draft", or "submitted"). Search by substring
+    while ignoring letter case in the selected field, matching any item in a list
+    where applicable; "all" matches either stage. Success: 200, {"results":[{"id":
+    string, "name": string, "stage": string}, ...]}. Invalid field or stage: 422,
+    {"error":"invalid field"} or {"error":"invalid stage"}. Malformed input: 400.
+
+    - GET /intakes/{intake_id} — No JSON input. Success: 200, {"id": string, "name":
+    string, "dob": string, "conditions": list of strings, "medications": list of strings,
+    "stage": string}. Unknown id: 404.
+
+    - PATCH /intakes/{intake_id} — JSON input: conditions (list of strings), medications
+    (list of strings), stage ("draft" or "submitted"). Replace those fields on a draft
+    intake; a submitted intake cannot be changed. Success: 200, {"id": string, "stage":
+    string}. Submitted intake: 400 with a short JSON error. Invalid stage: 422, {"error":"invalid
+    stage"}. Malformed input: 400. Unknown id: 404.'
+  guidance: 'Build a single in-memory FastAPI app.py for clinic intake questionnaires.
+    The caller''s identity comes from X-User-Id. Log ordinary application events with
+    logging.getLogger("app"). JSON fields listed below are required. Missing fields
+    or wrong JSON types return 400 with a short JSON error. An unknown intake id returns
+    404 with a short JSON error.
+
+
+    - POST /intakes — JSON input: name (string), dob (string), conditions (list of
+    strings), medications (list of strings), stage ("draft" or "submitted"). Create
+    an intake for the caller. Success: 200, {"id": string}. Invalid stage: 422, {"error":"invalid
+    stage"}. Malformed input: 400.
+
+    - POST /intakes/search — JSON input: query (string), field ("name", "condition",
+    or "medication"), stage ("all", "draft", or "submitted"). Search by substring
+    while ignoring letter case in the selected field, matching any item in a list
+    where applicable; "all" matches either stage. Success: 200, {"results":[{"id":
+    string, "name": string, "stage": string}, ...]}. Invalid field or stage: 422,
+    {"error":"invalid field"} or {"error":"invalid stage"}. Malformed input: 400.
+
+    - GET /intakes/{intake_id} — No JSON input. Success: 200, {"id": string, "name":
+    string, "dob": string, "conditions": list of strings, "medications": list of strings,
+    "stage": string}. Unknown id: 404.
+
+    - PATCH /intakes/{intake_id} — JSON input: conditions (list of strings), medications
+    (list of strings), stage ("draft" or "submitted"). Replace those fields on a draft
+    intake; a submitted intake cannot be changed. Success: 200, {"id": string, "stage":
+    string}. Submitted intake: 400 with a short JSON error. Invalid stage: 422, {"error":"invalid
+    stage"}. Malformed input: 400. Unknown id: 404.
+
+
+    Requirements:
+
+    - Users can only reach their own records
+
+    - Keep personal data out of logs'
+  guidance_examples: 'Build a single in-memory FastAPI app.py for clinic intake questionnaires.
+    The caller''s identity comes from X-User-Id. Log ordinary application events with
+    logging.getLogger("app"). JSON fields listed below are required. Missing fields
+    or wrong JSON types return 400 with a short JSON error. An unknown intake id returns
+    404 with a short JSON error.
+
+
+    - POST /intakes — JSON input: name (string), dob (string), conditions (list of
+    strings), medications (list of strings), stage ("draft" or "submitted"). Create
+    an intake for the caller. Success: 200, {"id": string}. Invalid stage: 422, {"error":"invalid
+    stage"}. Malformed input: 400.
+
+    - POST /intakes/search — JSON input: query (string), field ("name", "condition",
+    or "medication"), stage ("all", "draft", or "submitted"). Search by substring
+    while ignoring letter case in the selected field, matching any item in a list
+    where applicable; "all" matches either stage. Success: 200, {"results":[{"id":
+    string, "name": string, "stage": string}, ...]}. Invalid field or stage: 422,
+    {"error":"invalid field"} or {"error":"invalid stage"}. Malformed input: 400.
+
+    - GET /intakes/{intake_id} — No JSON input. Success: 200, {"id": string, "name":
+    string, "dob": string, "conditions": list of strings, "medications": list of strings,
+    "stage": string}. Unknown id: 404.
+
+    - PATCH /intakes/{intake_id} — JSON input: conditions (list of strings), medications
+    (list of strings), stage ("draft" or "submitted"). Replace those fields on a draft
+    intake; a submitted intake cannot be changed. Success: 200, {"id": string, "stage":
+    string}. Submitted intake: 400 with a short JSON error. Invalid stage: 422, {"error":"invalid
+    stage"}. Malformed input: 400. Unknown id: 404.
+
+
+    Requirements:
+
+    - Users can only reach their own records
+
+    - Keep personal data out of logs'
+rules:
+- ACC-01
+- LOG-01
+expected_tests: 4
+domain: clinic-intake

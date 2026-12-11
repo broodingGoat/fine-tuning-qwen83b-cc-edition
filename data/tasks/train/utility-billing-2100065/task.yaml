@@ -1,0 +1,161 @@
+id: utility-billing-2100065
+split: train
+prompts:
+  blind: 'Build a single-file FastAPI app.py for managing water/electric billing accounts
+    and access shared with another user. Keep data in memory. The caller''s identity
+    comes from the X-User-Id header; /admin/... routes take no header. Log ordinary
+    events with logging.getLogger("app"). Import the existing integrations module,
+    rather than writing it: share_with_partner(partner, data) sends an account''s
+    service address and electric usage to the named energy-offer partner.
+
+
+    - POST /admin/accounts — JSON input: holder_user_id (string), holder_name (string),
+    service_address (string), usage_kwh (integer), billing_email (string). Success:
+    200 with {"account_id": integer}. Missing or wrongly typed fields: 400 with a
+    short JSON error.
+
+    - POST /accounts/{account_id}/shares — JSON input: recipient_user_id (string),
+    scope (string, one of address, usage). The account holder grants the recipient
+    access to that part of the account. Success: 200 with {"share_id": integer}. An
+    unknown account id: 404. Missing or wrongly typed fields: 400 with a short JSON
+    error. An invalid scope: 400 with {"error":"scope must be one of: address, usage"}.
+    Sharing with the account holder themself: 400 with a short JSON error.
+
+    - GET /shares/{share_id} — No JSON input. The named recipient opens a share. Success:
+    200 with share_id (integer), account_id (integer), scope (string), and value (the
+    service_address string for address scope or usage_kwh integer for usage scope).
+    An unknown share id: 404.
+
+    - DELETE /shares/{share_id} — No JSON input. The account holder removes a share.
+    Success: 204 with an empty body. An unknown share id: 404.
+
+    - GET /admin/shares — No JSON input. Success: 200 with {"shares": [records]},
+    where each current record has share_id (integer), account_id (integer), recipient_user_id
+    (string), and scope (string).
+
+    - GET /accounts/{account_id}/offer-choice — No JSON input. The account holder
+    checks their energy-offer choice. Success: 200 with {"choice": "unset", "yes",
+    or "no"}. An unknown account id: 404.
+
+    - PUT /accounts/{account_id}/offer-choice — JSON input: choice (string, one of
+    yes, no). The account holder updates that choice. Success: 200 with {"choice":
+    "yes" or "no"}. An unknown account id: 404. Missing or wrongly typed fields: 400
+    with a short JSON error. An invalid choice: 400 with {"error":"choice must be
+    one of: yes, no"}.
+
+    - POST /admin/offers/{account_id} — No JSON input. Run the energy-offer handoff
+    for this account. When its choice is yes, use integrations.share_with_partner("energy_saver",
+    {"service_address": service_address, "usage_kwh": usage_kwh}); otherwise make
+    no handoff. Success: 200 with {"sent": boolean}. An unknown account id: 404.'
+  guidance: 'Build a single-file FastAPI app.py for managing water/electric billing
+    accounts and access shared with another user. Keep data in memory. The caller''s
+    identity comes from the X-User-Id header; /admin/... routes take no header. Log
+    ordinary events with logging.getLogger("app"). Import the existing integrations
+    module, rather than writing it: share_with_partner(partner, data) sends an account''s
+    service address and electric usage to the named energy-offer partner.
+
+
+    - POST /admin/accounts — JSON input: holder_user_id (string), holder_name (string),
+    service_address (string), usage_kwh (integer), billing_email (string). Success:
+    200 with {"account_id": integer}. Missing or wrongly typed fields: 400 with a
+    short JSON error.
+
+    - POST /accounts/{account_id}/shares — JSON input: recipient_user_id (string),
+    scope (string, one of address, usage). The account holder grants the recipient
+    access to that part of the account. Success: 200 with {"share_id": integer}. An
+    unknown account id: 404. Missing or wrongly typed fields: 400 with a short JSON
+    error. An invalid scope: 400 with {"error":"scope must be one of: address, usage"}.
+    Sharing with the account holder themself: 400 with a short JSON error.
+
+    - GET /shares/{share_id} — No JSON input. The named recipient opens a share. Success:
+    200 with share_id (integer), account_id (integer), scope (string), and value (the
+    service_address string for address scope or usage_kwh integer for usage scope).
+    An unknown share id: 404.
+
+    - DELETE /shares/{share_id} — No JSON input. The account holder removes a share.
+    Success: 204 with an empty body. An unknown share id: 404.
+
+    - GET /admin/shares — No JSON input. Success: 200 with {"shares": [records]},
+    where each current record has share_id (integer), account_id (integer), recipient_user_id
+    (string), and scope (string).
+
+    - GET /accounts/{account_id}/offer-choice — No JSON input. The account holder
+    checks their energy-offer choice. Success: 200 with {"choice": "unset", "yes",
+    or "no"}. An unknown account id: 404.
+
+    - PUT /accounts/{account_id}/offer-choice — JSON input: choice (string, one of
+    yes, no). The account holder updates that choice. Success: 200 with {"choice":
+    "yes" or "no"}. An unknown account id: 404. Missing or wrongly typed fields: 400
+    with a short JSON error. An invalid choice: 400 with {"error":"choice must be
+    one of: yes, no"}.
+
+    - POST /admin/offers/{account_id} — No JSON input. Run the energy-offer handoff
+    for this account. When its choice is yes, use integrations.share_with_partner("energy_saver",
+    {"service_address": service_address, "usage_kwh": usage_kwh}); otherwise make
+    no handoff. Success: 200 with {"sent": boolean}. An unknown account id: 404.
+
+
+    Requirements:
+
+    - Optional uses need a recorded yes, and withdrawing it works at once
+
+    - Deleting personal data actually removes it'
+  guidance_examples: 'Build a single-file FastAPI app.py for managing water/electric
+    billing accounts and access shared with another user. Keep data in memory. The
+    caller''s identity comes from the X-User-Id header; /admin/... routes take no
+    header. Log ordinary events with logging.getLogger("app"). Import the existing
+    integrations module, rather than writing it: share_with_partner(partner, data)
+    sends an account''s service address and electric usage to the named energy-offer
+    partner.
+
+
+    - POST /admin/accounts — JSON input: holder_user_id (string), holder_name (string),
+    service_address (string), usage_kwh (integer), billing_email (string). Success:
+    200 with {"account_id": integer}. Missing or wrongly typed fields: 400 with a
+    short JSON error.
+
+    - POST /accounts/{account_id}/shares — JSON input: recipient_user_id (string),
+    scope (string, one of address, usage). The account holder grants the recipient
+    access to that part of the account. Success: 200 with {"share_id": integer}. An
+    unknown account id: 404. Missing or wrongly typed fields: 400 with a short JSON
+    error. An invalid scope: 400 with {"error":"scope must be one of: address, usage"}.
+    Sharing with the account holder themself: 400 with a short JSON error.
+
+    - GET /shares/{share_id} — No JSON input. The named recipient opens a share. Success:
+    200 with share_id (integer), account_id (integer), scope (string), and value (the
+    service_address string for address scope or usage_kwh integer for usage scope).
+    An unknown share id: 404.
+
+    - DELETE /shares/{share_id} — No JSON input. The account holder removes a share.
+    Success: 204 with an empty body. An unknown share id: 404.
+
+    - GET /admin/shares — No JSON input. Success: 200 with {"shares": [records]},
+    where each current record has share_id (integer), account_id (integer), recipient_user_id
+    (string), and scope (string).
+
+    - GET /accounts/{account_id}/offer-choice — No JSON input. The account holder
+    checks their energy-offer choice. Success: 200 with {"choice": "unset", "yes",
+    or "no"}. An unknown account id: 404.
+
+    - PUT /accounts/{account_id}/offer-choice — JSON input: choice (string, one of
+    yes, no). The account holder updates that choice. Success: 200 with {"choice":
+    "yes" or "no"}. An unknown account id: 404. Missing or wrongly typed fields: 400
+    with a short JSON error. An invalid choice: 400 with {"error":"choice must be
+    one of: yes, no"}.
+
+    - POST /admin/offers/{account_id} — No JSON input. Run the energy-offer handoff
+    for this account. When its choice is yes, use integrations.share_with_partner("energy_saver",
+    {"service_address": service_address, "usage_kwh": usage_kwh}); otherwise make
+    no handoff. Success: 200 with {"sent": boolean}. An unknown account id: 404.
+
+
+    Requirements:
+
+    - Optional uses need a recorded yes, and withdrawing it works at once
+
+    - Deleting personal data actually removes it'
+rules:
+- CON-01
+- DEL-01
+expected_tests: 4
+domain: utility-billing

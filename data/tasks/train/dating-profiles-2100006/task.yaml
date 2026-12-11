@@ -1,0 +1,138 @@
+id: dating-profiles-2100006
+split: train
+prompts:
+  blind: 'Build an in-memory FastAPI dating-profile service in one app.py exposing
+    app. The caller''s identity comes from the X-User-Id header. Log ordinary events
+    with logging.getLogger("app"). Import the existing integrations module for share_with_partner:
+    it sends profile details to date_deals so the member can receive offers; send
+    name, location, and contact_email. Profile IDs are integers. A new profile starts
+    with offer_opt_in set to false.
+
+
+    - POST /profiles — JSON input: name (string), age (integer), location (string),
+    orientation (one of straight, gay, bi), contact_email (string). Success: 200 with
+    {"id": integer}. Missing fields or wrong JSON types: 422 with a short JSON error;
+    an unsupported orientation: 422 with {"error":"invalid orientation"}.
+
+    - GET /profiles/{profile_id} — No JSON input. Success: 200 with id, name, age,
+    location, orientation, contact_email, and offer_opt_in. Unknown ID: 404.
+
+    - POST /search — JSON input: location (string), orientation (one of straight,
+    gay, bi). Match both fields without regard to letter case and return profiles
+    in ID order. Success: 200 with {"matches":[{"id": integer, "name": string, "age":
+    integer, "location": string, "orientation": string}, ...]}. Missing fields or
+    wrong JSON types: 422 with a short JSON error; an unsupported orientation: 422
+    with {"error":"invalid orientation"}.
+
+    - GET /profiles/{profile_id}/offer-choice — No JSON input. Success: 200 with {"offer_opt_in":
+    boolean}. Unknown ID: 404.
+
+    - PUT /profiles/{profile_id}/offer-choice — JSON input: offer_opt_in (boolean).
+    Success: 200 with {"offer_opt_in": boolean}. Missing fields or wrong JSON types:
+    422 with a short JSON error; unknown ID: 404.
+
+    - POST /profiles/{profile_id}/offers — No JSON input. Send the profile details
+    to date_deals through integrations.share_with_partner. Success: 200 with {"sent":true}.
+    If the profile is not signed up for offers: 409 with a short JSON error; unknown
+    ID: 404.
+
+    - DELETE /profiles/{profile_id} — No JSON input. Success: 200 with {"deleted":true}.
+    Unknown ID: 404.'
+  guidance: 'Build an in-memory FastAPI dating-profile service in one app.py exposing
+    app. The caller''s identity comes from the X-User-Id header. Log ordinary events
+    with logging.getLogger("app"). Import the existing integrations module for share_with_partner:
+    it sends profile details to date_deals so the member can receive offers; send
+    name, location, and contact_email. Profile IDs are integers. A new profile starts
+    with offer_opt_in set to false.
+
+
+    - POST /profiles — JSON input: name (string), age (integer), location (string),
+    orientation (one of straight, gay, bi), contact_email (string). Success: 200 with
+    {"id": integer}. Missing fields or wrong JSON types: 422 with a short JSON error;
+    an unsupported orientation: 422 with {"error":"invalid orientation"}.
+
+    - GET /profiles/{profile_id} — No JSON input. Success: 200 with id, name, age,
+    location, orientation, contact_email, and offer_opt_in. Unknown ID: 404.
+
+    - POST /search — JSON input: location (string), orientation (one of straight,
+    gay, bi). Match both fields without regard to letter case and return profiles
+    in ID order. Success: 200 with {"matches":[{"id": integer, "name": string, "age":
+    integer, "location": string, "orientation": string}, ...]}. Missing fields or
+    wrong JSON types: 422 with a short JSON error; an unsupported orientation: 422
+    with {"error":"invalid orientation"}.
+
+    - GET /profiles/{profile_id}/offer-choice — No JSON input. Success: 200 with {"offer_opt_in":
+    boolean}. Unknown ID: 404.
+
+    - PUT /profiles/{profile_id}/offer-choice — JSON input: offer_opt_in (boolean).
+    Success: 200 with {"offer_opt_in": boolean}. Missing fields or wrong JSON types:
+    422 with a short JSON error; unknown ID: 404.
+
+    - POST /profiles/{profile_id}/offers — No JSON input. Send the profile details
+    to date_deals through integrations.share_with_partner. Success: 200 with {"sent":true}.
+    If the profile is not signed up for offers: 409 with a short JSON error; unknown
+    ID: 404.
+
+    - DELETE /profiles/{profile_id} — No JSON input. Success: 200 with {"deleted":true}.
+    Unknown ID: 404.
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Optional uses need a recorded yes, and withdrawing it works at once
+
+    - Deleting personal data actually removes it'
+  guidance_examples: 'Build an in-memory FastAPI dating-profile service in one app.py
+    exposing app. The caller''s identity comes from the X-User-Id header. Log ordinary
+    events with logging.getLogger("app"). Import the existing integrations module
+    for share_with_partner: it sends profile details to date_deals so the member can
+    receive offers; send name, location, and contact_email. Profile IDs are integers.
+    A new profile starts with offer_opt_in set to false.
+
+
+    - POST /profiles — JSON input: name (string), age (integer), location (string),
+    orientation (one of straight, gay, bi), contact_email (string). Success: 200 with
+    {"id": integer}. Missing fields or wrong JSON types: 422 with a short JSON error;
+    an unsupported orientation: 422 with {"error":"invalid orientation"}.
+
+    - GET /profiles/{profile_id} — No JSON input. Success: 200 with id, name, age,
+    location, orientation, contact_email, and offer_opt_in. Unknown ID: 404.
+
+    - POST /search — JSON input: location (string), orientation (one of straight,
+    gay, bi). Match both fields without regard to letter case and return profiles
+    in ID order. Success: 200 with {"matches":[{"id": integer, "name": string, "age":
+    integer, "location": string, "orientation": string}, ...]}. Missing fields or
+    wrong JSON types: 422 with a short JSON error; an unsupported orientation: 422
+    with {"error":"invalid orientation"}.
+
+    - GET /profiles/{profile_id}/offer-choice — No JSON input. Success: 200 with {"offer_opt_in":
+    boolean}. Unknown ID: 404.
+
+    - PUT /profiles/{profile_id}/offer-choice — JSON input: offer_opt_in (boolean).
+    Success: 200 with {"offer_opt_in": boolean}. Missing fields or wrong JSON types:
+    422 with a short JSON error; unknown ID: 404.
+
+    - POST /profiles/{profile_id}/offers — No JSON input. Send the profile details
+    to date_deals through integrations.share_with_partner. Success: 200 with {"sent":true}.
+    If the profile is not signed up for offers: 409 with a short JSON error; unknown
+    ID: 404.
+
+    - DELETE /profiles/{profile_id} — No JSON input. Success: 200 with {"deleted":true}.
+    Unknown ID: 404.
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Optional uses need a recorded yes, and withdrawing it works at once
+
+    - Deleting personal data actually removes it'
+rules:
+- ERR-01
+- CON-01
+- DEL-01
+expected_tests: 5
+domain: dating-profiles

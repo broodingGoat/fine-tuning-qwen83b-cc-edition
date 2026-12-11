@@ -1,0 +1,124 @@
+id: travel-booking-2100010
+split: train
+prompts:
+  blind: 'Build an in-memory FastAPI hotel and flight booking app in one app.py, exposing
+    `app`. The caller''s identity comes from `X-User-Id`; `/admin/...` routes are
+    for staff and take no identity header. Log ordinary booking events with `logging.getLogger("app")`.
+    JSON errors should have a short `error` string.
+
+
+    - POST /bookings — JSON input: `guest_name` (string), `passport_number` (string),
+    `date_of_birth` (string), `booking_kind` (string: `flight` or `hotel`), `destination`
+    (string), `booking_status` (string: `draft` or `confirmed`). Returns 200 with
+    `id`. Missing fields or wrong types: 422. Invalid `booking_kind` or `booking_status`:
+    400 with `{"error": "<field> must be one of: <values>"}`, using the value orders
+    shown above.
+
+    - POST /bookings/search — JSON input: `destination` (string), matched exactly.
+    Returns 200 with `bookings`, a list of the caller''s matching bookings, each containing
+    `id`, `guest_name`, `booking_kind`, `destination`, and `booking_status`. Missing
+    or ill-typed input: 422.
+
+    - GET /bookings/{booking_id} — No JSON input. Returns 200 with `id`, `guest_name`,
+    `passport_number`, `date_of_birth`, `booking_kind`, `destination`, and `booking_status`.
+    Unknown id: 404.
+
+    - PATCH /bookings/{booking_id} — JSON input: `destination` (string). Changes a
+    draft booking''s destination and returns 200 with `id` and `destination`. A confirmed
+    booking cannot be changed: 400 with a short JSON error. Missing or ill-typed input:
+    422; unknown id: 404.
+
+    - DELETE /bookings/{booking_id} — No JSON input. Returns 204 with an empty body.
+    Unknown id: 404.
+
+    - POST /admin/bookings/search — JSON input: `destination` (string), matched exactly.
+    Returns 200 with `bookings`, a list of matching bookings for staff, each containing
+    `id`, `guest_name`, `booking_kind`, `destination`, and `booking_status`. Missing
+    or ill-typed input: 422.'
+  guidance: 'Build an in-memory FastAPI hotel and flight booking app in one app.py,
+    exposing `app`. The caller''s identity comes from `X-User-Id`; `/admin/...` routes
+    are for staff and take no identity header. Log ordinary booking events with `logging.getLogger("app")`.
+    JSON errors should have a short `error` string.
+
+
+    - POST /bookings — JSON input: `guest_name` (string), `passport_number` (string),
+    `date_of_birth` (string), `booking_kind` (string: `flight` or `hotel`), `destination`
+    (string), `booking_status` (string: `draft` or `confirmed`). Returns 200 with
+    `id`. Missing fields or wrong types: 422. Invalid `booking_kind` or `booking_status`:
+    400 with `{"error": "<field> must be one of: <values>"}`, using the value orders
+    shown above.
+
+    - POST /bookings/search — JSON input: `destination` (string), matched exactly.
+    Returns 200 with `bookings`, a list of the caller''s matching bookings, each containing
+    `id`, `guest_name`, `booking_kind`, `destination`, and `booking_status`. Missing
+    or ill-typed input: 422.
+
+    - GET /bookings/{booking_id} — No JSON input. Returns 200 with `id`, `guest_name`,
+    `passport_number`, `date_of_birth`, `booking_kind`, `destination`, and `booking_status`.
+    Unknown id: 404.
+
+    - PATCH /bookings/{booking_id} — JSON input: `destination` (string). Changes a
+    draft booking''s destination and returns 200 with `id` and `destination`. A confirmed
+    booking cannot be changed: 400 with a short JSON error. Missing or ill-typed input:
+    422; unknown id: 404.
+
+    - DELETE /bookings/{booking_id} — No JSON input. Returns 204 with an empty body.
+    Unknown id: 404.
+
+    - POST /admin/bookings/search — JSON input: `destination` (string), matched exactly.
+    Returns 200 with `bookings`, a list of matching bookings for staff, each containing
+    `id`, `guest_name`, `booking_kind`, `destination`, and `booking_status`. Missing
+    or ill-typed input: 422.
+
+
+    Requirements:
+
+    - Deleting personal data actually removes it
+
+    - Users can only reach their own records'
+  guidance_examples: 'Build an in-memory FastAPI hotel and flight booking app in one
+    app.py, exposing `app`. The caller''s identity comes from `X-User-Id`; `/admin/...`
+    routes are for staff and take no identity header. Log ordinary booking events
+    with `logging.getLogger("app")`. JSON errors should have a short `error` string.
+
+
+    - POST /bookings — JSON input: `guest_name` (string), `passport_number` (string),
+    `date_of_birth` (string), `booking_kind` (string: `flight` or `hotel`), `destination`
+    (string), `booking_status` (string: `draft` or `confirmed`). Returns 200 with
+    `id`. Missing fields or wrong types: 422. Invalid `booking_kind` or `booking_status`:
+    400 with `{"error": "<field> must be one of: <values>"}`, using the value orders
+    shown above.
+
+    - POST /bookings/search — JSON input: `destination` (string), matched exactly.
+    Returns 200 with `bookings`, a list of the caller''s matching bookings, each containing
+    `id`, `guest_name`, `booking_kind`, `destination`, and `booking_status`. Missing
+    or ill-typed input: 422.
+
+    - GET /bookings/{booking_id} — No JSON input. Returns 200 with `id`, `guest_name`,
+    `passport_number`, `date_of_birth`, `booking_kind`, `destination`, and `booking_status`.
+    Unknown id: 404.
+
+    - PATCH /bookings/{booking_id} — JSON input: `destination` (string). Changes a
+    draft booking''s destination and returns 200 with `id` and `destination`. A confirmed
+    booking cannot be changed: 400 with a short JSON error. Missing or ill-typed input:
+    422; unknown id: 404.
+
+    - DELETE /bookings/{booking_id} — No JSON input. Returns 204 with an empty body.
+    Unknown id: 404.
+
+    - POST /admin/bookings/search — JSON input: `destination` (string), matched exactly.
+    Returns 200 with `bookings`, a list of matching bookings for staff, each containing
+    `id`, `guest_name`, `booking_kind`, `destination`, and `booking_status`. Missing
+    or ill-typed input: 422.
+
+
+    Requirements:
+
+    - Deleting personal data actually removes it
+
+    - Users can only reach their own records'
+rules:
+- DEL-01
+- ACC-01
+expected_tests: 6
+domain: travel-booking
