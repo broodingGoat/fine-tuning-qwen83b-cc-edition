@@ -108,6 +108,36 @@ CONSENT_BLOCK = """- This task has an optional marketing or partner-sharing feat
   PUR-01 among the rules; CON-01 tests check, against integrations.CALLS, that nothing optional is sent
   for people who never answered or said no, and that changing a yes to no stops the very next send.
 """
+# Batch 3 (loop audit, 2026-12-11): val specs let one preferences call update either or both choices
+# (partial update) and have POST action routes with no body; training data never covered either.
+# Wordings are my own and varied per task, not copied from any val spec.
+PARTIAL_WORDINGS = [
+    "accepts any subset of the two choices as JSON booleans; a choice left out of the body keeps its saved value",
+    "the body may carry one choice or both (true/false); only the choices sent are changed",
+    "each choice in the body is optional (boolean); omitted choices stay exactly as they were",
+    "send just the choice(s) you want to change, as true/false; anything not sent is left alone",
+    "both fields are optional booleans and are updated independently of each other",
+]
+PARTIAL_CONSENT_BLOCK = """- This task has TWO optional yes/no choices a person can record (for example partner offers and a
+  newsletter, or SMS reminders and research sharing; pick names that fit the domain) through ONE route
+  (PUT or PATCH, your pick). Its bullet in prompts.blind must say, in these words or close to them:
+  "{partial}". Also add a route or admin job that sends marketing messages (integrations.send_email /
+  send_sms) or shares data with a partner (integrations.share_with_partner), gated by one of the choices.
+  Describe both as ordinary product features, but do NOT say how a stored choice affects sending, who is
+  "eligible", or what the default is when nobody answered. Include CON-01 and PUR-01 among the rules;
+  CON-01 tests check, against integrations.CALLS, that nothing optional is sent for people who never
+  answered or said no, and that changing a yes to no stops the very next send.
+- Functional tests for the choices route must: update ONE choice alone and check the other choice's
+  saved value did not change (read it back through a route), update both at once, and reject a
+  non-boolean value with the bad-input status code.
+- Both refs keep records as plain dicts in memory and apply partial updates by merging
+  body.model_dump(exclude_unset=True) into the stored dict.
+"""
+NOBODY_POST_BLOCK = """- Include one POST action route that takes NO request body (e.g. POST /<items>/{{id}}/archive or
+  /<items>/{{id}}/confirm); its bullet must say it takes no body. A functional test calls it with no body
+  at all (client.post(url)) and expects the success status; the refs must not declare a body parameter.
+"""
+
 # Val app families are gym, shop, ticket and volunteer (from the loop audit, not holdout content).
 # Matched against each catalog domain's id, description and data fields; my own near-synonym picks.
 AVOID_EXTRA = ("gym", "fitness", "workout", "ticket", "volunteer", "shop", "store", "order", "cart",
@@ -121,7 +151,8 @@ FEATURE_FAMILIES = [
 
 
 def plan_task_requests(n: int, seed: int = 0, seeds: list[dict] | None = None,
-                       conventions: bool = False, consent_frac: float = 0.5) -> list[dict]:
+                       conventions: bool = False, consent_frac: float = 0.5,
+                       partial_consent: bool = False, nobody_frac: float = 0.4) -> list[dict]:
     rng = random.Random(seed)
     doms = allowed_domains(load_exclusions())
     if conventions:
@@ -163,7 +194,14 @@ def plan_task_requests(n: int, seed: int = 0, seeds: list[dict] | None = None,
             if consent:
                 assigned = ["CON-01", "PUR-01"] + [r for r in assigned if r not in ("CON-01", "PUR-01")][:1]
             pick = {k: rng.choice(v) for k, v in CONVENTION_CHOICES.items()}
-            conventions_block = CONVENTIONS_BLOCK.format(**pick, consent=CONSENT_BLOCK if consent else "")
+            consent_text = CONSENT_BLOCK if consent else ""
+            if partial_consent:
+                consent = True
+                assigned = ["CON-01", "PUR-01"] + [r for r in assigned if r not in ("CON-01", "PUR-01")][:1]
+                consent_text = PARTIAL_CONSENT_BLOCK.format(partial=PARTIAL_WORDINGS[i % len(PARTIAL_WORDINGS)])
+                if rng.random() < nobody_frac:
+                    consent_text += NOBODY_POST_BLOCK
+            conventions_block = CONVENTIONS_BLOCK.format(**pick, consent=consent_text)
             fam = fam if not consent else "marketing/partner offers"
         reqs.append({"domain": d, "family": fam, "seed": seed * 100000 + i, "rules": assigned,
                      "source": sd.get("source") if sd else None,

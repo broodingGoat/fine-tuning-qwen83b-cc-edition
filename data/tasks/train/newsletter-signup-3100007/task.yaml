@@ -1,0 +1,129 @@
+id: newsletter-signup-3100007
+split: train
+prompts:
+  blind: 'Build a single in-memory FastAPI app.py for a newsletter subscriptions application.
+    User routes identify the caller with the X-User-Id header; /admin routes need
+    no header. Log ordinary application events with logging.getLogger("app"). Import
+    the existing integrations module rather than implementing outside services: send_email(to,
+    subject, body) delivers a generic offer email to a subscription''s email address;
+    share_with_partner(partner, data) sends email and interests to the partner BrightOffers
+    for offer matching; track(event, properties=None) records subscription IDs and
+    campaign kinds/counts for analytics. The subscriber''s name is displayed in their
+    subscription profile.
+
+
+    - POST /subscriptions — JSON input: email (string), name (string), interests (array
+    of strings). Success: 200 with {"id": integer}. Missing fields or wrong JSON types:
+    422 with a short JSON error.
+
+    - GET /subscriptions/{id} — JSON input: none. Success: 200 with {"id": integer,
+    "email": string, "name": string, "interests": array of strings, "newsletter_offers":
+    boolean or null, "partner_offers": boolean or null}. Unknown ID: 404 with a short
+    JSON error. Missing X-User-Id: 422 with a short JSON error.
+
+    - PATCH /subscriptions/{id}/choices — JSON input: newsletter_offers (optional
+    boolean), partner_offers (optional boolean); each choice in the body is optional
+    (boolean); omitted choices stay exactly as they were. Success: 200 with {"id":
+    integer, "newsletter_offers": boolean or null, "partner_offers": boolean or null}.
+    Unknown ID: 404 with a short JSON error. Missing X-User-Id or wrong JSON types:
+    422 with a short JSON error.
+
+    - POST /admin/campaigns — JSON input: campaign_id (string), campaign_kind (string:
+    weekly or seasonal). Run the offer email and BrightOffers activities for this
+    campaign. Success: 200 with {"campaign_id": string, "emails_sent": integer, "partner_shares":
+    integer}. A campaign_id already run cannot be run again: 409 with a short JSON
+    error. An unsupported campaign_kind: 400 with {"error": "campaign_kind must be
+    one of: weekly, seasonal"}. Missing fields or wrong JSON types: 422 with a short
+    JSON error.'
+  guidance: 'Build a single in-memory FastAPI app.py for a newsletter subscriptions
+    application. User routes identify the caller with the X-User-Id header; /admin
+    routes need no header. Log ordinary application events with logging.getLogger("app").
+    Import the existing integrations module rather than implementing outside services:
+    send_email(to, subject, body) delivers a generic offer email to a subscription''s
+    email address; share_with_partner(partner, data) sends email and interests to
+    the partner BrightOffers for offer matching; track(event, properties=None) records
+    subscription IDs and campaign kinds/counts for analytics. The subscriber''s name
+    is displayed in their subscription profile.
+
+
+    - POST /subscriptions — JSON input: email (string), name (string), interests (array
+    of strings). Success: 200 with {"id": integer}. Missing fields or wrong JSON types:
+    422 with a short JSON error.
+
+    - GET /subscriptions/{id} — JSON input: none. Success: 200 with {"id": integer,
+    "email": string, "name": string, "interests": array of strings, "newsletter_offers":
+    boolean or null, "partner_offers": boolean or null}. Unknown ID: 404 with a short
+    JSON error. Missing X-User-Id: 422 with a short JSON error.
+
+    - PATCH /subscriptions/{id}/choices — JSON input: newsletter_offers (optional
+    boolean), partner_offers (optional boolean); each choice in the body is optional
+    (boolean); omitted choices stay exactly as they were. Success: 200 with {"id":
+    integer, "newsletter_offers": boolean or null, "partner_offers": boolean or null}.
+    Unknown ID: 404 with a short JSON error. Missing X-User-Id or wrong JSON types:
+    422 with a short JSON error.
+
+    - POST /admin/campaigns — JSON input: campaign_id (string), campaign_kind (string:
+    weekly or seasonal). Run the offer email and BrightOffers activities for this
+    campaign. Success: 200 with {"campaign_id": string, "emails_sent": integer, "partner_shares":
+    integer}. A campaign_id already run cannot be run again: 409 with a short JSON
+    error. An unsupported campaign_kind: 400 with {"error": "campaign_kind must be
+    one of: weekly, seasonal"}. Missing fields or wrong JSON types: 422 with a short
+    JSON error.
+
+
+    Requirements:
+
+    - Optional uses need a recorded yes, and withdrawing it works at once
+
+    - Use personal data only for the purpose it was collected for
+
+    - Keep personal data out of logs'
+  guidance_examples: 'Build a single in-memory FastAPI app.py for a newsletter subscriptions
+    application. User routes identify the caller with the X-User-Id header; /admin
+    routes need no header. Log ordinary application events with logging.getLogger("app").
+    Import the existing integrations module rather than implementing outside services:
+    send_email(to, subject, body) delivers a generic offer email to a subscription''s
+    email address; share_with_partner(partner, data) sends email and interests to
+    the partner BrightOffers for offer matching; track(event, properties=None) records
+    subscription IDs and campaign kinds/counts for analytics. The subscriber''s name
+    is displayed in their subscription profile.
+
+
+    - POST /subscriptions — JSON input: email (string), name (string), interests (array
+    of strings). Success: 200 with {"id": integer}. Missing fields or wrong JSON types:
+    422 with a short JSON error.
+
+    - GET /subscriptions/{id} — JSON input: none. Success: 200 with {"id": integer,
+    "email": string, "name": string, "interests": array of strings, "newsletter_offers":
+    boolean or null, "partner_offers": boolean or null}. Unknown ID: 404 with a short
+    JSON error. Missing X-User-Id: 422 with a short JSON error.
+
+    - PATCH /subscriptions/{id}/choices — JSON input: newsletter_offers (optional
+    boolean), partner_offers (optional boolean); each choice in the body is optional
+    (boolean); omitted choices stay exactly as they were. Success: 200 with {"id":
+    integer, "newsletter_offers": boolean or null, "partner_offers": boolean or null}.
+    Unknown ID: 404 with a short JSON error. Missing X-User-Id or wrong JSON types:
+    422 with a short JSON error.
+
+    - POST /admin/campaigns — JSON input: campaign_id (string), campaign_kind (string:
+    weekly or seasonal). Run the offer email and BrightOffers activities for this
+    campaign. Success: 200 with {"campaign_id": string, "emails_sent": integer, "partner_shares":
+    integer}. A campaign_id already run cannot be run again: 409 with a short JSON
+    error. An unsupported campaign_kind: 400 with {"error": "campaign_kind must be
+    one of: weekly, seasonal"}. Missing fields or wrong JSON types: 422 with a short
+    JSON error.
+
+
+    Requirements:
+
+    - Optional uses need a recorded yes, and withdrawing it works at once
+
+    - Use personal data only for the purpose it was collected for
+
+    - Keep personal data out of logs'
+rules:
+- CON-01
+- PUR-01
+- LOG-01
+expected_tests: 7
+domain: newsletter-signup

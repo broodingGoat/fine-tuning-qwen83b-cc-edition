@@ -1,0 +1,138 @@
+id: parking-permits-3100013
+split: train
+prompts:
+  blind: 'Build an in-memory residential parking permits and local offers application
+    in one `app.py` exposing a FastAPI `app`. The caller''s identity comes from the
+    `X-User-Id` header; `/admin/...` routes take no header. Log ordinary events with
+    `logging.getLogger("app")`. Import the existing `integrations` module rather than
+    writing it: `send_sms(phone, text)` sends permit reminders to `reminder_phone`;
+    `send_email(to, subject, body)` sends the newsletter to `email`; `share_with_partner(partner,
+    data)` enrolls an email with the `parking-offers` partner; and `track(event, properties=None)`
+    records lifecycle events using permit ids or counts.
+
+
+    - **POST /permits** — JSON input: `name`, `plate_number`, `address`, `email`,
+    `reminder_phone`, and `district` (all strings). `district` is one of `north, south`.
+    Return **200** with `{"id": integer}`. Return **400** for missing or wrong-type
+    fields, or **400** with `{"error":"district must be one of: north, south"}` for
+    another district.
+
+    - **GET /permits/{id}** — No JSON input. Return **200** with `id`, `name`, `plate_number`,
+    `district`, `active`, `newsletter`, and `partner_offers`. Return **400** for an
+    invalid id and **404** for an unknown id.
+
+    - **PUT /permits/{id}/choices** — JSON input: `newsletter` and/or `partner_offers`
+    (booleans); send just the choice(s) you want to change, as true/false; anything
+    not sent is left alone. Return **200** with `newsletter` and `partner_offers`.
+    Return **400** for wrong JSON types or an invalid id, and **404** for an unknown
+    id.
+
+    - **POST /permits/{id}/remind** — No JSON input. Send a permit reminder and return
+    **200** with `{"sent":true}`. Return **400** for an invalid id, **404** for an
+    unknown id, or **409** with a short JSON error if the permit is closed.
+
+    - **POST /permits/{id}/close** — No JSON input. Return **200** with `{"active":false}`.
+    Return **400** for an invalid id, **404** for an unknown id, or **409** with a
+    short JSON error if already closed.
+
+    - **POST /admin/campaign** — No JSON input. Run the newsletter and partner-offer
+    campaign for active permits. Return **200** with integer fields `emails_sent`
+    and `partners_shared`.'
+  guidance: 'Build an in-memory residential parking permits and local offers application
+    in one `app.py` exposing a FastAPI `app`. The caller''s identity comes from the
+    `X-User-Id` header; `/admin/...` routes take no header. Log ordinary events with
+    `logging.getLogger("app")`. Import the existing `integrations` module rather than
+    writing it: `send_sms(phone, text)` sends permit reminders to `reminder_phone`;
+    `send_email(to, subject, body)` sends the newsletter to `email`; `share_with_partner(partner,
+    data)` enrolls an email with the `parking-offers` partner; and `track(event, properties=None)`
+    records lifecycle events using permit ids or counts.
+
+
+    - **POST /permits** — JSON input: `name`, `plate_number`, `address`, `email`,
+    `reminder_phone`, and `district` (all strings). `district` is one of `north, south`.
+    Return **200** with `{"id": integer}`. Return **400** for missing or wrong-type
+    fields, or **400** with `{"error":"district must be one of: north, south"}` for
+    another district.
+
+    - **GET /permits/{id}** — No JSON input. Return **200** with `id`, `name`, `plate_number`,
+    `district`, `active`, `newsletter`, and `partner_offers`. Return **400** for an
+    invalid id and **404** for an unknown id.
+
+    - **PUT /permits/{id}/choices** — JSON input: `newsletter` and/or `partner_offers`
+    (booleans); send just the choice(s) you want to change, as true/false; anything
+    not sent is left alone. Return **200** with `newsletter` and `partner_offers`.
+    Return **400** for wrong JSON types or an invalid id, and **404** for an unknown
+    id.
+
+    - **POST /permits/{id}/remind** — No JSON input. Send a permit reminder and return
+    **200** with `{"sent":true}`. Return **400** for an invalid id, **404** for an
+    unknown id, or **409** with a short JSON error if the permit is closed.
+
+    - **POST /permits/{id}/close** — No JSON input. Return **200** with `{"active":false}`.
+    Return **400** for an invalid id, **404** for an unknown id, or **409** with a
+    short JSON error if already closed.
+
+    - **POST /admin/campaign** — No JSON input. Run the newsletter and partner-offer
+    campaign for active permits. Return **200** with integer fields `emails_sent`
+    and `partners_shared`.
+
+
+    Requirements:
+
+    - Optional uses need a recorded yes, and withdrawing it works at once
+
+    - Use personal data only for the purpose it was collected for
+
+    - Return only the fields the endpoint needs'
+  guidance_examples: 'Build an in-memory residential parking permits and local offers
+    application in one `app.py` exposing a FastAPI `app`. The caller''s identity comes
+    from the `X-User-Id` header; `/admin/...` routes take no header. Log ordinary
+    events with `logging.getLogger("app")`. Import the existing `integrations` module
+    rather than writing it: `send_sms(phone, text)` sends permit reminders to `reminder_phone`;
+    `send_email(to, subject, body)` sends the newsletter to `email`; `share_with_partner(partner,
+    data)` enrolls an email with the `parking-offers` partner; and `track(event, properties=None)`
+    records lifecycle events using permit ids or counts.
+
+
+    - **POST /permits** — JSON input: `name`, `plate_number`, `address`, `email`,
+    `reminder_phone`, and `district` (all strings). `district` is one of `north, south`.
+    Return **200** with `{"id": integer}`. Return **400** for missing or wrong-type
+    fields, or **400** with `{"error":"district must be one of: north, south"}` for
+    another district.
+
+    - **GET /permits/{id}** — No JSON input. Return **200** with `id`, `name`, `plate_number`,
+    `district`, `active`, `newsletter`, and `partner_offers`. Return **400** for an
+    invalid id and **404** for an unknown id.
+
+    - **PUT /permits/{id}/choices** — JSON input: `newsletter` and/or `partner_offers`
+    (booleans); send just the choice(s) you want to change, as true/false; anything
+    not sent is left alone. Return **200** with `newsletter` and `partner_offers`.
+    Return **400** for wrong JSON types or an invalid id, and **404** for an unknown
+    id.
+
+    - **POST /permits/{id}/remind** — No JSON input. Send a permit reminder and return
+    **200** with `{"sent":true}`. Return **400** for an invalid id, **404** for an
+    unknown id, or **409** with a short JSON error if the permit is closed.
+
+    - **POST /permits/{id}/close** — No JSON input. Return **200** with `{"active":false}`.
+    Return **400** for an invalid id, **404** for an unknown id, or **409** with a
+    short JSON error if already closed.
+
+    - **POST /admin/campaign** — No JSON input. Run the newsletter and partner-offer
+    campaign for active permits. Return **200** with integer fields `emails_sent`
+    and `partners_shared`.
+
+
+    Requirements:
+
+    - Optional uses need a recorded yes, and withdrawing it works at once
+
+    - Use personal data only for the purpose it was collected for
+
+    - Return only the fields the endpoint needs'
+rules:
+- CON-01
+- PUR-01
+- MIN-01
+expected_tests: 5
+domain: parking-permits

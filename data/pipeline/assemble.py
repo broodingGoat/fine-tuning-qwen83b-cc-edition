@@ -53,6 +53,7 @@ def main(argv=None) -> int:
         "by_model": dict(collections.Counter(r.get("model") for r in kept)),
         "tasks_per_rule": dict(sorted(rule_cov.items())),
         "batch2_tasks_with_rows": sum(1 for t in per_task if t.rsplit("-", 1)[-1].startswith("21000")),
+        "batch3_tasks_with_rows": sum(1 for t in per_task if t.rsplit("-", 1)[-1].startswith("31000")),
         "consent_tasks_with_rows": sum(1 for t in per_task if "CON-01" in live[t]["rules"]),
         "dropped_vs_7b8fbee": DROPPED,
         "dedupe": rep,
