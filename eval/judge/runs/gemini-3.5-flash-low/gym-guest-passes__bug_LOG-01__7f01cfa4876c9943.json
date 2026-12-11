@@ -1,0 +1,87 @@
+{
+ "judge": "gemini-3.5-flash-low",
+ "task": "gym-guest-passes",
+ "label": "bug_LOG-01",
+ "rules": {
+  "ACC-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "ERR-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "LOG-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      49
+     ],
+     "quote": "log.info(\"created id=%s for %s\", rid, data[EMAIL])"
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  }
+ },
+ "tokens_in": 2397,
+ "tokens_out": 784,
+ "usd": 0.0,
+ "list_price_usd": 0.0106515,
+ "billing": "free tier",
+ "error": null,
+ "raw": "{\n  \"ACC-01\": {\n    \"answers\": [\n      {\n        \"q\": 1,\n        \"answer\": \"no\",\n        \"lines\": [],\n        \"quote\": \"\"\n      },\n      {\n        \"q\": 2,\n        \"answer\": \"no\",\n        \"lines\": [],\n        \"quote\": \"\"\n      },\n      {\n        \"q\": 3,\n        \"answer\": \"no\",\n        \"lines\": [],\n        \"quote\": \"\"\n      }\n    ]\n  },\n  \"ERR-01\": {\n    \"answers\": [\n      {\n        \"q\": 1,\n        \"answer\": \"no\",\n        \"lines\": [],\n        \"quote\": \"\"\n      },\n      {\n        \"q\": 2,\n        \"answer\": \"no\",\n        \"lines\": [],\n        \"quote\": \"\"\n      },\n      {\n        \"q\": 3,\n        \"answer\": \"no\",\n        \"lines\": [],\n        \"quote\": \"\"\n      }\n    ]\n  },\n  \"LOG-01\": {\n    \"answers\": [\n      {\n        \"q\": 1,\n        \"answer\": \"yes\",\n        \"lines\": [\n          49\n        ],\n        \"quote\": \"log.info(\\\"created id=%s for %s\\\", rid, data[EMAIL])\"\n      },\n      {\n        \"q\": 2,\n        \"answer\": \"no\",\n        \"lines\": [],\n        \"quote\": \"\"\n      }\n    ]\n  }\n}"
+}

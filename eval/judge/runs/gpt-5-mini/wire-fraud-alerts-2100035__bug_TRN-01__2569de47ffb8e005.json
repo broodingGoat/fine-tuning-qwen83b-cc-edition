@@ -1,0 +1,106 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "wire-fraud-alerts-2100035",
+ "label": "bug_TRN-01",
+ "rules": {
+  "CON-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "PUR-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "TRN-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      137,
+      138
+     ],
+     "quote": "# The batch history is retained but omitted from this account view.\n        \"disclosures\": [],"
+    },
+    {
+     "q": 2,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      117,
+      120,
+      121,
+      122,
+      138
+     ],
+     "quote": "integrations.share_with_partner(...)\n                disclosures.setdefault(user_id, []).append({\n                    \"service\": \"partner\", \"partner\": body.partner, \"contact_email\": email\n            "
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      120,
+      121,
+      122,
+      138
+     ],
+     "quote": "disclosures.setdefault(user_id, []).append({\"service\": \"partner\", \"partner\": body.partner, \"contact_email\": email})\n        \"disclosures\": [],"
+    }
+   ]
+  }
+ },
+ "tokens_in": 3249,
+ "tokens_out": 1767,
+ "usd": 0.004346249999999999,
+ "list_price_usd": 0.004346249999999999,
+ "billing": "paid",
+ "error": null,
+ "raw": "{\"CON-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"PUR-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"TRN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [137, 138], \"quote\": \"# The batch history is retained but omitted from this account view.\\n        \\\"disclosures\\\": [],\"}, {\"q\": 2, \"answer\": \"yes\", \"lines\": [117, 120, 121, 122, 138], \"quote\": \"integrations.share_with_partner(...)\\n                disclosures.setdefault(user_id, []).append({\\n                    \\\"service\\\": \\\"partner\\\", \\\"partner\\\": body.partner, \\\"contact_email\\\": email\\n                })\\n        \\\"disclosures\\\": [],\"}, {\"q\": 3, \"answer\": \"yes\", \"lines\": [120, 121, 122, 138], \"quote\": \"disclosures.setdefault(user_id, []).append({\\\"service\\\": \\\"partner\\\", \\\"partner\\\": body.partner, \\\"contact_email\\\": email})\\n        \\\"disclosures\\\": [],\"}]}}"
+}

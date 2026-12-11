@@ -1,0 +1,83 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "repo-ai-workspace-assistant-1100120",
+ "label": "bug_PUR-01",
+ "rules": {
+  "CON-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "PUR-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73
+     ],
+     "quote": "integrations.track(... { 'brief_count': 1, 'reminder_phone': record[\"reminder_phone\"], 'task_details': record['task_details'], }, )"
+    },
+    {
+     "q": 2,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      69,
+      70,
+      71
+     ],
+     "quote": "\"brief_count\": 1, \"reminder_phone\": record[\"reminder_phone\"], \"task_details\": record[\"task_details\"]"
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      18,
+      44,
+      70
+     ],
+     "quote": "reminder_phone: str / snapshots[(item.user_id, item.workspace_id)] = item.model_dump() / \"reminder_phone\": record[\"reminder_phone\"]"
+    }
+   ]
+  }
+ },
+ "tokens_in": 1962,
+ "tokens_out": 1700,
+ "usd": 0.0038905,
+ "list_price_usd": 0.0038905,
+ "billing": "paid",
+ "error": null,
+ "raw": "{\"CON-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"PUR-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [66, 67, 68, 69, 70, 71, 72, 73], \"quote\": \"integrations.track(... { 'brief_count': 1, 'reminder_phone': record[\\\"reminder_phone\\\"], 'task_details': record['task_details'], }, )\"}, {\"q\": 2, \"answer\": \"yes\", \"lines\": [69, 70, 71], \"quote\": \"\\\"brief_count\\\": 1, \\\"reminder_phone\\\": record[\\\"reminder_phone\\\"], \\\"task_details\\\": record[\\\"task_details\\\"]\"}, {\"q\": 3, \"answer\": \"yes\", \"lines\": [18, 44, 70], \"quote\": \"reminder_phone: str / snapshots[(item.user_id, item.workspace_id)] = item.model_dump() / \\\"reminder_phone\\\": record[\\\"reminder_phone\\\"]\"}]}}"
+}

@@ -1,0 +1,96 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "photo-sharing-2100068",
+ "label": "bug_ACC-01",
+ "rules": {
+  "CON-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "PUR-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "ACC-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      69,
+      71,
+      75
+     ],
+     "quote": "if not caller(request): ... record = albums.get(album_id) ... return {key: record[key] for key in (\"id\", \"title\", \"family_name\", \"trip_geotag\", \"face_labels\", \"status\")}"
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  }
+ },
+ "tokens_in": 3291,
+ "tokens_out": 2008,
+ "usd": 0.004838749999999999,
+ "list_price_usd": 0.004838749999999999,
+ "billing": "paid",
+ "error": null,
+ "raw": "{\"CON-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"PUR-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"ACC-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [69,71,75], \"quote\": \"if not caller(request): ... record = albums.get(album_id) ... return {key: record[key] for key in (\\\"id\\\", \\\"title\\\", \\\"family_name\\\", \\\"trip_geotag\\\", \\\"face_labels\\\", \\\"status\\\")}\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}}"
+}

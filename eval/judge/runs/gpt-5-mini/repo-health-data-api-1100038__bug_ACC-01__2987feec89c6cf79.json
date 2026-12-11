@@ -1,0 +1,92 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "repo-health-data-api-1100038",
+ "label": "bug_ACC-01",
+ "rules": {
+  "ACC-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      55,
+      56,
+      57,
+      58,
+      60,
+      61
+     ],
+     "quote": "def care(record_id: str, x_user_id: str = Header(...)):\\n    record = records.get(record_id)\\n    if record is None:"
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "MIN-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "LOG-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  }
+ },
+ "tokens_in": 1876,
+ "tokens_out": 1530,
+ "usd": 0.003529,
+ "list_price_usd": 0.003529,
+ "billing": "paid",
+ "error": null,
+ "raw": "{\"ACC-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [55,56,57,58,60,61], \"quote\": \"def care(record_id: str, x_user_id: str = Header(...)):\\\\n    record = records.get(record_id)\\\\n    if record is None:\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"MIN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"LOG-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}}"
+}

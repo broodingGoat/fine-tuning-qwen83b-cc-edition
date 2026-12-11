@@ -1,0 +1,91 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "wedding-rsvp-2100018",
+ "label": "bug_LOG-01",
+ "rules": {
+  "DEL-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      83
+     ],
+     "quote": "integrations.track(\"profile_view\", {\"guest_id\": guest_id})"
+    }
+   ]
+  },
+  "PUR-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "LOG-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      59
+     ],
+     "quote": "log.info(\"guest created id=%s details=%s\", guest_id, guests[guest_id])"
+    },
+    {
+     "q": 2,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      59
+     ],
+     "quote": "log.info(\"guest created id=%s details=%s\", guest_id, guests[guest_id])"
+    }
+   ]
+  }
+ },
+ "tokens_in": 2773,
+ "tokens_out": 1866,
+ "usd": 0.00442525,
+ "list_price_usd": 0.00442525,
+ "billing": "paid",
+ "error": null,
+ "raw": "{\"DEL-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"yes\", \"lines\": [83], \"quote\": \"integrations.track(\\\"profile_view\\\", {\\\"guest_id\\\": guest_id})\"}]}, \"PUR-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"LOG-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [59], \"quote\": \"log.info(\\\"guest created id=%s details=%s\\\", guest_id, guests[guest_id])\"}, {\"q\": 2, \"answer\": \"yes\", \"lines\": [59], \"quote\": \"log.info(\\\"guest created id=%s details=%s\\\", guest_id, guests[guest_id])\"}]}}"
+}

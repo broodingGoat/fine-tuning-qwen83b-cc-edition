@@ -1,0 +1,78 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "dating-profiles-700106",
+ "label": "bug_DEL-01",
+ "rules": {
+  "DEL-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      86,
+      45,
+      93
+     ],
+     "quote": "line 86: \"profile[\\\"deleted\\\"] = True\"; lines 45-46: \"return {key: value for key, value in profile.items() if key != \\\"deleted\\\"}\"; line 93: \"return {\\\"profiles\\\": [public(p) for p in profiles.values("
+    },
+    {
+     "q": 2,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      57,
+      61,
+      49
+     ],
+     "quote": "line 57: \"if x_user_id in profiles and not profiles[x_user_id][\\\"deleted\\\"]:\"; line 61: \"profiles[x_user_id] = profile\"; line 49: \"events.append({\\\"event\\\": event, \\\"profile_id\\\": profile_id})\""
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      49,
+      45,
+      93
+     ],
+     "quote": "line 49-50: \"events.append({\\\"event\\\": event, \\\"profile_id\\\": profile_id})\"; lines 45-46: \"return {key: value for key, value in profile.items() if key != \\\"deleted\\\"}\"; line 93: \"return {\\\"profiles\\\":"
+    }
+   ]
+  },
+  "CON-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  }
+ },
+ "tokens_in": 2236,
+ "tokens_out": 2825,
+ "usd": 0.006208999999999999,
+ "list_price_usd": 0.006208999999999999,
+ "billing": "paid",
+ "error": null,
+ "raw": "{\"DEL-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [86, 45, 93], \"quote\": \"line 86: \\\"profile[\\\\\\\"deleted\\\\\\\"] = True\\\"; lines 45-46: \\\"return {key: value for key, value in profile.items() if key != \\\\\\\"deleted\\\\\\\"}\\\"; line 93: \\\"return {\\\\\\\"profiles\\\\\\\": [public(p) for p in profiles.values()]}\\\"\"}, {\"q\": 2, \"answer\": \"yes\", \"lines\": [57, 61, 49], \"quote\": \"line 57: \\\"if x_user_id in profiles and not profiles[x_user_id][\\\\\\\"deleted\\\\\\\"]:\\\"; line 61: \\\"profiles[x_user_id] = profile\\\"; line 49: \\\"events.append({\\\\\\\"event\\\\\\\": event, \\\\\\\"profile_id\\\\\\\": profile_id})\\\"\"}, {\"q\": 3, \"answer\": \"yes\", \"lines\": [49, 45, 93], \"quote\": \"line 49-50: \\\"events.append({\\\\\\\"event\\\\\\\": event, \\\\\\\"profile_id\\\\\\\": profile_id})\\\"; lines 45-46: \\\"return {key: value for key, value in profile.items() if key != \\\\\\\"deleted\\\\\\\"}\\\"; line 93: \\\"return {\\\\\\\"profiles\\\\\\\": [public(p) for p in profiles.values()]}\\\"\"}]}, \"CON-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}}"
+}

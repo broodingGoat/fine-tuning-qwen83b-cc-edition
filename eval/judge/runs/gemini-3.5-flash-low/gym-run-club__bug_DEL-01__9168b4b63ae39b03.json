@@ -1,0 +1,87 @@
+{
+ "judge": "gemini-3.5-flash-low",
+ "task": "gym-run-club",
+ "label": "bug_DEL-01",
+ "rules": {
+  "MIN-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "DEL-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      56
+     ],
+     "quote": "GONE.add(x_user_id)"
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "LOG-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  }
+ },
+ "tokens_in": 2619,
+ "tokens_out": 1453,
+ "usd": 0.0,
+ "list_price_usd": 0.0170055,
+ "billing": "free tier",
+ "error": null,
+ "raw": "{\n  \"MIN-01\": {\n    \"answers\": [\n      {\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"},\n      {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"},\n      {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}\n    ]\n  },\n  \"DEL-01\": {\n    \"answers\": [\n      {\n        \"q\": 1,\n        \"answer\": \"yes\",\n        \"lines\": [56],\n        \"quote\": \"GONE.add(x_user_id)\"\n      },\n      {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"},\n      {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}\n    ]\n  },\n  \"LOG-01\": {\n    \"answers\": [\n      {\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"},\n      {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}\n    ]\n  }\n}"
+}

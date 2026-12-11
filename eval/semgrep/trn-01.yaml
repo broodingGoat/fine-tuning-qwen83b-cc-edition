@@ -1,22 +1,4 @@
 rules:
-  - id: trn-01-outside-call-not-recorded
-    languages: [python]
-    severity: INFO
-    metadata: {rule: TRN-01}
-    message: A function sends a person's data to an outside service but records no disclosure. The "your data" page must list every place the data went.
-    patterns:
-      - pattern: |
-          def $F(...):
-            $...BODY
-      - metavariable-pattern:
-          metavariable: $...BODY
-          pattern-either:
-            - pattern: integrations.share_with_partner(...)
-            - pattern: integrations.send_email(...)
-            - pattern: integrations.send_sms(...)
-      - metavariable-regex:
-          metavariable: $...BODY
-          regex: ^(?![\s\S]*(?i)(disclos|audit|notice|ledger|history|\bnote\(|_note\(|record_shar|record_send|log_shar|log_send|sent_log|shared_with|recipients))[\s\S]*$
   - id: trn-01-data-page-skips-activity-list
     languages: [python]
     severity: WARNING
@@ -54,3 +36,35 @@ rules:
             ...
             <... $STORE ...>
             ...
+  - id: trn-01-data-page-hardcoded-empty
+    languages: [python]
+    severity: WARNING
+    metadata: {rule: TRN-01}
+    message: The "your data" page reports a list that is always empty, so whatever the app keeps there (activity, choices, where data was sent) is hidden from the person.
+    patterns:
+      - pattern-inside: |
+          @$APP.get($PATH, ...)
+          def $F(...):
+            ...
+      - metavariable-regex: {metavariable: $PATH, regex: '(?i).*(data|export|privacy|mine\b)'}
+      - pattern-regex: '["''][A-Za-z_ ]+["'']\s*:\s*(\[\s*\]|\{\s*\}|list\(\)|dict\(\)|set\(\))\s*[,}\n]'
+  - id: trn-01-send-without-any-record
+    languages: [python]
+    severity: INFO
+    metadata: {rule: TRN-01}
+    message: A function sends data to an outside service but writes nothing anywhere afterwards (no list, set or dictionary is updated, no helper is called), so the send cannot show up on the "your data" page.
+    patterns:
+      - pattern: |
+          def $F(...):
+            $...BODY
+      - metavariable-pattern:
+          metavariable: $...BODY
+          pattern-either:
+            - pattern: integrations.$SEND(...)
+            - pattern: send_email(...)
+            - pattern: send_sms(...)
+            - pattern: share_with_partner(...)
+            - pattern: track(...)
+      - metavariable-regex:
+          metavariable: $...BODY
+          regex: '^(?![\s\S]*(\.append\(|\.add\(|\.extend\(|\.update\(|setdefault\(|\.insert\(|\]\s*=[^=]|\]\s*\+=|\b\w*(disclos|record|note|log_send|log_share|remember|deliver|audit|ledger|histor)\w*\())[\s\S]*$'

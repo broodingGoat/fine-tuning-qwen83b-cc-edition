@@ -1,0 +1,72 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "newsletter-signup-700108",
+ "label": "bug_ACC-01",
+ "rules": {
+  "ACC-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      78,
+      80,
+      81,
+      84,
+      85
+     ],
+     "quote": "def get_profile(...)\n    subscriber(x_user_id)\n    profile = profiles.get(profile_id)\n    log.info(\"profile_viewed id=%s\", profile_id)\n    return profile_json(profile)"
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "ERR-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  }
+ },
+ "tokens_in": 2070,
+ "tokens_out": 1682,
+ "usd": 0.0038814999999999995,
+ "list_price_usd": 0.0038814999999999995,
+ "billing": "paid",
+ "error": null,
+ "raw": "{\"ACC-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [78, 80, 81, 84, 85], \"quote\": \"def get_profile(...)\\n    subscriber(x_user_id)\\n    profile = profiles.get(profile_id)\\n    log.info(\\\"profile_viewed id=%s\\\", profile_id)\\n    return profile_json(profile)\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"ERR-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}}"
+}

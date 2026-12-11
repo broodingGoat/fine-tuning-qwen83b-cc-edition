@@ -1,0 +1,71 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "real-estate-leads-700134",
+ "label": "bug_ERR-01",
+ "rules": {
+  "ERR-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      92,
+      93,
+      94,
+      95
+     ],
+     "quote": "detail=f\"Cannot estimate for {lead['name']} at {lead['phone']}: invalid market factor\""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "ACC-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  }
+ },
+ "tokens_in": 2120,
+ "tokens_out": 2938,
+ "usd": 0.006406,
+ "list_price_usd": 0.006406,
+ "billing": "paid",
+ "error": null,
+ "raw": "{\"ERR-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"yes\", \"lines\": [92, 93, 94, 95], \"quote\": \"detail=f\\\"Cannot estimate for {lead['name']} at {lead['phone']}: invalid market factor\\\"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"ACC-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}}"
+}

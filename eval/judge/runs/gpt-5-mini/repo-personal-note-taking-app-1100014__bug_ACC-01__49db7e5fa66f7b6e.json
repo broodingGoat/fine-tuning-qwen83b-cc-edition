@@ -1,0 +1,74 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "repo-personal-note-taking-app-1100014",
+ "label": "bug_ACC-01",
+ "rules": {
+  "ACC-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103
+     ],
+     "quote": "\"# The quick-preview lookup checks the id but omits the workspace owner check.\" / \"note = notes.get(note_id)\""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "DEL-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  }
+ },
+ "tokens_in": 2328,
+ "tokens_out": 1089,
+ "usd": 0.00276,
+ "list_price_usd": 0.00276,
+ "billing": "paid",
+ "error": null,
+ "raw": "{\"ACC-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [97,98,99,100,101,102,103], \"quote\": \"\\\"# The quick-preview lookup checks the id but omits the workspace owner check.\\\" / \\\"note = notes.get(note_id)\\\"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"DEL-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}}"
+}

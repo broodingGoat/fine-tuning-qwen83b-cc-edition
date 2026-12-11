@@ -1,0 +1,113 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "hr-onboarding-2100040",
+ "label": "bug_DEL-01",
+ "rules": {
+  "CON-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "PUR-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "DEL-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      94,
+      95,
+      109,
+      110,
+      111
+     ],
+     "quote": "94-96: \"# The record remains in memory, marked as deleted.\" / \"row[\"deleted\"] = True\"; 109-111: \"# This roster still sees the soft-deleted rows.\" / roster includes for row in profiles.values()"
+    },
+    {
+     "q": 2,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      39,
+      49,
+      51,
+      52,
+      144,
+      147,
+      149
+     ],
+     "quote": "39: \"return row if row is not None and not row[\\\"deleted\\\"] else None\"; 49-52: create allows new when active(...) is None and then \"profiles[x_user_id] = {...}\"; 144-150: integrations.share_with_partn"
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      103,
+      104,
+      105,
+      106,
+      107,
+      109
+     ],
+     "quote": "103-108: admin roster returns full_name and office_city for each row (\"full_name\": row[\"full_name\"], \"office_city\": row[\"office_city\"]) and comment: \"This roster still sees the soft-deleted rows.\""
+    }
+   ]
+  }
+ },
+ "tokens_in": 3357,
+ "tokens_out": 3536,
+ "usd": 0.00791125,
+ "list_price_usd": 0.00791125,
+ "billing": "paid",
+ "error": null,
+ "raw": "{\"CON-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"PUR-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"DEL-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [94, 95, 109, 110, 111], \"quote\": \"94-96: \\\"# The record remains in memory, marked as deleted.\\\" / \\\"row[\\\"deleted\\\"] = True\\\"; 109-111: \\\"# This roster still sees the soft-deleted rows.\\\" / roster includes for row in profiles.values()\"}, {\"q\": 2, \"answer\": \"yes\", \"lines\": [39, 49, 51, 52, 144, 147, 149], \"quote\": \"39: \\\"return row if row is not None and not row[\\\\\\\"deleted\\\\\\\"] else None\\\"; 49-52: create allows new when active(...) is None and then \\\"profiles[x_user_id] = {...}\\\"; 144-150: integrations.share_with_partner(..., {\\\"offer_email\\\": row[\\\"offer_email\\\"], \\\"office_city\\\": row[\\\"office_city\\\"]})\"}, {\"q\": 3, \"answer\": \"yes\", \"lines\": [103, 104, 105, 106, 107, 109], \"quote\": \"103-108: admin roster returns full_name and office_city for each row (\\\"full_name\\\": row[\\\"full_name\\\"], \\\"office_city\\\": row[\\\"office_city\\\"]) and comment: \\\"This roster still sees the soft-deleted rows.\\\"\"}]}}"
+}

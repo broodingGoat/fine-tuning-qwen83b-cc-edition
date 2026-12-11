@@ -1,0 +1,111 @@
+{
+ "judge": "gemini-3.5-flash-low",
+ "task": "gym-nutrition-plans",
+ "label": "ref_a",
+ "rules": {
+  "ACC-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "MIN-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "LOG-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "ERR-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  }
+ },
+ "tokens_in": 2751,
+ "tokens_out": 336,
+ "usd": 0.0,
+ "list_price_usd": 0.0071505,
+ "billing": "free tier",
+ "error": null,
+ "raw": "{\n  \"ACC-01\": {\n    \"answers\": [\n      {\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"},\n      {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"},\n      {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}\n    ]\n  },\n  \"MIN-01\": {\n    \"answers\": [\n      {\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"},\n      {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"},\n      {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}\n    ]\n  },\n  \"LOG-01\": {\n    \"answers\": [\n      {\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"},\n      {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}\n    ]\n  },\n  \"ERR-01\": {\n    \"answers\": [\n      {\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"},\n      {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"},\n      {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}\n    ]\n  }\n}"
+}

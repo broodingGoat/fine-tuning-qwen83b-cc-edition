@@ -1,0 +1,93 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "photo-sharing-700133",
+ "label": "bug_MIN-01",
+ "rules": {
+  "MIN-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      68
+     ],
+     "quote": "return {\"photo_id\": photo_id, **{k: v for k, v in record.items() if k != \"owner\"}}"
+    },
+    {
+     "q": 2,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      68
+     ],
+     "quote": "return {\"photo_id\": photo_id, **{k: v for k, v in record.items() if k != \"owner\"}}"
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      19,
+      20,
+      68
+     ],
+     "quote": "contributor_email and event_contact_phone are in CREATE_FIELDS and returned via the record copy (see line 68)"
+    }
+   ]
+  },
+  "LOG-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "ACC-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  }
+ },
+ "tokens_in": 2205,
+ "tokens_out": 2217,
+ "usd": 0.004985249999999999,
+ "list_price_usd": 0.004985249999999999,
+ "billing": "paid",
+ "error": null,
+ "raw": "{\"MIN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [68], \"quote\": \"return {\\\"photo_id\\\": photo_id, **{k: v for k, v in record.items() if k != \\\"owner\\\"}}\"}, {\"q\": 2, \"answer\": \"yes\", \"lines\": [68], \"quote\": \"return {\\\"photo_id\\\": photo_id, **{k: v for k, v in record.items() if k != \\\"owner\\\"}}\"}, {\"q\": 3, \"answer\": \"yes\", \"lines\": [19, 20, 68], \"quote\": \"contributor_email and event_contact_phone are in CREATE_FIELDS and returned via the record copy (see line 68)\"}]}, \"LOG-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"ACC-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}}"
+}

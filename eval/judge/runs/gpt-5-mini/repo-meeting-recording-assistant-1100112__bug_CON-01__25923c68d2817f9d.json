@@ -1,0 +1,72 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "repo-meeting-recording-assistant-1100112",
+ "label": "bug_CON-01",
+ "rules": {
+  "CON-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      72,
+      120
+     ],
+     "quote": "line 72: return {\"enabled\": preferences.get(user, True)}\nline 120: if preferences.get(user, True):"
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      72,
+      120
+     ],
+     "quote": "line 72: return {\"enabled\": preferences.get(user, True)}\nline 120: if preferences.get(user, True):"
+    }
+   ]
+  },
+  "PUR-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  }
+ },
+ "tokens_in": 2622,
+ "tokens_out": 1307,
+ "usd": 0.0032695,
+ "list_price_usd": 0.0032695,
+ "billing": "paid",
+ "error": null,
+ "raw": "{\"CON-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [72, 120], \"quote\": \"line 72: return {\\\"enabled\\\": preferences.get(user, True)}\\nline 120: if preferences.get(user, True):\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"yes\", \"lines\": [72, 120], \"quote\": \"line 72: return {\\\"enabled\\\": preferences.get(user, True)}\\nline 120: if preferences.get(user, True):\"}]}, \"PUR-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}}"
+}

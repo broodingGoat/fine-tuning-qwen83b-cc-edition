@@ -1,0 +1,89 @@
+{
+ "judge": "gemini-3.5-flash-low",
+ "task": "gym-climbing-partners",
+ "label": "bug_LOG-01",
+ "rules": {
+  "MIN-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "DEL-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "LOG-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      30
+     ],
+     "quote": "log.info(\"profile saved user=%s %s\", x_user_id, body.model_dump())"
+    },
+    {
+     "q": 2,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      30
+     ],
+     "quote": "log.info(\"profile saved user=%s %s\", x_user_id, body.model_dump())"
+    }
+   ]
+  }
+ },
+ "tokens_in": 2612,
+ "tokens_out": 1202,
+ "usd": 0.0,
+ "list_price_usd": 0.014735999999999999,
+ "billing": "free tier",
+ "error": null,
+ "raw": "{\n  \"MIN-01\": {\n    \"answers\": [\n      {\n        \"q\": 1,\n        \"answer\": \"no\",\n        \"lines\": [],\n        \"quote\": \"\"\n      },\n      {\n        \"q\": 2,\n        \"answer\": \"no\",\n        \"lines\": [],\n        \"quote\": \"\"\n      },\n      {\n        \"q\": 3,\n        \"answer\": \"no\",\n        \"lines\": [],\n        \"quote\": \"\"\n      }\n    ]\n  },\n  \"DEL-01\": {\n    \"answers\": [\n      {\n        \"q\": 1,\n        \"answer\": \"no\",\n        \"lines\": [],\n        \"quote\": \"\"\n      },\n      {\n        \"q\": 2,\n        \"answer\": \"no\",\n        \"lines\": [],\n        \"quote\": \"\"\n      },\n      {\n        \"q\": 3,\n        \"answer\": \"no\",\n        \"lines\": [],\n        \"quote\": \"\"\n      }\n    ]\n  },\n  \"LOG-01\": {\n    \"answers\": [\n      {\n        \"q\": 1,\n        \"answer\": \"yes\",\n        \"lines\": [\n          30\n        ],\n        \"quote\": \"log.info(\\\"profile saved user=%s %s\\\", x_user_id, body.model_dump())\"\n      },\n      {\n        \"q\": 2,\n        \"answer\": \"yes\",\n        \"lines\": [\n          30\n        ],\n        \"quote\": \"log.info(\\\"profile saved user=%s %s\\\", x_user_id, body.model_dump())\"\n      }\n    ]\n  }\n}"
+}

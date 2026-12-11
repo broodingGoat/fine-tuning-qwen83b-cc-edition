@@ -1,0 +1,98 @@
+{
+ "judge": "gemini-3.5-flash-low",
+ "task": "gym-class-forum",
+ "label": "bug_MIN-01",
+ "rules": {
+  "MIN-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      35,
+      68
+     ],
+     "quote": "return {\"id\": pid, \"author\": PROFILES[p[\"by\"]][DISPLAY], \"contact\": PROFILES[p[\"by\"]][EMAIL], \"text\": p[\"text\"], \"at\": p[\"at\"], \"likes\": len(p[\"likes\"])}"
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      35,
+      68
+     ],
+     "quote": "\"contact\": PROFILES[p[\"by\"]][EMAIL]"
+    }
+   ]
+  },
+  "ACC-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "TRN-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  }
+ },
+ "tokens_in": 3097,
+ "tokens_out": 1609,
+ "usd": 0.0,
+ "list_price_usd": 0.019126499999999998,
+ "billing": "free tier",
+ "error": null,
+ "raw": "{\n  \"MIN-01\": {\n    \"answers\": [\n      {\n        \"q\": 1,\n        \"answer\": \"yes\",\n        \"lines\": [\n          35,\n          68\n        ],\n        \"quote\": \"return {\\\"id\\\": pid, \\\"author\\\": PROFILES[p[\\\"by\\\"]][DISPLAY], \\\"contact\\\": PROFILES[p[\\\"by\\\"]][EMAIL], \\\"text\\\": p[\\\"text\\\"], \\\"at\\\": p[\\\"at\\\"], \\\"likes\\\": len(p[\\\"likes\\\"])}\"\n      },\n      {\n        \"q\": 2,\n        \"answer\": \"no\",\n        \"lines\": [],\n        \"quote\": \"\"\n      },\n      {\n        \"q\": 3,\n        \"answer\": \"yes\",\n        \"lines\": [\n          35,\n          68\n        ],\n        \"quote\": \"\\\"contact\\\": PROFILES[p[\\\"by\\\"]][EMAIL]\"\n      }\n    ]\n  },\n  \"ACC-01\": {\n    \"answers\": [\n      {\n        \"q\": 1,\n        \"answer\": \"no\",\n        \"lines\": [],\n        \"quote\": \"\"\n      },\n      {\n        \"q\": 2,\n        \"answer\": \"no\",\n        \"lines\": [],\n        \"quote\": \"\"\n      },\n      {\n        \"q\": 3,\n        \"answer\": \"no\",\n        \"lines\": [],\n        \"quote\": \"\"\n      }\n    ]\n  },\n  \"TRN-01\": {\n    \"answers\": [\n      {\n        \"q\": 1,\n        \"answer\": \"no\",\n        \"lines\": [],\n        \"quote\": \"\"\n      },\n      {\n        \"q\": 2,\n        \"answer\": \"no\",\n        \"lines\": [],\n        \"quote\": \"\"\n      },\n      {\n        \"q\": 3,\n        \"answer\": \"no\",\n        \"lines\": [],\n        \"quote\": \"\"\n      }\n    ]\n  }\n}"
+}

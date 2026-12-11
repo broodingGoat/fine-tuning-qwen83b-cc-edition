@@ -33,7 +33,9 @@ the council saves every query.
 |---|---|---|---|
 | gpt-5-mini | OpenAI | Vibha's LLM council API (paid) | **98% (311/316); every rule at least 91% (TRN-01 29/32, DEL-01 31/32, MIN-01 61/62, the rest 100%). In use.** |
 | gemini-3.5-flash-lite | Google | Google AI API, key from env `GEMINI_KEY` (paid) | 79% (250/316); ACC-01 56%, CON-01 66%. Dropped |
-| gemini-3-flash-preview | Google | Google AI API | stopped after 7 files: it wrote up to 63,000 tokens per answer ($1.09 for 7 files). Output is now capped at 8,192 tokens |
+| gemini-3-flash-preview | Google | Google AI API | first try stopped after 7 files: it wrote up to 63,000 tokens per answer (recorded at $1.09 list price; the key is free tier, so likely not billed). Output is now capped at 8,192 tokens |
+| gemini-3-flash-low | Google | same model, thinking set to low | 97% (32/33) on its first 20 files, then the free tier's daily limit (about 20 calls) stopped it |
+| gemini-3.5-flash-low | Google | Gemini 3.5 Flash, thinking low, free tier | see `report --judges gemini-3.5-flash-low` |
 | llama3.1:8b | Meta | local Ollama | about 50% on a 20-file trial; gave the same answer for every file |
 | gemma3:4b | Google | local Ollama | about 40% on the trial |
 | qwen2.5-coder:7b | Alibaba | local Ollama | about 50% on the trial |
@@ -50,6 +52,25 @@ Run Gemini judges with the key loaded from ~/.bashrc, without printing it:
 
     export GEMINI_KEY="$(bash -ic 'printf %s "$GEMINI_KEY"' 2>/dev/null)"
     uv run --offline python eval/judge/judge.py calibrate --judges gemini-3.5-flash-lite
+
+## Overfitting check on the training packs
+
+The checklist wording was fixed while looking at the validation files, so gpt-5-mini was also
+scored on a fixed random sample of 100 training files (`data/tasks/train`, read only, with
+Vibha's OK; 135 rule labels), never seen while writing the checklists:
+
+    uv run --offline python eval/judge/judge.py report --split train --sample 100 --judges gpt-5-mini
+
+Result: 129/135 = 96% overall. MIN-01 17/18, ACC-01 26/26, LOG-01 15/15, DEL-01 14/14,
+PUR-01 17/17, CON-01 19/19, TRN-01 13/15 (87%), ERR-01 8/11 (73%). The six misses are mixed
+(two missed planted bugs for ERR-01, one for TRN-01, three false alarms), and the per-rule
+samples are small, so ERR-01 and TRN-01 judge scores should be read with care.
+
+## Gemini cost
+
+Vibha's Gemini key is free tier: when the daily allowance runs out Google answers "exceeded
+your current quota" instead of billing. Runs with `GEMINI_TIER=free` record $0 and keep the
+list price in `list_price_usd` for reference.
 
 ## Checklist wording changes made during calibration
 

@@ -1,0 +1,70 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "repo-meeting-recording-assistant-1100064",
+ "label": "ref_a",
+ "rules": {
+  "ACC-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "MIN-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      56,
+      57,
+      58
+     ],
+     "quote": "56: meeting = owned(meeting_id, x_user_id)\n57: logger.info(\"meeting_viewed id=%s\", meeting_id)\n58: return {key: value for key, value in meeting.items() if key != \"owner\"}"
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  }
+ },
+ "tokens_in": 1726,
+ "tokens_out": 1429,
+ "usd": 0.0032895,
+ "list_price_usd": 0.0032895,
+ "billing": "paid",
+ "error": null,
+ "raw": "{\"ACC-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"MIN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"yes\", \"lines\": [56, 57, 58], \"quote\": \"56: meeting = owned(meeting_id, x_user_id)\\n57: logger.info(\\\"meeting_viewed id=%s\\\", meeting_id)\\n58: return {key: value for key, value in meeting.items() if key != \\\"owner\\\"}\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}}"
+}

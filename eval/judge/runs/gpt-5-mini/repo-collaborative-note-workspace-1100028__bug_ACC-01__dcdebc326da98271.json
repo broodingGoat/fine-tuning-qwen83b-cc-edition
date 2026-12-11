@@ -1,0 +1,72 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "repo-collaborative-note-workspace-1100028",
+ "label": "bug_ACC-01",
+ "rules": {
+  "ACC-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      103,
+      105,
+      106,
+      107,
+      109
+     ],
+     "quote": "@app.get(\"/invitations/{invitation_id}\")\n    # The detail view looks up the draft by URL id but omits the workspace check.\n    invitation = invitations.get(invitation_id)\n    if invitation is None:\n  "
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "ERR-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  }
+ },
+ "tokens_in": 2597,
+ "tokens_out": 2225,
+ "usd": 0.00509925,
+ "list_price_usd": 0.00509925,
+ "billing": "paid",
+ "error": null,
+ "raw": "{\"ACC-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [103, 105, 106, 107, 109], \"quote\": \"@app.get(\\\"/invitations/{invitation_id}\\\")\\n    # The detail view looks up the draft by URL id but omits the workspace check.\\n    invitation = invitations.get(invitation_id)\\n    if invitation is None:\\n        raise HTTPException(status_code=404, detail=\\\"Invitation unavailable\\\")\\n    return public(invitation)\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"ERR-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}}"
+}

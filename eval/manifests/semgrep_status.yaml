@@ -1,0 +1,14 @@
+# Which Semgrep rules count as evidence. Written from the training packs (data/tasks/train, the
+# development set); validation (eval/tasks/val) is the test set and was not used to tune these.
+# A rule is 'evidence' only if, on train, it catches at least 80% of planted bugs and flags at
+# most 5% of correct references. Otherwise its flags are 'flag only, not evidence'.
+# Measured 2026-12-11 with: uv run --offline python eval/tools/semgrep_check.py --split train|val
+status:
+  MIN-01: {status: 'flag only, not evidence', train_caught: '16/113', train_false_alarms: '9/226', val_caught: '31/31', val_false_alarms: '0/84'}
+  ACC-01: {status: 'flag only, not evidence', train_caught: '106/144', train_false_alarms: '8/288', val_caught: '24/24', val_false_alarms: '11/64'}
+  LOG-01: {status: 'evidence', train_caught: '74/90', train_false_alarms: '4/180', val_caught: '23/23', val_false_alarms: '0/61'}
+  ERR-01: {status: 'flag only, not evidence', train_caught: '59/84', train_false_alarms: '1/168', val_caught: '16/16', val_false_alarms: '0/42'}
+  DEL-01: {status: 'evidence', train_caught: '77/86', train_false_alarms: '3/172', val_caught: '16/16', val_false_alarms: '0/43'}
+  PUR-01: {status: 'flag only, not evidence', train_caught: '44/107', train_false_alarms: '4/214', val_caught: '15/16', val_false_alarms: '0/46'}
+  CON-01: {status: 'flag only, not evidence', train_caught: '58/122', train_false_alarms: '6/244', val_caught: '2/16', val_false_alarms: '0/46'}
+  TRN-01: {status: 'flag only, not evidence', train_caught: '41/61', train_false_alarms: '0/122', val_caught: '9/16', val_false_alarms: '2/46'}

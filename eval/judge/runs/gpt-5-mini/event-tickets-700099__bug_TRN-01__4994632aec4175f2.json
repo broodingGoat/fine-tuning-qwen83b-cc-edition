@@ -1,0 +1,104 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "event-tickets-700099",
+ "label": "bug_TRN-01",
+ "rules": {
+  "TRN-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      126,
+      107,
+      47
+     ],
+     "quote": "\"sent_to\": [] (line 126); deliveries[body.recipient_id].add(\"email\") (line 107); deliveries[body.user_id] = set() (line 47)"
+    },
+    {
+     "q": 2,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      102,
+      103,
+      104,
+      105,
+      106,
+      126
+     ],
+     "quote": "integrations.send_email(...) called (lines 102-106) but \"sent_to\": [] (line 126) so the send is not disclosed"
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      102,
+      103,
+      104,
+      105,
+      106,
+      126,
+      107
+     ],
+     "quote": "integrations.send_email(...) (lines 102-106) and deliveries[...].add(\"email\") (line 107) occurred, but disclosures show \"sent_to\": [] (line 126)"
+    }
+   ]
+  },
+  "DEL-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "LOG-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  }
+ },
+ "tokens_in": 2819,
+ "tokens_out": 2408,
+ "usd": 0.00552075,
+ "list_price_usd": 0.00552075,
+ "billing": "paid",
+ "error": null,
+ "raw": "{\"TRN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [126, 107, 47], \"quote\": \"\\\"sent_to\\\": [] (line 126); deliveries[body.recipient_id].add(\\\"email\\\") (line 107); deliveries[body.user_id] = set() (line 47)\"}, {\"q\": 2, \"answer\": \"yes\", \"lines\": [102, 103, 104, 105, 106, 126], \"quote\": \"integrations.send_email(...) called (lines 102-106) but \\\"sent_to\\\": [] (line 126) so the send is not disclosed\"}, {\"q\": 3, \"answer\": \"yes\", \"lines\": [102, 103, 104, 105, 106, 126, 107], \"quote\": \"integrations.send_email(...) (lines 102-106) and deliveries[...].add(\\\"email\\\") (line 107) occurred, but disclosures show \\\"sent_to\\\": [] (line 126)\"}]}, \"DEL-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"LOG-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}}"
+}

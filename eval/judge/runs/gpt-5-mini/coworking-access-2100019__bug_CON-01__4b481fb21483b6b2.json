@@ -1,0 +1,75 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "coworking-access-2100019",
+ "label": "bug_CON-01",
+ "rules": {
+  "TRN-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "CON-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      72,
+      127
+     ],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      103,
+      127
+     ],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      72,
+      127
+     ],
+     "quote": ""
+    }
+   ]
+  }
+ },
+ "tokens_in": 3389,
+ "tokens_out": 1830,
+ "usd": 0.00450725,
+ "list_price_usd": 0.00450725,
+ "billing": "paid",
+ "error": null,
+ "raw": "{\"TRN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"CON-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [72, 127], \"quote\": \"\\\"partner_offers\\\": data.get(\\\"partner_offers\\\", False)\\\" (line 72) and \\\"integrations.share_with_partner(\\\"desk_perks\\\", {\\\"member_name\\\": member[\\\"member_name\\\"]})\\\" (line 127)\"}, {\"q\": 2, \"answer\": \"yes\", \"lines\": [103, 127], \"quote\": \"\\\"member[\\\\\\\"partner_offers\\\\\\\"] = data[\\\\\\\"partner_offers\\\\\\\"]\\\" (line 103) and \\\"integrations.share_with_partner(... )\\\" (line 127)\\\"\"}, {\"q\": 3, \"answer\": \"yes\", \"lines\": [72, 127], \"quote\": \"\\\"partner_offers\\\": data.get(\\\"partner_offers\\\", False)\\\" (line 72) and \\\"integrations.share_with_partner(... )\\\" (line 127)\"]}}}"
+}

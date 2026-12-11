@@ -1,0 +1,76 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "ride-share-receipts-700098",
+ "label": "ref_a",
+ "rules": {
+  "DEL-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "TRN-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      64,
+      91,
+      45,
+      46,
+      47,
+      48,
+      110,
+      111,
+      112
+     ],
+     "quote": "\"        \\\"owner\\\": user,\" (line 64) | \"        \\\"owner\\\": receipt[\\\"owner\\\"],\" (line 91) | \"return {field: receipt[field] for field in (\\n        \\\"id\\\", \\\"rider_name\\\", \\\"pickup\\\", \\\"dropoff\\\", \\\"em"
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  }
+ },
+ "tokens_in": 2639,
+ "tokens_out": 2630,
+ "usd": 0.00591975,
+ "list_price_usd": 0.00591975,
+ "billing": "paid",
+ "error": null,
+ "raw": "{\"DEL-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"TRN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [64, 91, 45, 46, 47, 48, 110, 111, 112], \"quote\": \"\\\"        \\\\\\\"owner\\\\\\\": user,\\\" (line 64) | \\\"        \\\\\\\"owner\\\\\\\": receipt[\\\\\\\"owner\\\\\\\"],\\\" (line 91) | \\\"return {field: receipt[field] for field in (\\\\n        \\\\\\\"id\\\\\\\", \\\\\\\"rider_name\\\\\\\", \\\\\\\"pickup\\\\\\\", \\\\\\\"dropoff\\\\\\\", \\\\\\\"email\\\\\\\", \\\\\\\"created_on\\\\\\\"\\\\n    )}\\\" (lines 45-48) | \\\"{key: delivery[key] for key in (\\\\n                \\\\\\\"receipt_id\\\\\\\", \\\\\\\"service\\\\\\\", \\\\\\\"destination\\\\\\\", \\\\\\\"sent_on\\\\\\\"\\\\n            )}\\\" (lines 110-112)\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}}"
+}

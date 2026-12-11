@@ -1,0 +1,75 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "repo-online-banking-1100031",
+ "label": "bug_ACC-01",
+ "rules": {
+  "ACC-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91
+     ],
+     "quote": "84| @app.post(\"/profile-updates/{id}/submit\")\n85| def submit(id: int, user: str = Header(alias=\"X-User-Id\")):\n86|     row = records.get(id)\n87|     if row is None:\n88|         raise HTTPException(404,"
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "MIN-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  }
+ },
+ "tokens_in": 2099,
+ "tokens_out": 1388,
+ "usd": 0.00330075,
+ "list_price_usd": 0.00330075,
+ "billing": "paid",
+ "error": null,
+ "raw": "{\"ACC-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [84, 85, 86, 87, 88, 89, 90, 91], \"quote\": \"84| @app.post(\\\"/profile-updates/{id}/submit\\\")\\n85| def submit(id: int, user: str = Header(alias=\\\"X-User-Id\\\")):\\n86|     row = records.get(id)\\n87|     if row is None:\\n88|         raise HTTPException(404, \\\"Request not found\\\")\\n89|     row[\\\"status\\\"] = \\\"submitted\\\"\\n90|     log.info(\\\"profile update submitted id=%s\\\", id)\\n91|     return {\\\"id\\\": id, \\\"status\\\": row[\\\"status\\\"]}\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"MIN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}}"
+}

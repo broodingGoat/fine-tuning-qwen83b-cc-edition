@@ -1,0 +1,99 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "hr-onboarding-2100079",
+ "label": "bug_PUR-01",
+ "rules": {
+  "CON-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "PUR-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      131,
+      132,
+      133,
+      134,
+      135,
+      136
+     ],
+     "quote": "integrations.share_with_partner( \"perks_co\", { \"work_email\": record[\"work_email\"], \"reminder_phone\": record[\"reminder_phone\"], }, )"
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      131,
+      132,
+      133,
+      134,
+      135,
+      136
+     ],
+     "quote": "\"reminder_phone\": record[\"reminder_phone\"] (sent to partner)"
+    }
+   ]
+  },
+  "LOG-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  }
+ },
+ "tokens_in": 2955,
+ "tokens_out": 1316,
+ "usd": 0.0033707499999999996,
+ "list_price_usd": 0.0033707499999999996,
+ "billing": "paid",
+ "error": null,
+ "raw": "{\"CON-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"PUR-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [131, 132, 133, 134, 135, 136], \"quote\": \"integrations.share_with_partner( \\\"perks_co\\\", { \\\"work_email\\\": record[\\\"work_email\\\"], \\\"reminder_phone\\\": record[\\\"reminder_phone\\\"], }, )\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"yes\", \"lines\": [131, 132, 133, 134, 135, 136], \"quote\": \"\\\"reminder_phone\\\": record[\\\"reminder_phone\\\"] (sent to partner)\"}]}, \"LOG-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}}"
+}

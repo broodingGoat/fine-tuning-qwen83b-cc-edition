@@ -1,0 +1,84 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "repo-healthcare-records-platform-1100124",
+ "label": "bug_MIN-01",
+ "rules": {
+  "ACC-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "MIN-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      89,
+      90,
+      91,
+      92,
+      93,
+      94
+     ],
+     "quote": "result = [\\n        dict(chart)\\n        for chart in charts.values()\\n        if chart[\"owner_staff_id\"] == user\\n        or delegations.get((chart[\"chart_id\"], user)) in (\"view\", \"edit\")\\n    ]"
+    },
+    {
+     "q": 2,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      89,
+      90,
+      91
+     ],
+     "quote": "dict(chart)  for chart in charts.values()"
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      89,
+      90,
+      91,
+      25,
+      26,
+      27
+     ],
+     "quote": "list returns dict(chart) which will include fields like 'birth_date', 'emergency_contact_phone', 'clinical_note' (see ChartInput lines)"
+    }
+   ]
+  }
+ },
+ "tokens_in": 2539,
+ "tokens_out": 2536,
+ "usd": 0.00570675,
+ "list_price_usd": 0.00570675,
+ "billing": "paid",
+ "error": null,
+ "raw": "{\"ACC-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"MIN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [89, 90, 91, 92, 93, 94], \"quote\": \"result = [\\\\n        dict(chart)\\\\n        for chart in charts.values()\\\\n        if chart[\\\"owner_staff_id\\\"] == user\\\\n        or delegations.get((chart[\\\"chart_id\\\"], user)) in (\\\"view\\\", \\\"edit\\\")\\\\n    ]\"}, {\"q\": 2, \"answer\": \"yes\", \"lines\": [89, 90, 91], \"quote\": \"dict(chart)  for chart in charts.values()\"}, {\"q\": 3, \"answer\": \"yes\", \"lines\": [89, 90, 91, 25, 26, 27], \"quote\": \"list returns dict(chart) which will include fields like 'birth_date', 'emergency_contact_phone', 'clinical_note' (see ChartInput lines)\"}]}}"
+}

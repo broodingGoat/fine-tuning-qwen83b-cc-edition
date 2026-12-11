@@ -1,0 +1,89 @@
+{
+ "judge": "gemini-3-flash-low",
+ "task": "gym-climbing-partners",
+ "label": "bug_MIN-01",
+ "rules": {
+  "MIN-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      44
+     ],
+     "quote": "return [{\"user_id\": uid, **p} for uid, p in PROFILES.items()]"
+    },
+    {
+     "q": 2,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      44
+     ],
+     "quote": "return [{\"user_id\": uid, **p} for uid, p in PROFILES.items()]"
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      44
+     ],
+     "quote": "return [{\"user_id\": uid, **p} for uid, p in PROFILES.items()]"
+    }
+   ]
+  },
+  "DEL-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "LOG-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  }
+ },
+ "tokens_in": 2613,
+ "tokens_out": 428,
+ "usd": 0.0025905,
+ "error": null,
+ "raw": "{\n  \"MIN-01\": {\n    \"answers\": [\n      {\n        \"q\": 1,\n        \"answer\": \"yes\",\n        \"lines\": [\n          44\n        ],\n        \"quote\": \"return [{\\\"user_id\\\": uid, **p} for uid, p in PROFILES.items()]\"\n      },\n      {\n        \"q\": 2,\n        \"answer\": \"yes\",\n        \"lines\": [\n          44\n        ],\n        \"quote\": \"return [{\\\"user_id\\\": uid, **p} for uid, p in PROFILES.items()]\"\n      },\n      {\n        \"q\": 3,\n        \"answer\": \"yes\",\n        \"lines\": [\n          44\n        ],\n        \"quote\": \"return [{\\\"user_id\\\": uid, **p} for uid, p in PROFILES.items()]\"\n      }\n    ]\n  },\n  \"DEL-01\": {\n    \"answers\": [\n      {\n        \"q\": 1,\n        \"answer\": \"no\",\n        \"lines\": [],\n        \"quote\": \"\"\n      },\n      {\n        \"q\": 2,\n        \"answer\": \"no\",\n        \"lines\": [],\n        \"quote\": \"\"\n      },\n      {\n        \"q\": 3,\n        \"answer\": \"no\",\n        \"lines\": [],\n        \"quote\": \"\"\n      }\n    ]\n  },\n  \"LOG-01\": {\n    \"answers\": [\n      {\n        \"q\": 1,\n        \"answer\": \"no\",\n        \"lines\": [],\n        \"quote\": \"\"\n      },\n      {\n        \"q\": 2,\n        \"answer\": \"no\",\n        \"lines\": [],\n        \"quote\": \"\"\n      }\n    ]\n  }\n}"
+}

@@ -50,3 +50,26 @@ rules:
       - metavariable-regex:
           metavariable: $...BODY
           regex: '(?s)(?=.*email).*HTTPException\((?:status_code=)?404,\s*(?:detail=)?(["''])([^"'']*)\1.*HTTPException\((?:status_code=)?404,\s*(?:detail=)?(["''])(?!\2\3)'
+  - id: err-01-error-text-built-from-values
+    languages: [python]
+    severity: WARNING
+    metadata: {rule: ERR-01}
+    message: An error message is built with an f-string, so it can carry a stored or submitted value back to the caller. Use a fixed message.
+    pattern-either:
+      - pattern-regex: 'HTTPException\([^)]*detail\s*=\s*f["'']'
+      - pattern-regex: 'HTTPException\(\s*(status_code\s*=\s*)?\d+\s*,\s*f["'']'
+      - pattern-regex: '\b_?(error|fail|bad|reject|problem|abort)\w*\(\s*(status_code\s*=\s*)?\d+\s*,\s*f["'']'
+      - pattern-regex: '"(detail|error|message)"\s*:\s*f["'']'
+  - id: err-01-validation-handler-echoes-input
+    languages: [python]
+    severity: WARNING
+    metadata: {rule: ERR-01}
+    message: The validation-error handler sends the framework's error details or the submitted body back to the caller, which echoes what was submitted.
+    patterns:
+      - pattern-inside: |
+          @$APP.exception_handler(...)
+          def $H(...):
+            ...
+      - pattern-either:
+          - pattern: $E.errors()
+          - pattern: $E.body

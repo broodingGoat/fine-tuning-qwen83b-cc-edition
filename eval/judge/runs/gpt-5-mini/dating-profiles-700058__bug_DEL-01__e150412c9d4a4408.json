@@ -1,0 +1,88 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "dating-profiles-700058",
+ "label": "bug_DEL-01",
+ "rules": {
+  "DEL-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      82,
+      90,
+      91,
+      92,
+      93
+     ],
+     "quote": "82: row[\"deleted\"] = True ; 90-93: return {\"profiles\": [ {key: value for key, value in row.items() if key != \"deleted\"} for row in profiles.values() ] }"
+    },
+    {
+     "q": 2,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      61,
+      62,
+      63,
+      69,
+      82,
+      90,
+      91,
+      92,
+      93
+     ],
+     "quote": "61-62: if x_user_id in profiles and not profiles[x_user_id].get(\"deleted\"): raise HTTPException(...); 63-69: create new row ... profiles[x_user_id] = row; 82: row[\"deleted\"] = True; 90-93: export iter"
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      82,
+      90,
+      91,
+      92,
+      93
+     ],
+     "quote": "82: row[\"deleted\"] = True (deleted flag kept) ; 90-93: admin export returns all entries from profiles.values() and includes personal fields (only strips the deleted flag)"
+    }
+   ]
+  },
+  "PUR-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  }
+ },
+ "tokens_in": 2305,
+ "tokens_out": 2677,
+ "usd": 0.005930250000000001,
+ "list_price_usd": 0.005930250000000001,
+ "billing": "paid",
+ "error": null,
+ "raw": "{\"DEL-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [82, 90, 91, 92, 93], \"quote\": \"82: row[\\\"deleted\\\"] = True ; 90-93: return {\\\"profiles\\\": [ {key: value for key, value in row.items() if key != \\\"deleted\\\"} for row in profiles.values() ] }\"}, {\"q\": 2, \"answer\": \"yes\", \"lines\": [61, 62, 63, 69, 82, 90, 91, 92, 93], \"quote\": \"61-62: if x_user_id in profiles and not profiles[x_user_id].get(\\\"deleted\\\"): raise HTTPException(...); 63-69: create new row ... profiles[x_user_id] = row; 82: row[\\\"deleted\\\"] = True; 90-93: export iterates for row in profiles.values() and returns entries (does not filter deleted)\"}, {\"q\": 3, \"answer\": \"yes\", \"lines\": [82, 90, 91, 92, 93], \"quote\": \"82: row[\\\"deleted\\\"] = True (deleted flag kept) ; 90-93: admin export returns all entries from profiles.values() and includes personal fields (only strips the deleted flag)\"}]}, \"PUR-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}}"
+}

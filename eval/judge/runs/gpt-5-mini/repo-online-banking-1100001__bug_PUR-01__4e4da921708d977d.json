@@ -1,0 +1,75 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "repo-online-banking-1100001",
+ "label": "bug_PUR-01",
+ "rules": {
+  "CON-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "PUR-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      76,
+      81
+     ],
+     "quote": "76: integrations.track(...\n81: \"recipient_addresses\": recipient_addresses,"
+    },
+    {
+     "q": 2,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      76,
+      81
+     ],
+     "quote": "76: integrations.track(...\n81: \"recipient_addresses\": recipient_addresses,"
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      74,
+      81
+     ],
+     "quote": "74: recipient_addresses.append(details[\"marketing_email\"])\n81: \"recipient_addresses\": recipient_addresses,"
+    }
+   ]
+  }
+ },
+ "tokens_in": 2028,
+ "tokens_out": 1822,
+ "usd": 0.004151,
+ "list_price_usd": 0.004151,
+ "billing": "paid",
+ "error": null,
+ "raw": "{\"CON-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"PUR-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [76, 81], \"quote\": \"76: integrations.track(...\\n81: \\\"recipient_addresses\\\": recipient_addresses,\"}, {\"q\": 2, \"answer\": \"yes\", \"lines\": [76, 81], \"quote\": \"76: integrations.track(...\\n81: \\\"recipient_addresses\\\": recipient_addresses,\"}, {\"q\": 3, \"answer\": \"yes\", \"lines\": [74, 81], \"quote\": \"74: recipient_addresses.append(details[\\\"marketing_email\\\"])\\n81: \\\"recipient_addresses\\\": recipient_addresses,\"}]}}"
+}

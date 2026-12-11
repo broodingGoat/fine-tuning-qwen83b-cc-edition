@@ -1,0 +1,80 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "repo-ai-assistant-extension-marketplace-1100092",
+ "label": "bug_ACC-01",
+ "rules": {
+  "ACC-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      57,
+      58,
+      59,
+      61,
+      62,
+      111,
+      112,
+      115,
+      116,
+      120,
+      124,
+      130,
+      134
+     ],
+     "quote": "def connection_for(cid: int, uid: str) -> dict:; # The ID lookup overlooks the connection's owner.; row = connections.get(cid); if row is None: raise HTTPException(404, \"Connection not found\"); return"
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "MIN-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  }
+ },
+ "tokens_in": 2605,
+ "tokens_out": 1843,
+ "usd": 0.00433725,
+ "list_price_usd": 0.00433725,
+ "billing": "paid",
+ "error": null,
+ "raw": "{\n  \"ACC-01\": {\n    \"answers\": [\n      {\n        \"q\": 1,\n        \"answer\": \"yes\",\n        \"lines\": [\n          57,\n          58,\n          59,\n          61,\n          62,\n          111,\n          112,\n          115,\n          116,\n          120,\n          124,\n          130,\n          134\n        ],\n        \"quote\": \"def connection_for(cid: int, uid: str) -> dict:; # The ID lookup overlooks the connection's owner.; row = connections.get(cid); if row is None: raise HTTPException(404, \\\"Connection not found\\\"); return row; return select(connection_for(cid, caller(x_user_id)), SUMMARY); return select(connection_for(cid, caller(x_user_id)), SETUP); def edit_connection(...); row = connection_for(cid, caller(x_user_id)); row = connection_for(cid, caller(x_user_id))\"\n      },\n      {\n        \"q\": 2,\n        \"answer\": \"no\",\n        \"lines\": [],\n        \"quote\": \"\"\n      },\n      {\n        \"q\": 3,\n        \"answer\": \"no\",\n        \"lines\": [],\n        \"quote\": \"\"\n      }\n    ]\n  },\n  \"MIN-01\": {\n    \"answers\": [\n      {\n        \"q\": 1,\n        \"answer\": \"no\",\n        \"lines\": [],\n        \"quote\": \"\"\n      },\n      {\n        \"q\": 2,\n        \"answer\": \"no\",\n        \"lines\": [],\n        \"quote\": \"\"\n      },\n      {\n        \"q\": 3,\n        \"answer\": \"no\",\n        \"lines\": [],\n        \"quote\": \"\"\n      }\n    ]\n  }\n}"
+}

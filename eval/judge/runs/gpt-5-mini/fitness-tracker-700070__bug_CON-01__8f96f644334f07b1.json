@@ -1,0 +1,106 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "fitness-tracker-700070",
+ "label": "bug_CON-01",
+ "rules": {
+  "ERR-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "TRN-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      14,
+      94,
+      98
+     ],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "CON-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      67,
+      68,
+      69,
+      77
+     ],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      67,
+      68,
+      69,
+      77
+     ],
+     "quote": ""
+    }
+   ]
+  }
+ },
+ "tokens_in": 2489,
+ "tokens_out": 3262,
+ "usd": 0.00714625,
+ "list_price_usd": 0.00714625,
+ "billing": "paid",
+ "error": null,
+ "raw": "{\"ERR-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"TRN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [14, 94, 98], \"quote\": \"\\\"ever_enabled = set()\\\" / \\\"\\\\\\\"sharing\\\\\\\": {\\\\\\\"partner_sharing\\\\\\\": preferences.get(x_user_id, False)}\\\" / \\\"\\\\\\\"transmissions\\\\\\\": transmissions.get(x_user_id, []),\\\"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"CON-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"yes\", \"lines\": [67, 68, 69, 77], \"quote\": \"\\\"preferences[x_user_id] = body.partner_sharing\\\" / \\\"if body.partner_sharing:\\\" / \\\"ever_enabled.add(x_user_id)\\\" / \\\"shared = x_user_id in ever_enabled\\\"\"}, {\"q\": 3, \"answer\": \"yes\", \"lines\": [67, 68, 69, 77], \"quote\": \"\\\"preferences[x_user_id] = body.partner_sharing\\\" / \\\"if body.partner_sharing: ever_enabled.add(x_user_id)\\\" / \\\"shared = x_user_id in ever_enabled\\\"}]}}"
+}

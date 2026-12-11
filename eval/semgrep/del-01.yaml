@@ -62,7 +62,7 @@ rules:
               @$APP.delete($PATH, ...)
               def $F(..., $U: $TT = Header(...), ...):
                 ...
-      - metavariable-regex: {metavariable: $STORE, regex: '^[A-Z][A-Z0-9_]*$'}
+      - metavariable-regex: {metavariable: $STORE, regex: '^[A-Za-z_][A-Za-z0-9_]*$'}
       - metavariable-regex: {metavariable: $PATH, regex: '^(?!.*\{).*$'}
       - pattern-not: |
           $STORE: $T = {}
@@ -80,3 +80,20 @@ rules:
             ...
             <... $STORE ...>
             ...
+  - id: del-01-delete-moves-to-archive
+    languages: [python]
+    severity: WARNING
+    metadata: {rule: DEL-01}
+    message: A DELETE route moves the record into an archive, trash or "deleted" store instead of erasing it.
+    patterns:
+      - pattern-inside: |
+          @$APP.delete(...)
+          def $F(...):
+            ...
+      - pattern-either:
+          - pattern: $A[$K] = $S.pop(...)
+          - pattern: $A.append($S.pop(...))
+          - pattern: $A.append(...)
+          - pattern: $A[$K] = $V
+          - pattern: $A.add(...)
+      - metavariable-regex: {metavariable: $A, regex: '(?i).*(archiv|deleted|trash|removed|tombstone|backup|snapshot|retired|graveyard)'}

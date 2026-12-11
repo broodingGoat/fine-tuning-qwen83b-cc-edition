@@ -37,3 +37,92 @@ rules:
           @$APP.$M(...)
           def $F(...):
             ...
+  - id: acc-01-lookup-never-compared-to-caller
+    languages: [python]
+    severity: WARNING
+    metadata: {rule: ACC-01}
+    message: A route that knows the caller looks a record up by its id and then uses it without comparing any of its fields to the caller (no owner check).
+    patterns:
+      - pattern-either:
+          - pattern: |
+              @$APP.$M($PATH, ...)
+              def $F(...):
+                ...
+                $R = $STORE.get($ID)
+                ...
+          - pattern: |
+              @$APP.$M($PATH, ...)
+              def $F(...):
+                ...
+                $R = $STORE[$ID]
+                ...
+      - pattern: |
+          @$APP.$M($PATH, ...)
+          def $F(..., $U: $T = Header(...), ...):
+            ...
+      - metavariable-regex: {metavariable: $PATH, regex: '(?s).*\{[^}]+\}'}
+      - metavariable-regex: {metavariable: $PATH, regex: '^(?!.*(/admin|/public|/track)).*$'}
+      - metavariable-regex: {metavariable: $R, regex: '^[A-Za-z_]\w*$'}
+      - metavariable-regex: {metavariable: $ID, regex: '^[A-Za-z_]\w*$'}
+      - metavariable-regex: {metavariable: $STORE, regex: '^[A-Za-z_][\w.]*$'}
+      - metavariable-regex: {metavariable: $STORE, regex: '^(?!(body|payload|data|request|form|req|params|query|update|updates|patch|fields|changes)$).*$'}
+      - pattern-not: |
+          @$APP.$M($PATH, ...)
+          def $F(...):
+            ...
+            <... $R[$K] != $V ...>
+            ...
+      - pattern-not: |
+          @$APP.$M($PATH, ...)
+          def $F(...):
+            ...
+            <... $R[$K] == $V ...>
+            ...
+      - pattern-not: |
+          @$APP.$M($PATH, ...)
+          def $F(...):
+            ...
+            <... $R.$A != $V ...>
+            ...
+      - pattern-not: |
+          @$APP.$M($PATH, ...)
+          def $F(...):
+            ...
+            <... $R.$A == $V ...>
+            ...
+      - pattern-not: |
+          @$APP.$M($PATH, ...)
+          def $F(...):
+            ...
+            <... $R.get($K) != $V ...>
+            ...
+      - pattern-not: |
+          @$APP.$M($PATH, ...)
+          def $F(...):
+            ...
+            <... $R.get($K) == $V ...>
+            ...
+      - pattern-not: |
+          @$APP.$M($PATH, ...)
+          def $F(...):
+            ...
+            <... $H(..., $R, ..., $U, ...) ...>
+            ...
+      - pattern-not: |
+          @$APP.$M($PATH, ...)
+          def $F(...):
+            ...
+            <... $H(..., $U, ..., $R, ...) ...>
+            ...
+      - pattern-not: |
+          @$APP.$M($PATH, ...)
+          def $F(...):
+            ...
+            <... $H(..., $R[$K], ..., $U, ...) ...>
+            ...
+      - pattern-not: |
+          @$APP.$M($PATH, ...)
+          def $F(...):
+            ...
+            <... $H(..., $R.$A, ..., $U, ...) ...>
+            ...

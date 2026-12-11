@@ -83,3 +83,23 @@ rules:
       - metavariable-regex:
           metavariable: $...BODY
           regex: '(?s).*(\b(ADDRESS_FIELDS|EMAIL|PHONE|DOB)\b|["''](email|phone|phone_number|street|postcode|zip|dob|birth_date|date_of_birth)["''])'
+  - id: min-01-list-carries-sensitive-fields
+    languages: [python]
+    severity: WARNING
+    metadata: {rule: MIN-01}
+    message: A list, search or directory response carries contact, identity, health or money details for each entry. Lists should show only what the view needs.
+    patterns:
+      - pattern-inside: |
+          @$APP.get($PATH, ...)
+          def $F(...):
+            ...
+      - metavariable-regex: {metavariable: $PATH, regex: '^(?!.*(/me\b|/mine|my-|/my/|data|export|\{)).*$'}
+      - pattern-either:
+          - pattern-inside: '[... for ... in ...]'
+          - pattern-inside: |
+              for $X in $Y:
+                ...
+      - pattern: '{..., $K: $V, ...}'
+      - metavariable-regex:
+          metavariable: $K
+          regex: '(?i)^["''](\w*(email|phone|mobile|birth|dob|ssn|social_security|passport|license_number|address|street|diagnos|medical|health|religio|income|salary|account_number|card_number|iban|routing)\w*)["'']$'

@@ -12,14 +12,13 @@ rules:
           - pattern: integrations.$F(..., <... $X.dict(...) ...>, ...)
           - pattern: integrations.$F(..., <... $X.__dict__ ...>, ...)
           - pattern: 'integrations.$F(..., <... {..., **$X, ...} ...>, ...)'
+          - pattern: integrations.$F(..., <... $X.copy() ...>, ...)
           - patterns:
-              - pattern: integrations.$F(..., $X, ...)
-              - metavariable-regex: {metavariable: $F, regex: ^(track|share_with_partner)$}
-          - pattern: 'integrations.$F(..., <... {..., $K: $X, ...} ...>, ...)'
+              - pattern-either:
+                  - pattern: 'integrations.$F(..., <... {$K: $X[$K] for $K in $FIELDS} ...>, ...)'
+                  - pattern: 'integrations.$F(..., <... {..., **{$K: $X[$K] for $K in $FIELDS}, ...} ...>, ...)'
+              - metavariable-regex: {metavariable: $FIELDS, regex: '^[A-Za-z_][\w.]*$'}
       - metavariable-regex: {metavariable: $F, regex: ^(track|share_with_partner|send_email|send_sms)$}
-      - metavariable-regex:
-          metavariable: $X
-          regex: (?i)^(p|m|u|r|body|profile|record|rec|member|user|customer|person|row|entry|account|form)$
   - id: pur-01-personal-field-to-analytics
     languages: [python]
     severity: WARNING
@@ -33,4 +32,17 @@ rules:
           - pattern: 'integrations.track(..., dict(..., $K=$X.$KEY, ...), ...)'
       - metavariable-regex:
           metavariable: $KEY
-          regex: (?i).*(email|e_mail|phone|mobile|address|street|postcode|birth|dob|medical|health|injur|allerg|diagnos|medication|condition|card|account|bank|passport|licen[cs]e|ssn|tax|income|salary|password|passcode|emergency|kin|note|imei|NAME|name)
+          regex: (?i).*(email|e_mail|phone|mobile|address|street|postcode|birth|dob|medical|health|injur|allerg|diagnos|medication|condition|card|account|bank|passport|licen[cs]e|ssn|tax|income|salary|password|passcode|emergency|next_of_kin|note|imei|NAME|name)
+  - id: pur-01-sensitive-field-to-outside-service
+    languages: [python]
+    severity: WARNING
+    metadata: {rule: PUR-01}
+    message: A sensitive personal field (identity number, health, money, birth date, a contact number kept for another purpose) is sent to an outside service. Send only what this purpose needs.
+    patterns:
+      - pattern-either:
+          - pattern: integrations.$F(..., <... $X[$KEY] ...>, ...)
+          - pattern: integrations.$F(..., <... $X.$KEY ...>, ...)
+      - metavariable-regex: {metavariable: $F, regex: ^(share_with_partner|send_email|track)$}
+      - metavariable-regex:
+          metavariable: $KEY
+          regex: (?i)^["']?\w*(passport|ssn|social_security|tax_id|taxpayer|birth|dob|medical|diagnos|health|condition|medication|allerg|income|salary|religio|orientation|account_number|card_number|iban|id_document|license_number)\w*["']?$

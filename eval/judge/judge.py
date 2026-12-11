@@ -54,7 +54,8 @@ JUDGES = {   # name: (how to call, model id, USD per 1M input, USD per 1M output
     "qwen2.5-coder-7b": ("ollama", "qwen2.5-coder:7b", 0.0, 0.0),
     "gemini-3.5-flash-lite": ("gemini", "gemini-3.5-flash-lite", 0.30, 2.50),   # Google AI API, key from env GEMINI_KEY; price from third-party listings (Dec 2026)
     "gemini-3-flash": ("gemini", "gemini-3-flash-preview", 0.50, 3.00),   # first try: thinking ran away (trials/)
-    "gemini-3-flash-low": ("gemini", "gemini-3-flash-preview", 0.50, 3.00),   # thinking level low, output capped
+    "gemini-3-flash-low": ("gemini", "gemini-3-flash-preview", 0.50, 3.00),   # thinking level low, output capped; free tier stops after about 20 calls a day
+    "gemini-3.5-flash-low": ("gemini", "gemini-3.5-flash", 1.50, 9.00),   # thinking low, output capped; paid price from third-party listings (free tier costs nothing)
     "deepseek-chat": ("council", "deepseek:deepseek-chat", 0.28, 0.42),   # needs a DeepSeek key in the council; price is an estimate
     "llama3.3-70b-nvidia": ("council", "nvidia:meta/llama-3.3-70b-instruct", 0.0, 0.0),   # needs an NVIDIA key in the council
     "glm-4.7-flash": ("ollama", "hf.co/bartowski/jtl11_GLM-4.7-Flash-heretic-GGUF:Q4_K_M", 0.0, 0.0),
@@ -188,9 +189,14 @@ def judge_one(judge, task, label, code):
     if os.path.exists(path):
         return json.load(open(path))
     text, tin, tout, err = call(judge, build_prompt(task, code))
-    _, _, pin, pout = JUDGES[judge]
+    how, _, pin, pout = JUDGES[judge]
+    list_price = tin / 1e6 * pin + tout / 1e6 * pout
+    # Vibha's Gemini key is free tier (Google answers "exceeded your current quota" instead of
+    # billing), so with GEMINI_TIER=free a Gemini call costs $0; the list price is kept for reference.
+    free = how == "gemini" and os.environ.get("GEMINI_TIER") == "free"
     rec = {"judge": judge, "task": task["id"], "label": label, "rules": parse(text, task, code),
-           "tokens_in": tin, "tokens_out": tout, "usd": tin / 1e6 * pin + tout / 1e6 * pout, "error": err,
+           "tokens_in": tin, "tokens_out": tout, "usd": 0.0 if free else list_price,
+           "list_price_usd": list_price, "billing": "free tier" if free else "paid", "error": err,
            "raw": text[:20000]}
     if err and not text:   # failed call: don't cache it, so the next run asks again
         print(f"  {judge} {task['id']} {label}: {err}", flush=True)
@@ -294,11 +300,19 @@ def main():
     ap.add_argument("--tier", default="blind")
     ap.add_argument("--model")
     ap.add_argument("--limit", type=int)
+    ap.add_argument("--split", choices=["val", "train"], default="val",
+                    help="train = the training packs in data/tasks/train (read only), as an overfitting check")
+    ap.add_argument("--sample", type=int, help="a fixed random sample of this many calibration files (seed 0)")
     a = ap.parse_args()
     judges = a.judges.split(",")
-    tasks = {t["id"]: t for t in (P.read_task(d) for d in P.list_task_dirs(P.SPLIT_DIRS["val"]))}
+    split_dir = P.SPLIT_DIRS["val"] if a.split == "val" else os.path.join(ROOT, "data", "tasks", "train")
+    tasks = {t["id"]: t for t in (P.read_task(d) for d in P.list_task_dirs(split_dir))}
     if a.cmd in ("calibrate", "report"):
-        items = calibration_items(tasks)[: a.limit]
+        items = calibration_items(tasks)
+        if a.sample:
+            import random
+            items = sorted(random.Random(0).sample(items, min(a.sample, len(items))), key=lambda x: (x[0]["id"], x[1]))
+        items = items[: a.limit]
         if a.cmd == "calibrate":
             run(items, judges, a.budget)
         report(items, judges)

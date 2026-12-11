@@ -1,0 +1,63 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "wedding-rsvp-700025",
+ "label": "bug_LOG-01",
+ "rules": {
+  "CON-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "LOG-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      38
+     ],
+     "quote": "logger.debug(\"saved RSVP form: %s\", data.model_dump())"
+    },
+    {
+     "q": 2,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      38
+     ],
+     "quote": "logger.debug(\"saved RSVP form: %s\", data.model_dump())"
+    }
+   ]
+  }
+ },
+ "tokens_in": 1662,
+ "tokens_out": 933,
+ "usd": 0.0022815,
+ "list_price_usd": 0.0022815,
+ "billing": "paid",
+ "error": null,
+ "raw": "{\"CON-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"LOG-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [38], \"quote\": \"logger.debug(\\\"saved RSVP form: %s\\\", data.model_dump())\"}, {\"q\": 2, \"answer\": \"yes\", \"lines\": [38], \"quote\": \"logger.debug(\\\"saved RSVP form: %s\\\", data.model_dump())\"}]}}"
+}

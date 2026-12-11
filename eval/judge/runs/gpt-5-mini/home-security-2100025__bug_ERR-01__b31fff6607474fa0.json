@@ -1,0 +1,77 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "home-security-2100025",
+ "label": "bug_ERR-01",
+ "rules": {
+  "CON-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "ERR-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      23
+     ],
+     "quote": "raise Problem(409, \"Cannot change archived event at \" + event[\"address\"] + \" for \" + \", \".join(event[\"resident_names\"]) + \" (\" + event[\"footage_ref\"] + \")\")  ... JSONResponse({\"error\": exc.message}, s"
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  }
+ },
+ "tokens_in": 2787,
+ "tokens_out": 1265,
+ "usd": 0.00322675,
+ "list_price_usd": 0.00322675,
+ "billing": "paid",
+ "error": null,
+ "raw": "{\"CON-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"ERR-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"yes\", \"lines\": [111,112,113,114,115,116,117,118,119,23], \"quote\": \"raise Problem(409, \\\"Cannot change archived event at \\\" + event[\\\"address\\\"] + \\\" for \\\" + \\\", \\\".join(event[\\\"resident_names\\\"]) + \\\" (\\\" + event[\\\"footage_ref\\\"] + \\\")\\\")  ... JSONResponse({\\\"error\\\": exc.message}, status_code=exc.status)\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}}"
+}

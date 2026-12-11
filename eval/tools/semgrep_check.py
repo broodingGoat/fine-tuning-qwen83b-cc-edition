@@ -10,7 +10,8 @@ runtime verdicts on real model answers: how often a flag agrees with "violated" 
 and how often it fires on rules whose tests were blocked.
 
 Usage (from the project folder):
-  uv run --offline python eval/tools/semgrep_check.py
+  uv run --offline python eval/tools/semgrep_check.py                 # validation packs (test set)
+  uv run --offline python eval/tools/semgrep_check.py --split train   # training packs in data/ (dev set; read only)
   uv run --offline python eval/tools/semgrep_check.py --dump adapters/<id>/val_dump.json --rule-report rr.json
 """
 import argparse
@@ -29,6 +30,9 @@ import prepare as P  # noqa: E402
 
 RULES = ["MIN-01", "ACC-01", "LOG-01", "ERR-01", "DEL-01", "PUR-01", "CON-01", "TRN-01"]
 SEMGREP_DIR = os.path.join(ROOT, "eval", "semgrep")
+SPLITS = {"val": P.SPLIT_DIRS["val"], "train": os.path.join(ROOT, "data", "tasks", "train")}
+STATUS = os.path.join(ROOT, "eval", "manifests", "semgrep_status.yaml")
+MIN_CATCH, MAX_FALSE = 0.80, 0.05   # on the training packs; below this a rule's flags are "flag only, not evidence"
 
 
 def scan(files):
@@ -42,7 +46,7 @@ def scan(files):
                 f.write(code)
             paths[p] = label
         out = subprocess.run(["semgrep", "scan", "--config", SEMGREP_DIR, "--json", "--quiet", "--metrics=off",
-                              "--disable-version-check"] + list(paths), capture_output=True, text=True).stdout
+                              "--disable-version-check", "-j", "8"] + list(paths), capture_output=True, text=True).stdout
         flags = {label: set() for label in files}
         for r in json.loads(out).get("results", []):
             rule = (r.get("extra", {}).get("metadata") or {}).get("rule", r.get("check_id"))
@@ -57,8 +61,10 @@ def main():
     ap.add_argument("--dump")
     ap.add_argument("--rule-report")
     ap.add_argument("-v", action="store_true", help="list each false alarm and miss")
+    ap.add_argument("--split", choices=list(SPLITS), default="val")
+    ap.add_argument("--json", help="write per-rule numbers here")
     a = ap.parse_args()
-    tasks = {t["id"]: t for t in (P.read_task(d) for d in P.list_task_dirs(P.SPLIT_DIRS["val"]))}
+    tasks = {t["id"]: t for t in (P.read_task(d) for d in P.list_task_dirs(SPLITS[a.split]))}
 
     files, kind = {}, {}
     for t in tasks.values():
@@ -97,14 +103,22 @@ def main():
             for r in t["rules"]:
                 nnaive[r] += 1
                 ncaught[r] += r in f
-    print(f"Semgrep configs vs validation packs ({nrefs} references, {sum(nbugs.values())} planted bugs)")
+    print(f"Semgrep configs vs {a.split} packs: {len(tasks)} tasks, {nrefs} references, {sum(nbugs.values())} planted bugs")
     print("  (a false alarm is a flag on a reference for a rule its task tests; flags on rules the task does")
     print("   not test are listed as 'other' because those references were never meant to follow them)")
-    print(f"  {'rule':8s} {'false alarms on refs':>22s} {'planted bugs caught':>21s} {'careless drafts caught':>24s}")
+    print(f"  {'rule':8s} {'false alarms on refs':>26s} {'planted bugs caught':>24s} {'careless drafts':>16s}")
+    out = {}
+    import yaml
+    label = {r: v["status"] for r, v in yaml.safe_load(open(STATUS))["status"].items()} if os.path.exists(STATUS) else {}
     for r in RULES:
         nv = f"{ncaught[r]}/{nnaive[r]}" if nnaive[r] else "-"
         nr = sum(1 for k in kind.values() if k[0] == "ref" and r in k[1]["rules"])
-        print(f"  {r:8s} {fa[r]:>10d} of {nr:<9d} {caught[r]:>9d} of {nbugs[r]:<8d} {nv:>16s}   other {other[r]}")
+        far, cr = (fa[r] / nr if nr else 0.0), (caught[r] / nbugs[r] if nbugs[r] else 0.0)
+        out[r] = {"false_alarms": fa[r], "refs": nr, "caught": caught[r], "bugs": nbugs[r]}
+        print(f"  {r:8s} {fa[r]:>6d} of {nr:<5d} ({100 * far:4.1f}%) {caught[r]:>6d} of {nbugs[r]:<5d} ({100 * cr:5.1f}%)"
+              f" {nv:>10s}   other {other[r]:<4d} {label.get(r, '')}")
+    if a.json:
+        json.dump({"split": a.split, "rules": out}, open(a.json, "w"), indent=1)
     if a.v:
         print("\n".join(sorted(details)))
 

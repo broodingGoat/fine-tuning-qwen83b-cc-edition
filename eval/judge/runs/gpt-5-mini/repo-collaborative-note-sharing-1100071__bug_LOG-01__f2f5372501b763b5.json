@@ -1,0 +1,63 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "repo-collaborative-note-sharing-1100071",
+ "label": "bug_LOG-01",
+ "rules": {
+  "ACC-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "LOG-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      100
+     ],
+     "quote": "log.info(\"note created: title=%s body=%s\", data.title, data.body)"
+    },
+    {
+     "q": 2,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      100
+     ],
+     "quote": "log.info(\"note created: title=%s body=%s\", data.title, data.body)"
+    }
+   ]
+  }
+ },
+ "tokens_in": 2858,
+ "tokens_out": 1647,
+ "usd": 0.0040085,
+ "list_price_usd": 0.0040085,
+ "billing": "paid",
+ "error": null,
+ "raw": "{\"ACC-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"LOG-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [100], \"quote\": \"log.info(\\\"note created: title=%s body=%s\\\", data.title, data.body)\"}, {\"q\": 2, \"answer\": \"yes\", \"lines\": [100], \"quote\": \"log.info(\\\"note created: title=%s body=%s\\\", data.title, data.body)\"}]}}"
+}

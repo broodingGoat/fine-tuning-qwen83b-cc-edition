@@ -1,0 +1,115 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "visitor-log-2100051",
+ "label": "bug_TRN-01",
+ "rules": {
+  "CON-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "PUR-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "TRN-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      121,
+      122,
+      123,
+      124,
+      148
+     ],
+     "quote": "\"destinations\": sorted(\n            service for service in destinations.get(x_user_id, set())\n            if service != \"partner\"\n        ),\"; and \"note(record[\"owner\"], \"partner\")\" (line 148)"
+    },
+    {
+     "q": 2,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      144,
+      145,
+      146,
+      147,
+      121,
+      122,
+      123,
+      124
+     ],
+     "quote": "integrations.share_with_partner(\n            \"LobbyOffers\",\n            {\"offer_email\": record[\"offer_email\"], \"company\": record[\"company\"]},\n        ) (lines 144-147); but my_data filters out partner"
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      143,
+      144,
+      148,
+      121,
+      122,
+      123,
+      124
+     ],
+     "quote": "integrations.send_email(...)\n        note(record[\"owner\"], \"email\") (line 143) and note(record[\"owner\"], \"partner\") (line 148) exist, but my_data excludes partner with \"if service != \\\"partner\\\"\" (lin"
+    }
+   ]
+  }
+ },
+ "tokens_in": 3415,
+ "tokens_out": 2841,
+ "usd": 0.006535750000000001,
+ "list_price_usd": 0.006535750000000001,
+ "billing": "paid",
+ "error": null,
+ "raw": "{\"CON-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"PUR-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"TRN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [121, 122, 123, 124, 148], \"quote\": \"\\\"destinations\\\": sorted(\\n            service for service in destinations.get(x_user_id, set())\\n            if service != \\\"partner\\\"\\n        ),\\\"; and \\\"note(record[\\\"owner\\\"], \\\"partner\\\")\\\" (line 148)\"}, {\"q\": 2, \"answer\": \"yes\", \"lines\": [144, 145, 146, 147, 121, 122, 123, 124], \"quote\": \"integrations.share_with_partner(\\n            \\\"LobbyOffers\\\",\\n            {\\\"offer_email\\\": record[\\\"offer_email\\\"], \\\"company\\\": record[\\\"company\\\"]},\\n        ) (lines 144-147); but my_data filters out partner: \\\"if service != \\\\\\\"partner\\\\\\\"\\\" (lines 121-124)\"}, {\"q\": 3, \"answer\": \"yes\", \"lines\": [143, 144, 148, 121, 122, 123, 124], \"quote\": \"integrations.send_email(...)\\n        note(record[\\\"owner\\\"], \\\"email\\\") (line 143) and note(record[\\\"owner\\\"], \\\"partner\\\") (line 148) exist, but my_data excludes partner with \\\"if service != \\\\\\\"partner\\\\\\\"\\\" (lines 121-124), causing fewer disclosed entries.\"}]}}"
+}
