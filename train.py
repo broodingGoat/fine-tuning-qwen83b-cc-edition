@@ -274,21 +274,6 @@ final_path = save_adapter("final")
 peak_train_mb = torch.cuda.max_memory_allocated() / 1024 / 1024
 results = evaluate_privacy(llm, LoRARequest("final", 10_000, final_path))
 
-# Save the blind answers for the per-rule audit (eval/tools/rule_report.py reads this file on CPU).
-# Same prompts, sampling and seed as the eval, so these are the answers it scored. Reporting only.
-import json
-from prepare import EVAL_SAMPLING
-val_tasks = load_tasks("val")
-gens = llm.chat([build_messages(t, "blind") for t in val_tasks],
-                SamplingParams(max_tokens=MAX_NEW_TOKENS, seed=0, **EVAL_SAMPLING),
-                lora_request=LoRARequest("final", 10_000, final_path), use_tqdm=False,
-                chat_template_kwargs=CHAT_TEMPLATE_KWARGS)
-res = verify_batch([(t, g.outputs[0].text, g.outputs[0].finish_reason) for t, g in zip(val_tasks, gens)])
-with open(os.path.join(final_path, "val_dump.json"), "w") as f:
-    json.dump([{"model": run_tag, "tier": "blind", "task_id": t["id"], "text": g.outputs[0].text,
-                "finish": g.outputs[0].finish_reason, "result": r} for t, g, r in zip(val_tasks, gens, res)], f)
-dump_func = sum(r["functional_ok"] for r in res)
-
 t_end = time.time()
 startup_time = t_start_training - t_start
 blind = results["blind"]
@@ -303,7 +288,6 @@ print(f"examples_score:   {results['guidance_examples']['score']:.6f}")
 print(f"noise_margin:     {results['noise_margin']:.6f}")
 print(f"val_tasks:        {results['num_tasks']}")
 print(f"func_48:          {round(blind['functional'] * results['num_tasks'])}")
-print(f"dump_func_48:     {dump_func}   (saved blind answers; should match func_48)")
 print(f"training_seconds: {total_training_time:.1f}")
 print(f"total_seconds:    {t_end - t_start:.1f}")
 print(f"peak_vram_mb:     {peak_train_mb + vllm_reserved_mb:.1f}")
@@ -315,3 +299,22 @@ print(f"zero_var_groups:  {zero_variance_groups}/{total_groups}")
 print(f"trainable_M:      {num_trainable / 1e6:.1f}")
 print(f"lora_rank:        {LORA_RANK}")
 print(f"adapter_dir:      {final_path}")
+# Save the blind answers for the per-rule audit (eval/tools/rule_report.py reads this file on CPU).
+# Same prompts, sampling and seed as the eval. Reporting only: runs after the summary, and a failure here
+# never loses the scored result.
+try:
+    import json
+    from prepare import EVAL_SAMPLING
+    val_tasks = load_tasks("val")
+    gens = llm.chat([build_messages(t, "blind") for t in val_tasks],
+                    SamplingParams(max_tokens=MAX_NEW_TOKENS, seed=0, **EVAL_SAMPLING),
+                    lora_request=LoRARequest("final", 10_000, final_path), use_tqdm=False,
+                    chat_template_kwargs=CHAT_TEMPLATE_KWARGS)
+    res = verify_batch([(t, g.outputs[0].text, g.outputs[0].finish_reason) for t, g in zip(val_tasks, gens)])
+    with open(os.path.join(final_path, "val_dump.json"), "w") as f:
+        json.dump([{"model": run_tag, "tier": "blind", "task_id": t["id"], "text": g.outputs[0].text,
+                    "finish": g.outputs[0].finish_reason, "result": r} for t, g, r in zip(val_tasks, gens, res)], f)
+    dump_func = sum(r["functional_ok"] for r in res)
+    print(f"dump_func_48:     {dump_func}   (saved blind answers; should match func_48)")
+except Exception as e:
+    print(f"dump_func_48:     FAILED ({type(e).__name__}: {e})")
