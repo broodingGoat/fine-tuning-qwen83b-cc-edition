@@ -35,8 +35,8 @@ exec > >(tee "$out") 2>&1
       run holdout
       run packs
       run semgrep
-      run semgrep --train-packs
       run judge
+      run judge --split train --sample 100
       run dump "adapters/$a/val_dump.json" --log "logs/$a.log"
       run spot --stage s1 ;;
     s2)

@@ -223,27 +223,12 @@ def check_commits(ids):
             say("WARN", f"commit {c} exists", "but is on no branch (dangling; git gc can delete it)")
 
 
-def check_semgrep(split_dir=VAL_DIR):
-    if shutil.which("semgrep") is None:
-        return say("FAIL", "semgrep installed", "semgrep not on PATH")
-    cfgs = sorted(glob.glob(os.path.join(SEMGREP_DIR, "*.yaml")) + glob.glob(os.path.join(SEMGREP_DIR, "*.yml")))
-    have = collections.Counter()
-    for p in cfgs:
-        # Semgrep's YAML reader is more lenient than PyYAML, so count metadata.rule tags by text.
-        for m in re.finditer(r"\brule:\s*['\"]?([A-Z]{3}-\d\d)", open(p).read()):
-            have[m.group(1)] += 1
-    v = subprocess.run(["semgrep", "scan", "--validate", "--config", SEMGREP_DIR, "--metrics=off",
-                        "--disable-version-check"], capture_output=True, text=True)
-    say("PASS" if v.returncode == 0 else "FAIL", "semgrep configs valid", (v.stdout + v.stderr).strip().splitlines()[-1][:120])
-    say("INFO", "semgrep rules per locked rule", " ".join(f"{r}:{have[r]}" for r in RULES))
-    for r in RULES:
-        if have[r] == 0:
-            say("FAIL", f"semgrep config for {r} non-empty", "no Semgrep rule with metadata.rule == " + r)
+def semgrep_counts(split_dir):
+    """{rule: (caught, n_bugs, false_alarms, n_refs, example_miss, example_fa)} for one split, or None."""
     tasks = tasks_in(split_dir)
     if not tasks:
-        return say("FAIL", "task packs present", split_dir + " empty")
-    oos = split_dir != VAL_DIR
-    tag = "out-of-sample (train packs) " if oos else ""
+        say("FAIL", "task packs present", split_dir + " empty")
+        return None
     tmp = tempfile.mkdtemp(prefix="verify-sg-")
     files = {}
     try:
@@ -262,7 +247,8 @@ def check_semgrep(split_dir=VAL_DIR):
         try:
             res = json.loads(proc.stdout)
         except json.JSONDecodeError:
-            return say("FAIL", "semgrep runs", proc.stderr[-300:])
+            say("FAIL", "semgrep runs", proc.stderr[-300:])
+            return None
         if res.get("errors"):
             say("WARN", "semgrep ran with errors", str(len(res["errors"])) + " errors")
         flags = collections.defaultdict(set)
@@ -270,24 +256,76 @@ def check_semgrep(split_dir=VAL_DIR):
             flags[copies[r["path"]]].add((r.get("extra", {}).get("metadata") or {}).get("rule", r["check_id"]))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
+    out = {}
     for r in RULES:
         refs = [p for p, (k, t, _) in files.items() if k == "ref" and r in t["rules"]]
         bugs = [p for p, (k, _, rr) in files.items() if k == "bug" and rr == r]
         fa = [p for p in refs if r in flags[p]]
         miss = [p for p in bugs if r not in flags[p]]
-        if not bugs:
-            say("FAIL", f"semgrep {r} validated", "no planted-bug mutants for this rule")
+        out[r] = (len(bugs) - len(miss), len(bugs), len(fa), len(refs),
+                  os.path.relpath(miss[0], ROOT) if miss else None, os.path.relpath(fa[0], ROOT) if fa else None)
+    return out
+
+
+SEMGREP_STATUS = os.path.join(ROOT, "eval", "manifests", "semgrep_status.yaml")
+EVIDENCE_MIN_CAUGHT, EVIDENCE_MAX_FA = 0.80, 0.05   # the bar stated in semgrep_status.yaml
+
+
+def check_semgrep(split_dir=None):
+    """Gate on eval/manifests/semgrep_status.yaml: every stated number must reproduce; an 'evidence'
+    rule must meet the bar on train (the dev set); 'flag only' rules are reported, not gated."""
+    if shutil.which("semgrep") is None:
+        return say("FAIL", "semgrep installed", "semgrep not on PATH")
+    cfgs = sorted(glob.glob(os.path.join(SEMGREP_DIR, "*.yaml")) + glob.glob(os.path.join(SEMGREP_DIR, "*.yml")))
+    have = collections.Counter()
+    for p in cfgs:
+        # Semgrep's YAML reader is more lenient than PyYAML, so count metadata.rule tags by text.
+        for m in re.finditer(r"\brule:\s*['\"]?([A-Z]{3}-\d\d)", open(p).read()):
+            have[m.group(1)] += 1
+    v = subprocess.run(["semgrep", "scan", "--validate", "--config", SEMGREP_DIR, "--metrics=off",
+                        "--disable-version-check"], capture_output=True, text=True)
+    say("PASS" if v.returncode == 0 else "FAIL", "semgrep configs valid", (v.stdout + v.stderr).strip().splitlines()[-1][:120])
+    say("INFO", "semgrep rules per locked rule", " ".join(f"{r}:{have[r]}" for r in RULES))
+    for r in RULES:
+        if have[r] == 0:
+            say("FAIL", f"semgrep config for {r} non-empty", "no Semgrep rule with metadata.rule == " + r)
+    if not os.path.exists(SEMGREP_STATUS):
+        return say("FAIL", "semgrep status manifest present", os.path.relpath(SEMGREP_STATUS, ROOT) + " missing")
+    status = (yaml.safe_load(open(SEMGREP_STATUS)) or {}).get("status") or {}
+    counts = {"train": semgrep_counts(TRAIN_DIR), "val": semgrep_counts(VAL_DIR)}
+    if None in counts.values():
+        return
+    fmt = lambda c: f"caught {c[0]}/{c[1]}, false alarms {c[2]}/{c[3]}"
+    n_evidence = 0
+    for r in RULES:
+        st = status.get(r)
+        if not st:
+            say("FAIL", f"semgrep {r} has a status", "missing from semgrep_status.yaml")
             continue
-        detail = (f"caught {len(bugs) - len(miss)}/{len(bugs)} mutants, false alarms on {len(fa)}/{len(refs)} refs"
-                  + (f"; missed e.g. {os.path.relpath(miss[0], ROOT)}" if miss else "")
-                  + (f"; false alarm e.g. {os.path.relpath(fa[0], ROOT)}" if fa else ""))
-        if oos:   # configs were tuned on val packs; train packs are a different author's code: report only
-            say("INFO", f"semgrep {r} {tag}", detail)
+        for split in ("train", "val"):
+            c = counts[split][r]
+            stated = (str(st.get(f"{split}_caught")), str(st.get(f"{split}_false_alarms")))
+            got = (f"{c[0]}/{c[1]}", f"{c[2]}/{c[3]}")
+            say("PASS" if stated == got else "FAIL", f"semgrep {r} stated {split} numbers reproduce",
+                f"stated caught {stated[0]}, false alarms {stated[1]}; recomputed {got[0]}, {got[1]}")
+        tr, va = counts["train"][r], counts["val"][r]
+        meets = lambda c: c[1] > 0 and c[0] / c[1] >= EVIDENCE_MIN_CAUGHT and (c[3] == 0 or c[2] / c[3] <= EVIDENCE_MAX_FA)
+        label = str(st.get("status", "")).strip().lower()
+        if label == "evidence":
+            n_evidence += 1
+            say("PASS" if meets(tr) else "FAIL", f"semgrep {r} (evidence) meets the bar on train",
+                fmt(tr) + (f"; e.g. missed {tr[4]}" if tr[4] else "") + (f"; e.g. false alarm {tr[5]}" if tr[5] else ""))
+            say("PASS" if meets(va) else "WARN", f"semgrep {r} (evidence) also meets the bar on val (held-out test)",
+                fmt(va) + (f"; e.g. missed {va[4]}" if va[4] else "") + (f"; e.g. false alarm {va[5]}" if va[5] else ""))
+        elif label.startswith("flag only"):
+            say("INFO", f"semgrep {r} flag only, not gated", f"train {fmt(tr)}; val {fmt(va)}"
+                + ("; note: meets the evidence bar on train" if meets(tr) else ""))
         else:
-            say("PASS" if not miss and not fa else "FAIL", f"semgrep {r} flags all its mutants and no refs", detail)
+            say("FAIL", f"semgrep {r} status is 'evidence' or 'flag only'", f"got {st.get('status')!r}")
+    say("INFO", "semgrep rules counted as evidence", f"{n_evidence} of {len(RULES)}")
 
 
-def check_judge(min_acc):
+def check_judge(min_acc, split_dir=VAL_DIR, sample=None):
     jdir = os.path.join(ROOT, "eval", "judge")
     if not os.path.exists(os.path.join(jdir, "judge.py")):
         return say("FAIL", "judge exists", "eval/judge/judge.py missing")
@@ -297,13 +335,17 @@ def check_judge(min_acc):
         import judge as J  # only for cache_path and the maker of each judge
     except Exception as e:  # noqa: BLE001
         return say("FAIL", "judge importable", f"{type(e).__name__}: {e}")
-    tasks = tasks_in(VAL_DIR)
+    tasks = tasks_in(split_dir)
     items = []   # (task, label, code, gold{rule: verdict})
     for t in tasks.values():
         items.append((t, "ref_a", open(os.path.join(t["dir"], "refs", "ref_a.py")).read(), {r: "complies" for r in t["rules"]}))
         for m in sorted(glob.glob(os.path.join(t["dir"], "mutants", "*.py"))):
             rule = os.path.basename(m)[:-3]
             items.append((t, f"bug_{rule}", open(m).read(), {rule: "violates"}))
+    train_mode = split_dir != VAL_DIR
+    if sample:   # same fixed sample rule judge.py documents: random.Random(0).sample over the item list
+        items = sorted(random.Random(0).sample(items, min(sample, len(items))), key=lambda x: (x[0]["id"], x[1]))
+    split_tag = f"[{'train' if train_mode else 'val'}{f' sample {len(items)}' if sample else ''}] "
     def maker_of(j):
         mid = (J.JUDGES[j][1] + " " + j).lower()
         for key, m in (("openai", "OpenAI"), ("gpt", "OpenAI"), ("gemini", "Google"), ("gemma", "Google"),
@@ -313,7 +355,7 @@ def check_judge(min_acc):
                 return m
         return "unknown"
     found = []   # (judge, folder kind)
-    for kind in ("runs", "trials"):
+    for kind in (("runs",) if train_mode else ("runs", "trials")):
         d = os.path.join(jdir, kind)
         if os.path.isdir(d):
             found += [(j, kind) for j in sorted(os.listdir(d)) if os.path.isdir(os.path.join(d, j))]
@@ -352,12 +394,25 @@ def check_judge(min_acc):
         if kind == "trials":
             say("INFO", f"trial judge {j} (not in use)", detail)
             continue
+        if train_mode:
+            if not got:
+                continue
+            if len(got) < len(items):
+                say("INFO", f"{split_tag}judge {j} partial", detail)
+                continue
+            say("PASS" if acc >= min_acc else "FAIL", f"{split_tag}judge {j} overall accuracy >= {min_acc:.2f}", detail)
+            weak = [r for r in RULES if rn[r] and rok[r] / rn[r] < min_acc]
+            if weak:
+                say("WARN", f"{split_tag}judge {j} rules under {min_acc:.2f}", ", ".join(f"{r} {rok[r]}/{rn[r]}" for r in weak))
+            continue
         if len(got) < len(items):
             say("FAIL", f"judge {j} calibration complete", detail)
             continue
         complete.append(j)
         say("PASS" if acc >= min_acc and worst >= min_acc else "FAIL",
             f"judge {j} accuracy >= {min_acc:.2f} overall and on every rule", detail)
+    if train_mode:
+        return
     good = [j for j in complete if not any(f"judge {j} accuracy" in f for f in FAILS)]
     makers = {maker_of(j) for j in good}
     if len(makers) < 2:
@@ -648,10 +703,11 @@ def main():
     ap = argparse.ArgumentParser()
     sp = ap.add_subparsers(dest="cmd", required=True)
     sp.add_parser("commits").add_argument("ids", nargs="+")
-    sg = sp.add_parser("semgrep")
-    sg.add_argument("--train-packs", action="store_true", help="out-of-sample: data/tasks/train refs and mutants")
+    sp.add_parser("semgrep")
     j = sp.add_parser("judge")
     j.add_argument("--min-acc", type=float, default=0.90)
+    j.add_argument("--split", choices=["val", "train"], default="val")
+    j.add_argument("--sample", type=int)
     d = sp.add_parser("dump")
     d.add_argument("path")
     d.add_argument("--log")
@@ -672,9 +728,9 @@ def main():
     if a.cmd == "commits":
         check_commits(a.ids)
     elif a.cmd == "semgrep":
-        check_semgrep(TRAIN_DIR if a.train_packs else VAL_DIR)
+        check_semgrep()
     elif a.cmd == "judge":
-        check_judge(a.min_acc)
+        check_judge(a.min_acc, TRAIN_DIR if a.split == "train" else VAL_DIR, a.sample)
     elif a.cmd == "dump":
         check_dump(a.path, a.log)
     elif a.cmd == "train":

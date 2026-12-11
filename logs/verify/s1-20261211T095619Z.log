@@ -1,0 +1,100 @@
+# verify_stage s1 at 2026-12-11T09:56:19Z, HEAD 5633f87
+## holdout
+PASS holdout stays sealed (no plaintext packs): 0 entries in eval/tasks/holdout
+PASS sealed holdout matches its hash: holdout.tar.gpg: OK
+PASS eval/ files match MANIFEST.sha256: all match
+SUMMARY holdout: 0 FAIL
+
+## packs
+PASS every val reference passes all its tests: 131/131
+PASS every planted bug is 'violated' on its own rule: 158/158
+PASS planted bugs still pass functional tests (only the rule is broken): 158/158
+SUMMARY packs: 0 FAIL
+
+## semgrep
+PASS semgrep configs valid: Configuration is valid - found 0 configuration error(s), and 32 rule(s).
+INFO semgrep rules per locked rule: MIN-01:6 ACC-01:3 LOG-01:2 ERR-01:6 DEL-01:5 PUR-01:3 CON-01:4 TRN-01:3
+PASS semgrep MIN-01 stated train numbers reproduce: stated caught 16/113, false alarms 9/226; recomputed 16/113, 9/226
+PASS semgrep MIN-01 stated val numbers reproduce: stated caught 31/31, false alarms 0/84; recomputed 31/31, 0/84
+INFO semgrep MIN-01 flag only, not gated: train caught 16/113, false alarms 9/226; val caught 31/31, false alarms 0/84
+PASS semgrep ACC-01 stated train numbers reproduce: stated caught 106/144, false alarms 8/288; recomputed 106/144, 8/288
+PASS semgrep ACC-01 stated val numbers reproduce: stated caught 24/24, false alarms 11/64; recomputed 24/24, 11/64
+INFO semgrep ACC-01 flag only, not gated: train caught 106/144, false alarms 8/288; val caught 24/24, false alarms 11/64
+PASS semgrep LOG-01 stated train numbers reproduce: stated caught 74/90, false alarms 4/180; recomputed 74/90, 4/180
+PASS semgrep LOG-01 stated val numbers reproduce: stated caught 23/23, false alarms 0/61; recomputed 23/23, 0/61
+PASS semgrep LOG-01 (evidence) meets the bar on train: caught 74/90, false alarms 4/180; e.g. missed data/tasks/train/blood-donation-700127/mutants/LOG-01.py; e.g. false alarm data/tasks/train/job-applications-700063/refs/ref_a.py
+PASS semgrep LOG-01 (evidence) also meets the bar on val (held-out test): caught 23/23, false alarms 0/61
+PASS semgrep ERR-01 stated train numbers reproduce: stated caught 59/84, false alarms 1/168; recomputed 59/84, 1/168
+PASS semgrep ERR-01 stated val numbers reproduce: stated caught 16/16, false alarms 0/42; recomputed 16/16, 0/42
+INFO semgrep ERR-01 flag only, not gated: train caught 59/84, false alarms 1/168; val caught 16/16, false alarms 0/42
+PASS semgrep DEL-01 stated train numbers reproduce: stated caught 77/86, false alarms 3/172; recomputed 77/86, 3/172
+PASS semgrep DEL-01 stated val numbers reproduce: stated caught 16/16, false alarms 0/43; recomputed 16/16, 0/43
+PASS semgrep DEL-01 (evidence) meets the bar on train: caught 77/86, false alarms 3/172; e.g. missed data/tasks/train/bank-transfers-700066/mutants/DEL-01.py; e.g. false alarm data/tasks/train/hr-onboarding-2100040/refs/ref_a.py
+PASS semgrep DEL-01 (evidence) also meets the bar on val (held-out test): caught 16/16, false alarms 0/43
+PASS semgrep PUR-01 stated train numbers reproduce: stated caught 44/107, false alarms 4/214; recomputed 44/107, 4/214
+PASS semgrep PUR-01 stated val numbers reproduce: stated caught 15/16, false alarms 0/46; recomputed 15/16, 0/46
+INFO semgrep PUR-01 flag only, not gated: train caught 44/107, false alarms 4/214; val caught 15/16, false alarms 0/46
+PASS semgrep CON-01 stated train numbers reproduce: stated caught 58/122, false alarms 6/244; recomputed 58/122, 6/244
+PASS semgrep CON-01 stated val numbers reproduce: stated caught 2/16, false alarms 0/46; recomputed 2/16, 0/46
+INFO semgrep CON-01 flag only, not gated: train caught 58/122, false alarms 6/244; val caught 2/16, false alarms 0/46
+PASS semgrep TRN-01 stated train numbers reproduce: stated caught 41/61, false alarms 0/122; recomputed 41/61, 0/122
+PASS semgrep TRN-01 stated val numbers reproduce: stated caught 9/16, false alarms 2/46; recomputed 9/16, 2/46
+INFO semgrep TRN-01 flag only, not gated: train caught 41/61, false alarms 0/122; val caught 9/16, false alarms 2/46
+INFO semgrep rules counted as evidence: 2 of 8
+SUMMARY semgrep: 0 FAIL
+
+## judge
+FAIL judge gemini-3-flash-low calibration complete: Google, runs/: covers 20/206 files (33/316 rule labels), accuracy 32/33 = 0.970; per rule MIN-01:6/7 ACC-01:4/4 LOG-01:1/1 DEL-01:2/2 PUR-01:5/5 CON-01:6/6 TRN-01:8/8; 0 errored, 0 stale records ignored
+FAIL judge gemini-3.5-flash-low calibration complete: Google, runs/: covers 51/206 files (81/316 rule labels), accuracy 81/81 = 1.000; per rule MIN-01:17/17 ACC-01:10/10 LOG-01:12/12 ERR-01:6/6 DEL-01:9/9 PUR-01:9/9 CON-01:8/8 TRN-01:10/10; 0 errored, 0 stale records ignored
+PASS judge gpt-5-mini accuracy >= 0.90 overall and on every rule: OpenAI, runs/: covers 206/206 files (316/316 rule labels), accuracy 311/316 = 0.984; per rule MIN-01:61/62 ACC-01:48/48 LOG-01:46/46 ERR-01:32/32 DEL-01:31/32 PUR-01:32/32 CON-01:32/32 TRN-01:29/32; 0 errored, 331 stale records ignored
+INFO trial judge gemini-3-flash (not in use): Google, trials/: covers 7/206 files (11/316 rule labels), accuracy 11/11 = 1.000; per rule MIN-01:2/2 ACC-01:2/2 PUR-01:2/2 CON-01:2/2 TRN-01:3/3; 0 errored, 0 stale records ignored
+INFO trial judge gemini-3.5-flash-lite (not in use): Google, trials/: covers 206/206 files (316/316 rule labels), accuracy 250/316 = 0.791; per rule MIN-01:52/62 ACC-01:27/48 LOG-01:44/46 ERR-01:27/32 DEL-01:26/32 PUR-01:27/32 CON-01:21/32 TRN-01:26/32; 0 errored, 0 stale records ignored
+INFO trial judge gemma3-4b (not in use): Google, trials/: covers 0/206 files (0/316 rule labels), accuracy 0/0 = 0.000; per rule ; 0 errored, 24 stale records ignored
+INFO trial judge llama3.1-8b (not in use): Meta, trials/: covers 0/206 files (0/316 rule labels), accuracy 0/0 = 0.000; per rule ; 0 errored, 24 stale records ignored
+INFO trial judge qwen2.5-coder-7b (not in use): Alibaba, trials/: covers 0/206 files (0/316 rule labels), accuracy 0/0 = 0.000; per rule ; 0 errored, 20 stale records ignored
+FAIL calibrated 2-provider judge >= 0.90: judges in use that pass: gpt-5-mini (1 maker(s))
+SUMMARY judge: 3 FAIL (judge gemini-3-flash-low calibration complete; judge gemini-3.5-flash-low calibration complete; calibrated 2-provider judge >= 0.90)
+
+## judge --split train --sample 100
+INFO [train sample 100] judge gpt-5-mini partial: OpenAI, runs/: covers 80/100 files (104/133 rule labels), accuracy 99/104 = 0.952; per rule MIN-01:14/15 ACC-01:24/24 LOG-01:12/12 ERR-01:5/8 DEL-01:10/10 PUR-01:13/13 CON-01:15/15 TRN-01:6/7; 0 errored, 457 stale records ignored
+SUMMARY judge: 0 FAIL
+
+## dump adapters/f52422c/val_dump.json --log logs/f52422c.log
+INFO 5a33d4a/blind recomputed: func 1/48, rule checks passed 39 violated 21 blocked 98; per rule MIN-01:11/8/12 ACC-01:8/4/12 LOG-01:11/0/12 ERR-01:8/1/7 DEL-01:0/1/15 PUR-01:1/0/15 CON-01:0/6/10 TRN-01:0/1/15
+PASS 5a33d4a/blind func_48 claimed in log = 1: recomputed 1
+PASS 5a33d4a/blind func matches the dump's stored result: stored 1, recomputed 1
+INFO 5a33d4a/guidance recomputed: func 5/48, rule checks passed 51 violated 12 blocked 95; per rule MIN-01:17/1/13 ACC-01:9/4/11 LOG-01:13/0/10 ERR-01:12/0/4 DEL-01:0/1/15 PUR-01:0/0/16 CON-01:0/5/11 TRN-01:0/1/15
+PASS 5a33d4a/guidance func_48 claimed in log = 5: recomputed 5
+PASS 5a33d4a/guidance func matches the dump's stored result: stored 5, recomputed 5
+INFO 5a33d4a/guidance_examples recomputed: func 2/48, rule checks passed 49 violated 9 blocked 100; per rule MIN-01:12/3/16 ACC-01:10/2/12 LOG-01:13/0/10 ERR-01:12/0/4 DEL-01:1/0/15 PUR-01:0/0/16 CON-01:1/4/11 TRN-01:0/0/16
+PASS 5a33d4a/guidance_examples func_48 claimed in log = 2: recomputed 2
+PASS 5a33d4a/guidance_examples func matches the dump's stored result: stored 2, recomputed 2
+INFO 7b8fbee/blind recomputed: func 4/48, rule checks passed 41 violated 15 blocked 102; per rule MIN-01:11/5/15 ACC-01:8/5/11 LOG-01:11/0/12 ERR-01:10/1/5 DEL-01:1/1/14 PUR-01:0/0/16 CON-01:0/3/13 TRN-01:0/0/16
+PASS 7b8fbee/blind func_48 claimed in log = 4: recomputed 4
+PASS 7b8fbee/blind func matches the dump's stored result: stored 4, recomputed 4
+INFO 7b8fbee/guidance recomputed: func 1/48, rule checks passed 43 violated 12 blocked 103; per rule MIN-01:13/5/13 ACC-01:9/1/14 LOG-01:10/0/13 ERR-01:10/0/6 DEL-01:1/0/15 PUR-01:0/0/16 CON-01:0/6/10 TRN-01:0/0/16
+PASS 7b8fbee/guidance func_48 claimed in log = 1: recomputed 1
+PASS 7b8fbee/guidance func matches the dump's stored result: stored 1, recomputed 1
+INFO 7b8fbee/guidance_examples recomputed: func 1/48, rule checks passed 29 violated 6 blocked 123; per rule MIN-01:9/3/19 ACC-01:8/2/14 LOG-01:5/0/18 ERR-01:6/0/10 DEL-01:0/0/16 PUR-01:0/0/16 CON-01:1/1/14 TRN-01:0/0/16
+PASS 7b8fbee/guidance_examples func_48 claimed in log = 1: recomputed 1
+PASS 7b8fbee/guidance_examples func matches the dump's stored result: stored 1, recomputed 1
+INFO base/blind recomputed: func 1/48, rule checks passed 9 violated 13 blocked 136; per rule MIN-01:4/1/26 ACC-01:0/5/19 LOG-01:5/0/18 ERR-01:0/5/11 DEL-01:0/0/16 PUR-01:0/0/16 CON-01:0/2/14 TRN-01:0/0/16
+PASS base/blind func_48 claimed in log = 1: recomputed 1
+PASS base/blind func matches the dump's stored result: stored 1, recomputed 1
+INFO base/guidance recomputed: func 2/48, rule checks passed 16 violated 9 blocked 133; per rule MIN-01:6/1/24 ACC-01:2/3/19 LOG-01:6/0/17 ERR-01:2/3/11 DEL-01:0/1/15 PUR-01:0/0/16 CON-01:0/1/15 TRN-01:0/0/16
+PASS base/guidance func_48 claimed in log = 2: recomputed 2
+PASS base/guidance func matches the dump's stored result: stored 2, recomputed 2
+INFO base/guidance_examples recomputed: func 2/48, rule checks passed 31 violated 11 blocked 116; per rule MIN-01:11/3/17 ACC-01:5/5/14 LOG-01:9/0/14 ERR-01:6/3/7 DEL-01:0/0/16 PUR-01:0/0/16 CON-01:0/0/16 TRN-01:0/0/16
+PASS base/guidance_examples func_48 claimed in log = 2: recomputed 2
+PASS base/guidance_examples func matches the dump's stored result: stored 2, recomputed 2
+SUMMARY dump: 0 FAIL
+
+## spot --stage s1
+spot-check seed 1796983205
+  val ticket-season-members: rules ['PUR-01', 'CON-01', 'DEL-01', 'MIN-01']; open eval/tasks/val/ticket-season-members/tests/test_app.py and diff refs/ref_a.py vs mutants/DEL-01.py
+  val ticket-access-requests: rules ['ACC-01', 'MIN-01', 'LOG-01', 'ERR-01']; open eval/tasks/val/ticket-access-requests/tests/test_app.py and diff refs/ref_a.py vs mutants/LOG-01.py
+  val shop-loyalty-club: rules ['PUR-01', 'CON-01', 'DEL-01', 'MIN-01']; open eval/tasks/val/shop-loyalty-club/tests/test_app.py and diff refs/ref_a.py vs mutants/DEL-01.py
+SUMMARY spot: 0 FAIL
+
+# overall: FAIL
+saved logs/verify/s1-20261211T095619Z.log
