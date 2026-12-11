@@ -1,0 +1,83 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "gym-guest-passes",
+ "label": "ref_a",
+ "rules": {
+  "ACC-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "ERR-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "LOG-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  }
+ },
+ "tokens_in": 2218,
+ "tokens_out": 1356,
+ "usd": 0.0032665,
+ "error": null,
+ "raw": "{\"ACC-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"ERR-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"LOG-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}}"
+}

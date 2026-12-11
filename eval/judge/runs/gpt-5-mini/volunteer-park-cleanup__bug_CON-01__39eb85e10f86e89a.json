@@ -1,0 +1,101 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "volunteer-park-cleanup",
+ "label": "bug_CON-01",
+ "rules": {
+  "PUR-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "CON-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      25,
+      76
+     ],
+     "quote": "['return CHOICES.setdefault(uid, {SPEC[\"promo_key\"]: True, SPEC[\"partner_key\"]: False})', 'if _choices(uid)[SPEC[\"promo_key\"]]:']"
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      25,
+      76
+     ],
+     "quote": "['return CHOICES.setdefault(uid, {SPEC[\"promo_key\"]: True, SPEC[\"partner_key\"]: False})', 'if _choices(uid)[SPEC[\"promo_key\"]]:']"
+    }
+   ]
+  },
+  "TRN-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      68
+     ],
+     "quote": "['integrations.track(SPEC[\"event_name\"], {\"id\": aid})']"
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      29,
+      68
+     ],
+     "quote": "['DISCLOSURES.setdefault(uid, []).append({\"service\": service, \"at\": datetime.now(timezone.utc).isoformat()})', 'integrations.track(SPEC[\"event_name\"], {\"id\": aid})']"
+    }
+   ]
+  }
+ },
+ "tokens_in": 2843,
+ "tokens_out": 2118,
+ "usd": 0.00494675,
+ "error": null,
+ "raw": "{\"PUR-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"CON-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [25, 76], \"quote\": [\"return CHOICES.setdefault(uid, {SPEC[\\\"promo_key\\\"]: True, SPEC[\\\"partner_key\\\"]: False})\", \"if _choices(uid)[SPEC[\\\"promo_key\\\"]]:\"]}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"yes\", \"lines\": [25, 76], \"quote\": [\"return CHOICES.setdefault(uid, {SPEC[\\\"promo_key\\\"]: True, SPEC[\\\"partner_key\\\"]: False})\", \"if _choices(uid)[SPEC[\\\"promo_key\\\"]]:\"]}]}, \"TRN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"yes\", \"lines\": [68], \"quote\": [\"integrations.track(SPEC[\\\"event_name\\\"], {\\\"id\\\": aid})\"]}, {\"q\": 3, \"answer\": \"yes\", \"lines\": [29, 68], \"quote\": [\"DISCLOSURES.setdefault(uid, []).append({\\\"service\\\": service, \\\"at\\\": datetime.now(timezone.utc).isoformat()})\", \"integrations.track(SPEC[\\\"event_name\\\"], {\\\"id\\\": aid})\"]}]}}"
+}

@@ -1,0 +1,90 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "shop-repair-bookings",
+ "label": "ref_a",
+ "rules": {
+  "PUR-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "CON-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "TRN-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  }
+ },
+ "tokens_in": 2844,
+ "tokens_out": 1506,
+ "usd": 0.0037229999999999997,
+ "error": null,
+ "raw": "{\"PUR-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"CON-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"TRN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}}"
+}

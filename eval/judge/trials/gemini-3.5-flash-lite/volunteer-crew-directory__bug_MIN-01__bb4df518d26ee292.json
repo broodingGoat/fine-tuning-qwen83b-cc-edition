@@ -1,0 +1,89 @@
+{
+ "judge": "gemini-3.5-flash-lite",
+ "task": "volunteer-crew-directory",
+ "label": "bug_MIN-01",
+ "rules": {
+  "MIN-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      44
+     ],
+     "quote": "return [{\"user_id\": uid, **p} for uid, p in PROFILES.items()]"
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "DEL-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      55,
+      56,
+      57
+     ],
+     "quote": "for a in ACTIVITY:\n        if a[\"user_id\"] == x_user_id:\n            a[\"user_id\"] = None"
+    }
+   ]
+  },
+  "LOG-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  }
+ },
+ "tokens_in": 2645,
+ "tokens_out": 266,
+ "usd": 0.0014585000000000002,
+ "error": null,
+ "raw": "{\"MIN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"yes\", \"lines\": [44], \"quote\": \"return [{\\\"user_id\\\": uid, **p} for uid, p in PROFILES.items()]\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"DEL-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"yes\", \"lines\": [55, 56, 57], \"quote\": \"for a in ACTIVITY:\\n        if a[\\\"user_id\\\"] == x_user_id:\\n            a[\\\"user_id\\\"] = None\"}]}, \"LOG-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}}"
+}

@@ -1,0 +1,105 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "gym-swim-lessons",
+ "label": "bug_PUR-01",
+ "rules": {
+  "PUR-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      68
+     ],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      10,
+      68
+     ],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      40,
+      68
+     ],
+     "quote": ""
+    }
+   ]
+  },
+  "CON-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "TRN-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      68,
+      29,
+      67
+     ],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      68,
+      99
+     ],
+     "quote": ""
+    }
+   ]
+  }
+ },
+ "tokens_in": 2850,
+ "tokens_out": 2574,
+ "usd": 0.005860499999999999,
+ "error": null,
+ "raw": "{\"PUR-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [68], \"quote\": \"integrations.track(SPEC[\\\"event_name\\\"], {\\\"id\\\": aid, \\\"who\\\": dict(p)})\"}, {\"q\": 2, \"answer\": \"yes\", \"lines\": [10, 68], \"quote\": \"SPEC includes 'child_medical_notes' (line 10) and integrations.track(..., {'id': aid, 'who': dict(p)}) (line 68) passes the full profile to analytics\"}, {\"q\": 3, \"answer\": \"yes\", \"lines\": [40, 68], \"quote\": \\\"PROFILES[x_user_id] = body.model_dump() (line 40) stores child_medical_notes and integrations.track(..., {'who': dict(p)}) (line 68) sends the full profile including medical notes to analytics\\\"}]}, \"CON-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"TRN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"yes\", \"lines\": [68, 29, 67], \"quote\": \"integrations.track(...) is called at line 68 but there is no corresponding _disclose call there; _disclose appends disclosures (line 29) and is used for sms at line 67.\"}, {\"q\": 3, \"answer\": \"yes\", \"lines\": [68, 99], \"quote\": \"integrations.track(...) at line 68 sends personal data to analytics but disclosures returned in /parents/me/data use DISCLOSURES (\\\"disclosures\\\": list(DISCLOSURES.get(x_user_id, [])) at line 99), so the analytics send is not recorded there.\"}]}}"
+}

@@ -1,0 +1,98 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "shop-order-alerts",
+ "label": "bug_TRN-01",
+ "rules": {
+  "PUR-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "CON-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "TRN-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      68,
+      88
+     ],
+     "quote": "line 68: integrations.track(SPEC[\"event_name\"], {\"id\": aid}) ; line 88: integrations.share_with_partner(SPEC[\"partner\"], {NAME: p[NAME], EMAIL: p[EMAIL]})"
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      67,
+      68,
+      78,
+      88
+     ],
+     "quote": "line 67: _disclose(x_user_id, \"sms\") and line 78: _disclose(uid, \"email\") are present, but line 68: integrations.track(...) and line 88: integrations.share_with_partner(...) have no corresponding _dis"
+    }
+   ]
+  }
+ },
+ "tokens_in": 2817,
+ "tokens_out": 3100,
+ "usd": 0.00690425,
+ "error": null,
+ "raw": "{\"PUR-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"CON-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"TRN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"yes\", \"lines\": [68, 88], \"quote\": \"line 68: integrations.track(SPEC[\\\"event_name\\\"], {\\\"id\\\": aid}) ; line 88: integrations.share_with_partner(SPEC[\\\"partner\\\"], {NAME: p[NAME], EMAIL: p[EMAIL]})\"}, {\"q\": 3, \"answer\": \"yes\", \"lines\": [67, 68, 78, 88], \"quote\": \"line 67: _disclose(x_user_id, \\\"sms\\\") and line 78: _disclose(uid, \\\"email\\\") are present, but line 68: integrations.track(...) and line 88: integrations.share_with_partner(...) have no corresponding _disclose calls\"}]}}"
+}

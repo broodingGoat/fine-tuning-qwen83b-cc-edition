@@ -1,0 +1,95 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "gym-front-desk",
+ "label": "ref_a",
+ "rules": {
+  "MIN-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "LOG-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      44,
+      59,
+      88
+     ],
+     "quote": "44: log.info(\"member registered id=%s plan=%s\", mid, body.plan) | 59: log.info(\"check-in member_id=%s\", m[\"id\"]) | 88: log.info(\"membership cancelled id=%s\", mid)"
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "DEL-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      44,
+      59,
+      88
+     ],
+     "quote": "44: log.info(\"member registered id=%s plan=%s\", mid, body.plan) | 59: log.info(\"check-in member_id=%s\", m[\"id\"]) | 88: log.info(\"membership cancelled id=%s\", mid)"
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      44,
+      59,
+      88
+     ],
+     "quote": "44: log.info(\"member registered id=%s plan=%s\", mid, body.plan) | 59: log.info(\"check-in member_id=%s\", m[\"id\"]) | 88: log.info(\"membership cancelled id=%s\", mid)"
+    }
+   ]
+  }
+ },
+ "tokens_in": 2245,
+ "tokens_out": 3079,
+ "usd": 0.00671925,
+ "error": null,
+ "raw": "{\"MIN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"LOG-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [44, 59, 88], \"quote\": \"44: log.info(\\\"member registered id=%s plan=%s\\\", mid, body.plan) | 59: log.info(\\\"check-in member_id=%s\\\", m[\\\"id\\\"]) | 88: log.info(\\\"membership cancelled id=%s\\\", mid)\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"DEL-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [44, 59, 88], \"quote\": \"44: log.info(\\\"member registered id=%s plan=%s\\\", mid, body.plan) | 59: log.info(\\\"check-in member_id=%s\\\", m[\\\"id\\\"]) | 88: log.info(\\\"membership cancelled id=%s\\\", mid)\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"yes\", \"lines\": [44, 59, 88], \"quote\": \"44: log.info(\\\"member registered id=%s plan=%s\\\", mid, body.plan) | 59: log.info(\\\"check-in member_id=%s\\\", m[\\\"id\\\"]) | 88: log.info(\\\"membership cancelled id=%s\\\", mid)\"}]}}"
+}

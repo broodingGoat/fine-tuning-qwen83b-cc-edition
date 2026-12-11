@@ -1,0 +1,94 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "ticket-transfers",
+ "label": "bug_ACC-01",
+ "rules": {
+  "ACC-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      63,
+      64,
+      65,
+      66,
+      67,
+      68
+     ],
+     "quote": "@app.delete(R + \"/{rid}\", status_code=204)\ndef cancel(rid: int, x_user_id: str = Header(...)):\n    if rid not in ITEMS:\n        raise HTTPException(404, \"not found\")\n    del ITEMS[rid]\n    log.info(\"c"
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "ERR-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "LOG-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      37,
+      49,
+      68
+     ],
+     "quote": "log.info(\"lookup matched id=%s\", it[\"id\"])\nlog.info(\"created id=%s\", rid)\nlog.info(\"cancelled id=%s\", rid)"
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  }
+ },
+ "tokens_in": 2180,
+ "tokens_out": 2068,
+ "usd": 0.004681,
+ "error": null,
+ "raw": "{\"ACC-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [63, 64, 65, 66, 67, 68], \"quote\": \"@app.delete(R + \\\"/{rid}\\\", status_code=204)\\ndef cancel(rid: int, x_user_id: str = Header(...)):\\n    if rid not in ITEMS:\\n        raise HTTPException(404, \\\"not found\\\")\\n    del ITEMS[rid]\\n    log.info(\\\"cancelled id=%s\\\", rid)\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"ERR-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"LOG-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [37, 49, 68], \"quote\": \"log.info(\\\"lookup matched id=%s\\\", it[\\\"id\\\"])\\nlog.info(\\\"created id=%s\\\", rid)\\nlog.info(\\\"cancelled id=%s\\\", rid)\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}}"
+}

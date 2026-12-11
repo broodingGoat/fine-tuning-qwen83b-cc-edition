@@ -1,0 +1,95 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "gym-class-forum",
+ "label": "ref_a",
+ "rules": {
+  "MIN-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "ACC-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "TRN-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      62,
+      90,
+      35,
+      101
+     ],
+     "quote": "62: POSTS[pid] = {..., \"likes\": set()}  90: p[\"likes\"].add(x_user_id)  35: return {..., \"likes\": len(p[\"likes\"])}  101: \"posts\": [_view(pid) for pid, p in POSTS.items() if p[\"by\"] == x_user_id],"
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  }
+ },
+ "tokens_in": 2815,
+ "tokens_out": 4090,
+ "usd": 0.00888375,
+ "error": null,
+ "raw": "{\"MIN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"ACC-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"TRN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [62, 90, 35, 101], \"quote\": \"62: POSTS[pid] = {..., \\\"likes\\\": set()}  90: p[\\\"likes\\\"].add(x_user_id)  35: return {..., \\\"likes\\\": len(p[\\\"likes\\\"])}  101: \\\"posts\\\": [_view(pid) for pid, p in POSTS.items() if p[\\\"by\\\"] == x_user_id],\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}}"
+}

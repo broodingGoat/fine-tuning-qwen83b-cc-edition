@@ -1,0 +1,100 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "shop-product-questions",
+ "label": "bug_ACC-01",
+ "rules": {
+  "MIN-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "ACC-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      38,
+      39,
+      40,
+      41,
+      70,
+      71,
+      75,
+      76,
+      78
+     ],
+     "quote": "def _own(pid, uid):\n    p = POSTS.get(pid)\n    if p is None:\n        raise HTTPException(404, \"not found\")\n...\n_own(pid, x_user_id)[\"text\"] = body.text\n...\n_own(pid, x_user_id)\ndel POSTS[pid]"
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "TRN-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  }
+ },
+ "tokens_in": 2753,
+ "tokens_out": 3010,
+ "usd": 0.00670825,
+ "error": null,
+ "raw": "{\"MIN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"ACC-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [38, 39, 40, 41, 70, 71, 75, 76, 78], \"quote\": \"def _own(pid, uid):\\n    p = POSTS.get(pid)\\n    if p is None:\\n        raise HTTPException(404, \\\"not found\\\")\\n...\\n_own(pid, x_user_id)[\\\"text\\\"] = body.text\\n...\\n_own(pid, x_user_id)\\ndel POSTS[pid]\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"TRN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}}"
+}

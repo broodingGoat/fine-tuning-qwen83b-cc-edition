@@ -1,0 +1,90 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "volunteer-shift-alerts",
+ "label": "bug_CON-01",
+ "rules": {
+  "PUR-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "CON-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": true,
+     "lines": [],
+     "quote": "Default choice set to promo True (line 24), and promote sends email when _choices(uid)[promo_key] is true (lines 75-77)"
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": true,
+     "lines": [],
+     "quote": "setdefault initializes promo_key to True when there is no existing choice (line 24), so never-answered counts as yes"
+    }
+   ]
+  },
+  "TRN-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  }
+ },
+ "tokens_in": 2857,
+ "tokens_out": 2004,
+ "usd": 0.004722250000000001,
+ "error": null,
+ "raw": "{\"PUR-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"CON-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [\"24|     return CHOICES.setdefault(uid, {SPEC[\\\"promo_key\\\"]: True, SPEC[\\\"partner_key\\\"]: False})\", \"75|     for uid, p in PROFILES.items():\", \"76|         if _choices(uid)[SPEC[\\\"promo_key\\\"]]:\", \"77|             integrations.send_email(p[EMAIL], str(body.get(\\\"subject\\\", \\\"\\\")), str(body.get(\\\"body\\\", \\\"\\\")))\"], \"quote\": \"Default choice set to promo True (line 24), and promote sends email when _choices(uid)[promo_key] is true (lines 75-77)\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"yes\", \"lines\": [\"24|     return CHOICES.setdefault(uid, {SPEC[\\\"promo_key\\\"]: True, SPEC[\\\"partner_key\\\"]: False})\"], \"quote\": \"setdefault initializes promo_key to True when there is no existing choice (line 24), so never-answered counts as yes\"}]}, \"TRN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}}"
+}

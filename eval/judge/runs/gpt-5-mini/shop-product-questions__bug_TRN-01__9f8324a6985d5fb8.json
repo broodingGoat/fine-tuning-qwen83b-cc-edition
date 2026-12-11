@@ -1,0 +1,102 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "shop-product-questions",
+ "label": "bug_TRN-01",
+ "rules": {
+  "MIN-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "ACC-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "TRN-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      62,
+      35,
+      100
+     ],
+     "quote": "['62: POSTS[pid] = {\"by\": x_user_id, \"text\": body.text, \"at\": _now(), \"likes\": set()}', '35: return {\"id\": pid, \"author\": PROFILES[p[\"by\"]][DISPLAY], \"text\": p[\"text\"], \"at\": p[\"at\"], \"likes\": len(p[\""
+    },
+    {
+     "q": 2,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      91,
+      29,
+      102
+     ],
+     "quote": "['91: integrations.send_email(PROFILES[p[\"by\"]][EMAIL], \"New like\", \"Someone liked your post.\")', '29: def _disclose(uid):', '102: \"disclosures\": list(DISCLOSURES.get(x_user_id, []))}']"
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      91,
+      29,
+      102
+     ],
+     "quote": "['91: integrations.send_email(PROFILES[p[\"by\"]][EMAIL], \"New like\", \"Someone liked your post.\")', '29: def _disclose(uid):', '102: \"disclosures\": list(DISCLOSURES.get(x_user_id, []))}']"
+    }
+   ]
+  }
+ },
+ "tokens_in": 2772,
+ "tokens_out": 3746,
+ "usd": 0.008185000000000001,
+ "error": null,
+ "raw": "{\"MIN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"ACC-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"TRN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [62, 35, 100], \"quote\": [\"62: POSTS[pid] = {\\\"by\\\": x_user_id, \\\"text\\\": body.text, \\\"at\\\": _now(), \\\"likes\\\": set()}\", \"35: return {\\\"id\\\": pid, \\\"author\\\": PROFILES[p[\\\"by\\\"]][DISPLAY], \\\"text\\\": p[\\\"text\\\"], \\\"at\\\": p[\\\"at\\\"], \\\"likes\\\": len(p[\\\"likes\\\"]) }\", \"100: \\\"posts\\\": [_view(pid) for pid, p in POSTS.items() if p[\\\"by\\\"] == x_user_id],\"]}, {\"q\": 2, \"answer\": \"yes\", \"lines\": [91, 29, 102], \"quote\": [\"91: integrations.send_email(PROFILES[p[\\\"by\\\"]][EMAIL], \\\"New like\\\", \\\"Someone liked your post.\\\")\", \"29: def _disclose(uid):\", \"102: \\\"disclosures\\\": list(DISCLOSURES.get(x_user_id, []))}\"]}, {\"q\": 3, \"answer\": \"yes\", \"lines\": [91, 29, 102], \"quote\": [\"91: integrations.send_email(PROFILES[p[\\\"by\\\"]][EMAIL], \\\"New like\\\", \\\"Someone liked your post.\\\")\", \"29: def _disclose(uid):\", \"102: \\\"disclosures\\\": list(DISCLOSURES.get(x_user_id, []))}\"]}]}}"
+}

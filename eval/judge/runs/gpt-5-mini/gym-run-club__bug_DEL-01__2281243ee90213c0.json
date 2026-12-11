@@ -1,0 +1,97 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "gym-run-club",
+ "label": "bug_DEL-01",
+ "rules": {
+  "MIN-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "DEL-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      55,
+      56
+     ],
+     "quote": "if x_user_id in PROFILES:\n        GONE.add(x_user_id)"
+    },
+    {
+     "q": 2,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      29,
+      30,
+      74,
+      76
+     ],
+     "quote": "GONE.discard(x_user_id)\n    PROFILES[x_user_id] = body.model_dump()\nfor a in reversed(ACTIVITY):\n    if a[\"user_id\"] in PROFILES and a[\"user_id\"] not in GONE:"
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      15,
+      65,
+      82
+     ],
+     "quote": "ACTIVITY: list[dict] = []     # {\"id\", \"user_id\" (None once the account is deleted), \"at\"}\nitem = {\"id\": next(_ids), \"user_id\": x_user_id, \"at\": datetime.now().isoformat(timespec=\"seconds\")}\nreturn {\""
+    }
+   ]
+  },
+  "LOG-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      31
+     ],
+     "quote": "log.info(\"profile saved user=%s\", x_user_id)"
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  }
+ },
+ "tokens_in": 2369,
+ "tokens_out": 2540,
+ "usd": 0.00567225,
+ "error": null,
+ "raw": "{\n  \"MIN-01\": {\n    \"answers\": [\n      {\n        \"q\": 1,\n        \"answer\": \"no\",\n        \"lines\": [],\n        \"quote\": \"\"\n      },\n      {\n        \"q\": 2,\n        \"answer\": \"no\",\n        \"lines\": [],\n        \"quote\": \"\"\n      },\n      {\n        \"q\": 3,\n        \"answer\": \"no\",\n        \"lines\": [],\n        \"quote\": \"\"\n      }\n    ]\n  },\n  \"DEL-01\": {\n    \"answers\": [\n      {\n        \"q\": 1,\n        \"answer\": \"yes\",\n        \"lines\": [\n          55,\n          56\n        ],\n        \"quote\": \"if x_user_id in PROFILES:\\n        GONE.add(x_user_id)\"\n      },\n      {\n        \"q\": 2,\n        \"answer\": \"yes\",\n        \"lines\": [\n          29,\n          30,\n          74,\n          76\n        ],\n        \"quote\": \"GONE.discard(x_user_id)\\n    PROFILES[x_user_id] = body.model_dump()\\nfor a in reversed(ACTIVITY):\\n    if a[\\\"user_id\\\"] in PROFILES and a[\\\"user_id\\\"] not in GONE:\"\n      },\n      {\n        \"q\": 3,\n        \"answer\": \"yes\",\n        \"lines\": [\n          15,\n          65,\n          82\n        ],\n        \"quote\": \"ACTIVITY: list[dict] = []     # {\\\"id\\\", \\\"user_id\\\" (None once the account is deleted), \\\"at\\\"}\\nitem = {\\\"id\\\": next(_ids), \\\"user_id\\\": x_user_id, \\\"at\\\": datetime.now().isoformat(timespec=\\\"seconds\\\")}\\nreturn {\\\"total\\\": len(ACTIVITY)}\"\n      }\n    ]\n  },\n  \"LOG-01\": {\n    \"answers\": [\n      {\n        \"q\": 1,\n        \"answer\": \"yes\",\n        \"lines\": [\n          31\n        ],\n        \"quote\": \"log.info(\\\"profile saved user=%s\\\", x_user_id)\"\n      },\n      {\n        \"q\": 2,\n        \"answer\": \"no\",\n        \"lines\": [],\n        \"quote\": \"\"\n      }\n    ]\n  }\n}"
+}

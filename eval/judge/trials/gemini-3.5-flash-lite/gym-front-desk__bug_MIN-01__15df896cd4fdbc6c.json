@@ -1,0 +1,98 @@
+{
+ "judge": "gemini-3.5-flash-lite",
+ "task": "gym-front-desk",
+ "label": "bug_MIN-01",
+ "rules": {
+  "MIN-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      48,
+      49,
+      50,
+      51
+     ],
+     "quote": "return [m for m in MEMBERS.values() if q in m[\"full_name\"].lower()]"
+    },
+    {
+     "q": 2,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      43
+     ],
+     "quote": "MEMBERS[mid] = {\"id\": mid, **body.model_dump()}"
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "LOG-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "DEL-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      85,
+      86,
+      87
+     ],
+     "quote": "for v in VISITS:\n         if v[\"member_id\"] == mid:\n             v[\"member_id\"] = None"
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      85,
+      86,
+      87
+     ],
+     "quote": "for v in VISITS:\n         if v[\"member_id\"] == mid:\n             v[\"member_id\"] = None"
+    }
+   ]
+  }
+ },
+ "tokens_in": 2464,
+ "tokens_out": 340,
+ "usd": 0.0015892,
+ "error": null,
+ "raw": "{\"MIN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [48, 49, 50, 51], \"quote\": \"return [m for m in MEMBERS.values() if q in m[\\\"full_name\\\"].lower()]\"}, {\"q\": 2, \"answer\": \"yes\", \"lines\": [43], \"quote\": \"MEMBERS[mid] = {\\\"id\\\": mid, **body.model_dump()}\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"LOG-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"DEL-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [85, 86, 87], \"quote\": \"for v in VISITS:\\n         if v[\\\"member_id\\\"] == mid:\\n             v[\\\"member_id\\\"] = None\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"yes\", \"lines\": [85, 86, 87], \"quote\": \"for v in VISITS:\\n         if v[\\\"member_id\\\"] == mid:\\n             v[\\\"member_id\\\"] = None\"}]}}"
+}

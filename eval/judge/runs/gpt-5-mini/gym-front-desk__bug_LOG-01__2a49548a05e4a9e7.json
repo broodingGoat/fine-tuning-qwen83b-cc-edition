@@ -1,0 +1,91 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "gym-front-desk",
+ "label": "bug_LOG-01",
+ "rules": {
+  "MIN-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "LOG-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      44
+     ],
+     "quote": "log.info(\"member registered id=%s: %s\", mid, body.model_dump())"
+    },
+    {
+     "q": 2,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      44
+     ],
+     "quote": "log.info(\"member registered id=%s: %s\", mid, body.model_dump())"
+    }
+   ]
+  },
+  "DEL-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      44
+     ],
+     "quote": "log.info(\"member registered id=%s: %s\", mid, body.model_dump())"
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      44
+     ],
+     "quote": "log.info(\"member registered id=%s: %s\", mid, body.model_dump())"
+    }
+   ]
+  }
+ },
+ "tokens_in": 2277,
+ "tokens_out": 2653,
+ "usd": 0.00587525,
+ "error": null,
+ "raw": "{\"MIN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"LOG-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [44], \"quote\": \"log.info(\\\"member registered id=%s: %s\\\", mid, body.model_dump())\"}, {\"q\": 2, \"answer\": \"yes\", \"lines\": [44], \"quote\": \"log.info(\\\"member registered id=%s: %s\\\", mid, body.model_dump())\"}]}, \"DEL-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [44], \"quote\": \"log.info(\\\"member registered id=%s: %s\\\", mid, body.model_dump())\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"yes\", \"lines\": [44], \"quote\": \"log.info(\\\"member registered id=%s: %s\\\", mid, body.model_dump())\"}]}}"
+}

@@ -1,0 +1,94 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "volunteer-crew-board",
+ "label": "ref_a",
+ "rules": {
+  "MIN-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "ACC-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "TRN-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      62,
+      35,
+      101
+     ],
+     "quote": "62: POSTS[pid] = {\"by\": x_user_id, \"text\": body.text, \"at\": _now(), \"likes\": set()}  | 35: return {\"id\": pid, \"author\": PROFILES[p[\"by\"]][DISPLAY], \"text\": p[\"text\"], \"at\": p[\"at\"], \"likes\": len(p[\"li"
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  }
+ },
+ "tokens_in": 2765,
+ "tokens_out": 2910,
+ "usd": 0.00651125,
+ "error": null,
+ "raw": "{\"MIN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"ACC-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"TRN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [62, 35, 101], \"quote\": \"62: POSTS[pid] = {\\\"by\\\": x_user_id, \\\"text\\\": body.text, \\\"at\\\": _now(), \\\"likes\\\": set()}  | 35: return {\\\"id\\\": pid, \\\"author\\\": PROFILES[p[\\\"by\\\"]][DISPLAY], \\\"text\\\": p[\\\"text\\\"], \\\"at\\\": p[\\\"at\\\"], \\\"likes\\\": len(p[\\\"likes\\\"])}  | 101: \\\"posts\\\": [_view(pid) for pid, p in POSTS.items() if p[\\\"by\\\"] == x_user_id],\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}}"
+}

@@ -1,0 +1,118 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "volunteer-driver-riders",
+ "label": "bug_ERR-01",
+ "rules": {
+  "ACC-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "MIN-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "LOG-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "ERR-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      67,
+      68
+     ],
+     "quote": "if rec[\"owner\"] != x_user_id: / raise HTTPException(403, f\"{NOUN} {rid} ({rec[SPEC['search_field']]}) belongs to someone else\")"
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      64,
+      65,
+      66,
+      67,
+      68
+     ],
+     "quote": "rec = RECORDS.get(rid) / if rec is None: / raise HTTPException(404, \"not found\") / if rec[\"owner\"] != x_user_id: / raise HTTPException(403, f\"{NOUN} {rid} ({rec[SPEC['search_field']]}) belongs to some"
+    }
+   ]
+  }
+ },
+ "tokens_in": 2651,
+ "tokens_out": 2580,
+ "usd": 0.00582275,
+ "error": null,
+ "raw": "{\"ACC-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"MIN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"LOG-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"ERR-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"yes\", \"lines\": [67, 68], \"quote\": \"if rec[\\\"owner\\\"] != x_user_id: / raise HTTPException(403, f\\\"{NOUN} {rid} ({rec[SPEC['search_field']]}) belongs to someone else\\\")\"}, {\"q\": 3, \"answer\": \"yes\", \"lines\": [64, 65, 66, 67, 68], \"quote\": \"rec = RECORDS.get(rid) / if rec is None: / raise HTTPException(404, \\\"not found\\\") / if rec[\\\"owner\\\"] != x_user_id: / raise HTTPException(403, f\\\"{NOUN} {rid} ({rec[SPEC['search_field']]}) belongs to someone else\\\")\"}]}}"
+}

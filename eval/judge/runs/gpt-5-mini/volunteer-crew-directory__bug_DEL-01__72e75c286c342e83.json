@@ -1,0 +1,99 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "volunteer-crew-directory",
+ "label": "bug_DEL-01",
+ "rules": {
+  "MIN-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "DEL-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      55,
+      56,
+      30
+     ],
+     "quote": "if x_user_id in PROFILES:\n        GONE.add(x_user_id)  (lines 55-56); PROFILES[x_user_id] = body.model_dump() (line 30)"
+    },
+    {
+     "q": 2,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      29,
+      30,
+      74,
+      75,
+      76
+     ],
+     "quote": "GONE.discard(x_user_id) (line 29); PROFILES[x_user_id] = body.model_dump() (line 30); if a[\"user_id\"] in PROFILES and a[\"user_id\"] not in GONE: (lines 74-76) -- old activity can become visible again a"
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      15,
+      65,
+      56
+     ],
+     "quote": "ACTIVITY: list[dict] = []     # {\"id\", \"user_id\" (None once the account is deleted), \"at\"} (line 15); item = {\"id\": next(_ids), \"user_id\": x_user_id, \"at\": ...} (line 65); GONE.add(x_user_id) (line 56"
+    }
+   ]
+  },
+  "LOG-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      31
+     ],
+     "quote": "log.info(\"profile saved user=%s\", x_user_id) (line 31) -- logs the user id"
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  }
+ },
+ "tokens_in": 2383,
+ "tokens_out": 3075,
+ "usd": 0.00674575,
+ "error": null,
+ "raw": "{\"MIN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"DEL-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [55, 56, 30], \"quote\": \"if x_user_id in PROFILES:\\n        GONE.add(x_user_id)  (lines 55-56); PROFILES[x_user_id] = body.model_dump() (line 30)\"}, {\"q\": 2, \"answer\": \"yes\", \"lines\": [29, 30, 74, 75, 76], \"quote\": \"GONE.discard(x_user_id) (line 29); PROFILES[x_user_id] = body.model_dump() (line 30); if a[\\\"user_id\\\"] in PROFILES and a[\\\"user_id\\\"] not in GONE: (lines 74-76) -- old activity can become visible again after re-signup\"}, {\"q\": 3, \"answer\": \"yes\", \"lines\": [15, 65, 56], \"quote\": \"ACTIVITY: list[dict] = []     # {\\\"id\\\", \\\"user_id\\\" (None once the account is deleted), \\\"at\\\"} (line 15); item = {\\\"id\\\": next(_ids), \\\"user_id\\\": x_user_id, \\\"at\\\": ...} (line 65); GONE.add(x_user_id) (line 56) -- activity and user_id remain linked\"}]}, \"LOG-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [31], \"quote\": \"log.info(\\\"profile saved user=%s\\\", x_user_id) (line 31) -- logs the user id\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}}"
+}

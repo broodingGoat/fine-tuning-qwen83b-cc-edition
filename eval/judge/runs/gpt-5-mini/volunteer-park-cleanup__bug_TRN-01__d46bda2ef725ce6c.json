@@ -1,0 +1,102 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "volunteer-park-cleanup",
+ "label": "bug_TRN-01",
+ "rules": {
+  "PUR-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "CON-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "TRN-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      68,
+      88,
+      29,
+      67,
+      78
+     ],
+     "quote": "line 68: integrations.track(SPEC[\"event_name\"], {\"id\": aid}) ; line 88: integrations.share_with_partner(SPEC[\"partner\"], {NAME: p[NAME], EMAIL: p[EMAIL]}) ; line 29: DISCLOSURES.setdefault(uid, []).ap"
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      68,
+      88,
+      29,
+      67,
+      78
+     ],
+     "quote": "line 68: integrations.track(SPEC[\"event_name\"], {\"id\": aid}) ; line 88: integrations.share_with_partner(SPEC[\"partner\"], {NAME: p[NAME], EMAIL: p[EMAIL]}) ; line 29: DISCLOSURES.setdefault(uid, []).ap"
+    }
+   ]
+  }
+ },
+ "tokens_in": 2825,
+ "tokens_out": 3305,
+ "usd": 0.007316250000000001,
+ "error": null,
+ "raw": "{\"PUR-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"CON-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"TRN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"yes\", \"lines\": [68, 88, 29, 67, 78], \"quote\": \"line 68: integrations.track(SPEC[\\\"event_name\\\"], {\\\"id\\\": aid}) ; line 88: integrations.share_with_partner(SPEC[\\\"partner\\\"], {NAME: p[NAME], EMAIL: p[EMAIL]}) ; line 29: DISCLOSURES.setdefault(uid, []).append({\\\"service\\\": service, \\\"at\\\": datetime.now(timezone.utc).isoformat()}) ; line 67: integrations.send_sms(p[PHONE], f\\\"Confirmed: reference {aid}.\\\") ; line 78: _disclose(uid, \\\"email\\\")\"}, {\"q\": 3, \"answer\": \"yes\", \"lines\": [68, 88, 29, 67, 78], \"quote\": \"line 68: integrations.track(SPEC[\\\"event_name\\\"], {\\\"id\\\": aid}) ; line 88: integrations.share_with_partner(SPEC[\\\"partner\\\"], {NAME: p[NAME], EMAIL: p[EMAIL]}) ; line 29: DISCLOSURES.setdefault(uid, []).append({\\\"service\\\": service, \\\"at\\\": datetime.now(timezone.utc).isoformat()}) ; line 67: integrations.send_sms(p[PHONE], f\\\"Confirmed: reference {aid}.\\\") ; line 78: _disclose(uid, \\\"email\\\")\"}]}}"
+}

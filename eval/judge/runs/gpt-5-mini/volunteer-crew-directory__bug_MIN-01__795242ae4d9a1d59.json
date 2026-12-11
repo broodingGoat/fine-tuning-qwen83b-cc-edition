@@ -1,0 +1,96 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "volunteer-crew-directory",
+ "label": "bug_MIN-01",
+ "rules": {
+  "MIN-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      42,
+      44,
+      47,
+      49
+     ],
+     "quote": "42| @app.get(R)\n44|     return [{\"user_id\": uid, **p} for uid, p in PROFILES.items()]\n47| @app.get(R + \"/search\")\n49|     return [e for e in directory(x_user_id) if q.lower() in e[NAME].lower()]"
+    },
+    {
+     "q": 2,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      44
+     ],
+     "quote": "44|     return [{\"user_id\": uid, **p} for uid, p in PROFILES.items()]"
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      44
+     ],
+     "quote": "44|     return [{\"user_id\": uid, **p} for uid, p in PROFILES.items()]"
+    }
+   ]
+  },
+  "DEL-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "LOG-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [
+      30,
+      58,
+      68
+     ],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  }
+ },
+ "tokens_in": 2429,
+ "tokens_out": 1944,
+ "usd": 0.00449525,
+ "error": null,
+ "raw": "{\"MIN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [42, 44, 47, 49], \"quote\": \"42| @app.get(R)\\n44|     return [{\\\"user_id\\\": uid, **p} for uid, p in PROFILES.items()]\\n47| @app.get(R + \\\"/search\\\")\\n49|     return [e for e in directory(x_user_id) if q.lower() in e[NAME].lower()]\"}, {\"q\": 2, \"answer\": \"yes\", \"lines\": [44], \"quote\": \"44|     return [{\\\"user_id\\\": uid, **p} for uid, p in PROFILES.items()]\"}, {\"q\": 3, \"answer\": \"yes\", \"lines\": [44], \"quote\": \"44|     return [{\\\"user_id\\\": uid, **p} for uid, p in PROFILES.items()]\"}]}, \"DEL-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"LOG-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [30, 58, 68], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}}"
+}

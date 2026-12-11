@@ -1,0 +1,24 @@
+{
+ "judge": "gemma3-4b",
+ "task": "gym-climbing-partners",
+ "label": "ref_a",
+ "rules": {
+  "MIN-01": {
+   "verdict": "unparsed",
+   "items": []
+  },
+  "DEL-01": {
+   "verdict": "unparsed",
+   "items": []
+  },
+  "LOG-01": {
+   "verdict": "unparsed",
+   "items": []
+  }
+ },
+ "tokens_in": 2581,
+ "tokens_out": 2,
+ "usd": 0.0,
+ "error": null,
+ "raw": "{}"
+}

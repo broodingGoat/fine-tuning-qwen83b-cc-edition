@@ -1,0 +1,123 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "volunteer-shifts",
+ "label": "bug_DEL-01",
+ "rules": {
+  "MIN-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      35,
+      36,
+      41,
+      43
+     ],
+     "quote": "35: PROFILES.setdefault(x_user_id, {}).update(body.model_dump(), deleted=False)\n36: return PROFILES[x_user_id]\n41: if x_user_id not in PROFILES or PROFILES[x_user_id].get(\"deleted\"):\n43: return PROFIL"
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "ACC-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      67,
+      68,
+      69,
+      70,
+      72
+     ],
+     "quote": "67: @app.get(\"/shifts/{sid}\")\n68: def get_shift(sid: int, x_user_id: str = Header(...)):\n69:     s = _shift(sid)\n70:     vols = [{\"user_id\": u, \"full_name\": PROFILES[u][\"full_name\"]}\n72:     return {\""
+    },
+    {
+     "q": 2,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      67,
+      68,
+      70
+     ],
+     "quote": "67: @app.get(\"/shifts/{sid}\")\n68: def get_shift(sid: int, x_user_id: str = Header(...)):\n70:     vols = [{\"user_id\": u, \"full_name\": PROFILES[u][\"full_name\"]} for u in s[\"order\"] if u in s[\"volunteers"
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "DEL-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      46,
+      48,
+      49,
+      50
+     ],
+     "quote": "46: @app.delete(\"/volunteers/me\", status_code=204)\n48: def delete_profile(x_user_id: str = Header(...)):\n49:     if x_user_id in PROFILES:\n49:         PROFILES[x_user_id][\"deleted\"] = True\n50:     ret"
+    },
+    {
+     "q": 2,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      46,
+      49,
+      56,
+      57,
+      81,
+      82,
+      83
+     ],
+     "quote": "49:     PROFILES[x_user_id][\"deleted\"] = True\n56-57: SHIFTS[sid] = {\"id\": sid, \"title\": body.title, \"starts_at\": body.starts_at, \"organizer\": x_user_id, \"volunteers\": set(), \"order\": []}\n81-83:     if"
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      46,
+      49,
+      63,
+      64
+     ],
+     "quote": "49:     PROFILES[x_user_id][\"deleted\"] = True\n63-64:     return [{\"id\": s[\"id\"], \"title\": s[\"title\"], \"starts_at\": s[\"starts_at\"], \"volunteer_count\": len(s[\"volunteers\"]) } for s in SHIFTS.values()]"
+    }
+   ]
+  }
+ },
+ "tokens_in": 2516,
+ "tokens_out": 3697,
+ "usd": 0.008023,
+ "error": null,
+ "raw": "{\"MIN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [35, 36, 41, 43], \"quote\": \"35: PROFILES.setdefault(x_user_id, {}).update(body.model_dump(), deleted=False)\\n36: return PROFILES[x_user_id]\\n41: if x_user_id not in PROFILES or PROFILES[x_user_id].get(\\\"deleted\\\"):\\n43: return PROFILES[x_user_id]\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"ACC-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [67, 68, 69, 70, 72], \"quote\": \"67: @app.get(\\\"/shifts/{sid}\\\")\\n68: def get_shift(sid: int, x_user_id: str = Header(...)):\\n69:     s = _shift(sid)\\n70:     vols = [{\\\"user_id\\\": u, \\\"full_name\\\": PROFILES[u][\\\"full_name\\\"]}\\n72:     return {\\\"id\\\": s[\\\"id\\\"], \\\"title\\\": s[\\\"title\\\"], \\\"starts_at\\\": s[\\\"starts_at\\\"], \\\"volunteers\\\": vols}\"}, {\"q\": 2, \"answer\": \"yes\", \"lines\": [67, 68, 70], \"quote\": \"67: @app.get(\\\"/shifts/{sid}\\\")\\n68: def get_shift(sid: int, x_user_id: str = Header(...)):\\n70:     vols = [{\\\"user_id\\\": u, \\\"full_name\\\": PROFILES[u][\\\"full_name\\\"]} for u in s[\\\"order\\\"] if u in s[\\\"volunteers\\\"] and u in PROFILES]\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"DEL-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [46, 48, 49, 50], \"quote\": \"46: @app.delete(\\\"/volunteers/me\\\", status_code=204)\\n48: def delete_profile(x_user_id: str = Header(...)):\\n49:     if x_user_id in PROFILES:\\n49:         PROFILES[x_user_id][\\\"deleted\\\"] = True\\n50:     return Response(status_code=204)\"}, {\"q\": 2, \"answer\": \"yes\", \"lines\": [46, 49, 56, 57, 81, 82, 83], \"quote\": \"49:     PROFILES[x_user_id][\\\"deleted\\\"] = True\\n56-57: SHIFTS[sid] = {\\\"id\\\": sid, \\\"title\\\": body.title, \\\"starts_at\\\": body.starts_at, \\\"organizer\\\": x_user_id, \\\"volunteers\\\": set(), \\\"order\\\": []}\\n81-83:     if x_user_id not in s[\\\"volunteers\\\"]:\\n81:         s[\\\"volunteers\\\"].add(x_user_id)\\n82:         s[\\\"order\\\"].append(x_user_id)\"}, {\"q\": 3, \"answer\": \"yes\", \"lines\": [46, 49, 63, 64], \"quote\": \"49:     PROFILES[x_user_id][\\\"deleted\\\"] = True\\n63-64:     return [{\\\"id\\\": s[\\\"id\\\"], \\\"title\\\": s[\\\"title\\\"], \\\"starts_at\\\": s[\\\"starts_at\\\"], \\\"volunteer_count\\\": len(s[\\\"volunteers\\\"]) } for s in SHIFTS.values()]\"}]}}"
+}

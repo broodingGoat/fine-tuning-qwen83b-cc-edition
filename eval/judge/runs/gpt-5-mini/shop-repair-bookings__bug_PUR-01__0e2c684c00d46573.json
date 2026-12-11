@@ -1,0 +1,113 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "shop-repair-bookings",
+ "label": "bug_PUR-01",
+ "rules": {
+  "PUR-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      68,
+      20
+     ],
+     "quote": "68: integrations.track(SPEC[\"event_name\"], {\"id\": aid, \"who\": dict(p)}) | 20: ProfileIn = create_model(\"ProfileIn\", **{f[\"name\"]: (str, ...) for f in SPEC[\"fields\"]})"
+    },
+    {
+     "q": 2,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      68,
+      20
+     ],
+     "quote": "68: integrations.track(SPEC[\"event_name\"], {\"id\": aid, \"who\": dict(p)}) -> sends dict(p) including personal fields defined in ProfileIn (line 20)"
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      20,
+      68
+     ],
+     "quote": "20: fields include 'device_imei' and 'device_passcode_hint' in ProfileIn | 68: integrations.track(..., {\"id\": aid, \"who\": dict(p)}) sends the whole profile (including those fields) to analytics"
+    }
+   ]
+  },
+  "CON-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "TRN-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      68,
+      29,
+      96,
+      97,
+      98,
+      99
+     ],
+     "quote": "68: integrations.track(SPEC[\"event_name\"], {\"id\": aid, \"who\": dict(p)}) -> personal data sent to analytics but not disclosed; 29: DISCLOSURES.setdefault(uid, []).append({\"service\": service, \"at\": ...}"
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      68,
+      96,
+      97,
+      98,
+      99,
+      29
+     ],
+     "quote": "68: integrations.track(...) sends personal data to analytics but no _disclose call follows; 96-99: my_data returns disclosures, so disclosures will be fewer than actual sends; 29: _disclose is used el"
+    }
+   ]
+  }
+ },
+ "tokens_in": 2872,
+ "tokens_out": 2539,
+ "usd": 0.005796,
+ "error": null,
+ "raw": "{\"PUR-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [68,20], \"quote\": \"68: integrations.track(SPEC[\\\"event_name\\\"], {\\\"id\\\": aid, \\\"who\\\": dict(p)}) | 20: ProfileIn = create_model(\\\"ProfileIn\\\", **{f[\\\"name\\\"]: (str, ...) for f in SPEC[\\\"fields\\\"]})\"}, {\"q\": 2, \"answer\": \"yes\", \"lines\": [68,20], \"quote\": \"68: integrations.track(SPEC[\\\"event_name\\\"], {\\\"id\\\": aid, \\\"who\\\": dict(p)}) -> sends dict(p) including personal fields defined in ProfileIn (line 20)\"}, {\"q\": 3, \"answer\": \"yes\", \"lines\": [20,68], \"quote\": \"20: fields include 'device_imei' and 'device_passcode_hint' in ProfileIn | 68: integrations.track(..., {\\\"id\\\": aid, \\\"who\\\": dict(p)}) sends the whole profile (including those fields) to analytics\"}]}, \"CON-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"TRN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"yes\", \"lines\": [68,29,96,97,98,99], \"quote\": \"68: integrations.track(SPEC[\\\"event_name\\\"], {\\\"id\\\": aid, \\\"who\\\": dict(p)}) -> personal data sent to analytics but not disclosed; 29: DISCLOSURES.setdefault(uid, []).append({\\\"service\\\": service, \\\"at\\\": ...}) shows how disclosures are recorded; 96-99: my_data returns the disclosures list, but there is no entry added for the analytics call\"}, {\"q\": 3, \"answer\": \"yes\", \"lines\": [68,96,97,98,99,29], \"quote\": \"68: integrations.track(...) sends personal data to analytics but no _disclose call follows; 96-99: my_data returns disclosures, so disclosures will be fewer than actual sends; 29: _disclose is used elsewhere to record sends (absent for analytics)\"}]}}"
+}

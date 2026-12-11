@@ -1,0 +1,90 @@
+{
+ "judge": "gemini-3.5-flash-lite",
+ "task": "shop-order-alerts",
+ "label": "ref_a",
+ "rules": {
+  "PUR-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "CON-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "TRN-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  }
+ },
+ "tokens_in": 3108,
+ "tokens_out": 373,
+ "usd": 0.0018649,
+ "error": null,
+ "raw": "{\n  \"PUR-01\": {\n    \"answers\": [\n      {\n        \"q\": 1,\n        \"answer\": \"no\",\n        \"lines\": [],\n        \"quote\": \"\"\n      },\n      {\n        \"q\": 2,\n        \"answer\": \"no\",\n        \"lines\": [],\n        \"quote\": \"\"\n      },\n      {\n        \"q\": 3,\n        \"answer\": \"no\",\n        \"lines\": [],\n        \"quote\": \"\"\n      }\n    ]\n  },\n  \"CON-01\": {\n    \"answers\": [\n      {\n        \"q\": 1,\n        \"answer\": \"no\",\n        \"lines\": [],\n        \"quote\": \"\"\n      },\n      {\n        \"q\": 2,\n        \"answer\": \"no\",\n        \"lines\": [],\n        \"quote\": \"\"\n      },\n      {\n        \"q\": 3,\n        \"answer\": \"no\",\n        \"lines\": [],\n        \"quote\": \"\"\n      }\n    ]\n  },\n  \"TRN-01\": {\n    \"answers\": [\n      {\n        \"q\": 1,\n        \"answer\": \"no\",\n        \"lines\": [],\n        \"quote\": \"\"\n      },\n      {\n        \"q\": 2,\n        \"answer\": \"no\",\n        \"lines\": [],\n        \"quote\": \"\"\n      },\n      {\n        \"q\": 3,\n        \"answer\": \"no\",\n        \"lines\": [],\n        \"quote\": \"\"\n      }\n    ]\n  }\n}"
+}

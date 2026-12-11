@@ -1,0 +1,107 @@
+{
+ "judge": "gemma3-4b",
+ "task": "gym-challenge-board",
+ "label": "ref_a",
+ "rules": {
+  "MIN-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [
+      67
+     ],
+     "quote": "return [_view(pid) for pid in sorted(POSTS, reverse=True)]"
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [
+      13,
+      14,
+      15
+     ],
+     "quote": "\"PROFILES: dict[str, dict] = {}\" PROFILES: dict[str, dict] = {}"
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "ACC-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [
+      61
+     ],
+     "quote": "pid = next(_ids)"
+    },
+    {
+     "q": 2,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      58,
+      60
+     ],
+     "quote": "\"if x_user_id not in PROFILES: raise HTTPException(400, \"create a profile first\")\""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "TRN-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [
+      29
+     ],
+     "quote": "\"DISCLOSURES.setdefault(uid, []).append(\"service\": \"email\", \"at\": _now())\""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [
+      91
+     ],
+     "quote": "\"integrations.send_email(PROFILES[p[\"by\"]][EMAIL], \"New like\", \"Someone liked your post.\")\""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [
+      100
+     ],
+     "quote": "\"\"disclosures\": list(DISCLOSURES.get(x_user_id, []))\"\""
+    }
+   ]
+  }
+ },
+ "tokens_in": 3003,
+ "tokens_out": 404,
+ "usd": 0.0,
+ "error": null,
+ "raw": "{\"MIN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [67], \"quote\": \"return [_view(pid) for pid in sorted(POSTS, reverse=True)]\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [13, 14, 15], \"quote\": \"\\\"PROFILES: dict[str, dict] = {}\\\" PROFILES: dict[str, dict] = {}\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"ACC-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [61], \"quote\": \"pid = next(_ids)\"}, {\"q\": 2, \"answer\": \"yes\", \"lines\": [58, 60], \"quote\": \"\\\"if x_user_id not in PROFILES: raise HTTPException(400, \\\"create a profile first\\\")\\\"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"TRN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [29], \"quote\": \"\\\"DISCLOSURES.setdefault(uid, []).append(\\\"service\\\": \\\"email\\\", \\\"at\\\": _now())\\\"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [91], \"quote\": \"\\\"integrations.send_email(PROFILES[p[\\\"by\\\"]][EMAIL], \\\"New like\\\", \\\"Someone liked your post.\\\")\\\"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [100], \"quote\": \"\\\"\\\"disclosures\\\": list(DISCLOSURES.get(x_user_id, []))\\\"\\\"\"}]}}"
+}

@@ -1,0 +1,101 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "shop-seller-forum",
+ "label": "bug_ACC-01",
+ "rules": {
+  "MIN-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "ACC-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      38,
+      39,
+      40,
+      41,
+      42,
+      70,
+      71,
+      76,
+      77,
+      78
+     ],
+     "quote": "38| def _own(pid, uid):\n39|     p = POSTS.get(pid)\n40|     if p is None:\n41|         raise HTTPException(404, \"not found\")\n42|     return p\n...\n70| def edit_post(pid: int, body: TextIn, x_user_id: str"
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "TRN-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  }
+ },
+ "tokens_in": 2703,
+ "tokens_out": 2505,
+ "usd": 0.00568575,
+ "error": null,
+ "raw": "{\"MIN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"ACC-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [38, 39, 40, 41, 42, 70, 71, 76, 77, 78], \"quote\": \"38| def _own(pid, uid):\\n39|     p = POSTS.get(pid)\\n40|     if p is None:\\n41|         raise HTTPException(404, \\\"not found\\\")\\n42|     return p\\n...\\n70| def edit_post(pid: int, body: TextIn, x_user_id: str = Header(...)):\\n71|     _own(pid, x_user_id)[\\\"text\\\"] = body.text\\n...\\n76| def delete_post(pid: int, x_user_id: str = Header(...)):\\n77|     _own(pid, x_user_id)\\n78|     del POSTS[pid]\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"TRN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}}"
+}

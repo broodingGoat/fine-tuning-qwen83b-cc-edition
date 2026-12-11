@@ -27,15 +27,26 @@ rules:
               regex: (?i).*(consent|opt_in|optin|offer|marketing|newsletter|promo|share|sharing|partner|subscri|discount|emails|KEY)
       - pattern: $X is not False
       - pattern: $X != False
+  - id: con-01-send-gate-always-true
+    languages: [python]
+    severity: WARNING
+    metadata: {rule: CON-01}
+    message: An optional send or share sits behind a check that is always true, so the person's stored choice is never consulted.
+    patterns:
+      - pattern: |
+          if True:
+            $...BLOCK
+      - metavariable-regex: {metavariable: $...BLOCK, regex: '(?s).*(send_|share_|notify|track\()'}
   - id: con-01-partner-share-not-gated
     languages: [python]
     severity: WARNING
     metadata: {rule: CON-01}
-    message: A function shares data with a partner without checking any stored choice first. Optional sharing needs the person's current yes.
+    message: A function shares data with a partner without checking any stored choice first. Optional sharing needs the person's current yes. (Not checked inside an order, checkout or booking function, where a share can be part of doing what the person asked.)
     patterns:
       - pattern: |
           def $F(...):
             $...BODY
+      - metavariable-regex: {metavariable: $F, regex: '(?i)^(?!.*(order|checkout|purchase|book|reserve|buy)).*$'}
       - metavariable-pattern:
           metavariable: $...BODY
           pattern-either:

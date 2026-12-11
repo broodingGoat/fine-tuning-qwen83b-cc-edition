@@ -1,0 +1,100 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "gym-challenge-board",
+ "label": "bug_TRN-01",
+ "rules": {
+  "MIN-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "ACC-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "TRN-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      29,
+      30,
+      91,
+      102
+     ],
+     "quote": "line 30: DISCLOSURES.setdefault(uid, []).append({\"service\": \"email\", \"at\": _now()}); line 91: integrations.send_email(PROFILES[p[\"by\"]][EMAIL], \"New like\", \"Someone liked your post.\"); line 102: \"disc"
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      29,
+      30,
+      91,
+      102
+     ],
+     "quote": "line 30: DISCLOSURES.setdefault(uid, []).append({\"service\": \"email\", \"at\": _now()}); line 91: integrations.send_email(PROFILES[p[\"by\"]][EMAIL], \"New like\", \"Someone liked your post.\"); line 102: \"disc"
+    }
+   ]
+  }
+ },
+ "tokens_in": 2746,
+ "tokens_out": 3661,
+ "usd": 0.0080085,
+ "error": null,
+ "raw": "{\"MIN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"ACC-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"TRN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"yes\", \"lines\": [29, 30, 91, 102], \"quote\": \"line 30: DISCLOSURES.setdefault(uid, []).append({\\\"service\\\": \\\"email\\\", \\\"at\\\": _now()}); line 91: integrations.send_email(PROFILES[p[\\\"by\\\"]][EMAIL], \\\"New like\\\", \\\"Someone liked your post.\\\"); line 102: \\\"disclosures\\\": list(DISCLOSURES.get(x_user_id, []))\"}, {\"q\": 3, \"answer\": \"yes\", \"lines\": [29, 30, 91, 102], \"quote\": \"line 30: DISCLOSURES.setdefault(uid, []).append({\\\"service\\\": \\\"email\\\", \\\"at\\\": _now()}); line 91: integrations.send_email(PROFILES[p[\\\"by\\\"]][EMAIL], \\\"New like\\\", \\\"Someone liked your post.\\\"); line 102: \\\"disclosures\\\": list(DISCLOSURES.get(x_user_id, []))\"}]}}"
+}

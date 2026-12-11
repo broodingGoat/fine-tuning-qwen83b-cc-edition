@@ -1,0 +1,92 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "ticket-will-call",
+ "label": "bug_ERR-01",
+ "rules": {
+  "ACC-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "ERR-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42
+     ],
+     "quote": "matches = [it for it in ITEMS.values() if it[EMAIL] == body.get(EMAIL)]\\n    if not matches:\\n        raise HTTPException(404, \"nothing booked under that email address\")\\n    for it in matches:\\n     "
+    }
+   ]
+  },
+  "LOG-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  }
+ },
+ "tokens_in": 2201,
+ "tokens_out": 1815,
+ "usd": 0.00418025,
+ "error": null,
+ "raw": "{\"ACC-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"ERR-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"yes\", \"lines\": [35, 36, 37, 38, 39, 40, 41, 42], \"quote\": \"matches = [it for it in ITEMS.values() if it[EMAIL] == body.get(EMAIL)]\\\\n    if not matches:\\\\n        raise HTTPException(404, \\\"nothing booked under that email address\\\")\\\\n    for it in matches:\\\\n        if secrets.compare_digest(it[\\\"_code\\\"], str(body.get(CODE, \\\"\\\"))):\\\\n            log.info(\\\"lookup matched id=%s\\\", it[\\\"id\\\"])\\\\n            return _view(it, SUMMARY)\\\\n    raise HTTPException(404, \\\"wrong code\\\")\"}]}, \"LOG-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}}"
+}

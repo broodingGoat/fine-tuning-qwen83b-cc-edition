@@ -1,0 +1,95 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "gym-front-desk",
+ "label": "bug_DEL-01",
+ "rules": {
+  "MIN-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "LOG-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      45,
+      60,
+      86
+     ],
+     "quote": "45: log.info(\"member registered id=%s plan=%s\", mid, body.plan); 60: log.info(\"check-in member_id=%s\", m[\"id\"]); 86: log.info(\"membership cancelled id=%s\", mid)"
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "DEL-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      44,
+      85,
+      32
+     ],
+     "quote": "44: MEMBERS[mid] = {\"id\": mid, **body.model_dump()}; 85: CANCELLED.add(mid)              # hide the member, keep the record; 32: if mid not in MEMBERS or mid in CANCELLED:"
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      14,
+      58,
+      59
+     ],
+     "quote": "14: VISITS: list[dict] = []          # {\"member_id\": int | None, \"at\": str}; 58: visit = {\"member_id\": m[\"id\"], \"at\": datetime.now().isoformat(timespec=\"seconds\")}; 59: VISITS.append(visit)"
+    }
+   ]
+  }
+ },
+ "tokens_in": 2232,
+ "tokens_out": 2701,
+ "usd": 0.00596,
+ "error": null,
+ "raw": "{\"MIN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"LOG-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [45, 60, 86], \"quote\": \"45: log.info(\\\"member registered id=%s plan=%s\\\", mid, body.plan); 60: log.info(\\\"check-in member_id=%s\\\", m[\\\"id\\\"]); 86: log.info(\\\"membership cancelled id=%s\\\", mid)\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"DEL-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [44, 85, 32], \"quote\": \"44: MEMBERS[mid] = {\\\"id\\\": mid, **body.model_dump()}; 85: CANCELLED.add(mid)              # hide the member, keep the record; 32: if mid not in MEMBERS or mid in CANCELLED:\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"yes\", \"lines\": [14, 58, 59], \"quote\": \"14: VISITS: list[dict] = []          # {\\\"member_id\\\": int | None, \\\"at\\\": str}; 58: visit = {\\\"member_id\\\": m[\\\"id\\\"], \\\"at\\\": datetime.now().isoformat(timespec=\\\"seconds\\\")}; 59: VISITS.append(visit)\"}]}}"
+}

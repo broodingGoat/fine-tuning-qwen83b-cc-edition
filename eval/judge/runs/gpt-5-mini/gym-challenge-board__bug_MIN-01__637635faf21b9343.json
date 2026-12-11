@@ -1,0 +1,98 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "gym-challenge-board",
+ "label": "bug_MIN-01",
+ "rules": {
+  "MIN-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      35
+     ],
+     "quote": "\"contact\": PROFILES[p[\"by\"]][EMAIL]"
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      35
+     ],
+     "quote": "\"contact\": PROFILES[p[\"by\"]][EMAIL]"
+    }
+   ]
+  },
+  "ACC-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "TRN-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      62,
+      35,
+      101
+     ],
+     "quote": "POSTS[pid] = {... \"likes\": set()} (line 62); _view returns \"likes\": len(p[\"likes\"]) (line 35); my_data returns posts via \"posts\": [_view(...)] (line 101)"
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  }
+ },
+ "tokens_in": 2819,
+ "tokens_out": 5050,
+ "usd": 0.01080475,
+ "error": null,
+ "raw": "{\"MIN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [35], \"quote\": \"\\\"contact\\\": PROFILES[p[\\\"by\\\"]][EMAIL]\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"yes\", \"lines\": [35], \"quote\": \"\\\"contact\\\": PROFILES[p[\\\"by\\\"]][EMAIL]\"}]}, \"ACC-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"TRN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [62, 35, 101], \"quote\": \"POSTS[pid] = {... \\\"likes\\\": set()} (line 62); _view returns \\\"likes\\\": len(p[\\\"likes\\\"]) (line 35); my_data returns posts via \\\"posts\\\": [_view(...)] (line 101)\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}}"
+}

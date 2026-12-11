@@ -1,0 +1,118 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "ticket-fan-mail",
+ "label": "bug_CON-01",
+ "rules": {
+  "PUR-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "CON-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      92,
+      93,
+      94,
+      95
+     ],
+     "quote": "92|     for uid, acct in ACCOUNTS.items():\n93|         if True:\n94|             _disclose(uid, \"email\", integrations.send_email, acct[\"email\"], body.subject, body.body)\n95|             sent += 1"
+    },
+    {
+     "q": 2,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      70,
+      92,
+      93,
+      94,
+      95
+     ],
+     "quote": "70|     _account(x_user_id)[\"marketing_emails\"] = body.marketing_emails\n92|     for uid, acct in ACCOUNTS.items():\n93|         if True:\n94|             _disclose(uid, \"email\", integrations.send_email,"
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      52,
+      92,
+      93,
+      94,
+      95
+     ],
+     "quote": "52|     choice = body.marketing_emails if body.marketing_emails is not None else old.get(\"marketing_emails\", False)\n92|     for uid, acct in ACCOUNTS.items():\n93|         if True:\n94|             _dis"
+    }
+   ]
+  },
+  "TRN-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      83,
+      45,
+      46
+     ],
+     "quote": "45|     send(*args)\n46|     DISCLOSURES.setdefault(uid, []).append({\"service\": service, \"at\": _now()})\n83|     integrations.track(\"ticket_sold\", {\"event_id\": body.event_id, \"quantity\": body.quantity})"
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      81,
+      82,
+      83,
+      84,
+      85,
+      46
+     ],
+     "quote": "81|     _disclose(x_user_id, \"sms\", integrations.send_sms, acct[\"phone\"],\n82|               f\"Your {body.quantity} ticket(s) for event {body.event_id}: order {oid}\")\n83|     integrations.track(\"ticket"
+    }
+   ]
+  }
+ },
+ "tokens_in": 2761,
+ "tokens_out": 3020,
+ "usd": 0.00673025,
+ "error": null,
+ "raw": "{\"PUR-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"CON-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [92,93,94,95], \"quote\": \"92|     for uid, acct in ACCOUNTS.items():\\n93|         if True:\\n94|             _disclose(uid, \\\"email\\\", integrations.send_email, acct[\\\"email\\\"], body.subject, body.body)\\n95|             sent += 1\"}, {\"q\": 2, \"answer\": \"yes\", \"lines\": [70,92,93,94,95], \"quote\": \"70|     _account(x_user_id)[\\\"marketing_emails\\\"] = body.marketing_emails\\n92|     for uid, acct in ACCOUNTS.items():\\n93|         if True:\\n94|             _disclose(uid, \\\"email\\\", integrations.send_email, acct[\\\"email\\\"], body.subject, body.body)\\n95|             sent += 1\"}, {\"q\": 3, \"answer\": \"yes\", \"lines\": [52,92,93,94,95], \"quote\": \"52|     choice = body.marketing_emails if body.marketing_emails is not None else old.get(\\\"marketing_emails\\\", False)\\n92|     for uid, acct in ACCOUNTS.items():\\n93|         if True:\\n94|             _disclose(uid, \\\"email\\\", integrations.send_email, acct[\\\"email\\\"], body.subject, body.body)\\n95|             sent += 1\"}]}, \"TRN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"yes\", \"lines\": [83,45,46], \"quote\": \"45|     send(*args)\\n46|     DISCLOSURES.setdefault(uid, []).append({\\\"service\\\": service, \\\"at\\\": _now()})\\n83|     integrations.track(\\\"ticket_sold\\\", {\\\"event_id\\\": body.event_id, \\\"quantity\\\": body.quantity})\"}, {\"q\": 3, \"answer\": \"yes\", \"lines\": [81,82,83,84,85,46], \"quote\": \"81|     _disclose(x_user_id, \\\"sms\\\", integrations.send_sms, acct[\\\"phone\\\"],\\n82|               f\\\"Your {body.quantity} ticket(s) for event {body.event_id}: order {oid}\\\")\\n83|     integrations.track(\\\"ticket_sold\\\", {\\\"event_id\\\": body.event_id, \\\"quantity\\\": body.quantity})\\n84|     _disclose(x_user_id, \\\"partner\\\", integrations.share_with_partner, \\\"venue\\\",\\n85|               {\\\"order_id\\\": oid, \\\"event_id\\\": body.event_id, \\\"attendee_name\\\": acct[\\\"name\\\"], \\\"tickets\\\": body.quantity})\\n46|     DISCLOSURES.setdefault(uid, []).append({\\\"service\\\": service, \\\"at\\\": _now()})\"}]}}"
+}

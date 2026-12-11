@@ -1,0 +1,34 @@
+{
+ "judge": "gemma3-4b",
+ "task": "gym-class-perks",
+ "label": "bug_CON-01",
+ "rules": {
+  "PUR-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [
+      87
+     ],
+     "quote": "integrations.send_sms(p[\"phone\"]..."
+    }
+   ]
+  },
+  "CON-01": {
+   "verdict": "unparsed",
+   "items": []
+  },
+  "TRN-01": {
+   "verdict": "unparsed",
+   "items": []
+  }
+ },
+ "tokens_in": 3265,
+ "tokens_out": 91,
+ "usd": 0.0,
+ "error": null,
+ "raw": "{\"PUR-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [87], \"quote\": \"integrations.send_sms(p[\\\"phone\\\"]...\"}],  \"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"},  \"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}"
+}

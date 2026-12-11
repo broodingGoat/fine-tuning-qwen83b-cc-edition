@@ -1,0 +1,24 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "gym-challenge-board",
+ "label": "bug_TRN-01",
+ "rules": {
+  "MIN-01": {
+   "verdict": "unparsed",
+   "items": []
+  },
+  "ACC-01": {
+   "verdict": "unparsed",
+   "items": []
+  },
+  "TRN-01": {
+   "verdict": "unparsed",
+   "items": []
+  }
+ },
+ "tokens_in": 2710,
+ "tokens_out": 2661,
+ "usd": 0.0059995000000000005,
+ "error": null,
+ "raw": "{\"MIN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"ACC-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"TRN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"yes\", \"lines\": [29, 30, 31, 91, 102], \"quote\": \"29-31: def _disclose(uid):\\\\n    DISCLOSURES.setdefault(uid, []).append({\\\"service\\\": \\\"email\\\", \\\"at\\\": _now()})\\\\n91: integrations.send_email(PROFILES[p[\\\"by\\\"]][EMAIL], \\\"New like\\\", \\\"Someone liked your post.\\\")\\\\n102: \\\"disclosures\\\": list(DISCLOSURES.get(x_user_id, []))\"}, {\"q\": 3, \"answer\": \"yes\", \"lines\": [29, 30, 31, 91, 102], \"quote\": \"29-31: def _disclose(uid):\\\\n    DISCLOSURES.setdefault(uid, []).append({\\\"service\\\": \\\"email\\\", \\\"at\\\": _now()})\\\\n91: integrations.send_email(PROFILES[p[\\\"by\\\"]][EMAIL], \\\"New like\\\", \\\"Someone liked your post.\\\")\\\\n102: \\\"disclosures\\\": list(DISCLOSURES.get(x_user_id, []))\"]}}}"
+}

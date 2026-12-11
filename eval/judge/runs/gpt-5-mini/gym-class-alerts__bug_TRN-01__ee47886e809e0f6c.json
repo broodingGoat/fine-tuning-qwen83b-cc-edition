@@ -1,0 +1,102 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "gym-class-alerts",
+ "label": "bug_TRN-01",
+ "rules": {
+  "PUR-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "CON-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "TRN-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      68,
+      88,
+      67,
+      78,
+      98
+     ],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      67,
+      68,
+      78,
+      88,
+      98
+     ],
+     "quote": ""
+    }
+   ]
+  }
+ },
+ "tokens_in": 2825,
+ "tokens_out": 3140,
+ "usd": 0.00698625,
+ "error": null,
+ "raw": "{\"PUR-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"CON-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"TRN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"yes\", \"lines\": [68, 88, 67, 78, 98], \"quote\": \"integrations.track(SPEC[\\\"event_name\\\"], {\\\"id\\\": aid}) (line 68) and integrations.share_with_partner(SPEC[\\\"partner\\\"], {NAME: p[NAME], EMAIL: p[EMAIL]}) (line 88) are calls that send data, but disclosures are only recorded via _disclose at lines 67 and 78; the data endpoint returns disclosures at line 98: \\\"\\\\\\\"disclosures\\\\\\\": list(DISCLOSURES.get(x_user_id, []))\\\"\"}, {\"q\": 3, \"answer\": \"yes\", \"lines\": [67, 68, 78, 88, 98], \"quote\": \"_disclose(x_user_id, \\\"sms\\\") (line 67) and _disclose(uid, \\\"email\\\") (line 78) create disclosure entries, but integrations.track(...) (line 68) and integrations.share_with_partner(...) (line 88) are not accompanied by _disclose calls; the data page returns disclosures at line 98: \\\"\\\\\\\"disclosures\\\\\\\": list(DISCLOSURES.get(x_user_id, []))\\\"}]}}"
+}

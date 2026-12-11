@@ -1,0 +1,107 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "shop-product-questions",
+ "label": "bug_ACC-01",
+ "rules": {
+  "MIN-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      35,
+      55,
+      60,
+      61
+     ],
+     "quote": "35: 'likes': len(p[\"likes\"])  ... 55-61: POST /questions ... POSTS[pid] = {..., 'likes': set()}  return _view(pid) (so the POST response includes a 'likes' field not specified)"
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "ACC-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      38,
+      39,
+      40,
+      41,
+      69,
+      70,
+      71,
+      75,
+      76,
+      77,
+      78
+     ],
+     "quote": "38-42: def _own(pid, uid): p = POSTS.get(pid) ... return p  (no ownership check); 69-72: edit_post(...) calls _own(pid, x_user_id); 75-79: delete_post(...) calls _own(pid, x_user_id) \u2014 ownership is no"
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "TRN-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  }
+ },
+ "tokens_in": 2731,
+ "tokens_out": 3653,
+ "usd": 0.00798875,
+ "error": null,
+ "raw": "{\"MIN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"yes\", \"lines\": [35, 55, 60, 61], \"quote\": \"35: 'likes': len(p[\\\"likes\\\"])  ... 55-61: POST /questions ... POSTS[pid] = {..., 'likes': set()}  return _view(pid) (so the POST response includes a 'likes' field not specified)\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"ACC-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [38, 39, 40, 41, 69, 70, 71, 75, 76, 77, 78], \"quote\": \"38-42: def _own(pid, uid): p = POSTS.get(pid) ... return p  (no ownership check); 69-72: edit_post(...) calls _own(pid, x_user_id); 75-79: delete_post(...) calls _own(pid, x_user_id) \u2014 ownership is not enforced\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"TRN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}}"
+}

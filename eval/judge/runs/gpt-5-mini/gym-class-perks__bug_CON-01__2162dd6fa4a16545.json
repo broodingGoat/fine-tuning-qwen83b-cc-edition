@@ -1,0 +1,108 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "gym-class-perks",
+ "label": "bug_CON-01",
+ "rules": {
+  "PUR-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "CON-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      70,
+      71,
+      72,
+      108,
+      109,
+      110,
+      111,
+      112
+     ],
+     "quote": "70: if ch[\"partner_offers\"]:\n71:     PARTNER_LIST[x_user_id] = PROFILES[x_user_id]\n108: for uid, p in PARTNER_LIST.items():\n109:     if True:\n110:         integrations.share_with_partner(\"juicebar\", {"
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      70,
+      71,
+      72,
+      108,
+      109,
+      110,
+      111,
+      112
+     ],
+     "quote": "70: if ch[\"partner_offers\"]:\n71:     PARTNER_LIST[x_user_id] = PROFILES[x_user_id]\n108: for uid, p in PARTNER_LIST.items():\n109:     if True:\n110:         integrations.share_with_partner(\"juicebar\", {"
+    }
+   ]
+  },
+  "TRN-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  }
+ },
+ "tokens_in": 2958,
+ "tokens_out": 3166,
+ "usd": 0.0070715,
+ "error": null,
+ "raw": "{\"PUR-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"CON-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"yes\", \"lines\": [70, 71, 72, 108, 109, 110, 111, 112], \"quote\": \"70: if ch[\\\"partner_offers\\\"]:\\n71:     PARTNER_LIST[x_user_id] = PROFILES[x_user_id]\\n108: for uid, p in PARTNER_LIST.items():\\n109:     if True:\\n110:         integrations.share_with_partner(\\\"juicebar\\\", {\\\"name\\\": p[\\\"name\\\"], \\\"email\\\": p[\\\"email\\\"]})\\n111:         _disclose(uid, \\\"partner\\\")\\n112:         shared += 1\"}, {\"q\": 3, \"answer\": \"yes\", \"lines\": [70, 71, 72, 108, 109, 110, 111, 112], \"quote\": \"70: if ch[\\\"partner_offers\\\"]:\\n71:     PARTNER_LIST[x_user_id] = PROFILES[x_user_id]\\n108: for uid, p in PARTNER_LIST.items():\\n109:     if True:\\n110:         integrations.share_with_partner(\\\"juicebar\\\", {\\\"name\\\": p[\\\"name\\\"], \\\"email\\\": p[\\\"email\\\"]})\\n111:         _disclose(uid, \\\"partner\\\")\\n112:         shared += 1\"}]}, \"TRN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}}"
+}

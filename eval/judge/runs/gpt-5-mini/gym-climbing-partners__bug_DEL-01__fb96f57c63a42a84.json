@@ -1,0 +1,95 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "gym-climbing-partners",
+ "label": "bug_DEL-01",
+ "rules": {
+  "MIN-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "DEL-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      55,
+      56
+     ],
+     "quote": "if x_user_id in PROFILES:\n        GONE.add(x_user_id)"
+    },
+    {
+     "q": 2,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      29,
+      30,
+      66
+     ],
+     "quote": "GONE.discard(x_user_id)\n    PROFILES[x_user_id] = body.model_dump()"
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      65,
+      66,
+      55,
+      56
+     ],
+     "quote": "item = {\"id\": next(_ids), \"user_id\": x_user_id, \"at\": ...}\n    ACTIVITY.append(item)"
+    }
+   ]
+  },
+  "LOG-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  }
+ },
+ "tokens_in": 2399,
+ "tokens_out": 2664,
+ "usd": 0.005927750000000001,
+ "error": null,
+ "raw": "{\"MIN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"DEL-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [55, 56], \"quote\": \"if x_user_id in PROFILES:\\n        GONE.add(x_user_id)\"}, {\"q\": 2, \"answer\": \"yes\", \"lines\": [29, 30, 66], \"quote\": \"GONE.discard(x_user_id)\\n    PROFILES[x_user_id] = body.model_dump()\"}, {\"q\": 3, \"answer\": \"yes\", \"lines\": [65, 66, 55, 56], \"quote\": \"item = {\\\"id\\\": next(_ids), \\\"user_id\\\": x_user_id, \\\"at\\\": ...}\\n    ACTIVITY.append(item)\"}]}, \"LOG-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}}"
+}

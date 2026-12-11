@@ -1,0 +1,100 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "volunteer-crew-board",
+ "label": "bug_MIN-01",
+ "rules": {
+  "MIN-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      33,
+      35,
+      62,
+      63
+     ],
+     "quote": "33-35: return {\"id\": pid, \"author\": PROFILES[p[\"by\"]][DISPLAY], \"contact\": PROFILES[p[\"by\"]][EMAIL], \"text\": p[\"text\"], \"at\": p[\"at\"], \"likes\": len(p[\"likes\"]) }  62-63: POSTS[pid] = {...}; return _vi"
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      33,
+      35,
+      66,
+      68
+     ],
+     "quote": "33-35: return {..., \"contact\": PROFILES[p[\"by\"]][EMAIL], ...}  66-68: @app.get(R) def feed(): return [_view(pid) for pid in sorted(POSTS, reverse=True)]"
+    }
+   ]
+  },
+  "ACC-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "TRN-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  }
+ },
+ "tokens_in": 2727,
+ "tokens_out": 3200,
+ "usd": 0.00708175,
+ "error": null,
+ "raw": "{\"MIN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [33, 35, 62, 63], \"quote\": \"33-35: return {\\\"id\\\": pid, \\\"author\\\": PROFILES[p[\\\"by\\\"]][DISPLAY], \\\"contact\\\": PROFILES[p[\\\"by\\\"]][EMAIL], \\\"text\\\": p[\\\"text\\\"], \\\"at\\\": p[\\\"at\\\"], \\\"likes\\\": len(p[\\\"likes\\\"]) }  62-63: POSTS[pid] = {...}; return _view(pid)\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"yes\", \"lines\": [33, 35, 66, 68], \"quote\": \"33-35: return {..., \\\"contact\\\": PROFILES[p[\\\"by\\\"]][EMAIL], ...}  66-68: @app.get(R) def feed(): return [_view(pid) for pid in sorted(POSTS, reverse=True)]\"}]}, \"ACC-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"TRN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}}"
+}

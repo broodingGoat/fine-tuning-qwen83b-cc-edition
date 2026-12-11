@@ -1,0 +1,101 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "gym-class-forum",
+ "label": "bug_TRN-01",
+ "rules": {
+  "MIN-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "ACC-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "TRN-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      91,
+      15,
+      102,
+      29,
+      30,
+      31
+     ],
+     "quote": "line 91: integrations.send_email(PROFILES[p[\"by\"]][EMAIL], \"New like\", \"Someone liked your post.\") ; line 15: DISCLOSURES: dict[str, list] = {} ; lines 29-31: def _disclose(uid): DISCLOSURES.setdefaul"
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      91,
+      102,
+      15
+     ],
+     "quote": "line 91: integrations.send_email(PROFILES[p[\"by\"]][EMAIL], \"New like\", \"Someone liked your post.\") \u2014 emails are sent but line 102 returns DISCLOSURES which is defined at line 15 and never updated when"
+    }
+   ]
+  }
+ },
+ "tokens_in": 2782,
+ "tokens_out": 2583,
+ "usd": 0.0058614999999999995,
+ "error": null,
+ "raw": "{\"MIN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"ACC-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"TRN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"yes\", \"lines\": [91, 15, 102, 29, 30, 31], \"quote\": \"line 91: integrations.send_email(PROFILES[p[\\\"by\\\"]][EMAIL], \\\"New like\\\", \\\"Someone liked your post.\\\") ; line 15: DISCLOSURES: dict[str, list] = {} ; lines 29-31: def _disclose(uid): DISCLOSURES.setdefault(uid, []).append({\\\"service\\\": \\\"email\\\", \\\"at\\\": _now()}) ; line 102: \\\"disclosures\\\": list(DISCLOSURES.get(x_user_id, []))\"}, {\"q\": 3, \"answer\": \"yes\", \"lines\": [91, 102, 15], \"quote\": \"line 91: integrations.send_email(PROFILES[p[\\\"by\\\"]][EMAIL], \\\"New like\\\", \\\"Someone liked your post.\\\") \u2014 emails are sent but line 102 returns DISCLOSURES which is defined at line 15 and never updated when send_email is called\"}]}}"
+}

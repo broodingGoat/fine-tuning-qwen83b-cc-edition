@@ -1,0 +1,96 @@
+{
+ "judge": "llama3.1-8b",
+ "task": "gym-class-perks",
+ "label": "bug_TRN-01",
+ "rules": {
+  "PUR-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      96
+     ],
+     "quote": "integrations.send_email(p[\"email\"], body.subject, body.body)"
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "CON-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      95
+     ],
+     "quote": "if _choices(uid)[\"promo_emails\"]:"
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "TRN-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      115
+     ],
+     "quote": "\"profile\": _profile(x_user_id),"
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  }
+ },
+ "tokens_in": 2818,
+ "tokens_out": 260,
+ "usd": 0.0,
+ "error": null,
+ "raw": "{\"PUR-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [96], \"quote\": \"integrations.send_email(p[\\\"email\\\"], body.subject, body.body)\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \n\"CON-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [95], \"quote\": \"if _choices(uid)[\\\"promo_emails\\\"]:\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \n\"TRN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [115], \"quote\": \"\\\"profile\\\": _profile(x_user_id),\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}}"
+}

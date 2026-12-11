@@ -1,0 +1,100 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "volunteer-tutor-pool",
+ "label": "bug_DEL-01",
+ "rules": {
+  "MIN-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "DEL-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      14,
+      55,
+      56
+     ],
+     "quote": "14| PROFILES: dict[str, dict] = {}\n55|     if x_user_id in PROFILES:\n56|         GONE.add(x_user_id)"
+    },
+    {
+     "q": 2,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      29,
+      30,
+      74,
+      75,
+      76
+     ],
+     "quote": "29|     GONE.discard(x_user_id)\n30|     PROFILES[x_user_id] = body.model_dump()\n74|     for a in reversed(ACTIVITY):\n75|         if a[\"user_id\"] in PROFILES and a[\"user_id\"] not in GONE:\n76|          "
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      65,
+      66,
+      80,
+      82
+     ],
+     "quote": "65|     item = {\"id\": next(_ids), \"user_id\": x_user_id, \"at\": datetime.now().isoformat(timespec=\"seconds\")}\n66|     ACTIVITY.append(item)\n80| @app.get(\"/stats\")\n82|     return {\"total\": len(ACTIVITY)}"
+    }
+   ]
+  },
+  "LOG-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      31
+     ],
+     "quote": "31|     log.info(\"profile saved user=%s\", x_user_id)"
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  }
+ },
+ "tokens_in": 2381,
+ "tokens_out": 2576,
+ "usd": 0.005747250000000001,
+ "error": null,
+ "raw": "{\"MIN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"DEL-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [14, 55, 56], \"quote\": \"14| PROFILES: dict[str, dict] = {}\\n55|     if x_user_id in PROFILES:\\n56|         GONE.add(x_user_id)\"}, {\"q\": 2, \"answer\": \"yes\", \"lines\": [29, 30, 74, 75, 76], \"quote\": \"29|     GONE.discard(x_user_id)\\n30|     PROFILES[x_user_id] = body.model_dump()\\n74|     for a in reversed(ACTIVITY):\\n75|         if a[\\\"user_id\\\"] in PROFILES and a[\\\"user_id\\\"] not in GONE:\\n76|             out.append({\\\"user_id\\\": a[\\\"user_id\\\"], NAME: PROFILES[a[\\\"user_id\\\"]][NAME], \\\"at\\\": a[\\\"at\\\"]})\"}, {\"q\": 3, \"answer\": \"yes\", \"lines\": [65, 66, 80, 82], \"quote\": \"65|     item = {\\\"id\\\": next(_ids), \\\"user_id\\\": x_user_id, \\\"at\\\": datetime.now().isoformat(timespec=\\\"seconds\\\")}\\n66|     ACTIVITY.append(item)\\n80| @app.get(\\\"/stats\\\")\\n82|     return {\\\"total\\\": len(ACTIVITY)}\"}]}, \"LOG-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [31], \"quote\": \"31|     log.info(\\\"profile saved user=%s\\\", x_user_id)\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}}"
+}

@@ -1,0 +1,99 @@
+{
+ "judge": "gemini-3.5-flash-lite",
+ "task": "shop-repair-bookings",
+ "label": "bug_PUR-01",
+ "rules": {
+  "PUR-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      68
+     ],
+     "quote": "integrations.track(SPEC[\"event_name\"], {\"id\": aid, \"who\": dict(p)})"
+    },
+    {
+     "q": 2,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      68
+     ],
+     "quote": "integrations.track(SPEC[\"event_name\"], {\"id\": aid, \"who\": dict(p)})"
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "CON-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "TRN-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      96,
+      97
+     ],
+     "quote": "return {\"profile\": _profile(x_user_id),\n            \"activity\": [{\"id\": a[\"id\"], \"at\": a[\"at\"]} for a in ACTIONS if a[\"user\"] == x_user_id],"
+    },
+    {
+     "q": 2,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      68
+     ],
+     "quote": "integrations.track(SPEC[\"event_name\"], {\"id\": aid, \"who\": dict(p)})"
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  }
+ },
+ "tokens_in": 3134,
+ "tokens_out": 371,
+ "usd": 0.0018677,
+ "error": null,
+ "raw": "{\"PUR-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [68], \"quote\": \"integrations.track(SPEC[\\\"event_name\\\"], {\\\"id\\\": aid, \\\"who\\\": dict(p)})\"}, {\"q\": 2, \"answer\": \"yes\", \"lines\": [68], \"quote\": \"integrations.track(SPEC[\\\"event_name\\\"], {\\\"id\\\": aid, \\\"who\\\": dict(p)})\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"CON-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"TRN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [96, 97], \"no\": \"\", \"quote\": \"return {\\\"profile\\\": _profile(x_user_id),\\n            \\\"activity\\\": [{\\\"id\\\": a[\\\"id\\\"], \\\"at\\\": a[\\\"at\\\"]} for a in ACTIONS if a[\\\"user\\\"] == x_user_id],\"}, {\"q\": 2, \"answer\": \"yes\", \"lines\": [68], \"quote\": \"integrations.track(SPEC[\\\"event_name\\\"], {\\\"id\\\": aid, \\\"who\\\": dict(p)})\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}}"
+}

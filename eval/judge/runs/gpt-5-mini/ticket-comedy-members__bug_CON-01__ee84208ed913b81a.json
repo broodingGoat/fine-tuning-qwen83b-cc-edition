@@ -1,0 +1,127 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "ticket-comedy-members",
+ "label": "bug_CON-01",
+ "rules": {
+  "PUR-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "CON-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      24,
+      91
+     ],
+     "quote": "24: return CHOICES.setdefault(uid, {KEY: True})\n91: integrations.share_with_partner(SPEC[\"partner\"], {k: p[k] for k in SPEC[\"share_fields\"]})"
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      24,
+      90
+     ],
+     "quote": "24: return CHOICES.setdefault(uid, {KEY: True})\n90: if _choices(uid)[KEY]:"
+    }
+   ]
+  },
+  "DEL-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      91,
+      96,
+      98,
+      100
+     ],
+     "quote": "91: integrations.share_with_partner(SPEC[\"partner\"], {k: p[k] for k in SPEC[\"share_fields\"]})\n96: @app.delete(R + \"/me\", status_code=204)\n98: PROFILES.pop(x_user_id, None)\n100: ACTIONS[:] = [a for a i"
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "MIN-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  }
+ },
+ "tokens_in": 3037,
+ "tokens_out": 3482,
+ "usd": 0.00772325,
+ "error": null,
+ "raw": "{\"PUR-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"CON-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [24, 91], \"quote\": \"24: return CHOICES.setdefault(uid, {KEY: True})\\n91: integrations.share_with_partner(SPEC[\\\"partner\\\"], {k: p[k] for k in SPEC[\\\"share_fields\\\"]})\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"yes\", \"lines\": [24, 90], \"quote\": \"24: return CHOICES.setdefault(uid, {KEY: True})\\n90: if _choices(uid)[KEY]:\"}]}, \"DEL-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [91, 96, 98, 100], \"quote\": \"91: integrations.share_with_partner(SPEC[\\\"partner\\\"], {k: p[k] for k in SPEC[\\\"share_fields\\\"]})\\n96: @app.delete(R + \\\"/me\\\", status_code=204)\\n98: PROFILES.pop(x_user_id, None)\\n100: ACTIONS[:] = [a for a in ACTIONS if a[\\\"user_id\\\"] != x_user_id]\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"MIN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}}"
+}

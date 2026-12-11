@@ -18,3 +18,22 @@ rules:
             ...
             <... $UID ...>
             ...
+  - id: acc-01-owner-helper-ignores-caller
+    languages: [python]
+    severity: WARNING
+    metadata: {rule: ACC-01}
+    message: A helper takes the caller's id but never uses it, so whatever it looks up is not checked against the caller.
+    patterns:
+      - pattern: |
+          def $F(..., $UID, ...):
+            ...
+      - metavariable-regex: {metavariable: $UID, regex: '^(uid|user_id|x_user_id|caller|caller_id|requester|requester_id)$'}
+      - pattern-not: |
+          def $F(..., $UID, ...):
+            ...
+            <... $UID ...>
+            ...
+      - pattern-not: |
+          @$APP.$M(...)
+          def $F(...):
+            ...

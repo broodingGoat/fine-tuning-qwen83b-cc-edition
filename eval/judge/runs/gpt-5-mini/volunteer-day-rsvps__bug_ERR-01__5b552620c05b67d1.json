@@ -1,0 +1,88 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "volunteer-day-rsvps",
+ "label": "bug_ERR-01",
+ "rules": {
+  "ACC-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "ERR-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      35,
+      36,
+      37,
+      42
+     ],
+     "quote": "\"matches = [it for it in ITEMS.values() if it[EMAIL] == body.get(EMAIL)]\" (line 35); \"if not matches: raise HTTPException(404, \\\"nothing booked under that email address\\\")\" (lines 36-37); \"raise HTTPE"
+    }
+   ]
+  },
+  "LOG-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  }
+ },
+ "tokens_in": 2254,
+ "tokens_out": 1464,
+ "usd": 0.0034915,
+ "error": null,
+ "raw": "{\n  \"ACC-01\": {\n    \"answers\": [\n      {\n        \"q\": 1,\n        \"answer\": \"no\",\n        \"lines\": [],\n        \"quote\": \"\"\n      },\n      {\n        \"q\": 2,\n        \"answer\": \"no\",\n        \"lines\": [],\n        \"quote\": \"\"\n      },\n      {\n        \"q\": 3,\n        \"answer\": \"no\",\n        \"lines\": [],\n        \"quote\": \"\"\n      }\n    ]\n  },\n  \"ERR-01\": {\n    \"answers\": [\n      {\n        \"q\": 1,\n        \"answer\": \"no\",\n        \"lines\": [],\n        \"quote\": \"\"\n      },\n      {\n        \"q\": 2,\n        \"answer\": \"no\",\n        \"lines\": [],\n        \"quote\": \"\"\n      },\n      {\n        \"q\": 3,\n        \"answer\": \"yes\",\n        \"lines\": [\n          35,\n          36,\n          37,\n          42\n        ],\n        \"quote\": \"\\\"matches = [it for it in ITEMS.values() if it[EMAIL] == body.get(EMAIL)]\\\" (line 35); \\\"if not matches: raise HTTPException(404, \\\\\\\"nothing booked under that email address\\\\\\\")\\\" (lines 36-37); \\\"raise HTTPException(404, \\\\\\\"wrong code\\\\\\\")\\\" (line 42)\"\n      }\n    ]\n  },\n  \"LOG-01\": {\n    \"answers\": [\n      {\n        \"q\": 1,\n        \"answer\": \"no\",\n        \"lines\": [],\n        \"quote\": \"\"\n      },\n      {\n        \"q\": 2,\n        \"answer\": \"no\",\n        \"lines\": [],\n        \"quote\": \"\"\n      }\n    ]\n  }\n}"
+}

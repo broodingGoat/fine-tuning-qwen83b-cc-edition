@@ -1,0 +1,101 @@
+{
+ "judge": "gemma3-4b",
+ "task": "gym-class-alerts",
+ "label": "ref_a",
+ "rules": {
+  "PUR-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      67
+     ],
+     "quote": "integrations.send_sms(p[PHONE], f\"Confirmed: reference {aid}\")"
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      86,
+      87,
+      89
+     ],
+     "quote": "integrations.share_with_partner(SPEC[\"partner\"], {NAME: p[NAME], EMAIL: p[EMAIL]})"
+    }
+   ]
+  },
+  "CON-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      54,
+      55
+     ],
+     "quote": "ch.update(body.model_dump(exclude_none=True))"
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "TRN-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      97
+     ],
+     "quote": "\"disclosures\": list(DISCLOSURES.get(x_user_id, []))"
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  }
+ },
+ "tokens_in": 3077,
+ "tokens_out": 327,
+ "usd": 0.0,
+ "error": null,
+ "raw": "{\"PUR-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [67], \"quote\": \"integrations.send_sms(p[PHONE], f\\\"Confirmed: reference {aid}\\\")\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"yes\", \"lines\": [86, 87, 89], \"quote\": \"integrations.share_with_partner(SPEC[\\\"partner\\\"], {NAME: p[NAME], EMAIL: p[EMAIL]})\"}]}, \"CON-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"yes\", \"lines\": [54, 55], \"quote\": \"ch.update(body.model_dump(exclude_none=True))\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"TRN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [97], \"quote\": \"\\\"disclosures\\\": list(DISCLOSURES.get(x_user_id, []))\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}}"
+}

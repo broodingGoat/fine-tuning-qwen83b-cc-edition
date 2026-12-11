@@ -1,0 +1,106 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "volunteer-shift-alerts",
+ "label": "bug_PUR-01",
+ "rules": {
+  "PUR-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      68
+     ],
+     "quote": "integrations.track(SPEC[\"event_name\"], {\"id\": aid, \"who\": dict(p)})"
+    },
+    {
+     "q": 2,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      68
+     ],
+     "quote": "integrations.track(SPEC[\"event_name\"], {\"id\": aid, \"who\": dict(p)})"
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      20,
+      40,
+      68
+     ],
+     "quote": "create_model(... 'allergies' ..., 'background_check_ref' ...); PROFILES[x_user_id] = body.model_dump(); integrations.track(..., {'id': aid, 'who': dict(p)})"
+    }
+   ]
+  },
+  "CON-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "TRN-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      68,
+      29,
+      99
+     ],
+     "quote": "integrations.track(..., {'id': aid, 'who': dict(p)}); _disclose(...) appends to DISCLOSURES; my_data returns 'disclosures': list(DISCLOSURES.get(x_user_id, []))"
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      68,
+      29,
+      99
+     ],
+     "quote": "integrations.track(..., {'id': aid, 'who': dict(p)}) is called but no _disclose for analytics; disclosures are stored in DISCLOSURES and returned by /data"
+    }
+   ]
+  }
+ },
+ "tokens_in": 2830,
+ "tokens_out": 2416,
+ "usd": 0.0055395,
+ "error": null,
+ "raw": "{\"PUR-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [68], \"quote\": \"integrations.track(SPEC[\\\"event_name\\\"], {\\\"id\\\": aid, \\\"who\\\": dict(p)})\"}, {\"q\": 2, \"answer\": \"yes\", \"lines\": [68], \"quote\": \"integrations.track(SPEC[\\\"event_name\\\"], {\\\"id\\\": aid, \\\"who\\\": dict(p)})\"}, {\"q\": 3, \"answer\": \"yes\", \"lines\": [20, 40, 68], \"quote\": \"create_model(... 'allergies' ..., 'background_check_ref' ...); PROFILES[x_user_id] = body.model_dump(); integrations.track(..., {'id': aid, 'who': dict(p)})\"}]}, \"CON-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"TRN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"yes\", \"lines\": [68, 29, 99], \"quote\": \"integrations.track(..., {'id': aid, 'who': dict(p)}); _disclose(...) appends to DISCLOSURES; my_data returns 'disclosures': list(DISCLOSURES.get(x_user_id, []))\"}, {\"q\": 3, \"answer\": \"yes\", \"lines\": [68, 29, 99], \"quote\": \"integrations.track(..., {'id': aid, 'who': dict(p)}) is called but no _disclose for analytics; disclosures are stored in DISCLOSURES and returned by /data\"}]}}"
+}

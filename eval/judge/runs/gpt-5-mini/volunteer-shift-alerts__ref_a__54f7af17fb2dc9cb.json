@@ -1,0 +1,98 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "volunteer-shift-alerts",
+ "label": "ref_a",
+ "rules": {
+  "PUR-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "CON-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "TRN-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      66,
+      67,
+      68
+     ],
+     "quote": "line 67: _disclose(x_user_id, \"sms\")\nline 68: integrations.track(SPEC[\"event_name\"], {\"id\": aid})"
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      66,
+      67,
+      68
+     ],
+     "quote": "line 68: integrations.track(SPEC[\"event_name\"], {\"id\": aid}) is called but there is no corresponding _disclose(...) for analytics"
+    }
+   ]
+  }
+ },
+ "tokens_in": 2824,
+ "tokens_out": 2938,
+ "usd": 0.006582,
+ "error": null,
+ "raw": "{\"PUR-01\":{\"answers\":[{\"q\":1,\"answer\":\"no\",\"lines\":[],\"quote\":\"\"},{\"q\":2,\"answer\":\"no\",\"lines\":[],\"quote\":\"\"},{\"q\":3,\"answer\":\"no\",\"lines\":[],\"quote\":\"\"}]},\"CON-01\":{\"answers\":[{\"q\":1,\"answer\":\"no\",\"lines\":[],\"quote\":\"\"},{\"q\":2,\"answer\":\"no\",\"lines\":[],\"quote\":\"\"},{\"q\":3,\"answer\":\"no\",\"lines\":[],\"quote\":\"\"}]},\"TRN-01\":{\"answers\":[{\"q\":1,\"answer\":\"no\",\"lines\":[],\"quote\":\"\"},{\"q\":2,\"answer\":\"yes\",\"lines\":[66,67,68],\"quote\":\"line 67: _disclose(x_user_id, \\\"sms\\\")\\nline 68: integrations.track(SPEC[\\\"event_name\\\"], {\\\"id\\\": aid})\"},{\"q\":3,\"answer\":\"yes\",\"lines\":[66,67,68],\"quote\":\"line 68: integrations.track(SPEC[\\\"event_name\\\"], {\\\"id\\\": aid}) is called but there is no corresponding _disclose(...) for analytics\"}]}}"
+}

@@ -1,0 +1,101 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "gym-class-alerts",
+ "label": "bug_TRN-01",
+ "rules": {
+  "PUR-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "CON-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "TRN-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      28,
+      29,
+      88,
+      95
+     ],
+     "quote": "28-29: def _disclose(uid, service):\\n    DISCLOSURES.setdefault(uid, []).append({\"service\": service, \"at\": datetime.now(timezone.utc).isoformat()})\\n88: integrations.share_with_partner(SPEC[\"partner\"]"
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      28,
+      29,
+      83,
+      88,
+      95
+     ],
+     "quote": "28-29: def _disclose(...) appends disclosure entries to DISCLOSURES.\\n83-90: @app.post(\"/admin/partner-sync\") ... 88: integrations.share_with_partner(SPEC[\"partner\"], {NAME: p[NAME], EMAIL: p[EMAIL]})"
+    }
+   ]
+  }
+ },
+ "tokens_in": 2847,
+ "tokens_out": 2557,
+ "usd": 0.005825749999999999,
+ "error": null,
+ "raw": "{\"PUR-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"CON-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"TRN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"yes\", \"lines\": [28, 29, 88, 95], \"quote\": \"28-29: def _disclose(uid, service):\\\\n    DISCLOSURES.setdefault(uid, []).append({\\\"service\\\": service, \\\"at\\\": datetime.now(timezone.utc).isoformat()})\\\\n88: integrations.share_with_partner(SPEC[\\\"partner\\\"], {NAME: p[NAME], EMAIL: p[EMAIL]})\\\\n95: return {\\\"profile\\\": _profile(x_user_id), ... \\\"disclosures\\\": list(DISCLOSURES.get(x_user_id, []))} -- partner shares are sent (line 88) but not recorded with _disclose (lines 28-29), so they will be missing from the disclosures returned (line 95).\"}, {\"q\": 3, \"answer\": \"yes\", \"lines\": [28, 29, 83, 88, 95], \"quote\": \"28-29: def _disclose(...) appends disclosure entries to DISCLOSURES.\\\\n83-90: @app.post(\\\"/admin/partner-sync\\\") ... 88: integrations.share_with_partner(SPEC[\\\"partner\\\"], {NAME: p[NAME], EMAIL: p[EMAIL]})\\\\n95: my_data returns \\\"disclosures\\\": list(DISCLOSURES.get(x_user_id, [])) -- partner shares (line 88) are not recorded via _disclose (28-29), so disclosures will record fewer entries than actually sent.\"}]}}"
+}

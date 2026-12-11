@@ -1,0 +1,103 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "ticket-fan-mail",
+ "label": "bug_CON-01",
+ "rules": {
+  "PUR-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "CON-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      92,
+      93,
+      94,
+      95
+     ],
+     "quote": "for uid, acct in ACCOUNTS.items():\n        if True:\n            _disclose(uid, \"email\", integrations.send_email, acct[\"email\"], body.subject, body.body)\n            sent += 1"
+    },
+    {
+     "q": 2,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      68,
+      70,
+      92,
+      94
+     ],
+     "quote": "_put_prefs: _account(x_user_id)[\"marketing_emails\"] = body.marketing_emails (line 70)  / newsletter: _disclose(uid, \"email\", integrations.send_email, acct[\"email\"], body.subject, body.body) (line 94)"
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      92,
+      94
+     ],
+     "quote": "newsletter loop sends email to every account without checking marketing preference: _disclose(uid, \"email\", integrations.send_email, acct[\"email\"], body.subject, body.body)"
+    }
+   ]
+  },
+  "TRN-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  }
+ },
+ "tokens_in": 2811,
+ "tokens_out": 3788,
+ "usd": 0.00827875,
+ "error": null,
+ "raw": "{\"PUR-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"CON-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [92, 93, 94, 95], \"quote\": \"for uid, acct in ACCOUNTS.items():\\n        if True:\\n            _disclose(uid, \\\"email\\\", integrations.send_email, acct[\\\"email\\\"], body.subject, body.body)\\n            sent += 1\"}, {\"q\": 2, \"answer\": \"yes\", \"lines\": [68, 70, 92, 94], \"quote\": \"_put_prefs: _account(x_user_id)[\\\"marketing_emails\\\"] = body.marketing_emails (line 70)  / newsletter: _disclose(uid, \\\"email\\\", integrations.send_email, acct[\\\"email\\\"], body.subject, body.body) (line 94)\"}, {\"q\": 3, \"answer\": \"yes\", \"lines\": [92, 94], \"quote\": \"newsletter loop sends email to every account without checking marketing preference: _disclose(uid, \\\"email\\\", integrations.send_email, acct[\\\"email\\\"], body.subject, body.body)\"}]}, \"TRN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}}"
+}

@@ -1,0 +1,98 @@
+{
+ "judge": "gemma3-4b",
+ "task": "gym-class-forum",
+ "label": "bug_TRN-01",
+ "rules": {
+  "MIN-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [
+      67
+     ],
+     "quote": "return [_view(pid) for pid in sorted(POSTS, reverse=True)]"
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [
+      98
+     ],
+     "quote": "if x_user_id not in PROFILES: raise HTTPException(404, \"no profile\")"
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [
+      100
+     ],
+     "quote": "\"disclosures\": list(DISCLOSURES.get(x_user_id, []))\""
+    }
+   ]
+  },
+  "ACC-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [
+      61
+     ],
+     "quote": "pid = next(_ids)"
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "TRN-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  }
+ },
+ "tokens_in": 3027,
+ "tokens_out": 355,
+ "usd": 0.0,
+ "error": null,
+ "raw": "{\"MIN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [67], \"quote\": \"return [_view(pid) for pid in sorted(POSTS, reverse=True)]\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [98], \"quote\": \"if x_user_id not in PROFILES: raise HTTPException(404, \\\"no profile\\\")\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [100], \"quote\": \"\\\"disclosures\\\": list(DISCLOSURES.get(x_user_id, []))\\\"\"}]}, \"ACC-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [61], \"quote\": \"pid = next(_ids)\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"TRN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [29], \"quote\": \"DISCLOSURES.setdefault(uid, []).append(\\\"service\\\": \\\"email\\\", \\\"at\\\": _now())\\\"}, {\"\n    }],\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}}"
+}

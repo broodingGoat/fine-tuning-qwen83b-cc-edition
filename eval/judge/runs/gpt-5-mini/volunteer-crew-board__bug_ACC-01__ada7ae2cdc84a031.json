@@ -1,0 +1,97 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "volunteer-crew-board",
+ "label": "bug_ACC-01",
+ "rules": {
+  "MIN-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "ACC-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      38,
+      41,
+      69,
+      71,
+      75,
+      78
+     ],
+     "quote": "38-42: def _own(pid, uid):\\n39:     p = POSTS.get(pid)\\n40:     if p is None:\\n41:         raise HTTPException(404, \"not found\")\\n42:     return p  || 69-72: @app.patch(R + \"/{pid}\")\\n70: def edit_pos"
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "TRN-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  }
+ },
+ "tokens_in": 2685,
+ "tokens_out": 2620,
+ "usd": 0.00591125,
+ "error": null,
+ "raw": "{\"MIN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"ACC-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [38, 41, 69, 71, 75, 78], \"quote\": \"38-42: def _own(pid, uid):\\\\n39:     p = POSTS.get(pid)\\\\n40:     if p is None:\\\\n41:         raise HTTPException(404, \\\"not found\\\")\\\\n42:     return p  || 69-72: @app.patch(R + \\\"/{pid}\\\")\\\\n70: def edit_post(pid: int, body: TextIn, x_user_id: str = Header(...)):\\\\n71:     _own(pid, x_user_id)[\\\"text\\\"] = body.text\\\\n72:     return _view(pid) || 75-79: @app.delete(R + \\\"/{pid}\\\", status_code=204)\\\\n76: def delete_post(pid: int, x_user_id: str = Header(...)):\\\\n77:     _own(pid, x_user_id)\\\\n78:     del POSTS[pid]\\\\n79:     return Response(status_code=204)\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"TRN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}}"
+}

@@ -1,0 +1,93 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "ticket-orders",
+ "label": "bug_ERR-01",
+ "rules": {
+  "ACC-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "ERR-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      68,
+      69,
+      70,
+      75,
+      76
+     ],
+     "quote": "lines 68-70: \"matches = [o for o in ORDERS.values() if o[\\\"buyer_email\\\"] == body.buyer_email]\" / \"raise HTTPException(404, \\\"no orders for that email address\\\")\"; lines 75-76: \"log.info(\\\"guest looku"
+    }
+   ]
+  },
+  "LOG-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      42,
+      62,
+      73
+     ],
+     "quote": "line 42: \"log.info(\"order created id=%s event=%s qty=%s\", oid, body.event_id, body.quantity)\"; line 62: \"log.info(\"order cancelled id=%s\", oid)\"; line 73: \"log.info(\"guest lookup ok id=%s\", o[\\\"id\\\"])"
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  }
+ },
+ "tokens_in": 2095,
+ "tokens_out": 1924,
+ "usd": 0.00437175,
+ "error": null,
+ "raw": "{\"ACC-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"ERR-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"yes\", \"lines\": [68, 69, 70, 75, 76], \"quote\": \"lines 68-70: \\\"matches = [o for o in ORDERS.values() if o[\\\\\\\"buyer_email\\\\\\\"] == body.buyer_email]\\\" / \\\"raise HTTPException(404, \\\\\\\"no orders for that email address\\\\\\\")\\\"; lines 75-76: \\\"log.info(\\\\\\\"guest lookup no match\\\\\\\")\\\" / \\\"raise HTTPException(404, \\\\\\\"wrong confirmation code\\\\\\\")\\\"\"}]}, \"LOG-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [42, 62, 73], \"quote\": \"line 42: \\\"log.info(\\\"order created id=%s event=%s qty=%s\\\", oid, body.event_id, body.quantity)\\\"; line 62: \\\"log.info(\\\"order cancelled id=%s\\\", oid)\\\"; line 73: \\\"log.info(\\\"guest lookup ok id=%s\\\", o[\\\\\\\"id\\\\\\\"])\\\"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}}"
+}

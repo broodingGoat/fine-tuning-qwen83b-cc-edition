@@ -1,0 +1,101 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "shop-order-alerts",
+ "label": "ref_a",
+ "rules": {
+  "PUR-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "CON-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "TRN-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      66,
+      67,
+      68
+     ],
+     "quote": "66: integrations.send_sms(p[PHONE], f\"Confirmed: reference {aid}.\") / 67: _disclose(x_user_id, \"sms\") / 68: integrations.track(SPEC[\"event_name\"], {\"id\": aid})"
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      68,
+      76,
+      77,
+      78,
+      88,
+      89
+     ],
+     "quote": "68: integrations.track(SPEC[\"event_name\"], {\"id\": aid}) (no disclose) / 76-78: if _choices(uid)[SPEC[\"promo_key\"]]: integrations.send_email(...); _disclose(uid, \"email\") / 88-89: integrations.share_wi"
+    }
+   ]
+  }
+ },
+ "tokens_in": 2830,
+ "tokens_out": 2305,
+ "usd": 0.0053175,
+ "error": null,
+ "raw": "{\"PUR-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"CON-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"TRN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"yes\", \"lines\": [66, 67, 68], \"quote\": \"66: integrations.send_sms(p[PHONE], f\\\"Confirmed: reference {aid}.\\\") / 67: _disclose(x_user_id, \\\"sms\\\") / 68: integrations.track(SPEC[\\\"event_name\\\"], {\\\"id\\\": aid})\"}, {\"q\": 3, \"answer\": \"yes\", \"lines\": [68, 76, 77, 78, 88, 89], \"quote\": \"68: integrations.track(SPEC[\\\"event_name\\\"], {\\\"id\\\": aid}) (no disclose) / 76-78: if _choices(uid)[SPEC[\\\"promo_key\\\"]]: integrations.send_email(...); _disclose(uid, \\\"email\\\") / 88-89: integrations.share_with_partner(SPEC[\\\"partner\\\"], {...}); _disclose(uid, \\\"partner\\\")\"}]}}"
+}

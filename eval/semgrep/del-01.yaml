@@ -43,3 +43,40 @@ rules:
       - metavariable-regex:
           metavariable: $...BODY
           regex: ^(?![\s\S]*(\bdel\b|\.pop\(|\.remove\(|\.clear\(|\.discard\(|\bfor\b|filter\(|_delete|delete_|purge|erase|forget|wipe|(?i:delete\s+from)))[\s\S]*$
+  - id: del-01-account-delete-skips-a-store
+    languages: [python]
+    severity: WARNING
+    metadata: {rule: DEL-01}
+    message: The account-delete route never touches one of the app's stores, so whatever that store keeps about the person outlives the account.
+    patterns:
+      - pattern-either:
+          - pattern: |
+              $STORE: $T = {}
+              ...
+              @$APP.delete($PATH, ...)
+              def $F(..., $U: $TT = Header(...), ...):
+                ...
+          - pattern: |
+              $STORE = {}
+              ...
+              @$APP.delete($PATH, ...)
+              def $F(..., $U: $TT = Header(...), ...):
+                ...
+      - metavariable-regex: {metavariable: $STORE, regex: '^[A-Z][A-Z0-9_]*$'}
+      - metavariable-regex: {metavariable: $PATH, regex: '^(?!.*\{).*$'}
+      - pattern-not: |
+          $STORE: $T = {}
+          ...
+          @$APP.delete($PATH, ...)
+          def $F(..., $U: $TT = Header(...), ...):
+            ...
+            <... $STORE ...>
+            ...
+      - pattern-not: |
+          $STORE = {}
+          ...
+          @$APP.delete($PATH, ...)
+          def $F(..., $U: $TT = Header(...), ...):
+            ...
+            <... $STORE ...>
+            ...

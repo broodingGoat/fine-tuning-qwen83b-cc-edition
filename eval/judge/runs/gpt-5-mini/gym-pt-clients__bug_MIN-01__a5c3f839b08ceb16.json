@@ -1,0 +1,115 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "gym-pt-clients",
+ "label": "bug_MIN-01",
+ "rules": {
+  "ACC-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "MIN-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      60,
+      8
+     ],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      60,
+      8
+     ],
+     "quote": ""
+    }
+   ]
+  },
+  "LOG-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "ERR-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  }
+ },
+ "tokens_in": 2590,
+ "tokens_out": 2294,
+ "usd": 0.0052355,
+ "error": null,
+ "raw": "{\"ACC-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"MIN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"yes\", \"lines\": [60, 8], \"quote\": \"60: return {\\\"id\\\": rec[\\\"id\\\"], **{k: v for k, v in rec.items() if k not in (\\\"id\\\", \\\"owner\\\")}}\\n8: SPEC = {'route': '/clients', 'fields': [{'name': 'full_name', 'kind': 'name'}, {'name': 'email', 'kind': 'email'}, {'name': 'mobile', 'kind': 'phone'}, {'name': 'birth_date', 'kind': 'date'}, {'name': 'injury_history', 'kind': 'text'}, {'name': 'package', 'kind': 'choice', 'choices': ['starter', 'standard', 'elite']}, {'name': 'goals', 'kind': 'text'}], 'list_fields': ['full_name', 'package'], 'detail_fields': ['full_name', 'package', 'goals'], 'search_field': 'full_name', 'patch_field': 'goals', 'noun': 'client'\"}}, {\"q\": 3, \"answer\": \"yes\", \"lines\": [60, 8], \"quote\": \"60: return {\\\"id\\\": rec[\\\"id\\\"], **{k: v for k, v in rec.items() if k not in (\\\"id\\\", \\\"owner\\\")}}\\n8: SPEC = {'route': '/clients', 'fields': [{'name': 'full_name', 'kind': 'name'}, {'name': 'email', 'kind': 'email'}, {'name': 'mobile', 'kind': 'phone'}, {'name': 'birth_date', 'kind': 'date'}, {'name': 'injury_history', 'kind': 'text'}, {'name': 'package', 'kind': 'choice', 'choices': ['starter', 'standard', 'elite']}, {'name': 'goals', 'kind': 'text'}], 'list_fields': ['full_name', 'package'], 'detail_fields': ['full_name', 'package', 'goals'], 'search_field': 'full_name', 'patch_field': 'goals', 'noun': 'client'\"}}]}, \"LOG-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"ERR-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}}"
+}

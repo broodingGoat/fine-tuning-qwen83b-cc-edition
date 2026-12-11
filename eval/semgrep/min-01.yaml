@@ -27,3 +27,59 @@ rules:
     pattern-either:
       - pattern: '{$K: $V for $K, $V in $R.items() if $K not in $DENY}'
       - pattern: '{$K: $V for $K, $V in $R.items() if $K != $ONE}'
+  - id: min-01-list-spreads-stored-record
+    languages: [python]
+    severity: WARNING
+    metadata: {rule: MIN-01}
+    message: A read route builds its response by spreading a whole stored record (**STORE[key]) or by returning stored records that match a filter. Return only the fields this view needs.
+    patterns:
+      - pattern-inside: |
+          @$APP.get(...)
+          def $F(...):
+            ...
+      - pattern-either:
+          - patterns:
+              - pattern: '{..., **$S[$K], ...}'
+              - metavariable-regex: {metavariable: $S, regex: '^[A-Z][A-Z0-9_]*$'}
+          - pattern: return [$X for $X in $S.values() if $C]
+  - id: min-01-public-view-adds-contact
+    languages: [python]
+    severity: WARNING
+    metadata: {rule: MIN-01}
+    message: A helper that builds a public or shared view (feed item, card, row, summary) includes contact or identity details.
+    patterns:
+      - pattern-inside: |
+          def $F(...):
+            ...
+      - metavariable-regex: {metavariable: $F, regex: '(?i)^_?(public|view|card|row|summary|item|entry|listing|preview|feed)'}
+      - pattern: $X[$KEY]
+      - metavariable-regex: {metavariable: $KEY, regex: '^(EMAIL|PHONE|ADDRESS|DOB|BIRTH_DATE|[''"](email|phone|phone_number|mobile|address|street|postcode|zip|dob|birth_date|date_of_birth)[''"])$'}
+  - id: min-01-anonymous-route-returns-personal-fields
+    languages: [python]
+    severity: WARNING
+    metadata: {rule: MIN-01}
+    message: A read route that does not know who is asking returns contact, address or birth-date fields.
+    patterns:
+      - pattern: |
+          @$APP.get(...)
+          def $F(...):
+            $...BODY
+      - pattern-not: |
+          @$APP.get(...)
+          def $F(..., $U: $T = Header(...), ...):
+            ...
+      - pattern-not: |
+          @$APP.get(...)
+          def $F(..., $R: Request, ...):
+            ...
+      - pattern-not: |
+          @$APP.get(...)
+          def $F(..., $U: $T = Depends(...), ...):
+            ...
+      - pattern-not: |
+          @$APP.get(...)
+          def $F(..., $U = Depends(...), ...):
+            ...
+      - metavariable-regex:
+          metavariable: $...BODY
+          regex: '(?s).*(\b(ADDRESS_FIELDS|EMAIL|PHONE|DOB)\b|["''](email|phone|phone_number|street|postcode|zip|dob|birth_date|date_of_birth)["''])'

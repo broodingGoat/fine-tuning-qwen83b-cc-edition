@@ -1,0 +1,102 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "gym-class-forum",
+ "label": "bug_MIN-01",
+ "rules": {
+  "MIN-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      33,
+      35,
+      62,
+      63,
+      66,
+      68
+     ],
+     "quote": "33-35: return {..., \"author\": PROFILES[p[\"by\"]][DISPLAY], \"contact\": PROFILES[p[\"by\"]][EMAIL], ...}; 62-63: POSTS[pid] = {...}; return _view(pid); 66-68: return [_view(pid) for pid in sorted(POSTS, re"
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      33,
+      35,
+      66,
+      68
+     ],
+     "quote": "33-35: return {..., \"contact\": PROFILES[p[\"by\"]][EMAIL], ...}; 66-68: feed returns [_view(pid)...] \u2014 API responses include the author's contact (email)"
+    }
+   ]
+  },
+  "ACC-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "TRN-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  }
+ },
+ "tokens_in": 2777,
+ "tokens_out": 4659,
+ "usd": 0.01001225,
+ "error": null,
+ "raw": "{\"MIN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [33, 35, 62, 63, 66, 68], \"quote\": \"33-35: return {..., \\\"author\\\": PROFILES[p[\\\"by\\\"]][DISPLAY], \\\"contact\\\": PROFILES[p[\\\"by\\\"]][EMAIL], ...}; 62-63: POSTS[pid] = {...}; return _view(pid); 66-68: return [_view(pid) for pid in sorted(POSTS, reverse=True)]\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"yes\", \"lines\": [33, 35, 66, 68], \"quote\": \"33-35: return {..., \\\"contact\\\": PROFILES[p[\\\"by\\\"]][EMAIL], ...}; 66-68: feed returns [_view(pid)...] \u2014 API responses include the author's contact (email)\"}]}, \"ACC-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"TRN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}}"
+}

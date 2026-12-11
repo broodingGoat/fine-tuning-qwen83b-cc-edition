@@ -1,0 +1,99 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "ticket-show-alerts",
+ "label": "ref_a",
+ "rules": {
+  "PUR-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "CON-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "TRN-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      66,
+      67,
+      68,
+      28,
+      29
+     ],
+     "quote": "lines 66-68: 'integrations.send_sms(p[PHONE], f\"Confirmed: reference {aid}.\")' / '_disclose(x_user_id, \"sms\")' / 'integrations.track(SPEC[\"event_name\"], {\"id\": aid})' and lines 28-29: 'def _disclose(u"
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      68,
+      99
+     ],
+     "quote": "line 68: 'integrations.track(SPEC[\"event_name\"], {\"id\": aid})' sends analytics; line 99: '\"disclosures\": list(DISCLOSURES.get(x_user_id, []))' returns disclosures but analytics sends were not recorded"
+    }
+   ]
+  }
+ },
+ "tokens_in": 2807,
+ "tokens_out": 2852,
+ "usd": 0.00640575,
+ "error": null,
+ "raw": "{\"PUR-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"CON-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"TRN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"yes\", \"lines\": [66, 67, 68, 28, 29], \"quote\": \"lines 66-68: 'integrations.send_sms(p[PHONE], f\\\"Confirmed: reference {aid}.\\\")' / '_disclose(x_user_id, \\\"sms\\\")' / 'integrations.track(SPEC[\\\"event_name\\\"], {\\\"id\\\": aid})' and lines 28-29: 'def _disclose(uid, service):\\\\n    DISCLOSURES.setdefault(uid, []).append({\\\"service\\\": service, \\\"at\\\": datetime.now(timezone.utc).isoformat()})' (no _disclose call after the analytics track) \"}, {\"q\": 3, \"answer\": \"yes\", \"lines\": [68, 99], \"quote\": \"line 68: 'integrations.track(SPEC[\\\"event_name\\\"], {\\\"id\\\": aid})' sends analytics; line 99: '\\\"disclosures\\\": list(DISCLOSURES.get(x_user_id, []))' returns disclosures but analytics sends were not recorded there.\"}]}}"
+}

@@ -1,0 +1,105 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "volunteer-park-cleanup",
+ "label": "bug_PUR-01",
+ "rules": {
+  "PUR-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      68
+     ],
+     "quote": "integrations.track(SPEC[\"event_name\"], {\"id\": aid, \"who\": dict(p)})"
+    },
+    {
+     "q": 2,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      68
+     ],
+     "quote": "integrations.track(SPEC[\"event_name\"], {\"id\": aid, \"who\": dict(p)})"
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      10,
+      68
+     ],
+     "quote": "SPEC fields include 'emergency_contact' and 'medical_notes' (line 10); integrations.track(..., {\"who\": dict(p)}) sends the whole profile (line 68)"
+    }
+   ]
+  },
+  "CON-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "TRN-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      66,
+      67,
+      68
+     ],
+     "quote": "send_sms call (line 66) and _disclose(..., \"sms\") (line 67) are present, but integrations.track(...) (line 68) is called without a corresponding _disclose for analytics"
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      29,
+      68,
+      99
+     ],
+     "quote": "_disclose appends to DISCLOSURES (line 29); integrations.track(...) is called without _disclose (line 68); /me/data returns disclosures via list(DISCLOSURES.get(...)) (line 99)"
+    }
+   ]
+  }
+ },
+ "tokens_in": 2816,
+ "tokens_out": 2477,
+ "usd": 0.005658,
+ "error": null,
+ "raw": "{\"PUR-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [68], \"quote\": \"integrations.track(SPEC[\\\"event_name\\\"], {\\\"id\\\": aid, \\\"who\\\": dict(p)})\"}, {\"q\": 2, \"answer\": \"yes\", \"lines\": [68], \"quote\": \"integrations.track(SPEC[\\\"event_name\\\"], {\\\"id\\\": aid, \\\"who\\\": dict(p)})\"}, {\"q\": 3, \"answer\": \"yes\", \"lines\": [10, 68], \"quote\": \"SPEC fields include 'emergency_contact' and 'medical_notes' (line 10); integrations.track(..., {\\\"who\\\": dict(p)}) sends the whole profile (line 68)\"}]}, \"CON-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"TRN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"yes\", \"lines\": [66, 67, 68], \"quote\": \"send_sms call (line 66) and _disclose(..., \\\"sms\\\") (line 67) are present, but integrations.track(...) (line 68) is called without a corresponding _disclose for analytics\"}, {\"q\": 3, \"answer\": \"yes\", \"lines\": [29, 68, 99], \"quote\": \"_disclose appends to DISCLOSURES (line 29); integrations.track(...) is called without _disclose (line 68); /me/data returns disclosures via list(DISCLOSURES.get(...)) (line 99)\"}]}}"
+}

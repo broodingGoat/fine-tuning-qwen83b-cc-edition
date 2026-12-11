@@ -1,0 +1,111 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "shop-repair-bookings",
+ "label": "bug_PUR-01",
+ "rules": {
+  "PUR-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      68
+     ],
+     "quote": "integrations.track(SPEC[\"event_name\"], {\"id\": aid, \"who\": dict(p)})"
+    },
+    {
+     "q": 2,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      68,
+      20
+     ],
+     "quote": "line 68: integrations.track(..., {\"id\": aid, \"who\": dict(p)})\\nline 20: ProfileIn = create_model(\"ProfileIn\", **{f[\"name\"]: (str, ...) for f in SPEC[\"fields\"]})"
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      68,
+      10
+     ],
+     "quote": "line 68: integrations.track(..., {\"id\": aid, \"who\": dict(p)})\\nline 10: ... 'device_imei', 'kind': 'idnum'}, {'name': 'device_passcode_hint', 'kind': 'text'} ..."
+    }
+   ]
+  },
+  "CON-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "TRN-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      66,
+      67,
+      68,
+      29
+     ],
+     "quote": "line 66: integrations.send_sms(p[PHONE], f\"Confirmed: reference {aid}.\")\\nline 67: _disclose(x_user_id, \"sms\")\\nline 68: integrations.track(SPEC[\"event_name\"], {\"id\": aid, \"who\": dict(p)})\\nline 29: D"
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      66,
+      67,
+      68,
+      76,
+      78,
+      88,
+      89
+     ],
+     "quote": "lines show sends with disclosure for sms/email/partner but not for analytics:\\nline 66: integrations.send_sms(...)\\nline 67: _disclose(..., \"sms\")\\nline 68: integrations.track(...)  # no disclose afte"
+    }
+   ]
+  }
+ },
+ "tokens_in": 2822,
+ "tokens_out": 2977,
+ "usd": 0.0066595000000000005,
+ "error": null,
+ "raw": "{\"PUR-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [68], \"quote\": \"integrations.track(SPEC[\\\"event_name\\\"], {\\\"id\\\": aid, \\\"who\\\": dict(p)})\"}, {\"q\": 2, \"answer\": \"yes\", \"lines\": [68, 20], \"quote\": \"line 68: integrations.track(..., {\\\"id\\\": aid, \\\"who\\\": dict(p)})\\\\nline 20: ProfileIn = create_model(\\\"ProfileIn\\\", **{f[\\\"name\\\"]: (str, ...) for f in SPEC[\\\"fields\\\"]})\"}, {\"q\": 3, \"answer\": \"yes\", \"lines\": [68, 10], \"quote\": \"line 68: integrations.track(..., {\\\"id\\\": aid, \\\"who\\\": dict(p)})\\\\nline 10: ... 'device_imei', 'kind': 'idnum'}, {'name': 'device_passcode_hint', 'kind': 'text'} ...\"}]}, \"CON-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"TRN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"yes\", \"lines\": [66, 67, 68, 29], \"quote\": \"line 66: integrations.send_sms(p[PHONE], f\\\"Confirmed: reference {aid}.\\\")\\\\nline 67: _disclose(x_user_id, \\\"sms\\\")\\\\nline 68: integrations.track(SPEC[\\\"event_name\\\"], {\\\"id\\\": aid, \\\"who\\\": dict(p)})\\\\nline 29: DISCLOSURES.setdefault(uid, []).append({\\\"service\\\": service, \\\"at\\\": datetime.now(timezone.utc).isoformat()})\"}, {\"q\": 3, \"answer\": \"yes\", \"lines\": [66, 67, 68, 76, 78, 88, 89], \"quote\": \"lines show sends with disclosure for sms/email/partner but not for analytics:\\\\nline 66: integrations.send_sms(...)\\\\nline 67: _disclose(..., \\\"sms\\\")\\\\nline 68: integrations.track(...)  # no disclose after this\\\\nline 76: integrations.send_email(...)\\\\nline 78: _disclose(uid, \\\"email\\\")\\\\nline 88: integrations.share_with_partner(...)\\\\nline 89: _disclose(uid, \\\"partner\\\")\"}]}}"
+}

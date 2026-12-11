@@ -1,0 +1,102 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "ticket-show-alerts",
+ "label": "bug_TRN-01",
+ "rules": {
+  "PUR-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "CON-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "TRN-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      66,
+      67,
+      68,
+      83,
+      86,
+      88
+     ],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      28,
+      29,
+      68,
+      88
+     ],
+     "quote": ""
+    }
+   ]
+  }
+ },
+ "tokens_in": 2822,
+ "tokens_out": 2951,
+ "usd": 0.0066075000000000005,
+ "error": null,
+ "raw": "{\"PUR-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"CON-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"TRN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"yes\", \"lines\": [66, 67, 68, 83, 86, 88], \"quote\": \"66: integrations.send_sms(p[PHONE], f\\\"Confirmed: reference {aid}.\\\")\\n67: _disclose(x_user_id, \\\"sms\\\")\\n68: integrations.track(SPEC[\\\"event_name\\\"], {\\\"id\\\": aid})\\n83: @app.post(\\\"/admin/partner-sync\\\")\\n86: for uid, p in PROFILES.items():\\n88: integrations.share_with_partner(SPEC[\\\"partner\\\"], {NAME: p[NAME], EMAIL: p[EMAIL]})\\n(analytics track at line 68 and partner share at line 88 are calls with no corresponding _disclose call) \"}, {\"q\": 3, \"answer\": \"yes\", \"lines\": [28, 29, 68, 88], \"quote\": \"28: def _disclose(uid, service):\\n29:     DISCLOSURES.setdefault(uid, []).append({\\\"service\\\": service, \\\"at\\\": datetime.now(timezone.utc).isoformat()})\\n68: integrations.track(SPEC[\\\"event_name\\\"], {\\\"id\\\": aid})\\n88: integrations.share_with_partner(SPEC[\\\"partner\\\"], {NAME: p[NAME], EMAIL: p[EMAIL]})\\n(the disclosures function exists at 28-29 but track (68) and share_with_partner (88) are called without using _disclose, so disclosures will be missing) \"]}}}"
+}

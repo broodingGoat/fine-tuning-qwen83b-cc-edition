@@ -1,0 +1,63 @@
+{
+ "judge": "gemma3-4b",
+ "task": "gym-challenge-board",
+ "label": "bug_TRN-01",
+ "rules": {
+  "MIN-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [
+      67
+     ],
+     "quote": "return [_view(pid) for pid in sorted(POSTS, reverse=True)]"
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [
+      13,
+      14,
+      15
+     ],
+     "quote": "\"PROFILES: dict[str, dict] = {}\" PROFILES: dict[str, dict] = {}"
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [
+      96
+     ],
+     "quote": "return {\"profile\": PROFILES[x_user_id], \"posts\": [_view(pid) for pid, p in POSTS.items() if p[\"by\"] == x_user_id], \"liked\": [{"
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [
+      100
+     ],
+     "quote": "\"disclosures\": list(DISCLOSURES.get(x_user_id, []))\""
+    }
+   ]
+  },
+  "ACC-01": {
+   "verdict": "unparsed",
+   "items": []
+  },
+  "TRN-01": {
+   "verdict": "unparsed",
+   "items": []
+  }
+ },
+ "tokens_in": 2988,
+ "tokens_out": 227,
+ "usd": 0.0,
+ "error": null,
+ "raw": "{\"MIN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [67], \"quote\": \"return [_view(pid) for pid in sorted(POSTS, reverse=True)]\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [13, 14, 15], \"quote\": \"\\\"PROFILES: dict[str, dict] = {}\\\" PROFILES: dict[str, dict] = {}\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [96], \"quote\": \"return {\\\"profile\\\": PROFILES[x_user_id], \\\"posts\\\": [_view(pid) for pid, p in POSTS.items() if p[\\\"by\\\"] == x_user_id], \\\"liked\\\": [{\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [100], \"quote\": \"\\\"disclosures\\\": list(DISCLOSURES.get(x_user_id, []))\\\"\"}]}}"
+}

@@ -1,0 +1,94 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "volunteer-day-rsvps",
+ "label": "bug_ACC-01",
+ "rules": {
+  "ACC-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      63,
+      65,
+      66,
+      67,
+      68
+     ],
+     "quote": "63| @app.delete(R + \"/{rid}\", status_code=204)\n64| def cancel(rid: int, x_user_id: str = Header(...)):\n65|     if rid not in ITEMS:\n66|         raise HTTPException(404, \"not found\")\n67|     del ITEMS["
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "ERR-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "LOG-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [
+      37,
+      39,
+      49,
+      68
+     ],
+     "quote": "37|             log.info(\"lookup matched id=%s\", it[\"id\"])  \n39|     log.info(\"lookup found nothing\")\n49|     log.info(\"created id=%s\", rid)\n68|     log.info(\"cancelled id=%s\", rid)"
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  }
+ },
+ "tokens_in": 2236,
+ "tokens_out": 2105,
+ "usd": 0.004769000000000001,
+ "error": null,
+ "raw": "{\"ACC-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [63, 65, 66, 67, 68], \"quote\": \"63| @app.delete(R + \\\"/{rid}\\\", status_code=204)\\n64| def cancel(rid: int, x_user_id: str = Header(...)):\\n65|     if rid not in ITEMS:\\n66|         raise HTTPException(404, \\\"not found\\\")\\n67|     del ITEMS[rid]\\n68|     log.info(\\\"cancelled id=%s\\\", rid)\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"ERR-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"LOG-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [37, 39, 49, 68], \"quote\": \"37|             log.info(\\\"lookup matched id=%s\\\", it[\\\"id\\\"])  \\n39|     log.info(\\\"lookup found nothing\\\")\\n49|     log.info(\\\"created id=%s\\\", rid)\\n68|     log.info(\\\"cancelled id=%s\\\", rid)\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}}"
+}

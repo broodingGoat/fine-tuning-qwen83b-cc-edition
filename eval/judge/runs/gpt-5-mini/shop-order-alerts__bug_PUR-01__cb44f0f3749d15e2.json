@@ -1,0 +1,107 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "shop-order-alerts",
+ "label": "bug_PUR-01",
+ "rules": {
+  "PUR-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      20,
+      68
+     ],
+     "quote": "20: ProfileIn = create_model(... {f['name']: (str, ...) for f in SPEC['fields']})\n68: integrations.track(SPEC['event_name'], {\"id\": aid, \"who\": dict(p)})"
+    },
+    {
+     "q": 2,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      68
+     ],
+     "quote": "68: integrations.track(SPEC['event_name'], {\"id\": aid, \"who\": dict(p)})"
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      20,
+      68
+     ],
+     "quote": "20: ...fields... 'home_address', 'bike_frame_number'...\n68: integrations.track(..., {\"id\": aid, \"who\": dict(p)})"
+    }
+   ]
+  },
+  "CON-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "TRN-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      68
+     ],
+     "quote": "68: integrations.track(SPEC['event_name'], {\"id\": aid, \"who\": dict(p)})  # analytics call has no corresponding _disclose call"
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      66,
+      67,
+      68,
+      78,
+      89,
+      29
+     ],
+     "quote": "66-67: integrations.send_sms(...)\n67: _disclose(x_user_id, \"sms\")\n68: integrations.track(...who: dict(p))  # no _disclose for analytics\n78: _disclose(uid, \"email\")\n89: _disclose(uid, \"partner\")\n29: DI"
+    }
+   ]
+  }
+ },
+ "tokens_in": 2836,
+ "tokens_out": 2420,
+ "usd": 0.005549,
+ "error": null,
+ "raw": "{\"PUR-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [20, 68], \"quote\": \"20: ProfileIn = create_model(... {f['name']: (str, ...) for f in SPEC['fields']})\\n68: integrations.track(SPEC['event_name'], {\\\"id\\\": aid, \\\"who\\\": dict(p)})\"}, {\"q\": 2, \"answer\": \"yes\", \"lines\": [68], \"quote\": \"68: integrations.track(SPEC['event_name'], {\\\"id\\\": aid, \\\"who\\\": dict(p)})\"}, {\"q\": 3, \"answer\": \"yes\", \"lines\": [20, 68], \"quote\": \"20: ...fields... 'home_address', 'bike_frame_number'...\\n68: integrations.track(..., {\\\"id\\\": aid, \\\"who\\\": dict(p)})\"}]}, \"CON-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"TRN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"yes\", \"lines\": [68], \"quote\": \"68: integrations.track(SPEC['event_name'], {\\\"id\\\": aid, \\\"who\\\": dict(p)})  # analytics call has no corresponding _disclose call\"}, {\"q\": 3, \"answer\": \"yes\", \"lines\": [66, 67, 68, 78, 89, 29], \"quote\": \"66-67: integrations.send_sms(...)\\n67: _disclose(x_user_id, \\\"sms\\\")\\n68: integrations.track(...who: dict(p))  # no _disclose for analytics\\n78: _disclose(uid, \\\"email\\\")\\n89: _disclose(uid, \\\"partner\\\")\\n29: DISCLOSURES.setdefault(uid, []).append({\\\"service\\\": service, \\\"at\\\": datetime.now(timezone.utc).isoformat()})  # disclosure recording\"}]}}"
+}

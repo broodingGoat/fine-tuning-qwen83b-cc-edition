@@ -1,0 +1,102 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "ticket-fan-mail",
+ "label": "bug_PUR-01",
+ "rules": {
+  "PUR-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      83
+     ],
+     "quote": "integrations.track(\"ticket_sold\", {\"event_id\": body.event_id, \"quantity\": body.quantity, \"buyer\": acct[\"email\"]})"
+    },
+    {
+     "q": 2,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      83
+     ],
+     "quote": "integrations.track(\"ticket_sold\", {\"event_id\": body.event_id, \"quantity\": body.quantity, \"buyer\": acct[\"email\"]})"
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      83
+     ],
+     "quote": "integrations.track(\"ticket_sold\", {\"event_id\": body.event_id, \"quantity\": body.quantity, \"buyer\": acct[\"email\"]})"
+    }
+   ]
+  },
+  "CON-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "TRN-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      83,
+      46
+     ],
+     "quote": "integrations.track(\"ticket_sold\", {..., \"buyer\": acct[\"email\"]}) (line 83) is called directly, while DISCLOSURES.setdefault(uid, []).append({...}) (line 46) is how sends are recorded - the analytics s"
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      83,
+      106
+     ],
+     "quote": "integrations.track(\"ticket_sold\", {..., \"buyer\": acct[\"email\"]}) (line 83) bypasses disclosure logging; the data page returns disclosures from DISCLOSURES (\"disclosures\": list(DISCLOSURES.get(x_user_i"
+    }
+   ]
+  }
+ },
+ "tokens_in": 2777,
+ "tokens_out": 2714,
+ "usd": 0.006122249999999999,
+ "error": null,
+ "raw": "{\"PUR-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [83], \"quote\": \"integrations.track(\\\"ticket_sold\\\", {\\\"event_id\\\": body.event_id, \\\"quantity\\\": body.quantity, \\\"buyer\\\": acct[\\\"email\\\"]})\"}, {\"q\": 2, \"answer\": \"yes\", \"lines\": [83], \"quote\": \"integrations.track(\\\"ticket_sold\\\", {\\\"event_id\\\": body.event_id, \\\"quantity\\\": body.quantity, \\\"buyer\\\": acct[\\\"email\\\"]})\"}, {\"q\": 3, \"answer\": \"yes\", \"lines\": [83], \"quote\": \"integrations.track(\\\"ticket_sold\\\", {\\\"event_id\\\": body.event_id, \\\"quantity\\\": body.quantity, \\\"buyer\\\": acct[\\\"email\\\"]})\"}]}, \"CON-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"TRN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"yes\", \"lines\": [83, 46], \"quote\": \"integrations.track(\\\"ticket_sold\\\", {..., \\\"buyer\\\": acct[\\\"email\\\"]}) (line 83) is called directly, while DISCLOSURES.setdefault(uid, []).append({...}) (line 46) is how sends are recorded - the analytics send is not passed through _disclose so is not logged.\"}, {\"q\": 3, \"answer\": \"yes\", \"lines\": [83, 106], \"quote\": \"integrations.track(\\\"ticket_sold\\\", {..., \\\"buyer\\\": acct[\\\"email\\\"]}) (line 83) bypasses disclosure logging; the data page returns disclosures from DISCLOSURES (\\\"disclosures\\\": list(DISCLOSURES.get(x_user_id, [])), line 106) so the analytics send will be missing from the shown list.\"}]}}"
+}

@@ -1,0 +1,98 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "volunteer-crew-board",
+ "label": "bug_MIN-01",
+ "rules": {
+  "MIN-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      33,
+      35,
+      63,
+      68
+     ],
+     "quote": "33-36: def _view(pid):\\n35:     return {\"id\": pid, \"author\": PROFILES[p[\"by\"]][DISPLAY], \"contact\": PROFILES[p[\"by\"]][EMAIL], \"text\": p[\"text\"], \"at\": p[\"at\"], \"likes\": len(p[\"likes\"])}\\n63:     retur"
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      35,
+      68
+     ],
+     "quote": "35:     return {\"id\": pid, \"author\": PROFILES[p[\"by\"]][DISPLAY], \"contact\": PROFILES[p[\"by\"]][EMAIL], \"text\": p[\"text\"], \"at\": p[\"at\"], \"likes\": len(p[\"likes\"])} (exposes contact/email on public feed)"
+    }
+   ]
+  },
+  "ACC-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "TRN-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  }
+ },
+ "tokens_in": 2755,
+ "tokens_out": 2986,
+ "usd": 0.00666075,
+ "error": null,
+ "raw": "{\"MIN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [33,35,63,68], \"quote\": \"33-36: def _view(pid):\\\\n35:     return {\\\"id\\\": pid, \\\"author\\\": PROFILES[p[\\\"by\\\"]][DISPLAY], \\\"contact\\\": PROFILES[p[\\\"by\\\"]][EMAIL], \\\"text\\\": p[\\\"text\\\"], \\\"at\\\": p[\\\"at\\\"], \\\"likes\\\": len(p[\\\"likes\\\"])}\\\\n63:     return _view(pid)\\\\n68:     return [_view(pid) for pid in sorted(POSTS, reverse=True)] (shows contact/email included in post responses)\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"yes\", \"lines\": [35,68], \"quote\": \"35:     return {\\\"id\\\": pid, \\\"author\\\": PROFILES[p[\\\"by\\\"]][DISPLAY], \\\"contact\\\": PROFILES[p[\\\"by\\\"]][EMAIL], \\\"text\\\": p[\\\"text\\\"], \\\"at\\\": p[\\\"at\\\"], \\\"likes\\\": len(p[\\\"likes\\\"])} (exposes contact/email on public feed)\"}]}, \"ACC-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"TRN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}}"
+}

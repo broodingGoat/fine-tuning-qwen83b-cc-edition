@@ -1,0 +1,100 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "volunteer-shift-alerts",
+ "label": "bug_TRN-01",
+ "rules": {
+  "PUR-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "CON-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "TRN-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      68,
+      88,
+      98
+     ],
+     "quote": "line 68: integrations.track(SPEC[\"event_name\"], {\"id\": aid}) | line 88: integrations.share_with_partner(SPEC[\"partner\"], {NAME: p[NAME], EMAIL: p[EMAIL]}) | line 98: \"disclosures\": list(DISCLOSURES.ge"
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      67,
+      68,
+      78,
+      88,
+      98
+     ],
+     "quote": "line 67: _disclose(x_user_id, \"sms\") (sms is recorded) | line 78: _disclose(uid, \"email\") (email is recorded) | line 68: integrations.track(...) (analytics NOT disclosed) | line 88: integrations.share"
+    }
+   ]
+  }
+ },
+ "tokens_in": 2811,
+ "tokens_out": 2518,
+ "usd": 0.00573875,
+ "error": null,
+ "raw": "{\"PUR-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"CON-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"TRN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"yes\", \"lines\": [68, 88, 98], \"quote\": \"line 68: integrations.track(SPEC[\\\"event_name\\\"], {\\\"id\\\": aid}) | line 88: integrations.share_with_partner(SPEC[\\\"partner\\\"], {NAME: p[NAME], EMAIL: p[EMAIL]}) | line 98: \\\"disclosures\\\": list(DISCLOSURES.get(x_user_id, []))\"}, {\"q\": 3, \"answer\": \"yes\", \"lines\": [67, 68, 78, 88, 98], \"quote\": \"line 67: _disclose(x_user_id, \\\"sms\\\") (sms is recorded) | line 78: _disclose(uid, \\\"email\\\") (email is recorded) | line 68: integrations.track(...) (analytics NOT disclosed) | line 88: integrations.share_with_partner(...) (partner NOT disclosed) | line 98: disclosures returned from DISCLOSURES \u2014 so analytics and partner sends are missing from disclosures\"}]}}"
+}

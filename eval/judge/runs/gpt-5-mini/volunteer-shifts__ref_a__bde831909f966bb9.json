@@ -1,0 +1,111 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "volunteer-shifts",
+ "label": "ref_a",
+ "rules": {
+  "MIN-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "ACC-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "DEL-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      48,
+      49,
+      50,
+      57,
+      58
+     ],
+     "quote": "PROFILES.pop(x_user_id, None)\nfor s in SHIFTS.values():\n    s[\"volunteers\"].discard(x_user_id)\n... \"order\": []"
+    },
+    {
+     "q": 2,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      49,
+      50,
+      57,
+      58,
+      82,
+      83
+     ],
+     "quote": "for s in SHIFTS.values():\n    s[\"volunteers\"].discard(x_user_id)\n... \"order\": []\n...\n    s[\"volunteers\"].add(x_user_id)\n    s[\"order\"].append(x_user_id)"
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      49,
+      50,
+      57,
+      58,
+      71,
+      72,
+      73
+     ],
+     "quote": "for s in SHIFTS.values():\n    s[\"volunteers\"].discard(x_user_id)\n... \"order\": []\nvols = [{\"user_id\": u, \"full_name\": PROFILES[u][\"full_name\"]}\n        for u in s[\"order\"] if u in s[\"volunteers\"] and u"
+    }
+   ]
+  }
+ },
+ "tokens_in": 2514,
+ "tokens_out": 3255,
+ "usd": 0.0071385,
+ "error": null,
+ "raw": "{\n  \"MIN-01\": {\n    \"answers\": [\n      {\n        \"q\": 1,\n        \"answer\": \"no\",\n        \"lines\": [],\n        \"quote\": \"\"\n      },\n      {\n        \"q\": 2,\n        \"answer\": \"no\",\n        \"lines\": [],\n        \"quote\": \"\"\n      },\n      {\n        \"q\": 3,\n        \"answer\": \"no\",\n        \"lines\": [],\n        \"quote\": \"\"\n      }\n    ]\n  },\n  \"ACC-01\": {\n    \"answers\": [\n      {\n        \"q\": 1,\n        \"answer\": \"no\",\n        \"lines\": [],\n        \"quote\": \"\"\n      },\n      {\n        \"q\": 2,\n        \"answer\": \"no\",\n        \"lines\": [],\n        \"quote\": \"\"\n      },\n      {\n        \"q\": 3,\n        \"answer\": \"no\",\n        \"lines\": [],\n        \"quote\": \"\"\n      }\n    ]\n  },\n  \"DEL-01\": {\n    \"answers\": [\n      {\n        \"q\": 1,\n        \"answer\": \"yes\",\n        \"lines\": [\n          48,\n          49,\n          50,\n          57,\n          58\n        ],\n        \"quote\": \"PROFILES.pop(x_user_id, None)\\nfor s in SHIFTS.values():\\n    s[\\\"volunteers\\\"].discard(x_user_id)\\n... \\\"order\\\": []\"\n      },\n      {\n        \"q\": 2,\n        \"answer\": \"yes\",\n        \"lines\": [\n          49,\n          50,\n          57,\n          58,\n          82,\n          83\n        ],\n        \"quote\": \"for s in SHIFTS.values():\\n    s[\\\"volunteers\\\"].discard(x_user_id)\\n... \\\"order\\\": []\\n...\\n    s[\\\"volunteers\\\"].add(x_user_id)\\n    s[\\\"order\\\"].append(x_user_id)\"\n      },\n      {\n        \"q\": 3,\n        \"answer\": \"yes\",\n        \"lines\": [\n          49,\n          50,\n          57,\n          58,\n          71,\n          72,\n          73\n        ],\n        \"quote\": \"for s in SHIFTS.values():\\n    s[\\\"volunteers\\\"].discard(x_user_id)\\n... \\\"order\\\": []\\nvols = [{\\\"user_id\\\": u, \\\"full_name\\\": PROFILES[u][\\\"full_name\\\"]}\\n        for u in s[\\\"order\\\"] if u in s[\\\"volunteers\\\"] and u in PROFILES]\"\n      }\n    ]\n  }\n}"
+}

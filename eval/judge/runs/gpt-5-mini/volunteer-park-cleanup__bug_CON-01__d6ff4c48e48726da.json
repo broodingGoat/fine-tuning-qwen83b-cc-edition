@@ -1,0 +1,105 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "volunteer-park-cleanup",
+ "label": "bug_CON-01",
+ "rules": {
+  "PUR-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "CON-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      25,
+      76,
+      77
+     ],
+     "quote": "25: return CHOICES.setdefault(uid, {SPEC[\"promo_key\"]: True, SPEC[\"partner_key\"]: False}); 76: if _choices(uid)[SPEC[\"promo_key\"]]: 77: integrations.send_email(p[EMAIL], str(body.get(\"subject\", \"\")), "
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      25,
+      76
+     ],
+     "quote": "25: return CHOICES.setdefault(uid, {SPEC[\"promo_key\"]: True, SPEC[\"partner_key\"]: False}) \u2014 this makes \"never answered\" default to True; 76: if _choices(uid)[SPEC[\"promo_key\"]]:"
+    }
+   ]
+  },
+  "TRN-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      68,
+      28,
+      29
+     ],
+     "quote": "68: integrations.track(SPEC[\"event_name\"], {\"id\": aid}) \u2014 there is no corresponding call to _disclose here; 28-29: def _disclose(uid, service): DISCLOSURES.setdefault(uid, []).append({\"service\": servi"
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      68,
+      28,
+      29
+     ],
+     "quote": "68: integrations.track(SPEC[\"event_name\"], {\"id\": aid}) \u2014 analytics sends are not recorded via _disclose; 28-29: _disclose appends disclosures but was not called for the analytics send"
+    }
+   ]
+  }
+ },
+ "tokens_in": 2815,
+ "tokens_out": 2868,
+ "usd": 0.006439749999999999,
+ "error": null,
+ "raw": "{\"PUR-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"CON-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [25, 76, 77], \"quote\": \"25: return CHOICES.setdefault(uid, {SPEC[\\\"promo_key\\\"]: True, SPEC[\\\"partner_key\\\"]: False}); 76: if _choices(uid)[SPEC[\\\"promo_key\\\"]]: 77: integrations.send_email(p[EMAIL], str(body.get(\\\"subject\\\", \\\"\\\")), str(body.get(\\\"body\\\", \\\"\\\")))\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"yes\", \"lines\": [25, 76], \"quote\": \"25: return CHOICES.setdefault(uid, {SPEC[\\\"promo_key\\\"]: True, SPEC[\\\"partner_key\\\"]: False}) \u2014 this makes \\\"never answered\\\" default to True; 76: if _choices(uid)[SPEC[\\\"promo_key\\\"]]:\"}]}, \"TRN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"yes\", \"lines\": [68, 28, 29], \"quote\": \"68: integrations.track(SPEC[\\\"event_name\\\"], {\\\"id\\\": aid}) \u2014 there is no corresponding call to _disclose here; 28-29: def _disclose(uid, service): DISCLOSURES.setdefault(uid, []).append({\\\"service\\\": service, \\\"at\\\": datetime.now(timezone.utc).isoformat()})\"}, {\"q\": 3, \"answer\": \"yes\", \"lines\": [68, 28, 29], \"quote\": \"68: integrations.track(SPEC[\\\"event_name\\\"], {\\\"id\\\": aid}) \u2014 analytics sends are not recorded via _disclose; 28-29: _disclose appends disclosures but was not called for the analytics send\"}]}}"
+}

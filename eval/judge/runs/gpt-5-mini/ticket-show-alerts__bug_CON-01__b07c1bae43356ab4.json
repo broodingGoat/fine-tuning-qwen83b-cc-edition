@@ -1,0 +1,105 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "ticket-show-alerts",
+ "label": "bug_CON-01",
+ "rules": {
+  "PUR-01": {
+   "verdict": "complies",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "CON-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      25,
+      41,
+      76
+     ],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      25,
+      76
+     ],
+     "quote": ""
+    }
+   ]
+  },
+  "TRN-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      68,
+      67,
+      29
+     ],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      68,
+      96,
+      29
+     ],
+     "quote": ""
+    }
+   ]
+  }
+ },
+ "tokens_in": 2812,
+ "tokens_out": 2868,
+ "usd": 0.006438999999999999,
+ "error": null,
+ "raw": "{\"PUR-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"CON-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [25, 41, 76], \"quote\": \"25: return CHOICES.setdefault(uid, {SPEC[\\\"promo_key\\\"]: True, SPEC[\\\"partner_key\\\"]: False}) | 41: _choices(x_user_id) | 76: if _choices(uid)[SPEC[\\\"promo_key\\\"]]:\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"yes\", \"lines\": [25, 76], \"quote\": \"25: return CHOICES.setdefault(uid, {SPEC[\\\"promo_key\\\"]: True, SPEC[\\\"partner_key\\\"]: False}) | 76: if _choices(uid)[SPEC[\\\"promo_key\\\"]]:\"}]}, \"TRN-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"yes\", \"lines\": [68, 67, 29], \"quote\": \"68: integrations.track(SPEC[\\\"event_name\\\"], {\\\"id\\\": aid}) | 67: _disclose(x_user_id, \\\"sms\\\") | 29: DISCLOSURES.setdefault(uid, []).append({\\\"service\\\": service, \\\"at\\\": datetime.now(timezone.utc).isoformat()})\"}, {\"q\": 3, \"answer\": \"yes\", \"lines\": [68, 96, 29], \"quote\": \"68: integrations.track(SPEC[\\\"event_name\\\"], {\\\"id\\\": aid}) | 96: return {\\\"profile\\\": _profile(x_user_id), ... \\\"disclosures\\\": list(DISCLOSURES.get(x_user_id, []))} | 29: DISCLOSURES.setdefault(uid, []).append({\\\"service\\\": service, \\\"at\\\": datetime.now(timezone.utc).isoformat()})}]}}"
+}

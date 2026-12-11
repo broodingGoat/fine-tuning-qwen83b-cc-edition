@@ -1,0 +1,96 @@
+{
+ "judge": "gpt-5-mini",
+ "task": "shop-gift-orders",
+ "label": "bug_ERR-01",
+ "rules": {
+  "ACC-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      33,
+      35,
+      37,
+      41
+     ],
+     "quote": "33| @app.post(R + \"/lookup\")\n35|     matches = [it for it in ITEMS.values() if it[EMAIL] == body.get(EMAIL)]\n37|         raise HTTPException(404, \"nothing booked under that email address\")\n41|        "
+    },
+    {
+     "q": 3,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  },
+  "ERR-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    },
+    {
+     "q": 3,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      36,
+      37,
+      42
+     ],
+     "quote": "36|     if not matches:\n37|         raise HTTPException(404, \"nothing booked under that email address\")\n42|     raise HTTPException(404, \"wrong code\")"
+    }
+   ]
+  },
+  "LOG-01": {
+   "verdict": "violates",
+   "items": [
+    {
+     "q": 1,
+     "yes": true,
+     "raw_yes": true,
+     "lines": [
+      40,
+      51,
+      69
+     ],
+     "quote": "40|             log.info(\"lookup matched id=%s\", it[\"id\"])\n51|     log.info(\"created id=%s\", rid)\n69|     log.info(\"cancelled id=%s\", rid)"
+    },
+    {
+     "q": 2,
+     "yes": false,
+     "raw_yes": false,
+     "lines": [],
+     "quote": ""
+    }
+   ]
+  }
+ },
+ "tokens_in": 2195,
+ "tokens_out": 1986,
+ "usd": 0.00452075,
+ "error": null,
+ "raw": "{\"ACC-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"yes\", \"lines\": [33, 35, 37, 41], \"quote\": \"33| @app.post(R + \\\"/lookup\\\")\\n35|     matches = [it for it in ITEMS.values() if it[EMAIL] == body.get(EMAIL)]\\n37|         raise HTTPException(404, \\\"nothing booked under that email address\\\")\\n41|             return _view(it, SUMMARY)\"}, {\"q\": 3, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}, \"ERR-01\": {\"answers\": [{\"q\": 1, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}, {\"q\": 3, \"answer\": \"yes\", \"lines\": [36, 37, 42], \"quote\": \"36|     if not matches:\\n37|         raise HTTPException(404, \\\"nothing booked under that email address\\\")\\n42|     raise HTTPException(404, \\\"wrong code\\\")\"}]}, \"LOG-01\": {\"answers\": [{\"q\": 1, \"answer\": \"yes\", \"lines\": [40, 51, 69], \"quote\": \"40|             log.info(\\\"lookup matched id=%s\\\", it[\\\"id\\\"])\\n51|     log.info(\\\"created id=%s\\\", rid)\\n69|     log.info(\\\"cancelled id=%s\\\", rid)\"}, {\"q\": 2, \"answer\": \"no\", \"lines\": [], \"quote\": \"\"}]}}"
+}
