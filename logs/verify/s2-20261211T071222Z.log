@@ -1,0 +1,33 @@
+# verify_stage s2 at 2026-12-11T07:12:22Z, HEAD becba38
+## holdout
+PASS holdout stays sealed (no plaintext packs): 0 entries in eval/tasks/holdout
+PASS sealed holdout matches its hash: holdout.tar.gpg: OK
+PASS eval/ files match MANIFEST.sha256: all match
+SUMMARY holdout: 0 FAIL
+
+## train
+PASS SFT file matches its manifest sha256: manifest c6f34771e453, file c6f34771e453
+PASS SFT row count matches manifest: manifest 1254, file 1254
+PASS every answer in data/sft/train.jsonl passes all its tests: 1254/1254 strict-pass
+SUMMARY train: 0 FAIL
+
+## spend
+PASS GPU spend under stop $46.71 (cap $50.0): $25.12 from spend.tsv; no pod running
+PASS remote.env GPU_BUDGET equals locked cap: GPU_BUDGET=50
+INFO run_remote.sh --spend says: gpu_spend_ledger: $25.12 | gpu_spend_runpod: n/a | gpu_spend_balance: $25.54 | gpu_spend:        $25.54 of $50.00 (stop at $46.71, margin $3.29) | budget_status: OK
+PASS judge API spend under $7.0 (runs/ + trials/): $3.91
+PASS data/API spend under $98.0: $90.74 = data ledger $85.03 + judge runs+trials $3.91 + eval council $1.80 (from note, no raw ledger)
+PASS data/budget.json cap within locked $98: cap_usd=91.0 (pipeline stops itself here; locked total is $98.0)
+SUMMARY spend: 0 FAIL
+
+## spot --stage s2
+spot-check seed 1796973202
+  train row 889: task repo-team-note-sharing-1100089; open data/tasks/train/repo-team-note-sharing-1100089/tests/
+  train row 39: task telehealth-notes-2100016; open data/tasks/train/telehealth-notes-2100016/tests/
+  train row 558: task repo-personal-finance-data-sharing-1100005; open data/tasks/train/repo-personal-finance-data-sharing-1100005/tests/
+  train row 664: task repo-website-analytics-platform-1100027; open data/tasks/train/repo-website-analytics-platform-1100027/tests/
+  train row 248: task pharmacy-refills-700009; open data/tasks/train/pharmacy-refills-700009/tests/
+SUMMARY spot: 0 FAIL
+
+# overall: PASS
+saved logs/verify/s2-20261211T071222Z.log
