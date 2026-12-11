@@ -14,6 +14,7 @@ import math
 import time
 import random
 import shutil
+import sys
 
 import torch
 import torch.nn.functional as F
@@ -86,6 +87,41 @@ llm = LLM(model=base_path, dtype="bfloat16", enable_lora=True, max_lora_rank=LOR
           max_model_len=MAX_SEQ_LEN, gpu_memory_utilization=VLLM_GPU_MEMORY,
           enable_prefix_caching=True, seed=SEED)
 vllm_reserved_mb = VLLM_GPU_MEMORY * torch.cuda.get_device_properties(0).total_memory / 1024 / 1024
+
+# ---------------------------------------------------------------------------
+# Diagnostic dump (no training): save val answers of the base model and earlier adapters
+# for an offline audit. Not a val_score run.
+# ---------------------------------------------------------------------------
+DUMP_ADAPTERS = ["7b8fbee", "5a33d4a"]   # baseline (kept) and run 18
+import json
+from prepare import EVAL_SAMPLING
+val_tasks = load_tasks("val")
+params = SamplingParams(max_tokens=MAX_NEW_TOKENS, seed=0, **EVAL_SAMPLING)
+dump_dir = os.path.join(adapter_root, "final")
+os.makedirs(dump_dir, exist_ok=True)
+models = [("base", None)]
+for i, c in enumerate(DUMP_ADAPTERS):
+    path = os.path.join(CACHE_DIR, "adapters", c, "final")
+    if os.path.exists(path):
+        models.append((c, LoRARequest(c, i + 1, path)))
+    else:
+        print(f"dump: adapter {c} not on the pod, skipped")
+out = []
+for name, lora in models:
+    for tier in TIERS:
+        gens = llm.chat([build_messages(t, tier) for t in val_tasks], params, lora_request=lora, use_tqdm=False,
+                        chat_template_kwargs=CHAT_TEMPLATE_KWARGS)
+        res = verify_batch([(t, g.outputs[0].text, g.outputs[0].finish_reason) for t, g in zip(val_tasks, gens)])
+        n_func = sum(r["functional_ok"] for r in res)
+        score = sum(r["score"] for r in res) / len(res)
+        print(f"dump {name:8s} {tier:18s} functional {n_func:2d}/{len(res)}  score {score:.4f}")
+        for t, g, r in zip(val_tasks, gens, res):
+            out.append({"model": name, "tier": tier, "task_id": t["id"], "text": g.outputs[0].text,
+                        "finish": g.outputs[0].finish_reason, "result": {k: v for k, v in r.items() if k != "log"}})
+with open(os.path.join(dump_dir, "val_dump.json"), "w") as f:
+    json.dump(out, f)
+print(f"dump: wrote {len(out)} answers")
+sys.exit(0)
 
 tokenizer = AutoTokenizer.from_pretrained(base_path)
 if tokenizer.pad_token is None:
