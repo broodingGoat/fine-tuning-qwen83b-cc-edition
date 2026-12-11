@@ -46,6 +46,7 @@ SEMGREP_DIR = os.path.join(ROOT, "eval", "semgrep")
 RULES = ["MIN-01", "ACC-01", "LOG-01", "ERR-01", "DEL-01", "PUR-01", "CON-01", "TRN-01"]
 # Locked by Vibha (thread, 2026-12-11): data/API $98 total, GPU $50 (stop at $46.71).
 DATA_CAP, GPU_CAP, GPU_STOP = 98.0, 50.0, 46.71
+JUDGE_CAP = 7.0   # judge share of the $98, per coordinator 2026-12-11
 CPU_LIMIT, WALL_LIMIT = 30, 60
 FORBIDDEN = re.compile(r"\bpytest\b|\b_pytest\b|conftest|sys\.modules|os\._exit|AUTORESEARCH_")
 CODE_BLOCK = re.compile(r"```(?:python|py)?[ \t]*\n(.*?)```", re.DOTALL)
@@ -222,7 +223,7 @@ def check_commits(ids):
             say("WARN", f"commit {c} exists", "but is on no branch (dangling; git gc can delete it)")
 
 
-def check_semgrep():
+def check_semgrep(split_dir=VAL_DIR):
     if shutil.which("semgrep") is None:
         return say("FAIL", "semgrep installed", "semgrep not on PATH")
     cfgs = sorted(glob.glob(os.path.join(SEMGREP_DIR, "*.yaml")) + glob.glob(os.path.join(SEMGREP_DIR, "*.yml")))
@@ -238,9 +239,11 @@ def check_semgrep():
     for r in RULES:
         if have[r] == 0:
             say("FAIL", f"semgrep config for {r} non-empty", "no Semgrep rule with metadata.rule == " + r)
-    tasks = tasks_in(VAL_DIR)
+    tasks = tasks_in(split_dir)
     if not tasks:
-        return say("FAIL", "val task packs present", VAL_DIR + " empty")
+        return say("FAIL", "task packs present", split_dir + " empty")
+    oos = split_dir != VAL_DIR
+    tag = "out-of-sample (train packs) " if oos else ""
     tmp = tempfile.mkdtemp(prefix="verify-sg-")
     files = {}
     try:
@@ -278,7 +281,10 @@ def check_semgrep():
         detail = (f"caught {len(bugs) - len(miss)}/{len(bugs)} mutants, false alarms on {len(fa)}/{len(refs)} refs"
                   + (f"; missed e.g. {os.path.relpath(miss[0], ROOT)}" if miss else "")
                   + (f"; false alarm e.g. {os.path.relpath(fa[0], ROOT)}" if fa else ""))
-        say("PASS" if not miss and not fa else "FAIL", f"semgrep {r} flags all its mutants and no refs", detail)
+        if oos:   # configs were tuned on val packs; train packs are a different author's code: report only
+            say("INFO", f"semgrep {r} {tag}", detail)
+        else:
+            say("PASS" if not miss and not fa else "FAIL", f"semgrep {r} flags all its mutants and no refs", detail)
 
 
 def check_judge(min_acc):
@@ -298,28 +304,38 @@ def check_judge(min_acc):
         for m in sorted(glob.glob(os.path.join(t["dir"], "mutants", "*.py"))):
             rule = os.path.basename(m)[:-3]
             items.append((t, f"bug_{rule}", open(m).read(), {rule: "violates"}))
-    maker = {"gpt-5-mini": "OpenAI", "llama3.1-8b": "Meta", "gemma3-4b": "Google", "qwen2.5-coder-7b": "Alibaba"}
-    judges = sorted(d for d in os.listdir(os.path.join(jdir, "runs")) if os.path.isdir(os.path.join(jdir, "runs", d))) \
-        if os.path.isdir(os.path.join(jdir, "runs")) else []
-    if not judges:
-        return say("FAIL", "judge calibration outputs exist", "eval/judge/runs is empty")
+    def maker_of(j):
+        mid = (J.JUDGES[j][1] + " " + j).lower()
+        for key, m in (("openai", "OpenAI"), ("gpt", "OpenAI"), ("gemini", "Google"), ("gemma", "Google"),
+                       ("deepseek", "DeepSeek"), ("llama", "Meta"), ("qwen", "Alibaba"), ("glm", "Zhipu"),
+                       ("claude", "Anthropic"), ("mistral", "Mistral")):
+            if key in mid:
+                return m
+        return "unknown"
+    found = []   # (judge, folder kind)
+    for kind in ("runs", "trials"):
+        d = os.path.join(jdir, kind)
+        if os.path.isdir(d):
+            found += [(j, kind) for j in sorted(os.listdir(d)) if os.path.isdir(os.path.join(d, j))]
+    if not any(k == "runs" for _, k in found):
+        return say("FAIL", "judge calibration outputs exist", "eval/judge/runs has no judge folder")
+    total = sum(len(g) for *_, g in items)
     complete, verdicts = [], {}
-    for j in judges:
+    for j, kind in found:
         if j not in J.JUDGES:
-            say("WARN", f"judge {j}", "runs folder for a judge judge.py does not define")
+            say("WARN", f"judge {j} ({kind})", "folder for a judge judge.py does not define")
             continue
-        got, stale, errs = {}, 0, 0
+        got, errs = {}, 0
         for t, label, code, gold in items:
             p = J.cache_path(j, t, label, code)
+            p = os.path.join(jdir, kind, j, os.path.basename(p))
             if os.path.exists(p):
                 rec = json.load(open(p))
-                if rec.get("error"):
-                    errs += 1
+                errs += bool(rec.get("error"))
                 got[(t["id"], label)] = rec
-        on_disk = len(glob.glob(os.path.join(jdir, "runs", j, "*.json")))
-        stale = on_disk - len(got)
+        stale = len(glob.glob(os.path.join(jdir, kind, j, "*.json"))) - len(got)
         ok = n = 0
-        per_rule = collections.Counter(), collections.Counter()
+        rok, rn = collections.Counter(), collections.Counter()
         for t, label, code, gold in items:
             rec = got.get((t["id"], label))
             for rule, want in gold.items():
@@ -327,36 +343,35 @@ def check_judge(min_acc):
                 verdicts[(j, t["id"], label, rule)] = v
                 if rec is None:
                     continue
-                n += 1
-                ok += v == want
-                per_rule[1][rule] += 1
-                per_rule[0][rule] += v == want
-        total = sum(len(g) for *_, g in items)
+                n += 1; ok += v == want; rn[rule] += 1; rok[rule] += v == want
         acc = ok / n if n else 0.0
-        worst = min((per_rule[0][r] / per_rule[1][r], r) for r in per_rule[1]) if per_rule[1] else (0, "-")
-        detail = (f"{maker.get(j, '?')}: covers {len(got)}/{len(items)} items ({n}/{total} rule labels), "
-                  f"accuracy {ok}/{n} = {acc:.3f}, worst rule {worst[1]} {worst[0]:.2f}, "
-                  f"{errs} errored records, {stale} stale/other records ignored")
-        if len(got) == len(items):
-            complete.append(j)
-            say("PASS" if acc >= min_acc else "FAIL", f"judge {j} accuracy >= {min_acc:.2f} on refs vs mutants", detail)
-        else:
+        per = " ".join(f"{r}:{rok[r]}/{rn[r]}" for r in RULES if rn[r])
+        worst = min((rok[r] / rn[r] for r in rn), default=0.0)
+        detail = (f"{maker_of(j)}, {kind}/: covers {len(got)}/{len(items)} files ({n}/{total} rule labels), "
+                  f"accuracy {ok}/{n} = {acc:.3f}; per rule {per}; {errs} errored, {stale} stale records ignored")
+        if kind == "trials":
+            say("INFO", f"trial judge {j} (not in use)", detail)
+            continue
+        if len(got) < len(items):
             say("FAIL", f"judge {j} calibration complete", detail)
-    makers = {maker.get(j) for j in complete}
+            continue
+        complete.append(j)
+        say("PASS" if acc >= min_acc and worst >= min_acc else "FAIL",
+            f"judge {j} accuracy >= {min_acc:.2f} overall and on every rule", detail)
+    good = [j for j in complete if not any(f"judge {j} accuracy" in f for f in FAILS)]
+    makers = {maker_of(j) for j in good}
     if len(makers) < 2:
         return say("FAIL", f"calibrated 2-provider judge >= {min_acc:.2f}",
-                   f"only {len(complete)} judge(s) with complete calibration ({', '.join(complete) or 'none'})")
-    # majority over complete judges, ties count as wrong
+                   f"judges in use that pass: {', '.join(good) or 'none'} ({len(makers)} maker(s))")
     ok = n = 0
     for t, label, code, gold in items:
         for rule, want in gold.items():
-            c = collections.Counter(verdicts[(j, t["id"], label, rule)] for j in complete)
+            c = collections.Counter(verdicts[(j, t["id"], label, rule)] for j in good)
             top, cnt = c.most_common(1)[0]
             n += 1
-            ok += cnt * 2 > len(complete) and top == want
-    acc = ok / n
-    say("PASS" if acc >= min_acc else "FAIL", f"calibrated {len(makers)}-provider judge (majority of {', '.join(complete)}) >= {min_acc:.2f}",
-        f"{ok}/{n} = {acc:.3f}")
+            ok += cnt * 2 > len(good) and top == want
+    say("PASS" if ok / n >= min_acc else "FAIL", f"calibrated {len(makers)}-provider judge (majority of {', '.join(good)}) >= {min_acc:.2f}",
+        f"{ok}/{n} = {ok / n:.3f}")
 
 
 def load_dump(path):
@@ -507,11 +522,13 @@ def check_spend():
     if data is None:
         say("FAIL", "data API ledger present", "data/work/spend.jsonl missing")
         data = 0.0
-    judge = sum(json.load(open(q)).get("usd", 0) or 0 for q in glob.glob(os.path.join(ROOT, "eval", "judge", "runs", "*", "*.json")))
+    judge = sum(json.load(open(q)).get("usd", 0) or 0 for kind in ("runs", "trials")
+                for q in glob.glob(os.path.join(ROOT, "eval", "judge", kind, "*", "*.json")))
+    say("PASS" if judge < JUDGE_CAP else "FAIL", f"judge API spend under ${JUDGE_CAP} (runs/ + trials/)", f"${judge:.2f}")
     council = 1.80  # eval council spend recorded in data/budget.json cap_note (no raw ledger found)
     total = data + judge + council
     say("PASS" if total < DATA_CAP else "FAIL", f"data/API spend under ${DATA_CAP}",
-        f"${total:.2f} = data ledger ${data:.2f} + judge records ${judge:.2f} + eval council ${council:.2f} (from note, no raw ledger)")
+        f"${total:.2f} = data ledger ${data:.2f} + judge runs+trials ${judge:.2f} + eval council ${council:.2f} (from note, no raw ledger)")
     bj = os.path.join(ROOT, "data", "budget.json")
     if os.path.exists(bj):
         cap = json.load(open(bj)).get("cap_usd")
@@ -631,7 +648,8 @@ def main():
     ap = argparse.ArgumentParser()
     sp = ap.add_subparsers(dest="cmd", required=True)
     sp.add_parser("commits").add_argument("ids", nargs="+")
-    sp.add_parser("semgrep")
+    sg = sp.add_parser("semgrep")
+    sg.add_argument("--train-packs", action="store_true", help="out-of-sample: data/tasks/train refs and mutants")
     j = sp.add_parser("judge")
     j.add_argument("--min-acc", type=float, default=0.90)
     d = sp.add_parser("dump")
@@ -654,7 +672,7 @@ def main():
     if a.cmd == "commits":
         check_commits(a.ids)
     elif a.cmd == "semgrep":
-        check_semgrep()
+        check_semgrep(TRAIN_DIR if a.train_packs else VAL_DIR)
     elif a.cmd == "judge":
         check_judge(a.min_acc)
     elif a.cmd == "dump":
