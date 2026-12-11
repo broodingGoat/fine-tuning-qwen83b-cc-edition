@@ -19,7 +19,7 @@
 # (b) RunPod's own figures for the current pod (its reported `cost` per hour x time since `createdAt`),
 # added to the ledger's past pods, and (c) the drop in the RunPod account balance since the first
 # tracked pod (GraphQL; a top-up only makes it read low, never high). A run is refused, and the pod terminated, once spend + SPEND_MARGIN
-# reaches GPU_BUDGET. Uses RunPod's REST API v2 (https://api.runpod.io/v2). Defaults: GPU_BUDGET=50 (raised from 40 by Vibha 2026-12-11),
+# reaches GPU_BUDGET. Uses RunPod's REST API v2 (https://api.runpod.io/v2). Defaults: GPU_BUDGET=60 (raised 40->50->60 by Vibha 2026-12-11),
 # SPEND_MARGIN = 0.75 h of the pod's price (one more run of up to 25 min, plus slack).
 #
 # Connection settings live in remote.env (never committed):
@@ -59,7 +59,7 @@ done
 # Budget accounting runs locally. RUNPOD_API_KEY is read from the environment by Python and sent
 # only in an HTTP header, never on a command line.
 budget() {  # budget <spend|terminate|track> [pod] [price]
-  GPU_BUDGET="${GPU_BUDGET:-50}" SPEND_MARGIN="${SPEND_MARGIN:-}" RUNPOD_POD_ID="${RUNPOD_POD_ID:-}" \
+  GPU_BUDGET="${GPU_BUDGET:-60}" SPEND_MARGIN="${SPEND_MARGIN:-}" RUNPOD_POD_ID="${RUNPOD_POD_ID:-}" \
   python3 - "$@" <<'PY'
 import json, os, sys, time, urllib.request
 LEDGER = "spend.tsv"   # pod_id  price_per_hr  start_epoch  stop_epoch(blank while running)
@@ -191,7 +191,7 @@ while True:
 with open("remote.env", "w") as f:
     f.write(f"RUNPOD_POD_ID={pid}\nRUNPOD_HOST={d['host']}\nRUNPOD_PORT={d['port']}\n"
             f"RUNPOD_USER={d.get('username') or 'root'}\nRUNPOD_KEY={os.getcwd()}/.runpod/id_ed25519\n"
-            f"REMOTE_DIR=/workspace/autoresearch\nHF_REPO=SamvibhaOpen/qwen3-8b-privacy-autoresearch\nGPU_BUDGET=50\n")
+            f"REMOTE_DIR=/workspace/autoresearch\nHF_REPO=SamvibhaOpen/qwen3-8b-privacy-autoresearch\nGPU_BUDGET=60\n")
 os.chmod("remote.env", 0o600)
 for _ in range(18):
     ok = subprocess.run(["ssh", "-p", str(d["port"]), "-i", ".runpod/id_ed25519", "-o", "StrictHostKeyChecking=accept-new",
