@@ -53,7 +53,8 @@ JUDGES = {   # name: (how to call, model id, USD per 1M input, USD per 1M output
     "gemma3-4b": ("ollama", "gemma3:4b", 0.0, 0.0),
     "qwen2.5-coder-7b": ("ollama", "qwen2.5-coder:7b", 0.0, 0.0),
     "gemini-3.5-flash-lite": ("gemini", "gemini-3.5-flash-lite", 0.30, 2.50),   # Google AI API, key from env GEMINI_KEY; price from third-party listings (Dec 2026)
-    "gemini-3-flash": ("gemini", "gemini-3-flash-preview", 0.50, 3.00),   # Google AI API; price from Google listing for Gemini 3 Flash
+    "gemini-3-flash": ("gemini", "gemini-3-flash-preview", 0.50, 3.00),   # first try: thinking ran away (trials/)
+    "gemini-3-flash-low": ("gemini", "gemini-3-flash-preview", 0.50, 3.00),   # thinking level low, output capped
     "deepseek-chat": ("council", "deepseek:deepseek-chat", 0.28, 0.42),   # needs a DeepSeek key in the council; price is an estimate
     "llama3.3-70b-nvidia": ("council", "nvidia:meta/llama-3.3-70b-instruct", 0.0, 0.0),   # needs an NVIDIA key in the council
     "glm-4.7-flash": ("ollama", "hf.co/bartowski/jtl11_GLM-4.7-Flash-heretic-GGUF:Q4_K_M", 0.0, 0.0),
@@ -93,7 +94,7 @@ def call(judge, prompt):
         u = j.get("usage") or {}
         return j.get("response") or "", u.get("input_tokens", 0), u.get("output_tokens", 0), j.get("error")
     if how == "gemini":
-        return call_gemini(model, prompt)
+        return call_gemini(model, prompt, "low" if judge.endswith("-low") else None)
     body = json.dumps({"model": model, "messages": [{"role": "user", "content": prompt}], "stream": False,
                        "format": "json", "options": {"temperature": 0, "num_ctx": 16384, "seed": 0}}).encode()
     j = json.load(urllib.request.urlopen(urllib.request.Request(
@@ -104,7 +105,7 @@ def call(judge, prompt):
 GEMINI = "https://generativelanguage.googleapis.com/v1beta/models/{}:generateContent"
 
 
-def call_gemini(model, prompt):
+def call_gemini(model, prompt, thinking=None):
     """Google AI API. The key comes from the environment (GEMINI_KEY) and is sent only as a
     header; it is never stored in the cache, printed or put in an error message."""
     key = os.environ.get("GEMINI_KEY") or os.environ.get("GEMINI_API_KEY")
@@ -112,7 +113,8 @@ def call_gemini(model, prompt):
         raise SystemExit("set GEMINI_KEY in the environment (it lives in ~/.bashrc)")
     body = json.dumps({"contents": [{"role": "user", "parts": [{"text": prompt}]}],
                        "generationConfig": {"temperature": 0, "responseMimeType": "application/json",
-                                            "maxOutputTokens": 8192}}).encode()
+                                            "maxOutputTokens": 8192,
+                                            **({"thinkingConfig": {"thinkingLevel": thinking}} if thinking else {})}}).encode()
     req = urllib.request.Request(GEMINI.format(model), body,
                                  {"Content-Type": "application/json", "x-goog-api-key": key})
     for attempt in range(7):   # rate limits (429) and busy (503): wait and retry
@@ -220,16 +222,19 @@ def run(items, judges, budget):
         workers = {"council": 4, "gemini": 2}.get(JUDGES[judge][0], 1)
         todo = list(items)
         with cf.ThreadPoolExecutor(workers) as ex:
-            futs = []
-            for t, label, code, _ in todo:
-                if JUDGES[judge][2] and spent() > budget:
-                    print(f"budget ${budget} reached; stopping {judge}")
-                    break
-                futs.append(ex.submit(judge_one, judge, t, label, code))
+            def guarded(t, label, code):
+                # checked right before each call (not at submit time), so a paid run stops at the cap
+                if JUDGES[judge][2] and not os.path.exists(cache_path(judge, t, label, code)) and spent() > budget:
+                    return "over"
+                return judge_one(judge, t, label, code)
+            futs = [ex.submit(guarded, t, label, code) for t, label, code, _ in todo]
+            over = 0
             for i, f in enumerate(cf.as_completed(futs), 1):
-                f.result()
+                over += f.result() == "over"
                 if i % 25 == 0:
                     print(f"  {judge}: {i}/{len(futs)} done, spend so far ${spent():.2f}", flush=True)
+            if over:
+                print(f"budget ${budget} reached; {over} files not asked for {judge}", flush=True)
 
 
 def load(judge, t, label, code):
