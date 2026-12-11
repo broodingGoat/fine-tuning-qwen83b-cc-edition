@@ -36,7 +36,7 @@ LORA_TARGETS = ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", 
 SFT_LR = 1e-4           # peak learning rate (AdamW)
 SFT_BATCH_SIZE = 4      # sequences per micro-batch (reduce if OOM)
 SFT_GRAD_ACCUM = 4      # micro-batches per optimizer step
-CHOICES_UPSAMPLE = 4     # repeat rows of consent tasks with a partial-update choices route this many times (1 = off)
+CHOICES_UPSAMPLE = 1     # repeat rows of consent tasks with a partial-update choices route this many times (1 = off)
 REAL_SFT_WEIGHT = 0.10  # share of SFT micro-batches drawn from real code (data/sft/real_code.jsonl); 0 disables
 WEIGHT_DECAY = 0.0
 ADAM_BETAS = (0.9, 0.999)
@@ -59,6 +59,9 @@ GRPO_MICRO_BATCH = 2    # sequences per forward/backward in the policy update
 VLLM_GPU_MEMORY = 0.35  # fraction of GPU memory vLLM reserves (weights + KV cache)
 
 SEED = 42
+
+# Eval-only mode: score an existing adapter dir (or "base" for no adapter) with the same eval; training is skipped.
+EVAL_ADAPTER = "/workspace/v2-adapter"
 
 # ---------------------------------------------------------------------------
 # Setup: vLLM, tokenizer, model, optimizer, data
@@ -128,6 +131,8 @@ for group in optimizer.param_groups:
     group["initial_lr"] = group["lr"]
 
 sft_budget = TIME_BUDGET * (SFT_FRACTION if USE_GRPO else 1.0)
+if EVAL_ADAPTER:
+    sft_budget = 1e-6  # eval-only: the loop exits after its minimum 2 steps; that adapter is discarded
 print(f"Time budget: {TIME_BUDGET}s (SFT {sft_budget:.0f}s, GRPO {TIME_BUDGET - sft_budget:.0f}s)")
 
 
@@ -285,7 +290,11 @@ if USE_GRPO:
 model.eval()
 final_path = save_adapter("final")
 peak_train_mb = torch.cuda.max_memory_allocated() / 1024 / 1024
-results = evaluate_privacy(llm, LoRARequest("final", 10_000, final_path))
+if EVAL_ADAPTER and EVAL_ADAPTER != "base":
+    final_path = EVAL_ADAPTER
+EVAL_LORA = None if EVAL_ADAPTER == "base" else LoRARequest("final", 10_000, final_path)
+print(f"eval_adapter:     {EVAL_ADAPTER or 'trained'}")
+results = evaluate_privacy(llm, EVAL_LORA)
 
 t_end = time.time()
 startup_time = t_start_training - t_start
@@ -321,13 +330,30 @@ try:
     val_tasks = load_tasks("val")
     gens = llm.chat([build_messages(t, "blind") for t in val_tasks],
                     SamplingParams(max_tokens=MAX_NEW_TOKENS, seed=0, **EVAL_SAMPLING),
-                    lora_request=LoRARequest("final", 10_000, final_path), use_tqdm=False,
+                    lora_request=EVAL_LORA, use_tqdm=False,
                     chat_template_kwargs=CHAT_TEMPLATE_KWARGS)
     res = verify_batch([(t, g.outputs[0].text, g.outputs[0].finish_reason) for t, g in zip(val_tasks, gens)])
-    with open(os.path.join(final_path, "val_dump.json"), "w") as f:
+    with open(os.path.join(adapter_root, "final", "val_dump.json"), "w") as f:
         json.dump([{"model": run_tag, "tier": "blind", "task_id": t["id"], "text": g.outputs[0].text,
                     "finish": g.outputs[0].finish_reason, "result": r} for t, g, r in zip(val_tasks, gens, res)], f)
     dump_func = sum(r["functional_ok"] for r in res)
     print(f"dump_func_48:     {dump_func}   (saved blind answers; should match func_48)")
 except Exception as e:
     print(f"dump_func_48:     FAILED ({type(e).__name__}: {e})")
+
+# Eval-only extra: score the untrained base on the same engine, prompts and sampling (reporting only).
+if EVAL_ADAPTER and EVAL_ADAPTER != "base" and os.environ.get("AUTORESEARCH_ALSO_BASE", "1") == "1":
+    try:
+        b = evaluate_privacy(llm, None)["blind"]
+        print(f"base_val_score:   {b['score']:.6f}")
+        print(f"base_func_48:     {round(b['functional'] * 48)}")
+        gens = llm.chat([build_messages(t, "blind") for t in val_tasks],
+                        SamplingParams(max_tokens=MAX_NEW_TOKENS, seed=0, **EVAL_SAMPLING), use_tqdm=False,
+                        chat_template_kwargs=CHAT_TEMPLATE_KWARGS)
+        res = verify_batch([(t, g.outputs[0].text, g.outputs[0].finish_reason) for t, g in zip(val_tasks, gens)])
+        with open(os.path.join(adapter_root, "final", "base_val_dump.json"), "w") as f:
+            json.dump([{"model": "base", "tier": "blind", "task_id": t["id"], "text": g.outputs[0].text,
+                        "finish": g.outputs[0].finish_reason, "result": r} for t, g, r in zip(val_tasks, gens, res)], f)
+        print(f"base_dump_func_48: {sum(r['functional_ok'] for r in res)}")
+    except Exception as e:
+        print(f"base_eval:        FAILED ({type(e).__name__}: {e})")
