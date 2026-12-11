@@ -57,7 +57,7 @@ GRPO_MICRO_BATCH = 2    # sequences per forward/backward in the policy update
 # vLLM (generation for rollouts and the final evaluation)
 VLLM_GPU_MEMORY = 0.35  # fraction of GPU memory vLLM reserves (weights + KV cache)
 
-SEED = 42
+SEED = 44
 
 # ---------------------------------------------------------------------------
 # Setup: vLLM, tokenizer, model, optimizer, data
