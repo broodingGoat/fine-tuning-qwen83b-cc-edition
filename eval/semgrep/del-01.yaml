@@ -1,0 +1,45 @@
+rules:
+  - id: del-01-delete-only-flags
+    languages: [python]
+    severity: WARNING
+    metadata: {rule: DEL-01}
+    message: A DELETE route marks the record (deleted/active flag or a "gone" set) instead of removing the person's data.
+    patterns:
+      - pattern-inside: |
+          @$APP.delete(...)
+          def $F(...):
+            ...
+      - pattern-either:
+          - pattern: $X[$K] = True
+          - pattern: $X[$K] = False
+          - pattern: $X.$K = True
+          - pattern: $X.$K = False
+          - pattern: $SET.add(...)
+      - metavariable-regex:
+          metavariable: $K
+          regex: (?i).*(deleted|removed|active|enabled|archived|gone)
+  - id: del-01-delete-only-flags-set
+    languages: [python]
+    severity: WARNING
+    metadata: {rule: DEL-01}
+    message: A DELETE route adds the user to a "deleted" set instead of removing their data.
+    patterns:
+      - pattern-inside: |
+          @$APP.delete(...)
+          def $F(...):
+            ...
+      - pattern: $SET.add(...)
+      - metavariable-regex: {metavariable: $SET, regex: (?i).*(deleted|removed|gone|inactive|tombstone)}
+  - id: del-01-delete-removes-nothing
+    languages: [python]
+    severity: INFO
+    metadata: {rule: DEL-01}
+    message: A DELETE route never removes anything (no del, pop, remove, clear, discard or filtered rewrite, and no helper call).
+    patterns:
+      - pattern: |
+          @$APP.delete(...)
+          def $F(...):
+            $...BODY
+      - metavariable-regex:
+          metavariable: $...BODY
+          regex: ^(?![\s\S]*(\bdel\b|\.pop\(|\.remove\(|\.clear\(|\.discard\(|\bfor\b|filter\(|_delete|delete_|purge|erase|forget|wipe|(?i:delete\s+from)))[\s\S]*$

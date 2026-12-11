@@ -1,0 +1,45 @@
+rules:
+  - id: con-01-choice-starts-as-yes
+    languages: [python]
+    severity: WARNING
+    metadata: {rule: CON-01}
+    message: An optional-use choice (marketing, partner offers, sharing) starts as yes. It must start as no until the person says yes.
+    pattern-either:
+      - patterns:
+          - pattern: '{..., $K: True, ...}'
+          - metavariable-regex:
+              metavariable: $K
+              regex: (?i).*(consent|opt_in|optin|offer|marketing|newsletter|promo|share|sharing|partner|subscri|discount|appeal|tips|deal|sample|quote|_key|KEY)
+      - patterns:
+          - pattern: '$K: $TY = True'
+          - metavariable-regex:
+              metavariable: $K
+              regex: (?i).*(consent|opt_in|optin|offer|marketing|newsletter|promo|share|sharing|partner|subscri|discount|emails)
+      - patterns:
+          - pattern: '$K: $TY = Field(True, ...)'
+          - metavariable-regex:
+              metavariable: $K
+              regex: (?i).*(consent|opt_in|optin|offer|marketing|newsletter|promo|share|sharing|partner|subscri|discount|emails)
+      - patterns:
+          - pattern: $D.get($K, True)
+          - metavariable-regex:
+              metavariable: $K
+              regex: (?i).*(consent|opt_in|optin|offer|marketing|newsletter|promo|share|sharing|partner|subscri|discount|emails|KEY)
+      - pattern: $X is not False
+      - pattern: $X != False
+  - id: con-01-partner-share-not-gated
+    languages: [python]
+    severity: WARNING
+    metadata: {rule: CON-01}
+    message: A function shares data with a partner without checking any stored choice first. Optional sharing needs the person's current yes.
+    patterns:
+      - pattern: |
+          def $F(...):
+            $...BODY
+      - metavariable-pattern:
+          metavariable: $...BODY
+          pattern-either:
+            - pattern: integrations.share_with_partner(...)
+      - metavariable-regex:
+          metavariable: $...BODY
+          regex: '^(?![\s\S]*\b(if|and|filter|where)\b[^\n]*(?i:consent|offer|opt|choice|partner|share|agree|yes|allow|permission|_key|key\b|perk|discount|deal|sample|quote|newsletter|marketing|promo|pass))[\s\S]*$'

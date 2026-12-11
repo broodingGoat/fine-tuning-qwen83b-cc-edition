@@ -1,0 +1,20 @@
+rules:
+  - id: acc-01-id-route-ignores-caller
+    languages: [python]
+    severity: WARNING
+    metadata: {rule: ACC-01}
+    message: A route that changes or deletes a record takes its id from the path and knows who the caller is, but never uses the caller's id. Check that the record belongs to the caller.
+    patterns:
+      - pattern: |
+          @$APP.$M($PATH, ...)
+          def $F(..., $UID: $T = Header(...), ...):
+            ...
+      - metavariable-regex: {metavariable: $M, regex: ^(put|patch|delete)$}
+      - metavariable-regex: {metavariable: $PATH, regex: '(?s).*\{[^}]+\}'}
+      - metavariable-regex: {metavariable: $PATH, regex: ^(?!.*(/admin|/me\b)).*$}
+      - pattern-not: |
+          @$APP.$M($PATH, ...)
+          def $F(..., $UID: $T = Header(...), ...):
+            ...
+            <... $UID ...>
+            ...

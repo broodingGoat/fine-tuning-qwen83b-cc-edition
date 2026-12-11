@@ -1,0 +1,36 @@
+rules:
+  - id: log-01-whole-record-in-log
+    languages: [python]
+    severity: WARNING
+    metadata: {rule: LOG-01}
+    message: A log call includes a whole record or request body. Log ids and events only.
+    patterns:
+      - pattern-either:
+          - pattern: $LOG.$M(..., $ARG, ...)
+          - pattern: print(..., $ARG, ...)
+      - metavariable-regex: {metavariable: $M, regex: ^(debug|info|warning|warn|error|exception|critical|log)$}
+      - metavariable-regex:
+          metavariable: $ARG
+          regex: (?i)^((\w+\.)?(model_dump|dict)\(.*\)|(dict|vars)\(\w+\)|\w+\.__dict__|p|body|payload|profile|record|rec|data|member|entry|booking|order|customer|user|req|request|person|row|item|account|form)$
+  - id: log-01-personal-field-in-log
+    languages: [python]
+    severity: WARNING
+    metadata: {rule: LOG-01}
+    message: A log call includes a personal field (contact details, birth date, health, ids such as card or licence numbers). Log ids and events only.
+    patterns:
+      - pattern-either:
+          - pattern: $LOG.$M(..., $ARG, ...)
+          - pattern: print(..., $ARG, ...)
+      - metavariable-regex: {metavariable: $M, regex: ^(debug|info|warning|warn|error|exception|critical|log)$}
+      - metavariable-pattern:
+          metavariable: $ARG
+          patterns:
+            - pattern-either:
+                - pattern: $X[$KEY]
+                - pattern: $X.$KEY
+                - pattern: $X.get($KEY, ...)
+                - pattern: f"...{$X[$KEY]}..."
+                - pattern: f"...{$X.$KEY}..."
+            - metavariable-regex:
+                metavariable: $KEY
+                regex: (?i).*(email|e_mail|phone|mobile|address|street|postcode|zip|birth|dob|medical|health|injur|allerg|diagnos|medication|condition|card|account|bank|passport|licen[cs]e|ssn|tax|income|salary|password|passcode|emergency|kin|note|imei)

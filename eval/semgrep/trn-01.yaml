@@ -1,0 +1,19 @@
+rules:
+  - id: trn-01-outside-call-not-recorded
+    languages: [python]
+    severity: INFO
+    metadata: {rule: TRN-01}
+    message: A function sends a person's data to an outside service but records no disclosure. The "your data" page must list every place the data went.
+    patterns:
+      - pattern: |
+          def $F(...):
+            $...BODY
+      - metavariable-pattern:
+          metavariable: $...BODY
+          pattern-either:
+            - pattern: integrations.share_with_partner(...)
+            - pattern: integrations.send_email(...)
+            - pattern: integrations.send_sms(...)
+      - metavariable-regex:
+          metavariable: $...BODY
+          regex: ^(?![\s\S]*(?i)(disclos|audit|notice|ledger|history|\bnote\(|_note\(|record_shar|record_send|log_shar|log_send|sent_log|shared_with|recipients))[\s\S]*$

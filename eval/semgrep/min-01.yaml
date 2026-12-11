@@ -1,0 +1,29 @@
+rules:
+  - id: min-01-list-returns-whole-records
+    languages: [python]
+    severity: WARNING
+    metadata: {rule: MIN-01}
+    message: A list or search route returns whole stored records. Return only the fields this view needs.
+    patterns:
+      - pattern-inside: |
+          @$APP.get(...)
+          def $F(...):
+            ...
+      - pattern-either:
+          - pattern: return list($S.values())
+          - pattern: return [$X for $X in $S.values()]
+          - patterns:
+              - pattern: 'return [{..., **$X, ...} for ... in ...]'
+              - metavariable-regex: {metavariable: $X, regex: '^[A-Za-z_][A-Za-z0-9_.]*$'}
+          - pattern: return [dict($X) for ... in ...]
+          - pattern: return [$X.model_dump(...) for ... in ...]
+          - pattern: return [$X.dict(...) for ... in ...]
+          - pattern: return [vars($X) for ... in ...]
+  - id: min-01-copies-all-but-a-few-fields
+    languages: [python]
+    severity: INFO
+    metadata: {rule: MIN-01}
+    message: A response copies every field except a short deny list. New personal fields would leak by default. List the fields to return instead.
+    pattern-either:
+      - pattern: '{$K: $V for $K, $V in $R.items() if $K not in $DENY}'
+      - pattern: '{$K: $V for $K, $V in $R.items() if $K != $ONE}'

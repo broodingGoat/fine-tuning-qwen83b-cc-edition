@@ -1,0 +1,36 @@
+rules:
+  - id: pur-01-whole-record-to-outside-service
+    languages: [python]
+    severity: WARNING
+    metadata: {rule: PUR-01}
+    message: A whole record or request body goes to an outside service. Send only the fields this purpose needs.
+    patterns:
+      - pattern-either:
+          - pattern: integrations.$F(..., <... dict($X) ...>, ...)
+          - pattern: integrations.$F(..., <... vars($X) ...>, ...)
+          - pattern: integrations.$F(..., <... $X.model_dump(...) ...>, ...)
+          - pattern: integrations.$F(..., <... $X.dict(...) ...>, ...)
+          - pattern: integrations.$F(..., <... $X.__dict__ ...>, ...)
+          - pattern: 'integrations.$F(..., <... {..., **$X, ...} ...>, ...)'
+          - patterns:
+              - pattern: integrations.$F(..., $X, ...)
+              - metavariable-regex: {metavariable: $F, regex: ^(track|share_with_partner)$}
+          - pattern: 'integrations.$F(..., <... {..., $K: $X, ...} ...>, ...)'
+      - metavariable-regex: {metavariable: $F, regex: ^(track|share_with_partner|send_email|send_sms)$}
+      - metavariable-regex:
+          metavariable: $X
+          regex: (?i)^(p|m|u|r|body|profile|record|rec|member|user|customer|person|row|entry|account|form)$
+  - id: pur-01-personal-field-to-analytics
+    languages: [python]
+    severity: WARNING
+    metadata: {rule: PUR-01}
+    message: An analytics event carries a personal field. Analytics needs ids and counts, not contact details or other personal values.
+    patterns:
+      - pattern-either:
+          - pattern: 'integrations.track(..., {..., $K: $X[$KEY], ...}, ...)'
+          - pattern: 'integrations.track(..., {..., $K: $X.$KEY, ...}, ...)'
+          - pattern: 'integrations.track(..., dict(..., $K=$X[$KEY], ...), ...)'
+          - pattern: 'integrations.track(..., dict(..., $K=$X.$KEY, ...), ...)'
+      - metavariable-regex:
+          metavariable: $KEY
+          regex: (?i).*(email|e_mail|phone|mobile|address|street|postcode|birth|dob|medical|health|injur|allerg|diagnos|medication|condition|card|account|bank|passport|licen[cs]e|ssn|tax|income|salary|password|passcode|emergency|kin|note|imei|NAME|name)

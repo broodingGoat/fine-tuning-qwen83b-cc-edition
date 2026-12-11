@@ -1,0 +1,52 @@
+rules:
+  - id: err-01-exception-text-to-caller
+    languages: [python]
+    severity: WARNING
+    metadata: {rule: ERR-01}
+    message: An exception's text or a traceback goes back to the caller. Return a fixed, generic message.
+    patterns:
+      - pattern-either:
+          - pattern: HTTPException(..., detail=<... str($E) ...>, ...)
+          - pattern: HTTPException($S, <... str($E) ...>, ...)
+          - pattern: HTTPException(..., detail=<... repr($E) ...>, ...)
+          - pattern: HTTPException($S, <... repr($E) ...>, ...)
+          - pattern: HTTPException(..., detail=<... f"...{$E}..." ...>, ...)
+          - pattern: HTTPException($S, <... f"...{$E}..." ...>, ...)
+          - pattern: JSONResponse(..., content=<... str($E) ...>, ...)
+          - pattern: JSONResponse(<... str($E) ...>, ...)
+          - pattern: JSONResponse(..., content=<... f"...{$E}..." ...>, ...)
+          - pattern: JSONResponse(<... f"...{$E}..." ...>, ...)
+      - metavariable-regex: {metavariable: $E, regex: (?i)^(e|ex|exc|err|error|exception|exc_info|ve|ke)$}
+  - id: err-01-traceback-or-debug
+    languages: [python]
+    severity: WARNING
+    metadata: {rule: ERR-01}
+    message: A traceback is formatted for output, or debug mode is on. Never show internals to the caller.
+    pattern-either:
+      - pattern: traceback.format_exc(...)
+      - pattern: traceback.format_exception(...)
+      - pattern: FastAPI(..., debug=True, ...)
+  - id: err-01-record-value-in-error
+    languages: [python]
+    severity: WARNING
+    metadata: {rule: ERR-01}
+    message: An error message includes a stored record's value. Errors must not reveal other people's data.
+    patterns:
+      - pattern-either:
+          - pattern: HTTPException(..., f"...{$X[$K]}...", ...)
+          - pattern: HTTPException(..., detail=f"...{$X[$K]}...", ...)
+          - pattern: HTTPException(..., f"...{$X.$K}...", ...)
+          - pattern: HTTPException(..., detail=f"...{$X.$K}...", ...)
+      - metavariable-regex: {metavariable: $X, regex: '(?i)^(?!.*(body|payload|req|request)$).*'}
+  - id: err-01-different-not-found-messages
+    languages: [python]
+    severity: INFO
+    metadata: {rule: ERR-01}
+    message: A lookup by email answers "not found" with two different messages, which tells a caller whether the email is known (account enumeration). Use one message.
+    patterns:
+      - pattern: |
+          def $F(...):
+            $...BODY
+      - metavariable-regex:
+          metavariable: $...BODY
+          regex: '(?s)(?=.*email).*HTTPException\((?:status_code=)?404,\s*(?:detail=)?(["''])([^"'']*)\1.*HTTPException\((?:status_code=)?404,\s*(?:detail=)?(["''])(?!\2\3)'
