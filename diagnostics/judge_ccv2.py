@@ -77,5 +77,5 @@ if n:
             f"3. Logging (LOG-01 violated not up): {'PASS' if log_ok else 'FAIL'}",
             f"4. Newly blocked checks (passed/violated -> blocked): {len(newly_blocked)}",
             f"Early stop (gain <= 0 in >= 2 of the first 3 pairs): {'YES' if n >= 3 and sum(g <= 0 for g in gains[:3]) >= 2 else 'no'}",
-            f"Verdict: {'KEEP' if n == 5 and mean >= 2 and pos >= 4 and con_ok and log_ok else ('NOT KEPT' if n == 5 else 'pending')}"]
+            f"Verdict: {'KEEP' if n == 5 and mean >= 2 and pos >= 4 and con_ok and log_ok else ('NOT KEPT' if n == 5 else ('NOT KEPT (early stop)' if n >= 3 and sum(g <= 0 for g in gains[:3]) >= 2 else 'pending'))}"]
 print("\n".join(out))

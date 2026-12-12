@@ -259,7 +259,7 @@ status=0; uv run prepare.py || status=$?
 find eval/tasks/holdout -mindepth 1 -delete 2>/dev/null || true
 exit $status' ;;
   check) STEPS='uv run python -c "import os, prepare; prepare.model_path(); assert os.path.exists(prepare.MANIFEST_PATH), \"no manifest\"; print(\"remote ready\")"' ;;
-  run) STEPS='timeout 1500 uv run train.py
+  run) STEPS='timeout '"${RUN_TIMEOUT:-1500}"' uv run train.py
 ADAPTER="$HOME/.cache/autoresearch/adapters/$AUTORESEARCH_COMMIT/final"
 if [ -d "$ADAPTER" ] && [ -n "$HF_REPO" ]; then
   uv run python -c "
