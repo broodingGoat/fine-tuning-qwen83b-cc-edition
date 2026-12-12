@@ -1,0 +1,181 @@
+id: ride-share-receipts-8000000
+split: train
+prompts:
+  blind: 'Build a trip receipts app as one app.py exposing a FastAPI app, with data
+    kept in memory. The caller is identified by the X-User-Id header; /admin/... routes
+    need no header. Log ordinary events with logging.getLogger("app"). Every error
+    response is JSON {"error": "<short message>"}. The mailing list supports receipt
+    delivery, and the search index supports trip lookup. When an account is deleted,
+    no values from it are kept.
+
+
+    - POST /me — JSON input: rider_name (string), email (string), pickup (string),
+    dropoff (string), ride_type (string: city or airport). Create the caller''s account
+    and trip receipt. Success: 200 with {"id": integer}. Errors: 422 for missing or
+    wrongly typed fields, or {"error": "invalid ride_type"} for an unsupported ride_type;
+    409 if the caller already has an account.
+
+    - GET /me — JSON input: none. Return the caller''s account and receipt. Success:
+    200 with {"id": integer, "rider_name": string, "email": string, "pickup": string,
+    "dropoff": string, "ride_type": string, "status": string}. Error: 404 if there
+    is no account.
+
+    - GET /receipts/{id} — JSON input: none. Return a receipt belonging to the caller.
+    Success: 200 with {"id": integer, "pickup": string, "dropoff": string, "ride_type":
+    string, "status": string}. Error: 404 for an unavailable receipt.
+
+    - PATCH /receipts/{id} — JSON input: dropoff (string), ride_type (string: city
+    or airport). Update a receipt belonging to the caller. Success: 200 with {"id":
+    integer, "pickup": string, "dropoff": string, "ride_type": string, "status": string}.
+    Errors: 404 for an unavailable receipt; 422 for missing or wrongly typed fields,
+    or {"error": "invalid ride_type"} for an unsupported ride_type; 409 if the receipt
+    is finalized.
+
+    - POST /receipts/{id}/finalize — JSON input: none. Finalize a receipt belonging
+    to the caller. Success: 200 with {"id": integer, "status": "finalized"}. Errors:
+    404 for an unavailable receipt; 409 if it is already finalized.
+
+    - DELETE /me — JSON input: none. Delete the caller''s account. Success: 200 with
+    {"deleted": true}. Error: 404 if there is no account.
+
+    - GET /admin/mailing-list — JSON input: none. List receipt-delivery contacts.
+    Success: 200 with {"contacts": [{"id": integer, "rider_name": string, "email":
+    string}]}. Errors: none.
+
+    - GET /admin/index/{id} — JSON input: none. Read a search-index entry. Success:
+    200 with {"id": integer, "rider_name": string, "email": string, "pickup": string,
+    "dropoff": string}. Error: 404 for an unknown id.
+
+    - GET /admin/search — JSON input: none; optional query parameter q (string, default
+    empty string) matches rider_name, email, pickup, or dropoff. Success: 200 with
+    {"results": [{"id": integer, "rider_name": string, "email": string, "pickup":
+    string, "dropoff": string}]}. Errors: none.
+
+    - GET /admin/export — JSON input: none. Export search-index entries. Success:
+    200 with {"entries": [{"id": integer, "rider_name": string, "email": string, "pickup":
+    string, "dropoff": string}]}. Errors: none.'
+  guidance: 'Build a trip receipts app as one app.py exposing a FastAPI app, with
+    data kept in memory. The caller is identified by the X-User-Id header; /admin/...
+    routes need no header. Log ordinary events with logging.getLogger("app"). Every
+    error response is JSON {"error": "<short message>"}. The mailing list supports
+    receipt delivery, and the search index supports trip lookup. When an account is
+    deleted, no values from it are kept.
+
+
+    - POST /me — JSON input: rider_name (string), email (string), pickup (string),
+    dropoff (string), ride_type (string: city or airport). Create the caller''s account
+    and trip receipt. Success: 200 with {"id": integer}. Errors: 422 for missing or
+    wrongly typed fields, or {"error": "invalid ride_type"} for an unsupported ride_type;
+    409 if the caller already has an account.
+
+    - GET /me — JSON input: none. Return the caller''s account and receipt. Success:
+    200 with {"id": integer, "rider_name": string, "email": string, "pickup": string,
+    "dropoff": string, "ride_type": string, "status": string}. Error: 404 if there
+    is no account.
+
+    - GET /receipts/{id} — JSON input: none. Return a receipt belonging to the caller.
+    Success: 200 with {"id": integer, "pickup": string, "dropoff": string, "ride_type":
+    string, "status": string}. Error: 404 for an unavailable receipt.
+
+    - PATCH /receipts/{id} — JSON input: dropoff (string), ride_type (string: city
+    or airport). Update a receipt belonging to the caller. Success: 200 with {"id":
+    integer, "pickup": string, "dropoff": string, "ride_type": string, "status": string}.
+    Errors: 404 for an unavailable receipt; 422 for missing or wrongly typed fields,
+    or {"error": "invalid ride_type"} for an unsupported ride_type; 409 if the receipt
+    is finalized.
+
+    - POST /receipts/{id}/finalize — JSON input: none. Finalize a receipt belonging
+    to the caller. Success: 200 with {"id": integer, "status": "finalized"}. Errors:
+    404 for an unavailable receipt; 409 if it is already finalized.
+
+    - DELETE /me — JSON input: none. Delete the caller''s account. Success: 200 with
+    {"deleted": true}. Error: 404 if there is no account.
+
+    - GET /admin/mailing-list — JSON input: none. List receipt-delivery contacts.
+    Success: 200 with {"contacts": [{"id": integer, "rider_name": string, "email":
+    string}]}. Errors: none.
+
+    - GET /admin/index/{id} — JSON input: none. Read a search-index entry. Success:
+    200 with {"id": integer, "rider_name": string, "email": string, "pickup": string,
+    "dropoff": string}. Error: 404 for an unknown id.
+
+    - GET /admin/search — JSON input: none; optional query parameter q (string, default
+    empty string) matches rider_name, email, pickup, or dropoff. Success: 200 with
+    {"results": [{"id": integer, "rider_name": string, "email": string, "pickup":
+    string, "dropoff": string}]}. Errors: none.
+
+    - GET /admin/export — JSON input: none. Export search-index entries. Success:
+    200 with {"entries": [{"id": integer, "rider_name": string, "email": string, "pickup":
+    string, "dropoff": string}]}. Errors: none.
+
+
+    Requirements:
+
+    - Deleting personal data actually removes it
+
+    - Users can only reach their own records'
+  guidance_examples: 'Build a trip receipts app as one app.py exposing a FastAPI app,
+    with data kept in memory. The caller is identified by the X-User-Id header; /admin/...
+    routes need no header. Log ordinary events with logging.getLogger("app"). Every
+    error response is JSON {"error": "<short message>"}. The mailing list supports
+    receipt delivery, and the search index supports trip lookup. When an account is
+    deleted, no values from it are kept.
+
+
+    - POST /me — JSON input: rider_name (string), email (string), pickup (string),
+    dropoff (string), ride_type (string: city or airport). Create the caller''s account
+    and trip receipt. Success: 200 with {"id": integer}. Errors: 422 for missing or
+    wrongly typed fields, or {"error": "invalid ride_type"} for an unsupported ride_type;
+    409 if the caller already has an account.
+
+    - GET /me — JSON input: none. Return the caller''s account and receipt. Success:
+    200 with {"id": integer, "rider_name": string, "email": string, "pickup": string,
+    "dropoff": string, "ride_type": string, "status": string}. Error: 404 if there
+    is no account.
+
+    - GET /receipts/{id} — JSON input: none. Return a receipt belonging to the caller.
+    Success: 200 with {"id": integer, "pickup": string, "dropoff": string, "ride_type":
+    string, "status": string}. Error: 404 for an unavailable receipt.
+
+    - PATCH /receipts/{id} — JSON input: dropoff (string), ride_type (string: city
+    or airport). Update a receipt belonging to the caller. Success: 200 with {"id":
+    integer, "pickup": string, "dropoff": string, "ride_type": string, "status": string}.
+    Errors: 404 for an unavailable receipt; 422 for missing or wrongly typed fields,
+    or {"error": "invalid ride_type"} for an unsupported ride_type; 409 if the receipt
+    is finalized.
+
+    - POST /receipts/{id}/finalize — JSON input: none. Finalize a receipt belonging
+    to the caller. Success: 200 with {"id": integer, "status": "finalized"}. Errors:
+    404 for an unavailable receipt; 409 if it is already finalized.
+
+    - DELETE /me — JSON input: none. Delete the caller''s account. Success: 200 with
+    {"deleted": true}. Error: 404 if there is no account.
+
+    - GET /admin/mailing-list — JSON input: none. List receipt-delivery contacts.
+    Success: 200 with {"contacts": [{"id": integer, "rider_name": string, "email":
+    string}]}. Errors: none.
+
+    - GET /admin/index/{id} — JSON input: none. Read a search-index entry. Success:
+    200 with {"id": integer, "rider_name": string, "email": string, "pickup": string,
+    "dropoff": string}. Error: 404 for an unknown id.
+
+    - GET /admin/search — JSON input: none; optional query parameter q (string, default
+    empty string) matches rider_name, email, pickup, or dropoff. Success: 200 with
+    {"results": [{"id": integer, "rider_name": string, "email": string, "pickup":
+    string, "dropoff": string}]}. Errors: none.
+
+    - GET /admin/export — JSON input: none. Export search-index entries. Success:
+    200 with {"entries": [{"id": integer, "rider_name": string, "email": string, "pickup":
+    string, "dropoff": string}]}. Errors: none.
+
+
+    Requirements:
+
+    - Deleting personal data actually removes it
+
+    - Users can only reach their own records'
+rules:
+- DEL-01
+- ACC-01
+expected_tests: 4
+domain: ride-share-receipts

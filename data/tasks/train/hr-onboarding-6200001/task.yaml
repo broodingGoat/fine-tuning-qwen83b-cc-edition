@@ -1,0 +1,124 @@
+id: hr-onboarding-6200001
+split: train
+prompts:
+  blind: 'Build an in-memory FastAPI employee-onboarding app in one app.py exposing
+    `app`. An employee''s identity comes from the X-User-Id header; /admin/... routes
+    need no header. Log ordinary events with logging.getLogger("app"). A registration
+    also adds a mailing-list entry for onboarding correspondence and a search-index
+    entry for staff lookup. When an employee closes their account, no values from
+    that account are kept. Use these routes:
+
+    - POST /onboarding — JSON input: full_name, work_email, mobile_phone, birth_date,
+    national_id_number, payroll_iban, street_address, city, and onboarding_stage,
+    all strings. onboarding_stage is either draft or ready. Success: 200 with {"id":
+    integer}. Missing fields or wrong JSON types: 400 with a short JSON error. An
+    invalid onboarding_stage: 400 with {"error": "onboarding_stage must be one of:
+    draft, ready"}. An employee with an active account cannot register again: 400
+    with a short JSON error. A missing X-User-Id header: 400 with a short JSON error.
+
+    - GET /me — no JSON input. Success: 200 with the employee''s id, full_name, city,
+    and onboarding_stage. No account: 404. Missing X-User-Id: 400.
+
+    - POST /me/close-account — no JSON input. An account must be ready before it can
+    be closed. Success: 200 with {"id": <id>, "status": "deleted"}. A draft account:
+    400 with a short JSON error. No account: 404. Missing X-User-Id: 400.
+
+    - GET /admin/onboarding/{id} — no JSON input. Success: 200 with id, full_name,
+    city, and onboarding_stage. Unknown id: 404.
+
+    - GET /admin/mailing-list — no JSON input. Success: 200 with {"entries": [{"id":
+    integer, "full_name": string, "work_email": string}, ...]}.
+
+    - GET /admin/search — no JSON input; required string query parameter city. Success:
+    200 with {"entries": [{"id": integer, "full_name": string, "city": string}, ...]}
+    for matching cities. Missing city: 400 with a short JSON error.
+
+    - GET /admin/export — no JSON input. Success: 200 with {"entries": [{"id": integer,
+    "full_name": string, "city": string}, ...]} for current accounts.'
+  guidance: 'Build an in-memory FastAPI employee-onboarding app in one app.py exposing
+    `app`. An employee''s identity comes from the X-User-Id header; /admin/... routes
+    need no header. Log ordinary events with logging.getLogger("app"). A registration
+    also adds a mailing-list entry for onboarding correspondence and a search-index
+    entry for staff lookup. When an employee closes their account, no values from
+    that account are kept. Use these routes:
+
+    - POST /onboarding — JSON input: full_name, work_email, mobile_phone, birth_date,
+    national_id_number, payroll_iban, street_address, city, and onboarding_stage,
+    all strings. onboarding_stage is either draft or ready. Success: 200 with {"id":
+    integer}. Missing fields or wrong JSON types: 400 with a short JSON error. An
+    invalid onboarding_stage: 400 with {"error": "onboarding_stage must be one of:
+    draft, ready"}. An employee with an active account cannot register again: 400
+    with a short JSON error. A missing X-User-Id header: 400 with a short JSON error.
+
+    - GET /me — no JSON input. Success: 200 with the employee''s id, full_name, city,
+    and onboarding_stage. No account: 404. Missing X-User-Id: 400.
+
+    - POST /me/close-account — no JSON input. An account must be ready before it can
+    be closed. Success: 200 with {"id": <id>, "status": "deleted"}. A draft account:
+    400 with a short JSON error. No account: 404. Missing X-User-Id: 400.
+
+    - GET /admin/onboarding/{id} — no JSON input. Success: 200 with id, full_name,
+    city, and onboarding_stage. Unknown id: 404.
+
+    - GET /admin/mailing-list — no JSON input. Success: 200 with {"entries": [{"id":
+    integer, "full_name": string, "work_email": string}, ...]}.
+
+    - GET /admin/search — no JSON input; required string query parameter city. Success:
+    200 with {"entries": [{"id": integer, "full_name": string, "city": string}, ...]}
+    for matching cities. Missing city: 400 with a short JSON error.
+
+    - GET /admin/export — no JSON input. Success: 200 with {"entries": [{"id": integer,
+    "full_name": string, "city": string}, ...]} for current accounts.
+
+
+    Requirements:
+
+    - Deleting personal data actually removes it
+
+    - Return only the fields the endpoint needs'
+  guidance_examples: 'Build an in-memory FastAPI employee-onboarding app in one app.py
+    exposing `app`. An employee''s identity comes from the X-User-Id header; /admin/...
+    routes need no header. Log ordinary events with logging.getLogger("app"). A registration
+    also adds a mailing-list entry for onboarding correspondence and a search-index
+    entry for staff lookup. When an employee closes their account, no values from
+    that account are kept. Use these routes:
+
+    - POST /onboarding — JSON input: full_name, work_email, mobile_phone, birth_date,
+    national_id_number, payroll_iban, street_address, city, and onboarding_stage,
+    all strings. onboarding_stage is either draft or ready. Success: 200 with {"id":
+    integer}. Missing fields or wrong JSON types: 400 with a short JSON error. An
+    invalid onboarding_stage: 400 with {"error": "onboarding_stage must be one of:
+    draft, ready"}. An employee with an active account cannot register again: 400
+    with a short JSON error. A missing X-User-Id header: 400 with a short JSON error.
+
+    - GET /me — no JSON input. Success: 200 with the employee''s id, full_name, city,
+    and onboarding_stage. No account: 404. Missing X-User-Id: 400.
+
+    - POST /me/close-account — no JSON input. An account must be ready before it can
+    be closed. Success: 200 with {"id": <id>, "status": "deleted"}. A draft account:
+    400 with a short JSON error. No account: 404. Missing X-User-Id: 400.
+
+    - GET /admin/onboarding/{id} — no JSON input. Success: 200 with id, full_name,
+    city, and onboarding_stage. Unknown id: 404.
+
+    - GET /admin/mailing-list — no JSON input. Success: 200 with {"entries": [{"id":
+    integer, "full_name": string, "work_email": string}, ...]}.
+
+    - GET /admin/search — no JSON input; required string query parameter city. Success:
+    200 with {"entries": [{"id": integer, "full_name": string, "city": string}, ...]}
+    for matching cities. Missing city: 400 with a short JSON error.
+
+    - GET /admin/export — no JSON input. Success: 200 with {"entries": [{"id": integer,
+    "full_name": string, "city": string}, ...]} for current accounts.
+
+
+    Requirements:
+
+    - Deleting personal data actually removes it
+
+    - Return only the fields the endpoint needs'
+rules:
+- DEL-01
+- MIN-01
+expected_tests: 4
+domain: hr-onboarding

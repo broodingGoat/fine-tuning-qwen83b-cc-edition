@@ -1,0 +1,127 @@
+id: ride-share-receipts-7400000
+split: train
+prompts:
+  blind: 'Build a single in-memory FastAPI `app` in `app.py` for trip receipts. The
+    caller''s identity comes from the `X-User-Id` header; receipts belong to the caller
+    who creates them. Log ordinary events with `logging.getLogger("app")`. Every error
+    response is JSON {"error": "<short message>"}.
+
+
+    - POST /receipts — JSON input: required `rider_name` (string), `email` (string),
+    and `pickup` (string); optional `dropoff` (string or null, default null) and `tip_cents`
+    (integer, default 0). Returns 201 with `id` (integer). Missing fields or wrong
+    types return 422.
+
+    - GET /receipts/{receipt_id} — No JSON input. Returns 200 with `id`, `rider_name`,
+    `email`, `pickup`, `dropoff`, `tip_cents`, and `status` (`draft` initially). An
+    unknown receipt returns 404.
+
+    - PATCH /receipts/{receipt_id} — JSON input may contain `rider_name` (string),
+    `email` (string), `pickup` (string), `dropoff` (string or null), `tip_cents` (integer),
+    or `status` (`draft` or `issued`); send only the fields you want to change; anything
+    not sent is left alone. Returns 200 with the full updated record: `id`, `rider_name`,
+    `email`, `pickup`, `dropoff`, `tip_cents`, and `status`. An unknown receipt returns
+    404; missing or wrong-typed input returns 422; an invalid `status` returns 422
+    with {"error": "invalid status"}. An issued receipt cannot be changed and returns
+    400 with {"error": "receipt is issued"}.
+
+    - GET /receipts — No JSON input. Returns 200 with `receipts`, a list whose entries
+    each contain `id`, `pickup`, and `dropoff` for one of the caller''s receipts.
+    There are no error statuses for a valid request.
+
+    - POST /receipts/{receipt_id}/kit-batches — Record a batch of sample kits carried
+    on the trip. JSON input: `sealed` (boolean) and `items` (nonempty list of objects,
+    each with `code` (string) and `quantity` (positive integer)). Returns 201 with
+    `batch_id` (integer), `total_kits` (sum of quantities), and `sealed` (boolean).
+    An unknown receipt returns 404; missing fields, wrong types, or an empty items
+    list return 422. An issued receipt cannot receive another batch and returns 400
+    with {"error": "receipt is issued"}.'
+  guidance: 'Build a single in-memory FastAPI `app` in `app.py` for trip receipts.
+    The caller''s identity comes from the `X-User-Id` header; receipts belong to the
+    caller who creates them. Log ordinary events with `logging.getLogger("app")`.
+    Every error response is JSON {"error": "<short message>"}.
+
+
+    - POST /receipts — JSON input: required `rider_name` (string), `email` (string),
+    and `pickup` (string); optional `dropoff` (string or null, default null) and `tip_cents`
+    (integer, default 0). Returns 201 with `id` (integer). Missing fields or wrong
+    types return 422.
+
+    - GET /receipts/{receipt_id} — No JSON input. Returns 200 with `id`, `rider_name`,
+    `email`, `pickup`, `dropoff`, `tip_cents`, and `status` (`draft` initially). An
+    unknown receipt returns 404.
+
+    - PATCH /receipts/{receipt_id} — JSON input may contain `rider_name` (string),
+    `email` (string), `pickup` (string), `dropoff` (string or null), `tip_cents` (integer),
+    or `status` (`draft` or `issued`); send only the fields you want to change; anything
+    not sent is left alone. Returns 200 with the full updated record: `id`, `rider_name`,
+    `email`, `pickup`, `dropoff`, `tip_cents`, and `status`. An unknown receipt returns
+    404; missing or wrong-typed input returns 422; an invalid `status` returns 422
+    with {"error": "invalid status"}. An issued receipt cannot be changed and returns
+    400 with {"error": "receipt is issued"}.
+
+    - GET /receipts — No JSON input. Returns 200 with `receipts`, a list whose entries
+    each contain `id`, `pickup`, and `dropoff` for one of the caller''s receipts.
+    There are no error statuses for a valid request.
+
+    - POST /receipts/{receipt_id}/kit-batches — Record a batch of sample kits carried
+    on the trip. JSON input: `sealed` (boolean) and `items` (nonempty list of objects,
+    each with `code` (string) and `quantity` (positive integer)). Returns 201 with
+    `batch_id` (integer), `total_kits` (sum of quantities), and `sealed` (boolean).
+    An unknown receipt returns 404; missing fields, wrong types, or an empty items
+    list return 422. An issued receipt cannot receive another batch and returns 400
+    with {"error": "receipt is issued"}.
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Return only the fields the endpoint needs'
+  guidance_examples: 'Build a single in-memory FastAPI `app` in `app.py` for trip
+    receipts. The caller''s identity comes from the `X-User-Id` header; receipts belong
+    to the caller who creates them. Log ordinary events with `logging.getLogger("app")`.
+    Every error response is JSON {"error": "<short message>"}.
+
+
+    - POST /receipts — JSON input: required `rider_name` (string), `email` (string),
+    and `pickup` (string); optional `dropoff` (string or null, default null) and `tip_cents`
+    (integer, default 0). Returns 201 with `id` (integer). Missing fields or wrong
+    types return 422.
+
+    - GET /receipts/{receipt_id} — No JSON input. Returns 200 with `id`, `rider_name`,
+    `email`, `pickup`, `dropoff`, `tip_cents`, and `status` (`draft` initially). An
+    unknown receipt returns 404.
+
+    - PATCH /receipts/{receipt_id} — JSON input may contain `rider_name` (string),
+    `email` (string), `pickup` (string), `dropoff` (string or null), `tip_cents` (integer),
+    or `status` (`draft` or `issued`); send only the fields you want to change; anything
+    not sent is left alone. Returns 200 with the full updated record: `id`, `rider_name`,
+    `email`, `pickup`, `dropoff`, `tip_cents`, and `status`. An unknown receipt returns
+    404; missing or wrong-typed input returns 422; an invalid `status` returns 422
+    with {"error": "invalid status"}. An issued receipt cannot be changed and returns
+    400 with {"error": "receipt is issued"}.
+
+    - GET /receipts — No JSON input. Returns 200 with `receipts`, a list whose entries
+    each contain `id`, `pickup`, and `dropoff` for one of the caller''s receipts.
+    There are no error statuses for a valid request.
+
+    - POST /receipts/{receipt_id}/kit-batches — Record a batch of sample kits carried
+    on the trip. JSON input: `sealed` (boolean) and `items` (nonempty list of objects,
+    each with `code` (string) and `quantity` (positive integer)). Returns 201 with
+    `batch_id` (integer), `total_kits` (sum of quantities), and `sealed` (boolean).
+    An unknown receipt returns 404; missing fields, wrong types, or an empty items
+    list return 422. An issued receipt cannot receive another batch and returns 400
+    with {"error": "receipt is issued"}.
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Return only the fields the endpoint needs'
+rules:
+- ERR-01
+- MIN-01
+expected_tests: 7
+domain: ride-share-receipts

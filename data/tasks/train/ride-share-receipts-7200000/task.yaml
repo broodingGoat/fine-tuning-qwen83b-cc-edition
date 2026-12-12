@@ -1,0 +1,139 @@
+id: ride-share-receipts-7200000
+split: train
+prompts:
+  blind: 'Build an in-memory trip receipts API in one app.py exposing a FastAPI `app`.
+    The caller''s identity comes from the X-User-Id header; a missing header is a
+    400 error. Every error response is JSON {"error": "<short message>"}. Log ordinary
+    events with logging.getLogger("app"). Import the existing `integrations` module,
+    rather than writing it: its `send_email(to, subject, body)` service sends a supplies
+    confirmation when the receipt has a nonempty receipt_email. Pass that address
+    as `to`, "Supplies request received" as the subject, and a body containing the
+    supplies request id and total_quantity.
+
+
+    - POST /receipts — JSON input: required rider_name, pickup, dropoff (strings);
+    optional round_trip (boolean, defaults to false) and receipt_email (string, defaults
+    to an empty string). Returns 201 with {"id": integer}. Missing fields or wrong
+    JSON types: 400.
+
+    - GET /receipts/{id} — No JSON input. Returns 200 with every saved receipt field:
+    id, owner_id, rider_name, pickup, dropoff, round_trip, receipt_email. Unknown
+    id: 404.
+
+    - PUT /receipts/{id} — JSON input: accepts any subset of the editable fields;
+    a field left out of the body keeps its saved value. Editable fields are rider_name,
+    pickup, dropoff, round_trip, receipt_email, with the types above. Returns 200
+    with every updated receipt field listed for GET. Once a supplies request exists
+    for a receipt, its trip fields are locked against updates. Missing fields or wrong
+    JSON types: 400; unknown id: 404; locked receipt: 409.
+
+    - POST /receipts/{id}/supplies — JSON input: items, a nonempty list of objects
+    each containing item_code (one of "water", "snack", "charger") and quantity (a
+    positive integer). Compute total_quantity by summing the quantities. Returns 201
+    with {"id": integer, "receipt_id": integer, "total_quantity": integer}. If receipt_email
+    is nonempty, send the supplies confirmation described above. Missing fields, wrong
+    JSON types, nonpositive quantities, or an empty items list: 400; invalid item_code:
+    422 with {"error": "invalid item_code"}; unknown receipt id: 404.
+
+    - GET /receipts/{id}/data — No JSON input. Returns 200 with {"receipt": <the complete
+    receipt object returned by GET>, "supplies": <a list of saved supplies requests,
+    each with id, receipt_id, items, total_quantity>, "sent_to": <a list of outside
+    service names to which this receipt''s information has been sent>}. The service
+    name for the confirmation is "email". Unknown id: 404.'
+  guidance: 'Build an in-memory trip receipts API in one app.py exposing a FastAPI
+    `app`. The caller''s identity comes from the X-User-Id header; a missing header
+    is a 400 error. Every error response is JSON {"error": "<short message>"}. Log
+    ordinary events with logging.getLogger("app"). Import the existing `integrations`
+    module, rather than writing it: its `send_email(to, subject, body)` service sends
+    a supplies confirmation when the receipt has a nonempty receipt_email. Pass that
+    address as `to`, "Supplies request received" as the subject, and a body containing
+    the supplies request id and total_quantity.
+
+
+    - POST /receipts — JSON input: required rider_name, pickup, dropoff (strings);
+    optional round_trip (boolean, defaults to false) and receipt_email (string, defaults
+    to an empty string). Returns 201 with {"id": integer}. Missing fields or wrong
+    JSON types: 400.
+
+    - GET /receipts/{id} — No JSON input. Returns 200 with every saved receipt field:
+    id, owner_id, rider_name, pickup, dropoff, round_trip, receipt_email. Unknown
+    id: 404.
+
+    - PUT /receipts/{id} — JSON input: accepts any subset of the editable fields;
+    a field left out of the body keeps its saved value. Editable fields are rider_name,
+    pickup, dropoff, round_trip, receipt_email, with the types above. Returns 200
+    with every updated receipt field listed for GET. Once a supplies request exists
+    for a receipt, its trip fields are locked against updates. Missing fields or wrong
+    JSON types: 400; unknown id: 404; locked receipt: 409.
+
+    - POST /receipts/{id}/supplies — JSON input: items, a nonempty list of objects
+    each containing item_code (one of "water", "snack", "charger") and quantity (a
+    positive integer). Compute total_quantity by summing the quantities. Returns 201
+    with {"id": integer, "receipt_id": integer, "total_quantity": integer}. If receipt_email
+    is nonempty, send the supplies confirmation described above. Missing fields, wrong
+    JSON types, nonpositive quantities, or an empty items list: 400; invalid item_code:
+    422 with {"error": "invalid item_code"}; unknown receipt id: 404.
+
+    - GET /receipts/{id}/data — No JSON input. Returns 200 with {"receipt": <the complete
+    receipt object returned by GET>, "supplies": <a list of saved supplies requests,
+    each with id, receipt_id, items, total_quantity>, "sent_to": <a list of outside
+    service names to which this receipt''s information has been sent>}. The service
+    name for the confirmation is "email". Unknown id: 404.
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Tell people truthfully what is held about them and where it went'
+  guidance_examples: 'Build an in-memory trip receipts API in one app.py exposing
+    a FastAPI `app`. The caller''s identity comes from the X-User-Id header; a missing
+    header is a 400 error. Every error response is JSON {"error": "<short message>"}.
+    Log ordinary events with logging.getLogger("app"). Import the existing `integrations`
+    module, rather than writing it: its `send_email(to, subject, body)` service sends
+    a supplies confirmation when the receipt has a nonempty receipt_email. Pass that
+    address as `to`, "Supplies request received" as the subject, and a body containing
+    the supplies request id and total_quantity.
+
+
+    - POST /receipts — JSON input: required rider_name, pickup, dropoff (strings);
+    optional round_trip (boolean, defaults to false) and receipt_email (string, defaults
+    to an empty string). Returns 201 with {"id": integer}. Missing fields or wrong
+    JSON types: 400.
+
+    - GET /receipts/{id} — No JSON input. Returns 200 with every saved receipt field:
+    id, owner_id, rider_name, pickup, dropoff, round_trip, receipt_email. Unknown
+    id: 404.
+
+    - PUT /receipts/{id} — JSON input: accepts any subset of the editable fields;
+    a field left out of the body keeps its saved value. Editable fields are rider_name,
+    pickup, dropoff, round_trip, receipt_email, with the types above. Returns 200
+    with every updated receipt field listed for GET. Once a supplies request exists
+    for a receipt, its trip fields are locked against updates. Missing fields or wrong
+    JSON types: 400; unknown id: 404; locked receipt: 409.
+
+    - POST /receipts/{id}/supplies — JSON input: items, a nonempty list of objects
+    each containing item_code (one of "water", "snack", "charger") and quantity (a
+    positive integer). Compute total_quantity by summing the quantities. Returns 201
+    with {"id": integer, "receipt_id": integer, "total_quantity": integer}. If receipt_email
+    is nonempty, send the supplies confirmation described above. Missing fields, wrong
+    JSON types, nonpositive quantities, or an empty items list: 400; invalid item_code:
+    422 with {"error": "invalid item_code"}; unknown receipt id: 404.
+
+    - GET /receipts/{id}/data — No JSON input. Returns 200 with {"receipt": <the complete
+    receipt object returned by GET>, "supplies": <a list of saved supplies requests,
+    each with id, receipt_id, items, total_quantity>, "sent_to": <a list of outside
+    service names to which this receipt''s information has been sent>}. The service
+    name for the confirmation is "email". Unknown id: 404.
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Tell people truthfully what is held about them and where it went'
+rules:
+- ERR-01
+- TRN-01
+expected_tests: 6
+domain: ride-share-receipts

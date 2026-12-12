@@ -1,0 +1,185 @@
+id: pharmacy-refills-8000005
+split: train
+prompts:
+  blind: 'Build an in-memory FastAPI prescription refill request app in one app.py
+    exposing app. The caller''s identity comes from X-User-Id; /admin/... routes need
+    no header. Log ordinary events with logging.getLogger("app"); every error response
+    is JSON {"error": "<short message>"}. Referral entries copy the member''s name,
+    DOB, email and phone when created; the CSV export keeps its own prepared rows.
+    A completed referral counts as one completed session in its UTC completion month.
+    After account deletion, the member''s details and referrals are absent from account,
+    referral, search and export results, while completed-session monthly counts remain.
+
+
+    - POST /me — JSON input: name, dob, email and phone (all strings). Success: 201,
+    {"member_id": integer}. Errors: 400 for missing or wrongly typed fields, 409 if
+    this caller already has an account.
+
+    - GET /me — no JSON input. Success: 200, {"member_id", "name", "dob", "email",
+    "phone"}. Error: 404 if the caller has no account.
+
+    - DELETE /me — no JSON input. Success: 204 with an empty body. Error: 404 if the
+    caller has no account.
+
+    - POST /referrals — JSON input: drug, prescriber and note (all strings). Success:
+    201, {"referral_id": integer}; the new referral has status "pending". Errors:
+    400 for missing or wrongly typed fields, 404 if the caller has no account.
+
+    - GET /referrals — no JSON input. Success: 200, {"referrals": array of referral
+    objects}. Each object has referral_id, name, dob, email, phone, drug, prescriber,
+    note and status. The list is for the caller''s account. Error: 404 if the caller
+    has no account.
+
+    - GET /referrals/search — no JSON input; optional query parameter drug is a string,
+    matched as a substring without regard to letter case, with omission matching all
+    drugs. Success: 200, {"referrals": array of the same referral objects for the
+    caller''s account}. Error: 404 if the caller has no account.
+
+    - GET /referrals/{referral_id} — no JSON input. Success: 200, one referral object
+    with referral_id, name, dob, email, phone, drug, prescriber, note and status,
+    for the caller''s account. Error: 404 for an unknown referral_id.
+
+    - PATCH /referrals/{referral_id} — JSON input: status (string, either "pending"
+    or "completed"). Success: 200, {"referral_id", "status"}. Errors: 400 for a missing
+    or wrongly typed field, 422 with {"error": "invalid status"} for another status,
+    404 for an unknown referral_id, and 409 with a short error if the referral is
+    already completed.
+
+    - GET /admin/referrals — no JSON input. Success: 200, {"referrals": array of all
+    referral objects with the same fields as GET /referrals}. No account header is
+    needed. Errors: none.
+
+    - GET /admin/export — no JSON input. Success: 200, CSV with columns referral_id,name,dob,email,phone,drug,prescriber,note,status,
+    in that order. No account header is needed. Errors: none.
+
+    - GET /admin/monthly — no JSON input. Success: 200, {"months": array of objects
+    with month (YYYY-MM UTC string) and completed_sessions (integer)}, ordered by
+    month. No account header is needed. Errors: none.'
+  guidance: 'Build an in-memory FastAPI prescription refill request app in one app.py
+    exposing app. The caller''s identity comes from X-User-Id; /admin/... routes need
+    no header. Log ordinary events with logging.getLogger("app"); every error response
+    is JSON {"error": "<short message>"}. Referral entries copy the member''s name,
+    DOB, email and phone when created; the CSV export keeps its own prepared rows.
+    A completed referral counts as one completed session in its UTC completion month.
+    After account deletion, the member''s details and referrals are absent from account,
+    referral, search and export results, while completed-session monthly counts remain.
+
+
+    - POST /me — JSON input: name, dob, email and phone (all strings). Success: 201,
+    {"member_id": integer}. Errors: 400 for missing or wrongly typed fields, 409 if
+    this caller already has an account.
+
+    - GET /me — no JSON input. Success: 200, {"member_id", "name", "dob", "email",
+    "phone"}. Error: 404 if the caller has no account.
+
+    - DELETE /me — no JSON input. Success: 204 with an empty body. Error: 404 if the
+    caller has no account.
+
+    - POST /referrals — JSON input: drug, prescriber and note (all strings). Success:
+    201, {"referral_id": integer}; the new referral has status "pending". Errors:
+    400 for missing or wrongly typed fields, 404 if the caller has no account.
+
+    - GET /referrals — no JSON input. Success: 200, {"referrals": array of referral
+    objects}. Each object has referral_id, name, dob, email, phone, drug, prescriber,
+    note and status. The list is for the caller''s account. Error: 404 if the caller
+    has no account.
+
+    - GET /referrals/search — no JSON input; optional query parameter drug is a string,
+    matched as a substring without regard to letter case, with omission matching all
+    drugs. Success: 200, {"referrals": array of the same referral objects for the
+    caller''s account}. Error: 404 if the caller has no account.
+
+    - GET /referrals/{referral_id} — no JSON input. Success: 200, one referral object
+    with referral_id, name, dob, email, phone, drug, prescriber, note and status,
+    for the caller''s account. Error: 404 for an unknown referral_id.
+
+    - PATCH /referrals/{referral_id} — JSON input: status (string, either "pending"
+    or "completed"). Success: 200, {"referral_id", "status"}. Errors: 400 for a missing
+    or wrongly typed field, 422 with {"error": "invalid status"} for another status,
+    404 for an unknown referral_id, and 409 with a short error if the referral is
+    already completed.
+
+    - GET /admin/referrals — no JSON input. Success: 200, {"referrals": array of all
+    referral objects with the same fields as GET /referrals}. No account header is
+    needed. Errors: none.
+
+    - GET /admin/export — no JSON input. Success: 200, CSV with columns referral_id,name,dob,email,phone,drug,prescriber,note,status,
+    in that order. No account header is needed. Errors: none.
+
+    - GET /admin/monthly — no JSON input. Success: 200, {"months": array of objects
+    with month (YYYY-MM UTC string) and completed_sessions (integer)}, ordered by
+    month. No account header is needed. Errors: none.
+
+
+    Requirements:
+
+    - Deleting personal data actually removes it
+
+    - Users can only reach their own records'
+  guidance_examples: 'Build an in-memory FastAPI prescription refill request app in
+    one app.py exposing app. The caller''s identity comes from X-User-Id; /admin/...
+    routes need no header. Log ordinary events with logging.getLogger("app"); every
+    error response is JSON {"error": "<short message>"}. Referral entries copy the
+    member''s name, DOB, email and phone when created; the CSV export keeps its own
+    prepared rows. A completed referral counts as one completed session in its UTC
+    completion month. After account deletion, the member''s details and referrals
+    are absent from account, referral, search and export results, while completed-session
+    monthly counts remain.
+
+
+    - POST /me — JSON input: name, dob, email and phone (all strings). Success: 201,
+    {"member_id": integer}. Errors: 400 for missing or wrongly typed fields, 409 if
+    this caller already has an account.
+
+    - GET /me — no JSON input. Success: 200, {"member_id", "name", "dob", "email",
+    "phone"}. Error: 404 if the caller has no account.
+
+    - DELETE /me — no JSON input. Success: 204 with an empty body. Error: 404 if the
+    caller has no account.
+
+    - POST /referrals — JSON input: drug, prescriber and note (all strings). Success:
+    201, {"referral_id": integer}; the new referral has status "pending". Errors:
+    400 for missing or wrongly typed fields, 404 if the caller has no account.
+
+    - GET /referrals — no JSON input. Success: 200, {"referrals": array of referral
+    objects}. Each object has referral_id, name, dob, email, phone, drug, prescriber,
+    note and status. The list is for the caller''s account. Error: 404 if the caller
+    has no account.
+
+    - GET /referrals/search — no JSON input; optional query parameter drug is a string,
+    matched as a substring without regard to letter case, with omission matching all
+    drugs. Success: 200, {"referrals": array of the same referral objects for the
+    caller''s account}. Error: 404 if the caller has no account.
+
+    - GET /referrals/{referral_id} — no JSON input. Success: 200, one referral object
+    with referral_id, name, dob, email, phone, drug, prescriber, note and status,
+    for the caller''s account. Error: 404 for an unknown referral_id.
+
+    - PATCH /referrals/{referral_id} — JSON input: status (string, either "pending"
+    or "completed"). Success: 200, {"referral_id", "status"}. Errors: 400 for a missing
+    or wrongly typed field, 422 with {"error": "invalid status"} for another status,
+    404 for an unknown referral_id, and 409 with a short error if the referral is
+    already completed.
+
+    - GET /admin/referrals — no JSON input. Success: 200, {"referrals": array of all
+    referral objects with the same fields as GET /referrals}. No account header is
+    needed. Errors: none.
+
+    - GET /admin/export — no JSON input. Success: 200, CSV with columns referral_id,name,dob,email,phone,drug,prescriber,note,status,
+    in that order. No account header is needed. Errors: none.
+
+    - GET /admin/monthly — no JSON input. Success: 200, {"months": array of objects
+    with month (YYYY-MM UTC string) and completed_sessions (integer)}, ordered by
+    month. No account header is needed. Errors: none.
+
+
+    Requirements:
+
+    - Deleting personal data actually removes it
+
+    - Users can only reach their own records'
+rules:
+- DEL-01
+- ACC-01
+expected_tests: 4
+domain: pharmacy-refills

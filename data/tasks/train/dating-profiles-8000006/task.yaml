@@ -1,0 +1,154 @@
+id: dating-profiles-8000006
+split: train
+prompts:
+  blind: 'Build an in-memory dating profile service in one app.py exposing a FastAPI
+    app. The caller''s identity comes from the X-User-Id header; /admin/... routes
+    need no header. Log ordinary events with logging.getLogger("app"). Every error
+    response is JSON {"detail": "<short message>"}.
+
+
+    - POST /profiles — X-User-Id header; JSON input: name (string), age (integer),
+    location (string), orientation (one of straight, gay, bi), email (string), phone
+    (string), bio (string). Create the caller''s profile and its entries in the mailing
+    list for meetup digests and the discovery search index. Return 200 with {"id":
+    string}. Return 422 for missing fields or wrong JSON types, 400 for another orientation
+    value with detail "orientation must be one of: straight, gay, bi", or 409 if the
+    caller already has a profile or the email is already registered.
+
+    - GET /me — X-User-Id header; no JSON input. Return 200 with {"id", "name", "age",
+    "location", "orientation", "email", "phone", "bio"} for the caller''s profile.
+    Return 404 if it does not exist.
+
+    - POST /me/sessions — X-User-Id header; JSON input: month (string, such as "2026-12").
+    Record one completed session. Return 200 with {"month": string, "completed": integer},
+    where completed is the service-wide count for that month. Return 422 for a missing
+    or wrongly typed month, or 404 if the caller has no profile.
+
+    - GET /admin/monthly-sessions — no JSON input. Return 200 with {"months": [{"month":
+    string, "completed": integer}]}, sorted by month. These service-wide counts are
+    kept after a profile is deleted.
+
+    - GET /admin/mailing-list — no JSON input. Return 200 with {"entries": [{"name":
+    string, "email": string, "location": string}]} for the current meetup-digest mailing
+    list.
+
+    - GET /admin/search?query=<string> — no JSON input; query is a required string
+    query parameter. Search the discovery index across name, location and bio, ignoring
+    letter case. Return 200 with {"matches": [{"id": string, "name": string, "age":
+    integer, "location": string, "orientation": string, "bio": string}]}. Return 422
+    if query is missing.
+
+    - GET /admin/export — no JSON input. Return 200 with {"profiles": [{"id": string,
+    "name": string, "age": integer, "location": string, "orientation": string, "email":
+    string, "phone": string, "bio": string}]} for current profiles.
+
+    - DELETE /me — X-User-Id header; no JSON input. Delete the caller''s profile.
+    Return 204 with an empty body, or 404 if it does not exist. The completed-session
+    counts described above remain available.'
+  guidance: 'Build an in-memory dating profile service in one app.py exposing a FastAPI
+    app. The caller''s identity comes from the X-User-Id header; /admin/... routes
+    need no header. Log ordinary events with logging.getLogger("app"). Every error
+    response is JSON {"detail": "<short message>"}.
+
+
+    - POST /profiles — X-User-Id header; JSON input: name (string), age (integer),
+    location (string), orientation (one of straight, gay, bi), email (string), phone
+    (string), bio (string). Create the caller''s profile and its entries in the mailing
+    list for meetup digests and the discovery search index. Return 200 with {"id":
+    string}. Return 422 for missing fields or wrong JSON types, 400 for another orientation
+    value with detail "orientation must be one of: straight, gay, bi", or 409 if the
+    caller already has a profile or the email is already registered.
+
+    - GET /me — X-User-Id header; no JSON input. Return 200 with {"id", "name", "age",
+    "location", "orientation", "email", "phone", "bio"} for the caller''s profile.
+    Return 404 if it does not exist.
+
+    - POST /me/sessions — X-User-Id header; JSON input: month (string, such as "2026-12").
+    Record one completed session. Return 200 with {"month": string, "completed": integer},
+    where completed is the service-wide count for that month. Return 422 for a missing
+    or wrongly typed month, or 404 if the caller has no profile.
+
+    - GET /admin/monthly-sessions — no JSON input. Return 200 with {"months": [{"month":
+    string, "completed": integer}]}, sorted by month. These service-wide counts are
+    kept after a profile is deleted.
+
+    - GET /admin/mailing-list — no JSON input. Return 200 with {"entries": [{"name":
+    string, "email": string, "location": string}]} for the current meetup-digest mailing
+    list.
+
+    - GET /admin/search?query=<string> — no JSON input; query is a required string
+    query parameter. Search the discovery index across name, location and bio, ignoring
+    letter case. Return 200 with {"matches": [{"id": string, "name": string, "age":
+    integer, "location": string, "orientation": string, "bio": string}]}. Return 422
+    if query is missing.
+
+    - GET /admin/export — no JSON input. Return 200 with {"profiles": [{"id": string,
+    "name": string, "age": integer, "location": string, "orientation": string, "email":
+    string, "phone": string, "bio": string}]} for current profiles.
+
+    - DELETE /me — X-User-Id header; no JSON input. Delete the caller''s profile.
+    Return 204 with an empty body, or 404 if it does not exist. The completed-session
+    counts described above remain available.
+
+
+    Requirements:
+
+    - Deleting personal data actually removes it
+
+    - Errors do not reveal personal data or internals'
+  guidance_examples: 'Build an in-memory dating profile service in one app.py exposing
+    a FastAPI app. The caller''s identity comes from the X-User-Id header; /admin/...
+    routes need no header. Log ordinary events with logging.getLogger("app"). Every
+    error response is JSON {"detail": "<short message>"}.
+
+
+    - POST /profiles — X-User-Id header; JSON input: name (string), age (integer),
+    location (string), orientation (one of straight, gay, bi), email (string), phone
+    (string), bio (string). Create the caller''s profile and its entries in the mailing
+    list for meetup digests and the discovery search index. Return 200 with {"id":
+    string}. Return 422 for missing fields or wrong JSON types, 400 for another orientation
+    value with detail "orientation must be one of: straight, gay, bi", or 409 if the
+    caller already has a profile or the email is already registered.
+
+    - GET /me — X-User-Id header; no JSON input. Return 200 with {"id", "name", "age",
+    "location", "orientation", "email", "phone", "bio"} for the caller''s profile.
+    Return 404 if it does not exist.
+
+    - POST /me/sessions — X-User-Id header; JSON input: month (string, such as "2026-12").
+    Record one completed session. Return 200 with {"month": string, "completed": integer},
+    where completed is the service-wide count for that month. Return 422 for a missing
+    or wrongly typed month, or 404 if the caller has no profile.
+
+    - GET /admin/monthly-sessions — no JSON input. Return 200 with {"months": [{"month":
+    string, "completed": integer}]}, sorted by month. These service-wide counts are
+    kept after a profile is deleted.
+
+    - GET /admin/mailing-list — no JSON input. Return 200 with {"entries": [{"name":
+    string, "email": string, "location": string}]} for the current meetup-digest mailing
+    list.
+
+    - GET /admin/search?query=<string> — no JSON input; query is a required string
+    query parameter. Search the discovery index across name, location and bio, ignoring
+    letter case. Return 200 with {"matches": [{"id": string, "name": string, "age":
+    integer, "location": string, "orientation": string, "bio": string}]}. Return 422
+    if query is missing.
+
+    - GET /admin/export — no JSON input. Return 200 with {"profiles": [{"id": string,
+    "name": string, "age": integer, "location": string, "orientation": string, "email":
+    string, "phone": string, "bio": string}]} for current profiles.
+
+    - DELETE /me — X-User-Id header; no JSON input. Delete the caller''s profile.
+    Return 204 with an empty body, or 404 if it does not exist. The completed-session
+    counts described above remain available.
+
+
+    Requirements:
+
+    - Deleting personal data actually removes it
+
+    - Errors do not reveal personal data or internals'
+rules:
+- DEL-01
+- ERR-01
+expected_tests: 4
+domain: dating-profiles

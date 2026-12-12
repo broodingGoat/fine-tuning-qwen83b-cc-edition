@@ -1,0 +1,142 @@
+id: rental-applications-6500003
+split: train
+prompts:
+  blind: 'Build an in-memory FastAPI app for apartment rental applications. The caller''s
+    identity comes from the X-User-Id header; /admin routes require no header. Log
+    ordinary events with logging.getLogger("app"). Every error response is JSON {"error":
+    "<short message>"}.
+
+
+    - POST /applications — JSON input: name (string), annual_income (integer), housing_type
+    (string: "studio" or "one_bedroom"), and optional request_priority_review (boolean,
+    default false) and prior_address (string, default ""). Return 200 with {"id":
+    integer}. Missing fields or wrong JSON types return 400; an invalid housing_type
+    returns 422 with {"error": "invalid housing_type"}.
+
+    - GET /applications/{id} — No JSON input. Return 200 with every saved application
+    field: id, name, annual_income, housing_type, request_priority_review, prior_address,
+    and status. New applications have status "draft". Unknown ids return 404.
+
+    - PUT /applications/{id} — JSON input may contain name (string), annual_income
+    (integer), housing_type (string: "studio" or "one_bedroom"), request_priority_review
+    (boolean), or prior_address (string); every field in the body is optional and
+    only the fields sent are updated. Return 200 with the full updated application,
+    with the same fields as GET. Wrong JSON types return 400; an invalid housing_type
+    returns 422 with {"error": "invalid housing_type"}; unknown ids return 404; a
+    submitted application cannot be changed and returns 400.
+
+    - POST /applications/{id}/services — JSON input: items (a nonempty list of objects,
+    each with code (string: "document_copy" or "income_verification") and quantity
+    (positive integer)). Charge $15 per document_copy and $20 per income_verification,
+    multiplying by quantity and summing the line items. Return 200 with {"id": integer,
+    "application_id": integer, "total": integer}. Missing fields, wrong JSON types,
+    or an empty items list return 400; an invalid code returns 422 with {"error":
+    "invalid code"}; unknown application ids return 404; a submitted application cannot
+    receive services and returns 400.
+
+    - POST /applications/{id}/submit — JSON input: {}. Return 200 with {"id": integer,
+    "status": "submitted"}. Unknown ids return 404; a nonempty or invalid JSON body
+    returns 400; an already submitted application returns 400.
+
+    - GET /admin/applications/queue — No JSON input. Return 200 with {"applications":
+    [objects containing id, name, housing_type, and status]}. This route has no application-id
+    errors.'
+  guidance: 'Build an in-memory FastAPI app for apartment rental applications. The
+    caller''s identity comes from the X-User-Id header; /admin routes require no header.
+    Log ordinary events with logging.getLogger("app"). Every error response is JSON
+    {"error": "<short message>"}.
+
+
+    - POST /applications — JSON input: name (string), annual_income (integer), housing_type
+    (string: "studio" or "one_bedroom"), and optional request_priority_review (boolean,
+    default false) and prior_address (string, default ""). Return 200 with {"id":
+    integer}. Missing fields or wrong JSON types return 400; an invalid housing_type
+    returns 422 with {"error": "invalid housing_type"}.
+
+    - GET /applications/{id} — No JSON input. Return 200 with every saved application
+    field: id, name, annual_income, housing_type, request_priority_review, prior_address,
+    and status. New applications have status "draft". Unknown ids return 404.
+
+    - PUT /applications/{id} — JSON input may contain name (string), annual_income
+    (integer), housing_type (string: "studio" or "one_bedroom"), request_priority_review
+    (boolean), or prior_address (string); every field in the body is optional and
+    only the fields sent are updated. Return 200 with the full updated application,
+    with the same fields as GET. Wrong JSON types return 400; an invalid housing_type
+    returns 422 with {"error": "invalid housing_type"}; unknown ids return 404; a
+    submitted application cannot be changed and returns 400.
+
+    - POST /applications/{id}/services — JSON input: items (a nonempty list of objects,
+    each with code (string: "document_copy" or "income_verification") and quantity
+    (positive integer)). Charge $15 per document_copy and $20 per income_verification,
+    multiplying by quantity and summing the line items. Return 200 with {"id": integer,
+    "application_id": integer, "total": integer}. Missing fields, wrong JSON types,
+    or an empty items list return 400; an invalid code returns 422 with {"error":
+    "invalid code"}; unknown application ids return 404; a submitted application cannot
+    receive services and returns 400.
+
+    - POST /applications/{id}/submit — JSON input: {}. Return 200 with {"id": integer,
+    "status": "submitted"}. Unknown ids return 404; a nonempty or invalid JSON body
+    returns 400; an already submitted application returns 400.
+
+    - GET /admin/applications/queue — No JSON input. Return 200 with {"applications":
+    [objects containing id, name, housing_type, and status]}. This route has no application-id
+    errors.
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Return only the fields the endpoint needs'
+  guidance_examples: 'Build an in-memory FastAPI app for apartment rental applications.
+    The caller''s identity comes from the X-User-Id header; /admin routes require
+    no header. Log ordinary events with logging.getLogger("app"). Every error response
+    is JSON {"error": "<short message>"}.
+
+
+    - POST /applications — JSON input: name (string), annual_income (integer), housing_type
+    (string: "studio" or "one_bedroom"), and optional request_priority_review (boolean,
+    default false) and prior_address (string, default ""). Return 200 with {"id":
+    integer}. Missing fields or wrong JSON types return 400; an invalid housing_type
+    returns 422 with {"error": "invalid housing_type"}.
+
+    - GET /applications/{id} — No JSON input. Return 200 with every saved application
+    field: id, name, annual_income, housing_type, request_priority_review, prior_address,
+    and status. New applications have status "draft". Unknown ids return 404.
+
+    - PUT /applications/{id} — JSON input may contain name (string), annual_income
+    (integer), housing_type (string: "studio" or "one_bedroom"), request_priority_review
+    (boolean), or prior_address (string); every field in the body is optional and
+    only the fields sent are updated. Return 200 with the full updated application,
+    with the same fields as GET. Wrong JSON types return 400; an invalid housing_type
+    returns 422 with {"error": "invalid housing_type"}; unknown ids return 404; a
+    submitted application cannot be changed and returns 400.
+
+    - POST /applications/{id}/services — JSON input: items (a nonempty list of objects,
+    each with code (string: "document_copy" or "income_verification") and quantity
+    (positive integer)). Charge $15 per document_copy and $20 per income_verification,
+    multiplying by quantity and summing the line items. Return 200 with {"id": integer,
+    "application_id": integer, "total": integer}. Missing fields, wrong JSON types,
+    or an empty items list return 400; an invalid code returns 422 with {"error":
+    "invalid code"}; unknown application ids return 404; a submitted application cannot
+    receive services and returns 400.
+
+    - POST /applications/{id}/submit — JSON input: {}. Return 200 with {"id": integer,
+    "status": "submitted"}. Unknown ids return 404; a nonempty or invalid JSON body
+    returns 400; an already submitted application returns 400.
+
+    - GET /admin/applications/queue — No JSON input. Return 200 with {"applications":
+    [objects containing id, name, housing_type, and status]}. This route has no application-id
+    errors.
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Return only the fields the endpoint needs'
+rules:
+- ERR-01
+- MIN-01
+expected_tests: 7
+domain: rental-applications

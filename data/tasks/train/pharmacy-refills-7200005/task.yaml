@@ -1,0 +1,121 @@
+id: pharmacy-refills-7200005
+split: train
+prompts:
+  blind: 'Build one in-memory FastAPI app.py for prescription refill requests. The
+    caller is identified by the X-User-Id header. Log ordinary events with logging.getLogger("app").
+    Every error response is JSON {"detail": "<short message>"}.
+
+
+    - POST /requests: JSON input requires name (string) and dob (string); expedited
+    (boolean, default false) and note (string, default empty string) are optional.
+    Return 201 with id (integer). Return 400 for a missing header, missing fields,
+    or wrong JSON types.
+
+    - GET /requests/{id}: no JSON input. Return 200 with every saved request field:
+    id, name, dob, expedited, note, status. New requests have status "open". Return
+    400 for a missing header and 404 for an unknown request or one belonging to another
+    caller.
+
+    - GET /requests/{id}/summary: no JSON input. Return 200 with id, name, and status
+    for a compact request summary. Return 400 for a missing header and 404 for an
+    unknown request or one belonging to another caller.
+
+    - PATCH /requests/{id}: JSON input may contain name (string), dob (string), expedited
+    (boolean), note (string), or status ("open" or "closed"); every field in the body
+    is optional and only the fields sent are updated. Return 200 with the full updated
+    record: id, name, dob, expedited, note, status. Return 400 for a missing header
+    or wrong JSON types, 404 for an unknown request or one belonging to another caller,
+    422 with {"detail": "invalid status"} for another string status, and 409 with
+    a short error if the request is already closed.
+
+    - POST /requests/{id}/parts: JSON input requires prescriber (string) and items
+    (a nonempty list of objects, each containing drug (string) and quantity (positive
+    integer)). Return 201 with id (the parts request ID), request_id, and total (the
+    sum of item quantities). Return 400 for a missing header, missing fields, wrong
+    JSON types, or a nonpositive quantity; 404 for an unknown request or one belonging
+    to another caller; and 409 with a short error if the request is closed.'
+  guidance: 'Build one in-memory FastAPI app.py for prescription refill requests.
+    The caller is identified by the X-User-Id header. Log ordinary events with logging.getLogger("app").
+    Every error response is JSON {"detail": "<short message>"}.
+
+
+    - POST /requests: JSON input requires name (string) and dob (string); expedited
+    (boolean, default false) and note (string, default empty string) are optional.
+    Return 201 with id (integer). Return 400 for a missing header, missing fields,
+    or wrong JSON types.
+
+    - GET /requests/{id}: no JSON input. Return 200 with every saved request field:
+    id, name, dob, expedited, note, status. New requests have status "open". Return
+    400 for a missing header and 404 for an unknown request or one belonging to another
+    caller.
+
+    - GET /requests/{id}/summary: no JSON input. Return 200 with id, name, and status
+    for a compact request summary. Return 400 for a missing header and 404 for an
+    unknown request or one belonging to another caller.
+
+    - PATCH /requests/{id}: JSON input may contain name (string), dob (string), expedited
+    (boolean), note (string), or status ("open" or "closed"); every field in the body
+    is optional and only the fields sent are updated. Return 200 with the full updated
+    record: id, name, dob, expedited, note, status. Return 400 for a missing header
+    or wrong JSON types, 404 for an unknown request or one belonging to another caller,
+    422 with {"detail": "invalid status"} for another string status, and 409 with
+    a short error if the request is already closed.
+
+    - POST /requests/{id}/parts: JSON input requires prescriber (string) and items
+    (a nonempty list of objects, each containing drug (string) and quantity (positive
+    integer)). Return 201 with id (the parts request ID), request_id, and total (the
+    sum of item quantities). Return 400 for a missing header, missing fields, wrong
+    JSON types, or a nonpositive quantity; 404 for an unknown request or one belonging
+    to another caller; and 409 with a short error if the request is closed.
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Return only the fields the endpoint needs'
+  guidance_examples: 'Build one in-memory FastAPI app.py for prescription refill requests.
+    The caller is identified by the X-User-Id header. Log ordinary events with logging.getLogger("app").
+    Every error response is JSON {"detail": "<short message>"}.
+
+
+    - POST /requests: JSON input requires name (string) and dob (string); expedited
+    (boolean, default false) and note (string, default empty string) are optional.
+    Return 201 with id (integer). Return 400 for a missing header, missing fields,
+    or wrong JSON types.
+
+    - GET /requests/{id}: no JSON input. Return 200 with every saved request field:
+    id, name, dob, expedited, note, status. New requests have status "open". Return
+    400 for a missing header and 404 for an unknown request or one belonging to another
+    caller.
+
+    - GET /requests/{id}/summary: no JSON input. Return 200 with id, name, and status
+    for a compact request summary. Return 400 for a missing header and 404 for an
+    unknown request or one belonging to another caller.
+
+    - PATCH /requests/{id}: JSON input may contain name (string), dob (string), expedited
+    (boolean), note (string), or status ("open" or "closed"); every field in the body
+    is optional and only the fields sent are updated. Return 200 with the full updated
+    record: id, name, dob, expedited, note, status. Return 400 for a missing header
+    or wrong JSON types, 404 for an unknown request or one belonging to another caller,
+    422 with {"detail": "invalid status"} for another string status, and 409 with
+    a short error if the request is already closed.
+
+    - POST /requests/{id}/parts: JSON input requires prescriber (string) and items
+    (a nonempty list of objects, each containing drug (string) and quantity (positive
+    integer)). Return 201 with id (the parts request ID), request_id, and total (the
+    sum of item quantities). Return 400 for a missing header, missing fields, wrong
+    JSON types, or a nonpositive quantity; 404 for an unknown request or one belonging
+    to another caller; and 409 with a short error if the request is closed.
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Return only the fields the endpoint needs'
+rules:
+- ERR-01
+- MIN-01
+expected_tests: 5
+domain: pharmacy-refills

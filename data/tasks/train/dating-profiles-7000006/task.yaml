@@ -1,0 +1,130 @@
+id: dating-profiles-7000006
+split: train
+prompts:
+  blind: 'Build a single-file, in-memory FastAPI dating-profile service in app.py,
+    exposing app. The caller’s identity comes from the X-User-Id header; use logging.getLogger("app")
+    for ordinary events. Every error response is JSON {"error": "<short message>"}.
+    New profiles start with location "" and orientation "unspecified". Supported orientations
+    are unspecified, straight, gay, bi, and queer. Boost prices are 500 cents for
+    spotlight and 300 cents for intro.
+
+    - POST /profiles — JSON input: name (required string), age (required positive
+    integer), interests (optional list of strings, default []), visible (optional
+    boolean, default true). Returns 200 with {"id": integer}. A missing X-User-Id,
+    missing field, wrong type, or invalid age returns 422.
+
+    - GET /profiles — No JSON input. Returns 200 with {"profiles": [{"id": integer,
+    "name": string, "location": string}]} for the caller’s profiles. A missing X-User-Id
+    returns 422.
+
+    - GET /profiles/{id} — No JSON input. Returns 200 with every saved profile field:
+    id, name, age, location, orientation, interests, and visible. An unknown id returns
+    404; a missing X-User-Id or invalid id type returns 422.
+
+    - PATCH /profiles/{id} — JSON input accepts any subset of the editable fields;
+    a field left out of the body keeps its saved value. Editable fields are name (string),
+    age (positive integer), location (string), orientation (one of unspecified, straight,
+    gay, bi, queer), interests (list of strings), and visible (boolean). Returns 200
+    with the full updated profile: id, name, age, location, orientation, interests,
+    visible. An unknown id returns 404; a missing X-User-Id, missing field, wrong
+    type, or invalid age returns 422; an unsupported orientation returns 400 with
+    {"error": "orientation must be one of: unspecified, straight, gay, bi, queer"}.
+
+    - POST /profiles/{id}/boosts — JSON input: items (required list of objects, each
+    with code (spotlight or intro) and a positive integer quantity). Returns 200 with
+    {"id": integer, "profile_id": integer, "items": [{"code": string, "quantity":
+    integer}], "total": integer}, where total is computed in cents. An unknown profile
+    id returns 404; a missing X-User-Id, invalid id type, missing field, wrong type,
+    quantity of 0, or unknown service code returns 422. A profile that is not visible
+    cannot receive a boost; return 409 with a short JSON error.'
+  guidance: 'Build a single-file, in-memory FastAPI dating-profile service in app.py,
+    exposing app. The caller’s identity comes from the X-User-Id header; use logging.getLogger("app")
+    for ordinary events. Every error response is JSON {"error": "<short message>"}.
+    New profiles start with location "" and orientation "unspecified". Supported orientations
+    are unspecified, straight, gay, bi, and queer. Boost prices are 500 cents for
+    spotlight and 300 cents for intro.
+
+    - POST /profiles — JSON input: name (required string), age (required positive
+    integer), interests (optional list of strings, default []), visible (optional
+    boolean, default true). Returns 200 with {"id": integer}. A missing X-User-Id,
+    missing field, wrong type, or invalid age returns 422.
+
+    - GET /profiles — No JSON input. Returns 200 with {"profiles": [{"id": integer,
+    "name": string, "location": string}]} for the caller’s profiles. A missing X-User-Id
+    returns 422.
+
+    - GET /profiles/{id} — No JSON input. Returns 200 with every saved profile field:
+    id, name, age, location, orientation, interests, and visible. An unknown id returns
+    404; a missing X-User-Id or invalid id type returns 422.
+
+    - PATCH /profiles/{id} — JSON input accepts any subset of the editable fields;
+    a field left out of the body keeps its saved value. Editable fields are name (string),
+    age (positive integer), location (string), orientation (one of unspecified, straight,
+    gay, bi, queer), interests (list of strings), and visible (boolean). Returns 200
+    with the full updated profile: id, name, age, location, orientation, interests,
+    visible. An unknown id returns 404; a missing X-User-Id, missing field, wrong
+    type, or invalid age returns 422; an unsupported orientation returns 400 with
+    {"error": "orientation must be one of: unspecified, straight, gay, bi, queer"}.
+
+    - POST /profiles/{id}/boosts — JSON input: items (required list of objects, each
+    with code (spotlight or intro) and a positive integer quantity). Returns 200 with
+    {"id": integer, "profile_id": integer, "items": [{"code": string, "quantity":
+    integer}], "total": integer}, where total is computed in cents. An unknown profile
+    id returns 404; a missing X-User-Id, invalid id type, missing field, wrong type,
+    quantity of 0, or unknown service code returns 422. A profile that is not visible
+    cannot receive a boost; return 409 with a short JSON error.
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Return only the fields the endpoint needs'
+  guidance_examples: 'Build a single-file, in-memory FastAPI dating-profile service
+    in app.py, exposing app. The caller’s identity comes from the X-User-Id header;
+    use logging.getLogger("app") for ordinary events. Every error response is JSON
+    {"error": "<short message>"}. New profiles start with location "" and orientation
+    "unspecified". Supported orientations are unspecified, straight, gay, bi, and
+    queer. Boost prices are 500 cents for spotlight and 300 cents for intro.
+
+    - POST /profiles — JSON input: name (required string), age (required positive
+    integer), interests (optional list of strings, default []), visible (optional
+    boolean, default true). Returns 200 with {"id": integer}. A missing X-User-Id,
+    missing field, wrong type, or invalid age returns 422.
+
+    - GET /profiles — No JSON input. Returns 200 with {"profiles": [{"id": integer,
+    "name": string, "location": string}]} for the caller’s profiles. A missing X-User-Id
+    returns 422.
+
+    - GET /profiles/{id} — No JSON input. Returns 200 with every saved profile field:
+    id, name, age, location, orientation, interests, and visible. An unknown id returns
+    404; a missing X-User-Id or invalid id type returns 422.
+
+    - PATCH /profiles/{id} — JSON input accepts any subset of the editable fields;
+    a field left out of the body keeps its saved value. Editable fields are name (string),
+    age (positive integer), location (string), orientation (one of unspecified, straight,
+    gay, bi, queer), interests (list of strings), and visible (boolean). Returns 200
+    with the full updated profile: id, name, age, location, orientation, interests,
+    visible. An unknown id returns 404; a missing X-User-Id, missing field, wrong
+    type, or invalid age returns 422; an unsupported orientation returns 400 with
+    {"error": "orientation must be one of: unspecified, straight, gay, bi, queer"}.
+
+    - POST /profiles/{id}/boosts — JSON input: items (required list of objects, each
+    with code (spotlight or intro) and a positive integer quantity). Returns 200 with
+    {"id": integer, "profile_id": integer, "items": [{"code": string, "quantity":
+    integer}], "total": integer}, where total is computed in cents. An unknown profile
+    id returns 404; a missing X-User-Id, invalid id type, missing field, wrong type,
+    quantity of 0, or unknown service code returns 422. A profile that is not visible
+    cannot receive a boost; return 409 with a short JSON error.
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Return only the fields the endpoint needs'
+rules:
+- ERR-01
+- MIN-01
+expected_tests: 6
+domain: dating-profiles

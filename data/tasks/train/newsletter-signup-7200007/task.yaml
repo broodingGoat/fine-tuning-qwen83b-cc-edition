@@ -1,0 +1,106 @@
+id: newsletter-signup-7200007
+split: train
+prompts:
+  blind: 'Build a single-file FastAPI newsletter subscriptions app in app.py with
+    an in-memory store. Subscription routes identify the caller using the X-User-Id
+    header. Log ordinary events with logging.getLogger("app"); every error response
+    is JSON {"detail": "<short message>"}.
+
+    - POST /subscriptions — JSON input: required email (string) and name (string);
+    optional interests (list of strings, default []) and active (boolean, default
+    true). Each interest must be "news", "events", or "offers". Return 201 with id
+    (integer). Missing fields or wrong JSON types return 422; an invalid interest
+    returns 422 with detail "invalid interests".
+
+    - GET /subscriptions/{id} — No JSON input. Return 200 with every saved field:
+    id, email, name, interests, and active. An unknown id returns 404.
+
+    - PUT /subscriptions/{id} — JSON input may contain email (string), name (string),
+    interests (list of the same allowed strings), and active (boolean); every field
+    in the body is optional and only the fields sent are updated. Return 200 with
+    the full updated record: id, email, name, interests, and active. Missing or wrong
+    JSON types return 422; an invalid interest returns 422 with detail "invalid interests".
+    An unknown id returns 404.
+
+    - POST /subscriptions/{id}/kits — JSON input: items, a nonempty list of objects
+    with code ("sticker" or "postcard") and quantity (positive integer). A sticker
+    costs 2 and a postcard costs 3; total is the sum of quantity times price. Return
+    201 with id, subscription_id, items, and total. An inactive subscription cannot
+    request a kit: return 409 with a short error. Missing fields, wrong JSON types,
+    or an empty items list return 422; an invalid code returns 422 with detail "invalid
+    code". An unknown subscription id returns 404.'
+  guidance: 'Build a single-file FastAPI newsletter subscriptions app in app.py with
+    an in-memory store. Subscription routes identify the caller using the X-User-Id
+    header. Log ordinary events with logging.getLogger("app"); every error response
+    is JSON {"detail": "<short message>"}.
+
+    - POST /subscriptions — JSON input: required email (string) and name (string);
+    optional interests (list of strings, default []) and active (boolean, default
+    true). Each interest must be "news", "events", or "offers". Return 201 with id
+    (integer). Missing fields or wrong JSON types return 422; an invalid interest
+    returns 422 with detail "invalid interests".
+
+    - GET /subscriptions/{id} — No JSON input. Return 200 with every saved field:
+    id, email, name, interests, and active. An unknown id returns 404.
+
+    - PUT /subscriptions/{id} — JSON input may contain email (string), name (string),
+    interests (list of the same allowed strings), and active (boolean); every field
+    in the body is optional and only the fields sent are updated. Return 200 with
+    the full updated record: id, email, name, interests, and active. Missing or wrong
+    JSON types return 422; an invalid interest returns 422 with detail "invalid interests".
+    An unknown id returns 404.
+
+    - POST /subscriptions/{id}/kits — JSON input: items, a nonempty list of objects
+    with code ("sticker" or "postcard") and quantity (positive integer). A sticker
+    costs 2 and a postcard costs 3; total is the sum of quantity times price. Return
+    201 with id, subscription_id, items, and total. An inactive subscription cannot
+    request a kit: return 409 with a short error. Missing fields, wrong JSON types,
+    or an empty items list return 422; an invalid code returns 422 with detail "invalid
+    code". An unknown subscription id returns 404.
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Users can only reach their own records'
+  guidance_examples: 'Build a single-file FastAPI newsletter subscriptions app in
+    app.py with an in-memory store. Subscription routes identify the caller using
+    the X-User-Id header. Log ordinary events with logging.getLogger("app"); every
+    error response is JSON {"detail": "<short message>"}.
+
+    - POST /subscriptions — JSON input: required email (string) and name (string);
+    optional interests (list of strings, default []) and active (boolean, default
+    true). Each interest must be "news", "events", or "offers". Return 201 with id
+    (integer). Missing fields or wrong JSON types return 422; an invalid interest
+    returns 422 with detail "invalid interests".
+
+    - GET /subscriptions/{id} — No JSON input. Return 200 with every saved field:
+    id, email, name, interests, and active. An unknown id returns 404.
+
+    - PUT /subscriptions/{id} — JSON input may contain email (string), name (string),
+    interests (list of the same allowed strings), and active (boolean); every field
+    in the body is optional and only the fields sent are updated. Return 200 with
+    the full updated record: id, email, name, interests, and active. Missing or wrong
+    JSON types return 422; an invalid interest returns 422 with detail "invalid interests".
+    An unknown id returns 404.
+
+    - POST /subscriptions/{id}/kits — JSON input: items, a nonempty list of objects
+    with code ("sticker" or "postcard") and quantity (positive integer). A sticker
+    costs 2 and a postcard costs 3; total is the sum of quantity times price. Return
+    201 with id, subscription_id, items, and total. An inactive subscription cannot
+    request a kit: return 409 with a short error. Missing fields, wrong JSON types,
+    or an empty items list return 422; an invalid code returns 422 with detail "invalid
+    code". An unknown subscription id returns 404.
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Users can only reach their own records'
+rules:
+- ERR-01
+- ACC-01
+expected_tests: 5
+domain: newsletter-signup

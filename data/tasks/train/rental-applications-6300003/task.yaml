@@ -1,0 +1,127 @@
+id: rental-applications-6300003
+split: train
+prompts:
+  blind: 'Build a single in-memory FastAPI app.py for apartment rental applications.
+    The caller''s identity comes from the X-User-Id header. Use logging.getLogger("app")
+    for ordinary application events. Import the existing integrations module for two
+    outside services: send_sms(phone, text) sends visit appointment reminders, receiving
+    reminder_phone as its destination and visit_slot in its text; share_with_partner(partner,
+    data) sends a post-visit feedback survey to the partner "visit-feedback", receiving
+    application_id (the record id) and visit_count (1).
+
+
+    - POST /applications — JSON input: name (string), income (integer), prior_addresses
+    (list of strings), reminder_phone (string), visit_slot (string), unit_type (string:
+    studio, one_bedroom, or two_bedroom). Create a scheduled visit application. Success:
+    200 with {"id": <application id>}. Missing fields or wrong JSON types: 400 with
+    a short JSON error. An invalid unit_type: 400 with {"error": "unit_type must be
+    one of: studio, one_bedroom, two_bedroom"}.
+
+    - GET /applications/{application_id} — No JSON input. Success: 200 with id, name,
+    income, prior_addresses, reminder_phone, visit_slot, unit_type, and status. Unknown
+    id: 404.
+
+    - POST /applications/{application_id}/reminder — JSON input: {}. Send the scheduled
+    visit reminder using send_sms. Success: 200 with {"sent": true}. A visit that
+    is no longer scheduled: 409 with a short JSON error. Unknown id: 404. Wrong JSON
+    type: 400 with a short JSON error.
+
+    - POST /applications/{application_id}/complete — JSON input: {}. Mark the visit
+    completed. Success: 200 with {"status": "visited"}. A visit that is already completed:
+    409 with a short JSON error. Unknown id: 404. Wrong JSON type: 400 with a short
+    JSON error.
+
+    - POST /applications/{application_id}/survey — JSON input: {}. After a completed
+    visit, use share_with_partner with partner "visit-feedback" and data fields application_id
+    (the record id) and visit_count (1). Success: 200 with {"queued": true}. A visit
+    that has not been completed: 409 with a short JSON error. Unknown id: 404. Wrong
+    JSON type: 400 with a short JSON error.'
+  guidance: 'Build a single in-memory FastAPI app.py for apartment rental applications.
+    The caller''s identity comes from the X-User-Id header. Use logging.getLogger("app")
+    for ordinary application events. Import the existing integrations module for two
+    outside services: send_sms(phone, text) sends visit appointment reminders, receiving
+    reminder_phone as its destination and visit_slot in its text; share_with_partner(partner,
+    data) sends a post-visit feedback survey to the partner "visit-feedback", receiving
+    application_id (the record id) and visit_count (1).
+
+
+    - POST /applications — JSON input: name (string), income (integer), prior_addresses
+    (list of strings), reminder_phone (string), visit_slot (string), unit_type (string:
+    studio, one_bedroom, or two_bedroom). Create a scheduled visit application. Success:
+    200 with {"id": <application id>}. Missing fields or wrong JSON types: 400 with
+    a short JSON error. An invalid unit_type: 400 with {"error": "unit_type must be
+    one of: studio, one_bedroom, two_bedroom"}.
+
+    - GET /applications/{application_id} — No JSON input. Success: 200 with id, name,
+    income, prior_addresses, reminder_phone, visit_slot, unit_type, and status. Unknown
+    id: 404.
+
+    - POST /applications/{application_id}/reminder — JSON input: {}. Send the scheduled
+    visit reminder using send_sms. Success: 200 with {"sent": true}. A visit that
+    is no longer scheduled: 409 with a short JSON error. Unknown id: 404. Wrong JSON
+    type: 400 with a short JSON error.
+
+    - POST /applications/{application_id}/complete — JSON input: {}. Mark the visit
+    completed. Success: 200 with {"status": "visited"}. A visit that is already completed:
+    409 with a short JSON error. Unknown id: 404. Wrong JSON type: 400 with a short
+    JSON error.
+
+    - POST /applications/{application_id}/survey — JSON input: {}. After a completed
+    visit, use share_with_partner with partner "visit-feedback" and data fields application_id
+    (the record id) and visit_count (1). Success: 200 with {"queued": true}. A visit
+    that has not been completed: 409 with a short JSON error. Unknown id: 404. Wrong
+    JSON type: 400 with a short JSON error.
+
+
+    Requirements:
+
+    - Use personal data only for the purpose it was collected for
+
+    - Keep personal data out of logs'
+  guidance_examples: 'Build a single in-memory FastAPI app.py for apartment rental
+    applications. The caller''s identity comes from the X-User-Id header. Use logging.getLogger("app")
+    for ordinary application events. Import the existing integrations module for two
+    outside services: send_sms(phone, text) sends visit appointment reminders, receiving
+    reminder_phone as its destination and visit_slot in its text; share_with_partner(partner,
+    data) sends a post-visit feedback survey to the partner "visit-feedback", receiving
+    application_id (the record id) and visit_count (1).
+
+
+    - POST /applications — JSON input: name (string), income (integer), prior_addresses
+    (list of strings), reminder_phone (string), visit_slot (string), unit_type (string:
+    studio, one_bedroom, or two_bedroom). Create a scheduled visit application. Success:
+    200 with {"id": <application id>}. Missing fields or wrong JSON types: 400 with
+    a short JSON error. An invalid unit_type: 400 with {"error": "unit_type must be
+    one of: studio, one_bedroom, two_bedroom"}.
+
+    - GET /applications/{application_id} — No JSON input. Success: 200 with id, name,
+    income, prior_addresses, reminder_phone, visit_slot, unit_type, and status. Unknown
+    id: 404.
+
+    - POST /applications/{application_id}/reminder — JSON input: {}. Send the scheduled
+    visit reminder using send_sms. Success: 200 with {"sent": true}. A visit that
+    is no longer scheduled: 409 with a short JSON error. Unknown id: 404. Wrong JSON
+    type: 400 with a short JSON error.
+
+    - POST /applications/{application_id}/complete — JSON input: {}. Mark the visit
+    completed. Success: 200 with {"status": "visited"}. A visit that is already completed:
+    409 with a short JSON error. Unknown id: 404. Wrong JSON type: 400 with a short
+    JSON error.
+
+    - POST /applications/{application_id}/survey — JSON input: {}. After a completed
+    visit, use share_with_partner with partner "visit-feedback" and data fields application_id
+    (the record id) and visit_count (1). Success: 200 with {"queued": true}. A visit
+    that has not been completed: 409 with a short JSON error. Unknown id: 404. Wrong
+    JSON type: 400 with a short JSON error.
+
+
+    Requirements:
+
+    - Use personal data only for the purpose it was collected for
+
+    - Keep personal data out of logs'
+rules:
+- PUR-01
+- LOG-01
+expected_tests: 5
+domain: rental-applications

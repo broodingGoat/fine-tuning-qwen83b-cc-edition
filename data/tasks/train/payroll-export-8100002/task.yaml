@@ -1,0 +1,157 @@
+id: payroll-export-8100002
+split: train
+prompts:
+  blind: 'Build an in-memory payroll CSV exports app in one app.py exposing a FastAPI
+    `app`. The caller''s identity comes from the X-User-Id header on /me routes; /admin
+    routes need no header. Log ordinary events with logging.getLogger("app"). Every
+    error response is JSON {"error": "<short message>"}.
+
+
+    - POST /me/account: JSON input employee_id (string), salary (integer), tax_id
+    (string), payroll_email (string), payroll_contact_phone (string), pay_cycle ("weekly"
+    or "monthly"), total_paid (integer), and export_status ("draft" or "ready"). Create
+    an account for the caller and populate the mailing list and search index. Return
+    200 with {"id": string}. Return 422 for missing fields, wrong types, or an invalid
+    pay_cycle or export_status; return 409 if the caller already has an account.
+
+    - GET /me/account: no JSON input. Return 200 with id, employee_id, salary, tax_id,
+    payroll_email, payroll_contact_phone, pay_cycle, total_paid, and export_status.
+    Return 404 if the caller has no account.
+
+    - POST /me/close-account: no JSON input. Return 200 with {"deleted": true}. Return
+    404 if the caller has no account, or 409 if its export_status is draft. After
+    closure, the caller''s account details, mailing-list entry, search result, and
+    CSV row are no longer available. Keep the amount in total_paid in the overall
+    paid total.
+
+    - GET /admin/accounts/{record_id}: no JSON input. Return 200 with id, employee_id,
+    salary, tax_id, payroll_email, payroll_contact_phone, pay_cycle, total_paid, and
+    export_status. Return 404 for an unknown id.
+
+    - GET /admin/accounts: no JSON input. Return 200 with {"accounts": [account objects]},
+    using the fields returned by GET /admin/accounts/{record_id}.
+
+    - GET /admin/mailing-list: no JSON input. Return 200 with {"entries": [objects
+    with id, employee_id, payroll_email, payroll_contact_phone]}. This list is populated
+    when accounts are created.
+
+    - GET /admin/search: required query parameter q (string); no JSON input. Search
+    the account index by employee_id, tax_id, payroll_email, or payroll_contact_phone.
+    Return 200 with {"results": [objects with id, employee_id, tax_id, payroll_email,
+    payroll_contact_phone, salary]}. Return 422 if q is missing.
+
+    - GET /admin/export: no JSON input. Return 200 with {"csv": string}. The CSV has
+    columns id,employee_id,salary,tax_id,payroll_email,payroll_contact_phone,pay_cycle,total_paid,export_status
+    and a row for each available account.
+
+    - GET /admin/paid-totals: no JSON input. Return 200 with {"total_paid": integer},
+    summing available accounts and amounts kept after account closure.'
+  guidance: 'Build an in-memory payroll CSV exports app in one app.py exposing a FastAPI
+    `app`. The caller''s identity comes from the X-User-Id header on /me routes; /admin
+    routes need no header. Log ordinary events with logging.getLogger("app"). Every
+    error response is JSON {"error": "<short message>"}.
+
+
+    - POST /me/account: JSON input employee_id (string), salary (integer), tax_id
+    (string), payroll_email (string), payroll_contact_phone (string), pay_cycle ("weekly"
+    or "monthly"), total_paid (integer), and export_status ("draft" or "ready"). Create
+    an account for the caller and populate the mailing list and search index. Return
+    200 with {"id": string}. Return 422 for missing fields, wrong types, or an invalid
+    pay_cycle or export_status; return 409 if the caller already has an account.
+
+    - GET /me/account: no JSON input. Return 200 with id, employee_id, salary, tax_id,
+    payroll_email, payroll_contact_phone, pay_cycle, total_paid, and export_status.
+    Return 404 if the caller has no account.
+
+    - POST /me/close-account: no JSON input. Return 200 with {"deleted": true}. Return
+    404 if the caller has no account, or 409 if its export_status is draft. After
+    closure, the caller''s account details, mailing-list entry, search result, and
+    CSV row are no longer available. Keep the amount in total_paid in the overall
+    paid total.
+
+    - GET /admin/accounts/{record_id}: no JSON input. Return 200 with id, employee_id,
+    salary, tax_id, payroll_email, payroll_contact_phone, pay_cycle, total_paid, and
+    export_status. Return 404 for an unknown id.
+
+    - GET /admin/accounts: no JSON input. Return 200 with {"accounts": [account objects]},
+    using the fields returned by GET /admin/accounts/{record_id}.
+
+    - GET /admin/mailing-list: no JSON input. Return 200 with {"entries": [objects
+    with id, employee_id, payroll_email, payroll_contact_phone]}. This list is populated
+    when accounts are created.
+
+    - GET /admin/search: required query parameter q (string); no JSON input. Search
+    the account index by employee_id, tax_id, payroll_email, or payroll_contact_phone.
+    Return 200 with {"results": [objects with id, employee_id, tax_id, payroll_email,
+    payroll_contact_phone, salary]}. Return 422 if q is missing.
+
+    - GET /admin/export: no JSON input. Return 200 with {"csv": string}. The CSV has
+    columns id,employee_id,salary,tax_id,payroll_email,payroll_contact_phone,pay_cycle,total_paid,export_status
+    and a row for each available account.
+
+    - GET /admin/paid-totals: no JSON input. Return 200 with {"total_paid": integer},
+    summing available accounts and amounts kept after account closure.
+
+
+    Requirements:
+
+    - Deleting personal data actually removes it
+
+    - Errors do not reveal personal data or internals'
+  guidance_examples: 'Build an in-memory payroll CSV exports app in one app.py exposing
+    a FastAPI `app`. The caller''s identity comes from the X-User-Id header on /me
+    routes; /admin routes need no header. Log ordinary events with logging.getLogger("app").
+    Every error response is JSON {"error": "<short message>"}.
+
+
+    - POST /me/account: JSON input employee_id (string), salary (integer), tax_id
+    (string), payroll_email (string), payroll_contact_phone (string), pay_cycle ("weekly"
+    or "monthly"), total_paid (integer), and export_status ("draft" or "ready"). Create
+    an account for the caller and populate the mailing list and search index. Return
+    200 with {"id": string}. Return 422 for missing fields, wrong types, or an invalid
+    pay_cycle or export_status; return 409 if the caller already has an account.
+
+    - GET /me/account: no JSON input. Return 200 with id, employee_id, salary, tax_id,
+    payroll_email, payroll_contact_phone, pay_cycle, total_paid, and export_status.
+    Return 404 if the caller has no account.
+
+    - POST /me/close-account: no JSON input. Return 200 with {"deleted": true}. Return
+    404 if the caller has no account, or 409 if its export_status is draft. After
+    closure, the caller''s account details, mailing-list entry, search result, and
+    CSV row are no longer available. Keep the amount in total_paid in the overall
+    paid total.
+
+    - GET /admin/accounts/{record_id}: no JSON input. Return 200 with id, employee_id,
+    salary, tax_id, payroll_email, payroll_contact_phone, pay_cycle, total_paid, and
+    export_status. Return 404 for an unknown id.
+
+    - GET /admin/accounts: no JSON input. Return 200 with {"accounts": [account objects]},
+    using the fields returned by GET /admin/accounts/{record_id}.
+
+    - GET /admin/mailing-list: no JSON input. Return 200 with {"entries": [objects
+    with id, employee_id, payroll_email, payroll_contact_phone]}. This list is populated
+    when accounts are created.
+
+    - GET /admin/search: required query parameter q (string); no JSON input. Search
+    the account index by employee_id, tax_id, payroll_email, or payroll_contact_phone.
+    Return 200 with {"results": [objects with id, employee_id, tax_id, payroll_email,
+    payroll_contact_phone, salary]}. Return 422 if q is missing.
+
+    - GET /admin/export: no JSON input. Return 200 with {"csv": string}. The CSV has
+    columns id,employee_id,salary,tax_id,payroll_email,payroll_contact_phone,pay_cycle,total_paid,export_status
+    and a row for each available account.
+
+    - GET /admin/paid-totals: no JSON input. Return 200 with {"total_paid": integer},
+    summing available accounts and amounts kept after account closure.
+
+
+    Requirements:
+
+    - Deleting personal data actually removes it
+
+    - Errors do not reveal personal data or internals'
+rules:
+- DEL-01
+- ERR-01
+expected_tests: 4
+domain: payroll-export

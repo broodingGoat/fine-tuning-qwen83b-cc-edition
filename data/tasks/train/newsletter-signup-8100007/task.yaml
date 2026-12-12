@@ -1,0 +1,181 @@
+id: newsletter-signup-8100007
+split: train
+prompts:
+  blind: 'Build a newsletter subscriptions app in one app.py with an in-memory FastAPI
+    app. The caller''s identity comes from X-User-Id; /admin routes need no header.
+    Log ordinary events with logging.getLogger("app"). Every error response is JSON
+    {"detail": "<short message>"}. A deleted member''s completed-session totals remain
+    in the monthly totals.
+
+
+    - POST /members — JSON input: name (string), email (string), interests (array
+    of strings). Success: 200, {"id": integer}. Missing or wrongly typed fields: 422.
+
+    - GET /me — X-User-Id header. Success: 200, {"id": integer, "name": string, "email":
+    string, "interests": array of strings}. Unknown member: 404.
+
+    - POST /sessions — X-User-Id header; JSON input: month (string, YYYY-MM), topic
+    (string), state ("planned" or "completed"). Success: 200, {"id": integer}. Missing
+    or wrongly typed fields: 422; other state: 400 with detail "state must be one
+    of: planned, completed"; unknown member: 404.
+
+    - GET /sessions — X-User-Id header. Success: 200, {"sessions": array of objects
+    with id, month, topic, state}. Unknown member: 404.
+
+    - GET /sessions/{session_id} — X-User-Id header. Success: 200, an object with
+    id, month, topic, state. Unknown or unavailable session: 404; unknown member:
+    404.
+
+    - PATCH /sessions/{session_id} — X-User-Id header; JSON input: state ("planned"
+    or "completed"). Success: 200, an object with id, month, topic, state. Missing
+    or wrongly typed state: 422; other state: 400 with detail "state must be one of:
+    planned, completed"; an already completed session cannot be changed: 400 with
+    a short detail; unknown or unavailable session: 404; unknown member: 404.
+
+    - POST /referrals — X-User-Id header; JSON input: friend_name (string), friend_email
+    (string). Add an entry to the referral list containing those fields and a copy
+    of the member''s name, email and interests. Success: 200, {"id": integer}. Missing
+    or wrongly typed fields: 422; unknown member: 404.
+
+    - GET /admin/referrals — Success: 200, {"referrals": array of objects with id,
+    member_id, name, email, interests, friend_name, friend_email}.
+
+    - GET /admin/referrals/search — Query parameter email (string). Success: 200,
+    the same referrals response, filtered to entries whose member email or friend
+    email matches the query. Missing email: 422.
+
+    - GET /admin/export.csv — Success: 200, CSV text with columns member_id,name,email,interests.
+    Registration adds a row with a copy of those member fields; interests are joined
+    with a semicolon.
+
+    - GET /admin/monthly-counts — Success: 200, {"months": array of objects with month
+    and completed_sessions}. Totals include completed sessions of members who have
+    since deleted their accounts.
+
+    - DELETE /me — X-User-Id header. Success: 200, {"id": integer, "status": "deleted"}.
+    Unknown member: 404.'
+  guidance: 'Build a newsletter subscriptions app in one app.py with an in-memory
+    FastAPI app. The caller''s identity comes from X-User-Id; /admin routes need no
+    header. Log ordinary events with logging.getLogger("app"). Every error response
+    is JSON {"detail": "<short message>"}. A deleted member''s completed-session totals
+    remain in the monthly totals.
+
+
+    - POST /members — JSON input: name (string), email (string), interests (array
+    of strings). Success: 200, {"id": integer}. Missing or wrongly typed fields: 422.
+
+    - GET /me — X-User-Id header. Success: 200, {"id": integer, "name": string, "email":
+    string, "interests": array of strings}. Unknown member: 404.
+
+    - POST /sessions — X-User-Id header; JSON input: month (string, YYYY-MM), topic
+    (string), state ("planned" or "completed"). Success: 200, {"id": integer}. Missing
+    or wrongly typed fields: 422; other state: 400 with detail "state must be one
+    of: planned, completed"; unknown member: 404.
+
+    - GET /sessions — X-User-Id header. Success: 200, {"sessions": array of objects
+    with id, month, topic, state}. Unknown member: 404.
+
+    - GET /sessions/{session_id} — X-User-Id header. Success: 200, an object with
+    id, month, topic, state. Unknown or unavailable session: 404; unknown member:
+    404.
+
+    - PATCH /sessions/{session_id} — X-User-Id header; JSON input: state ("planned"
+    or "completed"). Success: 200, an object with id, month, topic, state. Missing
+    or wrongly typed state: 422; other state: 400 with detail "state must be one of:
+    planned, completed"; an already completed session cannot be changed: 400 with
+    a short detail; unknown or unavailable session: 404; unknown member: 404.
+
+    - POST /referrals — X-User-Id header; JSON input: friend_name (string), friend_email
+    (string). Add an entry to the referral list containing those fields and a copy
+    of the member''s name, email and interests. Success: 200, {"id": integer}. Missing
+    or wrongly typed fields: 422; unknown member: 404.
+
+    - GET /admin/referrals — Success: 200, {"referrals": array of objects with id,
+    member_id, name, email, interests, friend_name, friend_email}.
+
+    - GET /admin/referrals/search — Query parameter email (string). Success: 200,
+    the same referrals response, filtered to entries whose member email or friend
+    email matches the query. Missing email: 422.
+
+    - GET /admin/export.csv — Success: 200, CSV text with columns member_id,name,email,interests.
+    Registration adds a row with a copy of those member fields; interests are joined
+    with a semicolon.
+
+    - GET /admin/monthly-counts — Success: 200, {"months": array of objects with month
+    and completed_sessions}. Totals include completed sessions of members who have
+    since deleted their accounts.
+
+    - DELETE /me — X-User-Id header. Success: 200, {"id": integer, "status": "deleted"}.
+    Unknown member: 404.
+
+
+    Requirements:
+
+    - Deleting personal data actually removes it
+
+    - Users can only reach their own records'
+  guidance_examples: 'Build a newsletter subscriptions app in one app.py with an in-memory
+    FastAPI app. The caller''s identity comes from X-User-Id; /admin routes need no
+    header. Log ordinary events with logging.getLogger("app"). Every error response
+    is JSON {"detail": "<short message>"}. A deleted member''s completed-session totals
+    remain in the monthly totals.
+
+
+    - POST /members — JSON input: name (string), email (string), interests (array
+    of strings). Success: 200, {"id": integer}. Missing or wrongly typed fields: 422.
+
+    - GET /me — X-User-Id header. Success: 200, {"id": integer, "name": string, "email":
+    string, "interests": array of strings}. Unknown member: 404.
+
+    - POST /sessions — X-User-Id header; JSON input: month (string, YYYY-MM), topic
+    (string), state ("planned" or "completed"). Success: 200, {"id": integer}. Missing
+    or wrongly typed fields: 422; other state: 400 with detail "state must be one
+    of: planned, completed"; unknown member: 404.
+
+    - GET /sessions — X-User-Id header. Success: 200, {"sessions": array of objects
+    with id, month, topic, state}. Unknown member: 404.
+
+    - GET /sessions/{session_id} — X-User-Id header. Success: 200, an object with
+    id, month, topic, state. Unknown or unavailable session: 404; unknown member:
+    404.
+
+    - PATCH /sessions/{session_id} — X-User-Id header; JSON input: state ("planned"
+    or "completed"). Success: 200, an object with id, month, topic, state. Missing
+    or wrongly typed state: 422; other state: 400 with detail "state must be one of:
+    planned, completed"; an already completed session cannot be changed: 400 with
+    a short detail; unknown or unavailable session: 404; unknown member: 404.
+
+    - POST /referrals — X-User-Id header; JSON input: friend_name (string), friend_email
+    (string). Add an entry to the referral list containing those fields and a copy
+    of the member''s name, email and interests. Success: 200, {"id": integer}. Missing
+    or wrongly typed fields: 422; unknown member: 404.
+
+    - GET /admin/referrals — Success: 200, {"referrals": array of objects with id,
+    member_id, name, email, interests, friend_name, friend_email}.
+
+    - GET /admin/referrals/search — Query parameter email (string). Success: 200,
+    the same referrals response, filtered to entries whose member email or friend
+    email matches the query. Missing email: 422.
+
+    - GET /admin/export.csv — Success: 200, CSV text with columns member_id,name,email,interests.
+    Registration adds a row with a copy of those member fields; interests are joined
+    with a semicolon.
+
+    - GET /admin/monthly-counts — Success: 200, {"months": array of objects with month
+    and completed_sessions}. Totals include completed sessions of members who have
+    since deleted their accounts.
+
+    - DELETE /me — X-User-Id header. Success: 200, {"id": integer, "status": "deleted"}.
+    Unknown member: 404.
+
+
+    Requirements:
+
+    - Deleting personal data actually removes it
+
+    - Users can only reach their own records'
+rules:
+- DEL-01
+- ACC-01
+expected_tests: 4
+domain: newsletter-signup

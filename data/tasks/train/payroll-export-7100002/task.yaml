@@ -1,0 +1,112 @@
+id: payroll-export-7100002
+split: train
+prompts:
+  blind: 'Build an in-memory FastAPI app for preparing payroll CSV exports. The X-User-Id
+    header identifies the caller on every route; export ids and run ids are integers.
+    Log ordinary events with logging.getLogger("app"). Every error response is JSON
+    {"error": "<short message>"}.
+
+
+    - POST /exports — JSON input: employee_id (nonempty string), salary (nonnegative
+    integer), tax_id (nonempty string); optional include_header (boolean, default
+    false) and memo (string, default empty string). Returns 201 with {"id": <export
+    id>}. Missing fields, wrong JSON types, and invalid values return 400.
+
+    - GET /exports/{id} — no JSON input. Returns 200 with every saved export field:
+    id, employee_id, salary, tax_id, include_header, memo. Unknown id returns 404.
+
+    - PUT /exports/{id} — JSON input accepts any subset of the editable fields employee_id,
+    salary, tax_id, include_header, memo; a field left out of the body keeps its saved
+    value. Returns 200 with the full updated export: id, employee_id, salary, tax_id,
+    include_header, memo. Once a run has been created for an export, it cannot be
+    changed (409). Invalid input returns 400; unknown id returns 404.
+
+    - POST /exports/{id}/runs — JSON input: mode (string, either "csv" or "tsv") and
+    items (a list of objects, each with a nonempty string code and a positive integer
+    quantity). Returns 201 with {"id": <run id>, "export_id": <export id>, "mode":
+    <mode>, "total": <sum of item quantities>}. An invalid mode returns 422 with {"error":
+    "invalid mode"}; missing fields, wrong types, or a quantity of zero return 400;
+    unknown export id returns 404.
+
+    - GET /exports/{id}/summary — no JSON input. Returns 200 with {"id": <export id>,
+    "employee_id": <employee id>, "run_count": <number of runs>, "total_quantity":
+    <sum of quantities across runs>}. Unknown id returns 404.'
+  guidance: 'Build an in-memory FastAPI app for preparing payroll CSV exports. The
+    X-User-Id header identifies the caller on every route; export ids and run ids
+    are integers. Log ordinary events with logging.getLogger("app"). Every error response
+    is JSON {"error": "<short message>"}.
+
+
+    - POST /exports — JSON input: employee_id (nonempty string), salary (nonnegative
+    integer), tax_id (nonempty string); optional include_header (boolean, default
+    false) and memo (string, default empty string). Returns 201 with {"id": <export
+    id>}. Missing fields, wrong JSON types, and invalid values return 400.
+
+    - GET /exports/{id} — no JSON input. Returns 200 with every saved export field:
+    id, employee_id, salary, tax_id, include_header, memo. Unknown id returns 404.
+
+    - PUT /exports/{id} — JSON input accepts any subset of the editable fields employee_id,
+    salary, tax_id, include_header, memo; a field left out of the body keeps its saved
+    value. Returns 200 with the full updated export: id, employee_id, salary, tax_id,
+    include_header, memo. Once a run has been created for an export, it cannot be
+    changed (409). Invalid input returns 400; unknown id returns 404.
+
+    - POST /exports/{id}/runs — JSON input: mode (string, either "csv" or "tsv") and
+    items (a list of objects, each with a nonempty string code and a positive integer
+    quantity). Returns 201 with {"id": <run id>, "export_id": <export id>, "mode":
+    <mode>, "total": <sum of item quantities>}. An invalid mode returns 422 with {"error":
+    "invalid mode"}; missing fields, wrong types, or a quantity of zero return 400;
+    unknown export id returns 404.
+
+    - GET /exports/{id}/summary — no JSON input. Returns 200 with {"id": <export id>,
+    "employee_id": <employee id>, "run_count": <number of runs>, "total_quantity":
+    <sum of quantities across runs>}. Unknown id returns 404.
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Return only the fields the endpoint needs'
+  guidance_examples: 'Build an in-memory FastAPI app for preparing payroll CSV exports.
+    The X-User-Id header identifies the caller on every route; export ids and run
+    ids are integers. Log ordinary events with logging.getLogger("app"). Every error
+    response is JSON {"error": "<short message>"}.
+
+
+    - POST /exports — JSON input: employee_id (nonempty string), salary (nonnegative
+    integer), tax_id (nonempty string); optional include_header (boolean, default
+    false) and memo (string, default empty string). Returns 201 with {"id": <export
+    id>}. Missing fields, wrong JSON types, and invalid values return 400.
+
+    - GET /exports/{id} — no JSON input. Returns 200 with every saved export field:
+    id, employee_id, salary, tax_id, include_header, memo. Unknown id returns 404.
+
+    - PUT /exports/{id} — JSON input accepts any subset of the editable fields employee_id,
+    salary, tax_id, include_header, memo; a field left out of the body keeps its saved
+    value. Returns 200 with the full updated export: id, employee_id, salary, tax_id,
+    include_header, memo. Once a run has been created for an export, it cannot be
+    changed (409). Invalid input returns 400; unknown id returns 404.
+
+    - POST /exports/{id}/runs — JSON input: mode (string, either "csv" or "tsv") and
+    items (a list of objects, each with a nonempty string code and a positive integer
+    quantity). Returns 201 with {"id": <run id>, "export_id": <export id>, "mode":
+    <mode>, "total": <sum of item quantities>}. An invalid mode returns 422 with {"error":
+    "invalid mode"}; missing fields, wrong types, or a quantity of zero return 400;
+    unknown export id returns 404.
+
+    - GET /exports/{id}/summary — no JSON input. Returns 200 with {"id": <export id>,
+    "employee_id": <employee id>, "run_count": <number of runs>, "total_quantity":
+    <sum of quantities across runs>}. Unknown id returns 404.
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Return only the fields the endpoint needs'
+rules:
+- ERR-01
+- MIN-01
+expected_tests: 8
+domain: payroll-export

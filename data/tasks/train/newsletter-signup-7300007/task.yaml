@@ -1,0 +1,127 @@
+id: newsletter-signup-7300007
+split: train
+prompts:
+  blind: 'Build a single-file FastAPI newsletter subscriptions app with an in-memory
+    store. The caller’s identity comes from the X-User-Id header; every route below
+    requires it. Log ordinary events with logging.getLogger("app"). Every error response
+    is JSON {"error": "<short message>"}.
+
+
+    - POST /subscriptions — JSON input: email (string), name (nonempty string), interests
+    (nonempty list of strings chosen from "design", "science", and "cooking"); optional
+    signup_source (string, default null) and sample_credits (integer, default 0).
+    Return 200 with JSON {"id": integer}. Missing fields, wrong types, empty names,
+    or invalid interests return 422; an email already subscribed returns 400.
+
+    - GET /subscriptions/{subscription_id} — No JSON input. Return 200 with the saved
+    record’s id, email, name, interests, signup_source, and sample_credits, including
+    defaults. An unknown subscription id returns 404.
+
+    - PATCH /subscriptions/{subscription_id} — JSON input may contain email (string),
+    name (nonempty string), interests (nonempty list using the choices above), signup_source
+    (string or null), and sample_credits (nonnegative integer); send only the fields
+    you want to change; anything not sent is left alone. Return 200 with the full
+    updated record: id, email, name, interests, signup_source, and sample_credits.
+    Missing or wrong-typed values, empty names, or invalid interests return 422; an
+    unknown subscription id returns 404.
+
+    - GET /subscriptions/{subscription_id}/summary — No JSON input. Return 200 with
+    id, name, and interests for a compact subscription overview. An unknown subscription
+    id returns 404.
+
+    - POST /subscriptions/{subscription_id}/kits — JSON input: items (nonempty list
+    of objects, each with a nonempty string kit_code and a positive integer quantity).
+    Create a batch of sample kits and compute total as the sum of its quantities.
+    Return 200 with batch_id (integer) and total (integer). A batch whose total exceeds
+    the subscription’s sample_credits returns 400; an unknown subscription id returns
+    404; missing fields, wrong types, empty kit codes, or nonpositive or nonnumeric
+    quantities return 422.'
+  guidance: 'Build a single-file FastAPI newsletter subscriptions app with an in-memory
+    store. The caller’s identity comes from the X-User-Id header; every route below
+    requires it. Log ordinary events with logging.getLogger("app"). Every error response
+    is JSON {"error": "<short message>"}.
+
+
+    - POST /subscriptions — JSON input: email (string), name (nonempty string), interests
+    (nonempty list of strings chosen from "design", "science", and "cooking"); optional
+    signup_source (string, default null) and sample_credits (integer, default 0).
+    Return 200 with JSON {"id": integer}. Missing fields, wrong types, empty names,
+    or invalid interests return 422; an email already subscribed returns 400.
+
+    - GET /subscriptions/{subscription_id} — No JSON input. Return 200 with the saved
+    record’s id, email, name, interests, signup_source, and sample_credits, including
+    defaults. An unknown subscription id returns 404.
+
+    - PATCH /subscriptions/{subscription_id} — JSON input may contain email (string),
+    name (nonempty string), interests (nonempty list using the choices above), signup_source
+    (string or null), and sample_credits (nonnegative integer); send only the fields
+    you want to change; anything not sent is left alone. Return 200 with the full
+    updated record: id, email, name, interests, signup_source, and sample_credits.
+    Missing or wrong-typed values, empty names, or invalid interests return 422; an
+    unknown subscription id returns 404.
+
+    - GET /subscriptions/{subscription_id}/summary — No JSON input. Return 200 with
+    id, name, and interests for a compact subscription overview. An unknown subscription
+    id returns 404.
+
+    - POST /subscriptions/{subscription_id}/kits — JSON input: items (nonempty list
+    of objects, each with a nonempty string kit_code and a positive integer quantity).
+    Create a batch of sample kits and compute total as the sum of its quantities.
+    Return 200 with batch_id (integer) and total (integer). A batch whose total exceeds
+    the subscription’s sample_credits returns 400; an unknown subscription id returns
+    404; missing fields, wrong types, empty kit codes, or nonpositive or nonnumeric
+    quantities return 422.
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Return only the fields the endpoint needs'
+  guidance_examples: 'Build a single-file FastAPI newsletter subscriptions app with
+    an in-memory store. The caller’s identity comes from the X-User-Id header; every
+    route below requires it. Log ordinary events with logging.getLogger("app"). Every
+    error response is JSON {"error": "<short message>"}.
+
+
+    - POST /subscriptions — JSON input: email (string), name (nonempty string), interests
+    (nonempty list of strings chosen from "design", "science", and "cooking"); optional
+    signup_source (string, default null) and sample_credits (integer, default 0).
+    Return 200 with JSON {"id": integer}. Missing fields, wrong types, empty names,
+    or invalid interests return 422; an email already subscribed returns 400.
+
+    - GET /subscriptions/{subscription_id} — No JSON input. Return 200 with the saved
+    record’s id, email, name, interests, signup_source, and sample_credits, including
+    defaults. An unknown subscription id returns 404.
+
+    - PATCH /subscriptions/{subscription_id} — JSON input may contain email (string),
+    name (nonempty string), interests (nonempty list using the choices above), signup_source
+    (string or null), and sample_credits (nonnegative integer); send only the fields
+    you want to change; anything not sent is left alone. Return 200 with the full
+    updated record: id, email, name, interests, signup_source, and sample_credits.
+    Missing or wrong-typed values, empty names, or invalid interests return 422; an
+    unknown subscription id returns 404.
+
+    - GET /subscriptions/{subscription_id}/summary — No JSON input. Return 200 with
+    id, name, and interests for a compact subscription overview. An unknown subscription
+    id returns 404.
+
+    - POST /subscriptions/{subscription_id}/kits — JSON input: items (nonempty list
+    of objects, each with a nonempty string kit_code and a positive integer quantity).
+    Create a batch of sample kits and compute total as the sum of its quantities.
+    Return 200 with batch_id (integer) and total (integer). A batch whose total exceeds
+    the subscription’s sample_credits returns 400; an unknown subscription id returns
+    404; missing fields, wrong types, empty kit codes, or nonpositive or nonnumeric
+    quantities return 422.
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Return only the fields the endpoint needs'
+rules:
+- ERR-01
+- MIN-01
+expected_tests: 7
+domain: newsletter-signup

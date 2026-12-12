@@ -1,0 +1,157 @@
+id: payroll-export-6200002
+split: train
+prompts:
+  blind: 'Build a single FastAPI app.py for an in-memory payroll CSV exports application.
+    The caller’s identity comes from X-User-Id; /admin/... routes need no header.
+    Log ordinary events with logging.getLogger("app"). A payroll waitlist holds employees
+    awaiting a run, and each monthly export stores a snapshot for its CSV view. After
+    an employee closes their account, keep the count of their past payroll runs for
+    the admin summary.
+
+
+    - POST /me — X-User-Id header; JSON employee_id (string), salary (integer), tax_id
+    (string), contact_email (string), pay_cycle ("weekly" or "monthly"). Return 201
+    with {"account_id": integer}. Return 400 for missing fields or wrong JSON types,
+    422 with {"error":"invalid pay_cycle"} for another pay_cycle, and 409 if this
+    caller already has an account.
+
+    - GET /me — X-User-Id header; no JSON input. Return 200 with account_id, employee_id,
+    salary, tax_id, contact_email, pay_cycle, and past_runs. Return 404 if the caller
+    has no account.
+
+    - POST /me/waitlist — X-User-Id header; JSON note (string). Add a payroll waitlist
+    entry and return 201 with {"waitlist_id": integer}. Return 400 for missing or
+    wrongly typed input, 404 if the caller has no account, and 409 if the caller is
+    already on the waitlist.
+
+    - GET /admin/waitlist — no JSON input. Return 200 with {"rows": [...]}; each row
+    has waitlist_id, employee_id, salary, tax_id, contact_email, and note.
+
+    - GET /admin/waitlist/search — query parameter employee_id (string), no JSON input.
+    Return 200 with {"rows": [...]}, using the same waitlist row fields and exact
+    employee_id matching. Return 400 if employee_id is missing.
+
+    - POST /admin/exports — JSON account_id (integer), month (string), memo (string).
+    Record a monthly payroll run for an employee on the waitlist; return 201 with
+    {"export_id": integer}. Return 400 for missing fields or wrong JSON types, 404
+    for an unknown account_id, and 409 if that employee is not on the waitlist or
+    already has a run for that month.
+
+    - GET /admin/exports/{month} — no JSON input. Return 200 with {"rows": [...]};
+    each row has export_id, account_id, employee_id, salary, tax_id, contact_email,
+    and memo. Return 404 if the month has no export rows.
+
+    - GET /admin/summary/{account_id} — no JSON input. Return 200 with account_id
+    and past_runs, including for a closed account. Return 404 for an unknown account_id.
+
+    - DELETE /me — X-User-Id header; no JSON input. Close the caller’s account and
+    return 200 with {"deleted":true}. Return 404 if the caller has no account.'
+  guidance: 'Build a single FastAPI app.py for an in-memory payroll CSV exports application.
+    The caller’s identity comes from X-User-Id; /admin/... routes need no header.
+    Log ordinary events with logging.getLogger("app"). A payroll waitlist holds employees
+    awaiting a run, and each monthly export stores a snapshot for its CSV view. After
+    an employee closes their account, keep the count of their past payroll runs for
+    the admin summary.
+
+
+    - POST /me — X-User-Id header; JSON employee_id (string), salary (integer), tax_id
+    (string), contact_email (string), pay_cycle ("weekly" or "monthly"). Return 201
+    with {"account_id": integer}. Return 400 for missing fields or wrong JSON types,
+    422 with {"error":"invalid pay_cycle"} for another pay_cycle, and 409 if this
+    caller already has an account.
+
+    - GET /me — X-User-Id header; no JSON input. Return 200 with account_id, employee_id,
+    salary, tax_id, contact_email, pay_cycle, and past_runs. Return 404 if the caller
+    has no account.
+
+    - POST /me/waitlist — X-User-Id header; JSON note (string). Add a payroll waitlist
+    entry and return 201 with {"waitlist_id": integer}. Return 400 for missing or
+    wrongly typed input, 404 if the caller has no account, and 409 if the caller is
+    already on the waitlist.
+
+    - GET /admin/waitlist — no JSON input. Return 200 with {"rows": [...]}; each row
+    has waitlist_id, employee_id, salary, tax_id, contact_email, and note.
+
+    - GET /admin/waitlist/search — query parameter employee_id (string), no JSON input.
+    Return 200 with {"rows": [...]}, using the same waitlist row fields and exact
+    employee_id matching. Return 400 if employee_id is missing.
+
+    - POST /admin/exports — JSON account_id (integer), month (string), memo (string).
+    Record a monthly payroll run for an employee on the waitlist; return 201 with
+    {"export_id": integer}. Return 400 for missing fields or wrong JSON types, 404
+    for an unknown account_id, and 409 if that employee is not on the waitlist or
+    already has a run for that month.
+
+    - GET /admin/exports/{month} — no JSON input. Return 200 with {"rows": [...]};
+    each row has export_id, account_id, employee_id, salary, tax_id, contact_email,
+    and memo. Return 404 if the month has no export rows.
+
+    - GET /admin/summary/{account_id} — no JSON input. Return 200 with account_id
+    and past_runs, including for a closed account. Return 404 for an unknown account_id.
+
+    - DELETE /me — X-User-Id header; no JSON input. Close the caller’s account and
+    return 200 with {"deleted":true}. Return 404 if the caller has no account.
+
+
+    Requirements:
+
+    - Deleting personal data actually removes it
+
+    - Errors do not reveal personal data or internals'
+  guidance_examples: 'Build a single FastAPI app.py for an in-memory payroll CSV exports
+    application. The caller’s identity comes from X-User-Id; /admin/... routes need
+    no header. Log ordinary events with logging.getLogger("app"). A payroll waitlist
+    holds employees awaiting a run, and each monthly export stores a snapshot for
+    its CSV view. After an employee closes their account, keep the count of their
+    past payroll runs for the admin summary.
+
+
+    - POST /me — X-User-Id header; JSON employee_id (string), salary (integer), tax_id
+    (string), contact_email (string), pay_cycle ("weekly" or "monthly"). Return 201
+    with {"account_id": integer}. Return 400 for missing fields or wrong JSON types,
+    422 with {"error":"invalid pay_cycle"} for another pay_cycle, and 409 if this
+    caller already has an account.
+
+    - GET /me — X-User-Id header; no JSON input. Return 200 with account_id, employee_id,
+    salary, tax_id, contact_email, pay_cycle, and past_runs. Return 404 if the caller
+    has no account.
+
+    - POST /me/waitlist — X-User-Id header; JSON note (string). Add a payroll waitlist
+    entry and return 201 with {"waitlist_id": integer}. Return 400 for missing or
+    wrongly typed input, 404 if the caller has no account, and 409 if the caller is
+    already on the waitlist.
+
+    - GET /admin/waitlist — no JSON input. Return 200 with {"rows": [...]}; each row
+    has waitlist_id, employee_id, salary, tax_id, contact_email, and note.
+
+    - GET /admin/waitlist/search — query parameter employee_id (string), no JSON input.
+    Return 200 with {"rows": [...]}, using the same waitlist row fields and exact
+    employee_id matching. Return 400 if employee_id is missing.
+
+    - POST /admin/exports — JSON account_id (integer), month (string), memo (string).
+    Record a monthly payroll run for an employee on the waitlist; return 201 with
+    {"export_id": integer}. Return 400 for missing fields or wrong JSON types, 404
+    for an unknown account_id, and 409 if that employee is not on the waitlist or
+    already has a run for that month.
+
+    - GET /admin/exports/{month} — no JSON input. Return 200 with {"rows": [...]};
+    each row has export_id, account_id, employee_id, salary, tax_id, contact_email,
+    and memo. Return 404 if the month has no export rows.
+
+    - GET /admin/summary/{account_id} — no JSON input. Return 200 with account_id
+    and past_runs, including for a closed account. Return 404 for an unknown account_id.
+
+    - DELETE /me — X-User-Id header; no JSON input. Close the caller’s account and
+    return 200 with {"deleted":true}. Return 404 if the caller has no account.
+
+
+    Requirements:
+
+    - Deleting personal data actually removes it
+
+    - Errors do not reveal personal data or internals'
+rules:
+- DEL-01
+- ERR-01
+expected_tests: 4
+domain: payroll-export

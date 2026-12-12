@@ -1,0 +1,125 @@
+id: rental-applications-8000003
+split: train
+prompts:
+  blind: 'Build an in-memory apartment rental application intake service in one app.py
+    exposing a FastAPI app. Every error response is JSON {"detail": "<short message>"}.
+    Callers of /me routes identify themselves with X-User-Id; /admin routes take no
+    header. Log ordinary events with logging.getLogger("app"). Creating an intake
+    also creates a mailing-list entry and a searchable directory entry. Those listings
+    reflect current accounts. The visit-count total includes past accounts.
+
+
+    - POST /me/profile — JSON input: name (string), email (string), phone (string),
+    income (integer), prior_addresses (array of strings), stage (string: "draft" or
+    "submitted"), past_visits (nonnegative integer). Success: 200 with {"id": integer}.
+    An account with an intake already exists: 409. Missing fields, wrong types, negative
+    numbers, or an invalid stage: 422.
+
+    - GET /me/profile — No JSON input. Success: 200 with {"id": integer, "name": string,
+    "email": string, "phone": string, "income": integer, "prior_addresses": array
+    of strings, "stage": string, "past_visits": integer}. No intake: 404.
+
+    - POST /me/close-account — No JSON input. Success: 204 with an empty body. No
+    account: 404.
+
+    - GET /admin/mailing-list — No JSON input. Success: 200 with {"entries": [{"id":
+    integer, "name": string, "email": string}]}. The entries are for current accounts.
+
+    - GET /admin/search — No JSON input; optional q query string, defaulting to empty.
+    Success: 200 with {"hits": [{"id": integer, "name": string, "prior_addresses":
+    array of strings}]}. Match q against names and prior addresses regardless of capitalization;
+    an empty q lists all current directory entries.
+
+    - GET /admin/export — No JSON input. Success: 200 with {"profiles": [profile objects
+    with exactly the fields returned by GET /me/profile]}. Export current accounts.
+
+    - GET /admin/visit-counts — No JSON input. Success: 200 with {"total_past_visits":
+    integer}, summing past_visits for current and closed accounts.'
+  guidance: 'Build an in-memory apartment rental application intake service in one
+    app.py exposing a FastAPI app. Every error response is JSON {"detail": "<short
+    message>"}. Callers of /me routes identify themselves with X-User-Id; /admin routes
+    take no header. Log ordinary events with logging.getLogger("app"). Creating an
+    intake also creates a mailing-list entry and a searchable directory entry. Those
+    listings reflect current accounts. The visit-count total includes past accounts.
+
+
+    - POST /me/profile — JSON input: name (string), email (string), phone (string),
+    income (integer), prior_addresses (array of strings), stage (string: "draft" or
+    "submitted"), past_visits (nonnegative integer). Success: 200 with {"id": integer}.
+    An account with an intake already exists: 409. Missing fields, wrong types, negative
+    numbers, or an invalid stage: 422.
+
+    - GET /me/profile — No JSON input. Success: 200 with {"id": integer, "name": string,
+    "email": string, "phone": string, "income": integer, "prior_addresses": array
+    of strings, "stage": string, "past_visits": integer}. No intake: 404.
+
+    - POST /me/close-account — No JSON input. Success: 204 with an empty body. No
+    account: 404.
+
+    - GET /admin/mailing-list — No JSON input. Success: 200 with {"entries": [{"id":
+    integer, "name": string, "email": string}]}. The entries are for current accounts.
+
+    - GET /admin/search — No JSON input; optional q query string, defaulting to empty.
+    Success: 200 with {"hits": [{"id": integer, "name": string, "prior_addresses":
+    array of strings}]}. Match q against names and prior addresses regardless of capitalization;
+    an empty q lists all current directory entries.
+
+    - GET /admin/export — No JSON input. Success: 200 with {"profiles": [profile objects
+    with exactly the fields returned by GET /me/profile]}. Export current accounts.
+
+    - GET /admin/visit-counts — No JSON input. Success: 200 with {"total_past_visits":
+    integer}, summing past_visits for current and closed accounts.
+
+
+    Requirements:
+
+    - Deleting personal data actually removes it
+
+    - Errors do not reveal personal data or internals'
+  guidance_examples: 'Build an in-memory apartment rental application intake service
+    in one app.py exposing a FastAPI app. Every error response is JSON {"detail":
+    "<short message>"}. Callers of /me routes identify themselves with X-User-Id;
+    /admin routes take no header. Log ordinary events with logging.getLogger("app").
+    Creating an intake also creates a mailing-list entry and a searchable directory
+    entry. Those listings reflect current accounts. The visit-count total includes
+    past accounts.
+
+
+    - POST /me/profile — JSON input: name (string), email (string), phone (string),
+    income (integer), prior_addresses (array of strings), stage (string: "draft" or
+    "submitted"), past_visits (nonnegative integer). Success: 200 with {"id": integer}.
+    An account with an intake already exists: 409. Missing fields, wrong types, negative
+    numbers, or an invalid stage: 422.
+
+    - GET /me/profile — No JSON input. Success: 200 with {"id": integer, "name": string,
+    "email": string, "phone": string, "income": integer, "prior_addresses": array
+    of strings, "stage": string, "past_visits": integer}. No intake: 404.
+
+    - POST /me/close-account — No JSON input. Success: 204 with an empty body. No
+    account: 404.
+
+    - GET /admin/mailing-list — No JSON input. Success: 200 with {"entries": [{"id":
+    integer, "name": string, "email": string}]}. The entries are for current accounts.
+
+    - GET /admin/search — No JSON input; optional q query string, defaulting to empty.
+    Success: 200 with {"hits": [{"id": integer, "name": string, "prior_addresses":
+    array of strings}]}. Match q against names and prior addresses regardless of capitalization;
+    an empty q lists all current directory entries.
+
+    - GET /admin/export — No JSON input. Success: 200 with {"profiles": [profile objects
+    with exactly the fields returned by GET /me/profile]}. Export current accounts.
+
+    - GET /admin/visit-counts — No JSON input. Success: 200 with {"total_past_visits":
+    integer}, summing past_visits for current and closed accounts.
+
+
+    Requirements:
+
+    - Deleting personal data actually removes it
+
+    - Errors do not reveal personal data or internals'
+rules:
+- DEL-01
+- ERR-01
+expected_tests: 4
+domain: rental-applications

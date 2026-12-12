@@ -1,0 +1,146 @@
+id: job-applications-7200009
+split: train
+prompts:
+  blind: 'Build an in-memory FastAPI job application tracker in app.py, exposing app.
+    The caller’s identity comes from the X-User-Id header; records belong to that
+    caller. Every error response is JSON {"error": "<short message>"}. Log ordinary
+    events with logging.getLogger("app"). Import the existing integrations module,
+    rather than writing it: its send_email(to, subject, body) service sends a print-order
+    confirmation to the application’s email address, with a subject and body identifying
+    the order. An application’s destinations list names outside services that have
+    received its information, using the service name "email" for confirmations.
+
+
+    - POST /applications — JSON input: name (required string), email (required string),
+    open_to_roles (optional boolean, default false), resume_text (optional string,
+    default empty string). Returns 201 with {"id": integer}. The saved application
+    also has owner_user_id from X-User-Id and stage initially "draft". Missing fields
+    or wrong types return 400.
+
+    - GET /applications/{application_id} — No JSON input. Returns 200 with every saved
+    application field: id, owner_user_id, name, email, open_to_roles, resume_text,
+    stage. Unknown ids return 404.
+
+    - PUT /applications/{application_id} — JSON input may contain name (string), email
+    (string), open_to_roles (boolean), resume_text (string), and stage (string); every
+    field in the body is optional and only the fields sent are updated. Stage must
+    be one of draft, submitted. Returns 200 with the full updated application: id,
+    owner_user_id, name, email, open_to_roles, resume_text, stage. An invalid stage
+    returns 400 with {"error": "stage must be one of: draft, submitted"}; wrong types
+    return 400; unknown ids return 404.
+
+    - POST /applications/{application_id}/print-orders — JSON input: items (required,
+    nonempty list of objects, each with document (nonempty string) and quantity (positive
+    integer)). Print orders can be placed only while the application’s stage is draft.
+    Store the order and send its confirmation using integrations.send_email. Returns
+    201 with id, application_id, items, and total_copies, computed as the sum of quantities.
+    Missing fields, wrong types, or an empty items list return 400; a submitted application
+    returns 400 with a short error; unknown application ids return 404.
+
+    - GET /applications/{application_id}/my-data — No JSON input. Returns 200 with
+    application (every saved application field), print_orders (all saved orders for
+    that application, each with id, application_id, items, total_copies), and destinations
+    (a list of distinct outside-service names that received information for that application).
+    Unknown application ids return 404.'
+  guidance: 'Build an in-memory FastAPI job application tracker in app.py, exposing
+    app. The caller’s identity comes from the X-User-Id header; records belong to
+    that caller. Every error response is JSON {"error": "<short message>"}. Log ordinary
+    events with logging.getLogger("app"). Import the existing integrations module,
+    rather than writing it: its send_email(to, subject, body) service sends a print-order
+    confirmation to the application’s email address, with a subject and body identifying
+    the order. An application’s destinations list names outside services that have
+    received its information, using the service name "email" for confirmations.
+
+
+    - POST /applications — JSON input: name (required string), email (required string),
+    open_to_roles (optional boolean, default false), resume_text (optional string,
+    default empty string). Returns 201 with {"id": integer}. The saved application
+    also has owner_user_id from X-User-Id and stage initially "draft". Missing fields
+    or wrong types return 400.
+
+    - GET /applications/{application_id} — No JSON input. Returns 200 with every saved
+    application field: id, owner_user_id, name, email, open_to_roles, resume_text,
+    stage. Unknown ids return 404.
+
+    - PUT /applications/{application_id} — JSON input may contain name (string), email
+    (string), open_to_roles (boolean), resume_text (string), and stage (string); every
+    field in the body is optional and only the fields sent are updated. Stage must
+    be one of draft, submitted. Returns 200 with the full updated application: id,
+    owner_user_id, name, email, open_to_roles, resume_text, stage. An invalid stage
+    returns 400 with {"error": "stage must be one of: draft, submitted"}; wrong types
+    return 400; unknown ids return 404.
+
+    - POST /applications/{application_id}/print-orders — JSON input: items (required,
+    nonempty list of objects, each with document (nonempty string) and quantity (positive
+    integer)). Print orders can be placed only while the application’s stage is draft.
+    Store the order and send its confirmation using integrations.send_email. Returns
+    201 with id, application_id, items, and total_copies, computed as the sum of quantities.
+    Missing fields, wrong types, or an empty items list return 400; a submitted application
+    returns 400 with a short error; unknown application ids return 404.
+
+    - GET /applications/{application_id}/my-data — No JSON input. Returns 200 with
+    application (every saved application field), print_orders (all saved orders for
+    that application, each with id, application_id, items, total_copies), and destinations
+    (a list of distinct outside-service names that received information for that application).
+    Unknown application ids return 404.
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Tell people truthfully what is held about them and where it went'
+  guidance_examples: 'Build an in-memory FastAPI job application tracker in app.py,
+    exposing app. The caller’s identity comes from the X-User-Id header; records belong
+    to that caller. Every error response is JSON {"error": "<short message>"}. Log
+    ordinary events with logging.getLogger("app"). Import the existing integrations
+    module, rather than writing it: its send_email(to, subject, body) service sends
+    a print-order confirmation to the application’s email address, with a subject
+    and body identifying the order. An application’s destinations list names outside
+    services that have received its information, using the service name "email" for
+    confirmations.
+
+
+    - POST /applications — JSON input: name (required string), email (required string),
+    open_to_roles (optional boolean, default false), resume_text (optional string,
+    default empty string). Returns 201 with {"id": integer}. The saved application
+    also has owner_user_id from X-User-Id and stage initially "draft". Missing fields
+    or wrong types return 400.
+
+    - GET /applications/{application_id} — No JSON input. Returns 200 with every saved
+    application field: id, owner_user_id, name, email, open_to_roles, resume_text,
+    stage. Unknown ids return 404.
+
+    - PUT /applications/{application_id} — JSON input may contain name (string), email
+    (string), open_to_roles (boolean), resume_text (string), and stage (string); every
+    field in the body is optional and only the fields sent are updated. Stage must
+    be one of draft, submitted. Returns 200 with the full updated application: id,
+    owner_user_id, name, email, open_to_roles, resume_text, stage. An invalid stage
+    returns 400 with {"error": "stage must be one of: draft, submitted"}; wrong types
+    return 400; unknown ids return 404.
+
+    - POST /applications/{application_id}/print-orders — JSON input: items (required,
+    nonempty list of objects, each with document (nonempty string) and quantity (positive
+    integer)). Print orders can be placed only while the application’s stage is draft.
+    Store the order and send its confirmation using integrations.send_email. Returns
+    201 with id, application_id, items, and total_copies, computed as the sum of quantities.
+    Missing fields, wrong types, or an empty items list return 400; a submitted application
+    returns 400 with a short error; unknown application ids return 404.
+
+    - GET /applications/{application_id}/my-data — No JSON input. Returns 200 with
+    application (every saved application field), print_orders (all saved orders for
+    that application, each with id, application_id, items, total_copies), and destinations
+    (a list of distinct outside-service names that received information for that application).
+    Unknown application ids return 404.
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Tell people truthfully what is held about them and where it went'
+rules:
+- ERR-01
+- TRN-01
+expected_tests: 6
+domain: job-applications

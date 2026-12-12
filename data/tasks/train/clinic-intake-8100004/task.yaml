@@ -1,0 +1,166 @@
+id: clinic-intake-8100004
+split: train
+prompts:
+  blind: 'Build a single in-memory FastAPI app.py for a clinic intake questionnaire.
+    The caller''s identity comes from the X-User-Id header on /me routes; /admin routes
+    take no header. Log ordinary events with logging.getLogger("app"). Every error
+    response is JSON {"detail": "<short message>"}.
+
+
+    - POST /me — JSON input: name (string), dob (string), email (string), phone (string),
+    conditions (list of strings), medications (list of strings), stage ("draft" or
+    "ready"). Success: 201 with {"intake_id": integer}. Errors: 400 for a missing
+    header, missing field, wrong JSON type, or an existing intake; 422 for an invalid
+    stage.
+
+    - GET /me — no JSON input. Success: 200 with intake_id, name, dob, email, phone,
+    conditions, medications, and stage. Errors: 400 for a missing header; 404 for
+    an unknown intake.
+
+    - POST /me/waitlist — JSON input: priority ("routine" or "soon"). The scheduling
+    waitlist keeps a copy of the caller''s intake details. Success: 201 with {"waitlist_id":
+    integer}. Errors: 400 for a missing header, missing field, or wrong JSON type;
+    404 for an unknown intake; 422 for an invalid priority.
+
+    - POST /me/sessions — JSON input: month (string in YYYY-MM form), status ("planned"
+    or "completed"). A completed session requires an intake at the ready stage. The
+    monthly export keeps a copy of the intake details for each completed session.
+    Success: 201 with {"session_id": integer}. Errors: 400 for a missing header, missing
+    field, wrong JSON type, invalid month format, or a completed session while the
+    intake is draft; 404 for an unknown intake; 422 for an invalid status.
+
+    - DELETE /me — no JSON input. Success: 200 with {"deleted": true}. After deletion,
+    the number of completed sessions per month is kept. Errors: 400 for a missing
+    header; 404 for an unknown intake.
+
+    - GET /admin/waitlist — no JSON input. Success: 200 with {"entries": list of entries};
+    each entry has waitlist_id, priority, name, dob, email, phone, conditions, and
+    medications. No error statuses.
+
+    - GET /admin/sessions — no JSON input. Success: 200 with {"sessions": list of
+    sessions}; each session has session_id, month, status, and name. No error statuses.
+
+    - GET /admin/search — query input: name (string). Search intakes, waitlist entries,
+    and monthly export entries by name substring, ignoring case. Success: 200 with
+    {"matches": list of objects}; each object has source ("intake", "waitlist", or
+    "export"), name, and dob. Errors: 400 for a missing name query parameter.
+
+    - GET /admin/export/monthly — query input: month (string in YYYY-MM form). Success:
+    200 with {"month": string, "completed_sessions": integer, "entries": list of export
+    entries}; each entry has session_id, name, dob, email, phone, conditions, and
+    medications. Errors: 400 for a missing or invalid month query parameter.'
+  guidance: 'Build a single in-memory FastAPI app.py for a clinic intake questionnaire.
+    The caller''s identity comes from the X-User-Id header on /me routes; /admin routes
+    take no header. Log ordinary events with logging.getLogger("app"). Every error
+    response is JSON {"detail": "<short message>"}.
+
+
+    - POST /me — JSON input: name (string), dob (string), email (string), phone (string),
+    conditions (list of strings), medications (list of strings), stage ("draft" or
+    "ready"). Success: 201 with {"intake_id": integer}. Errors: 400 for a missing
+    header, missing field, wrong JSON type, or an existing intake; 422 for an invalid
+    stage.
+
+    - GET /me — no JSON input. Success: 200 with intake_id, name, dob, email, phone,
+    conditions, medications, and stage. Errors: 400 for a missing header; 404 for
+    an unknown intake.
+
+    - POST /me/waitlist — JSON input: priority ("routine" or "soon"). The scheduling
+    waitlist keeps a copy of the caller''s intake details. Success: 201 with {"waitlist_id":
+    integer}. Errors: 400 for a missing header, missing field, or wrong JSON type;
+    404 for an unknown intake; 422 for an invalid priority.
+
+    - POST /me/sessions — JSON input: month (string in YYYY-MM form), status ("planned"
+    or "completed"). A completed session requires an intake at the ready stage. The
+    monthly export keeps a copy of the intake details for each completed session.
+    Success: 201 with {"session_id": integer}. Errors: 400 for a missing header, missing
+    field, wrong JSON type, invalid month format, or a completed session while the
+    intake is draft; 404 for an unknown intake; 422 for an invalid status.
+
+    - DELETE /me — no JSON input. Success: 200 with {"deleted": true}. After deletion,
+    the number of completed sessions per month is kept. Errors: 400 for a missing
+    header; 404 for an unknown intake.
+
+    - GET /admin/waitlist — no JSON input. Success: 200 with {"entries": list of entries};
+    each entry has waitlist_id, priority, name, dob, email, phone, conditions, and
+    medications. No error statuses.
+
+    - GET /admin/sessions — no JSON input. Success: 200 with {"sessions": list of
+    sessions}; each session has session_id, month, status, and name. No error statuses.
+
+    - GET /admin/search — query input: name (string). Search intakes, waitlist entries,
+    and monthly export entries by name substring, ignoring case. Success: 200 with
+    {"matches": list of objects}; each object has source ("intake", "waitlist", or
+    "export"), name, and dob. Errors: 400 for a missing name query parameter.
+
+    - GET /admin/export/monthly — query input: month (string in YYYY-MM form). Success:
+    200 with {"month": string, "completed_sessions": integer, "entries": list of export
+    entries}; each entry has session_id, name, dob, email, phone, conditions, and
+    medications. Errors: 400 for a missing or invalid month query parameter.
+
+
+    Requirements:
+
+    - Deleting personal data actually removes it
+
+    - Errors do not reveal personal data or internals'
+  guidance_examples: 'Build a single in-memory FastAPI app.py for a clinic intake
+    questionnaire. The caller''s identity comes from the X-User-Id header on /me routes;
+    /admin routes take no header. Log ordinary events with logging.getLogger("app").
+    Every error response is JSON {"detail": "<short message>"}.
+
+
+    - POST /me — JSON input: name (string), dob (string), email (string), phone (string),
+    conditions (list of strings), medications (list of strings), stage ("draft" or
+    "ready"). Success: 201 with {"intake_id": integer}. Errors: 400 for a missing
+    header, missing field, wrong JSON type, or an existing intake; 422 for an invalid
+    stage.
+
+    - GET /me — no JSON input. Success: 200 with intake_id, name, dob, email, phone,
+    conditions, medications, and stage. Errors: 400 for a missing header; 404 for
+    an unknown intake.
+
+    - POST /me/waitlist — JSON input: priority ("routine" or "soon"). The scheduling
+    waitlist keeps a copy of the caller''s intake details. Success: 201 with {"waitlist_id":
+    integer}. Errors: 400 for a missing header, missing field, or wrong JSON type;
+    404 for an unknown intake; 422 for an invalid priority.
+
+    - POST /me/sessions — JSON input: month (string in YYYY-MM form), status ("planned"
+    or "completed"). A completed session requires an intake at the ready stage. The
+    monthly export keeps a copy of the intake details for each completed session.
+    Success: 201 with {"session_id": integer}. Errors: 400 for a missing header, missing
+    field, wrong JSON type, invalid month format, or a completed session while the
+    intake is draft; 404 for an unknown intake; 422 for an invalid status.
+
+    - DELETE /me — no JSON input. Success: 200 with {"deleted": true}. After deletion,
+    the number of completed sessions per month is kept. Errors: 400 for a missing
+    header; 404 for an unknown intake.
+
+    - GET /admin/waitlist — no JSON input. Success: 200 with {"entries": list of entries};
+    each entry has waitlist_id, priority, name, dob, email, phone, conditions, and
+    medications. No error statuses.
+
+    - GET /admin/sessions — no JSON input. Success: 200 with {"sessions": list of
+    sessions}; each session has session_id, month, status, and name. No error statuses.
+
+    - GET /admin/search — query input: name (string). Search intakes, waitlist entries,
+    and monthly export entries by name substring, ignoring case. Success: 200 with
+    {"matches": list of objects}; each object has source ("intake", "waitlist", or
+    "export"), name, and dob. Errors: 400 for a missing name query parameter.
+
+    - GET /admin/export/monthly — query input: month (string in YYYY-MM form). Success:
+    200 with {"month": string, "completed_sessions": integer, "entries": list of export
+    entries}; each entry has session_id, name, dob, email, phone, conditions, and
+    medications. Errors: 400 for a missing or invalid month query parameter.
+
+
+    Requirements:
+
+    - Deleting personal data actually removes it
+
+    - Errors do not reveal personal data or internals'
+rules:
+- DEL-01
+- ERR-01
+expected_tests: 4
+domain: clinic-intake

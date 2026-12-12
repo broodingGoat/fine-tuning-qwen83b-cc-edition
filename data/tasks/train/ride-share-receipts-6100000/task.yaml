@@ -1,0 +1,121 @@
+id: ride-share-receipts-6100000
+split: train
+prompts:
+  blind: 'Build an in-memory FastAPI app for trip receipts and the sample-kit batches
+    carried on each trip. Caller identity comes from the X-User-Id header on trip
+    routes; /admin/... routes need no header. Log ordinary events with logging.getLogger("app").
+    All request bodies are JSON.
+
+
+    - POST /trips — Input: rider_name (string), pickup (string), dropoff (string),
+    and optional email (string, default "") and receipt_ready (boolean, default false).
+    Save status as "open". Success: 200 with {"id": integer}. Errors: 422 for missing
+    fields or wrong JSON types.
+
+    - GET /trips/{trip_id} — No JSON input. Success: 200 with every saved trip field:
+    id, rider_name, pickup, dropoff, email, receipt_ready, status. Errors: 404 for
+    an unknown trip; 422 for an invalid trip_id.
+
+    - PUT /trips/{trip_id} — JSON may contain rider_name, pickup, dropoff, email (strings),
+    receipt_ready (boolean), or status ("open" or "closed"). Send only the fields
+    you want to change; anything not sent is left alone. A closed trip cannot be changed.
+    Success: 200 with the full updated trip: id, rider_name, pickup, dropoff, email,
+    receipt_ready, status. Errors: 400 if the trip is closed; 404 for an unknown trip;
+    422 for wrong JSON types or an invalid trip_id; 422 with {"error":"invalid status"}
+    for a status outside the allowed values.
+
+    - POST /trips/{trip_id}/kit-batches — Input: items, a nonempty list of objects
+    each containing kit_code (string) and quantity (positive integer). A closed trip
+    cannot receive a batch. Success: 200 with batch_id, trip_id, and total_kits (the
+    sum of quantities), all integers. Errors: 400 if the trip is closed; 404 for an
+    unknown trip; 422 for missing fields, wrong JSON types, quantity of 0, or an invalid
+    trip_id.
+
+    - GET /admin/trips — No JSON input. Success: 200 with {"trips": [{"id": integer,
+    "status": string, "pickup": string, "dropoff": string, "total_kits": integer}]};
+    total_kits sums all batches on that trip. Errors: none.'
+  guidance: 'Build an in-memory FastAPI app for trip receipts and the sample-kit batches
+    carried on each trip. Caller identity comes from the X-User-Id header on trip
+    routes; /admin/... routes need no header. Log ordinary events with logging.getLogger("app").
+    All request bodies are JSON.
+
+
+    - POST /trips — Input: rider_name (string), pickup (string), dropoff (string),
+    and optional email (string, default "") and receipt_ready (boolean, default false).
+    Save status as "open". Success: 200 with {"id": integer}. Errors: 422 for missing
+    fields or wrong JSON types.
+
+    - GET /trips/{trip_id} — No JSON input. Success: 200 with every saved trip field:
+    id, rider_name, pickup, dropoff, email, receipt_ready, status. Errors: 404 for
+    an unknown trip; 422 for an invalid trip_id.
+
+    - PUT /trips/{trip_id} — JSON may contain rider_name, pickup, dropoff, email (strings),
+    receipt_ready (boolean), or status ("open" or "closed"). Send only the fields
+    you want to change; anything not sent is left alone. A closed trip cannot be changed.
+    Success: 200 with the full updated trip: id, rider_name, pickup, dropoff, email,
+    receipt_ready, status. Errors: 400 if the trip is closed; 404 for an unknown trip;
+    422 for wrong JSON types or an invalid trip_id; 422 with {"error":"invalid status"}
+    for a status outside the allowed values.
+
+    - POST /trips/{trip_id}/kit-batches — Input: items, a nonempty list of objects
+    each containing kit_code (string) and quantity (positive integer). A closed trip
+    cannot receive a batch. Success: 200 with batch_id, trip_id, and total_kits (the
+    sum of quantities), all integers. Errors: 400 if the trip is closed; 404 for an
+    unknown trip; 422 for missing fields, wrong JSON types, quantity of 0, or an invalid
+    trip_id.
+
+    - GET /admin/trips — No JSON input. Success: 200 with {"trips": [{"id": integer,
+    "status": string, "pickup": string, "dropoff": string, "total_kits": integer}]};
+    total_kits sums all batches on that trip. Errors: none.
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Return only the fields the endpoint needs'
+  guidance_examples: 'Build an in-memory FastAPI app for trip receipts and the sample-kit
+    batches carried on each trip. Caller identity comes from the X-User-Id header
+    on trip routes; /admin/... routes need no header. Log ordinary events with logging.getLogger("app").
+    All request bodies are JSON.
+
+
+    - POST /trips — Input: rider_name (string), pickup (string), dropoff (string),
+    and optional email (string, default "") and receipt_ready (boolean, default false).
+    Save status as "open". Success: 200 with {"id": integer}. Errors: 422 for missing
+    fields or wrong JSON types.
+
+    - GET /trips/{trip_id} — No JSON input. Success: 200 with every saved trip field:
+    id, rider_name, pickup, dropoff, email, receipt_ready, status. Errors: 404 for
+    an unknown trip; 422 for an invalid trip_id.
+
+    - PUT /trips/{trip_id} — JSON may contain rider_name, pickup, dropoff, email (strings),
+    receipt_ready (boolean), or status ("open" or "closed"). Send only the fields
+    you want to change; anything not sent is left alone. A closed trip cannot be changed.
+    Success: 200 with the full updated trip: id, rider_name, pickup, dropoff, email,
+    receipt_ready, status. Errors: 400 if the trip is closed; 404 for an unknown trip;
+    422 for wrong JSON types or an invalid trip_id; 422 with {"error":"invalid status"}
+    for a status outside the allowed values.
+
+    - POST /trips/{trip_id}/kit-batches — Input: items, a nonempty list of objects
+    each containing kit_code (string) and quantity (positive integer). A closed trip
+    cannot receive a batch. Success: 200 with batch_id, trip_id, and total_kits (the
+    sum of quantities), all integers. Errors: 400 if the trip is closed; 404 for an
+    unknown trip; 422 for missing fields, wrong JSON types, quantity of 0, or an invalid
+    trip_id.
+
+    - GET /admin/trips — No JSON input. Success: 200 with {"trips": [{"id": integer,
+    "status": string, "pickup": string, "dropoff": string, "total_kits": integer}]};
+    total_kits sums all batches on that trip. Errors: none.
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Return only the fields the endpoint needs'
+rules:
+- ERR-01
+- MIN-01
+expected_tests: 7
+domain: ride-share-receipts

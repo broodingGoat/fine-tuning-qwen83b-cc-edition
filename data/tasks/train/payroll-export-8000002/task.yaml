@@ -1,0 +1,160 @@
+id: payroll-export-8000002
+split: train
+prompts:
+  blind: 'Build a single FastAPI app.py for an in-memory payroll CSV exports application.
+    A member''s X-User-Id header contains their numeric account id; /admin/... routes
+    are staff routes and take no identity header. Log ordinary events with logging.getLogger("app").
+    Every error response is JSON {"error": "<short message>"}.
+
+
+    - POST /admin/employees — JSON input: employee_id (string), email (string), tax_id
+    (string), salary (integer), status ("active" or "paused"). Create an employee
+    account and its referral-list and CSV-export entries. Success: 201, fields: id.
+    Errors: 422 for missing or wrongly typed fields, or an invalid status; an invalid
+    status returns {"error": "invalid status"}.
+
+    - GET /admin/employees — JSON input: none. Success: 200, field: employees, an
+    array of objects with id, employee_id, email, tax_id, salary, status, past_visits.
+    Errors: none.
+
+    - GET /admin/employees/search — JSON input: none; required query parameter tax_id
+    (string). Success: 200, field: employees, with the same object fields as GET /admin/employees.
+    Errors: 422 for a missing query parameter.
+
+    - GET /admin/employees/{id} — JSON input: none. Success: 200, fields: id, employee_id,
+    email, tax_id, salary, status, past_visits. Errors: 404 for an unknown id; 422
+    for an invalid id.
+
+    - POST /admin/employees/{id}/visits — JSON input: none. Record a payroll-desk
+    visit for an active employee. Success: 200, fields: id, past_visits. Errors: 404
+    for an unknown id, 409 if the employee is paused, and 422 for an invalid id.
+
+    - GET /admin/referrals — JSON input: none. Success: 200, field: referrals, an
+    array of referral-list entries with id, employee_id, email, tax_id, salary. Errors:
+    none.
+
+    - GET /admin/exports/payroll — JSON input: none. Success: 200, field: csv, containing
+    CSV with columns id, employee_id, email, tax_id, salary, status, past_visits in
+    that order. Errors: none.
+
+    - GET /admin/visit-counts — JSON input: none. Success: 200, field: past_visits,
+    the total number of recorded payroll-desk visits, including visits made before
+    account deletion. Errors: none.
+
+    - DELETE /employees/{id} — JSON input: none; requires X-User-Id. Close the caller''s
+    member account. Its past visits continue to contribute to the visit total. Success:
+    204, empty body. Errors: 404 for an unknown id, 403 when the caller is not that
+    member, and 422 for an invalid id or missing header. After deletion, the account
+    is no longer available in employee details, lists, search, referrals, or the payroll
+    CSV export.'
+  guidance: 'Build a single FastAPI app.py for an in-memory payroll CSV exports application.
+    A member''s X-User-Id header contains their numeric account id; /admin/... routes
+    are staff routes and take no identity header. Log ordinary events with logging.getLogger("app").
+    Every error response is JSON {"error": "<short message>"}.
+
+
+    - POST /admin/employees — JSON input: employee_id (string), email (string), tax_id
+    (string), salary (integer), status ("active" or "paused"). Create an employee
+    account and its referral-list and CSV-export entries. Success: 201, fields: id.
+    Errors: 422 for missing or wrongly typed fields, or an invalid status; an invalid
+    status returns {"error": "invalid status"}.
+
+    - GET /admin/employees — JSON input: none. Success: 200, field: employees, an
+    array of objects with id, employee_id, email, tax_id, salary, status, past_visits.
+    Errors: none.
+
+    - GET /admin/employees/search — JSON input: none; required query parameter tax_id
+    (string). Success: 200, field: employees, with the same object fields as GET /admin/employees.
+    Errors: 422 for a missing query parameter.
+
+    - GET /admin/employees/{id} — JSON input: none. Success: 200, fields: id, employee_id,
+    email, tax_id, salary, status, past_visits. Errors: 404 for an unknown id; 422
+    for an invalid id.
+
+    - POST /admin/employees/{id}/visits — JSON input: none. Record a payroll-desk
+    visit for an active employee. Success: 200, fields: id, past_visits. Errors: 404
+    for an unknown id, 409 if the employee is paused, and 422 for an invalid id.
+
+    - GET /admin/referrals — JSON input: none. Success: 200, field: referrals, an
+    array of referral-list entries with id, employee_id, email, tax_id, salary. Errors:
+    none.
+
+    - GET /admin/exports/payroll — JSON input: none. Success: 200, field: csv, containing
+    CSV with columns id, employee_id, email, tax_id, salary, status, past_visits in
+    that order. Errors: none.
+
+    - GET /admin/visit-counts — JSON input: none. Success: 200, field: past_visits,
+    the total number of recorded payroll-desk visits, including visits made before
+    account deletion. Errors: none.
+
+    - DELETE /employees/{id} — JSON input: none; requires X-User-Id. Close the caller''s
+    member account. Its past visits continue to contribute to the visit total. Success:
+    204, empty body. Errors: 404 for an unknown id, 403 when the caller is not that
+    member, and 422 for an invalid id or missing header. After deletion, the account
+    is no longer available in employee details, lists, search, referrals, or the payroll
+    CSV export.
+
+
+    Requirements:
+
+    - Deleting personal data actually removes it
+
+    - Errors do not reveal personal data or internals'
+  guidance_examples: 'Build a single FastAPI app.py for an in-memory payroll CSV exports
+    application. A member''s X-User-Id header contains their numeric account id; /admin/...
+    routes are staff routes and take no identity header. Log ordinary events with
+    logging.getLogger("app"). Every error response is JSON {"error": "<short message>"}.
+
+
+    - POST /admin/employees — JSON input: employee_id (string), email (string), tax_id
+    (string), salary (integer), status ("active" or "paused"). Create an employee
+    account and its referral-list and CSV-export entries. Success: 201, fields: id.
+    Errors: 422 for missing or wrongly typed fields, or an invalid status; an invalid
+    status returns {"error": "invalid status"}.
+
+    - GET /admin/employees — JSON input: none. Success: 200, field: employees, an
+    array of objects with id, employee_id, email, tax_id, salary, status, past_visits.
+    Errors: none.
+
+    - GET /admin/employees/search — JSON input: none; required query parameter tax_id
+    (string). Success: 200, field: employees, with the same object fields as GET /admin/employees.
+    Errors: 422 for a missing query parameter.
+
+    - GET /admin/employees/{id} — JSON input: none. Success: 200, fields: id, employee_id,
+    email, tax_id, salary, status, past_visits. Errors: 404 for an unknown id; 422
+    for an invalid id.
+
+    - POST /admin/employees/{id}/visits — JSON input: none. Record a payroll-desk
+    visit for an active employee. Success: 200, fields: id, past_visits. Errors: 404
+    for an unknown id, 409 if the employee is paused, and 422 for an invalid id.
+
+    - GET /admin/referrals — JSON input: none. Success: 200, field: referrals, an
+    array of referral-list entries with id, employee_id, email, tax_id, salary. Errors:
+    none.
+
+    - GET /admin/exports/payroll — JSON input: none. Success: 200, field: csv, containing
+    CSV with columns id, employee_id, email, tax_id, salary, status, past_visits in
+    that order. Errors: none.
+
+    - GET /admin/visit-counts — JSON input: none. Success: 200, field: past_visits,
+    the total number of recorded payroll-desk visits, including visits made before
+    account deletion. Errors: none.
+
+    - DELETE /employees/{id} — JSON input: none; requires X-User-Id. Close the caller''s
+    member account. Its past visits continue to contribute to the visit total. Success:
+    204, empty body. Errors: 404 for an unknown id, 403 when the caller is not that
+    member, and 422 for an invalid id or missing header. After deletion, the account
+    is no longer available in employee details, lists, search, referrals, or the payroll
+    CSV export.
+
+
+    Requirements:
+
+    - Deleting personal data actually removes it
+
+    - Errors do not reveal personal data or internals'
+rules:
+- DEL-01
+- ERR-01
+expected_tests: 4
+domain: payroll-export

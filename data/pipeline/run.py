@@ -97,8 +97,9 @@ def make_pack(req: dict, model: str, rb: RunBudget, rules: dict, staging: Path, 
         tail = _ref_failure_log(staging / task_id) if probs and any("reference" in x for x in probs) else ""
         if not probs:
             dest = harness.TRAIN_DIR / task_id
-            if dest.exists():
-                shutil.rmtree(dest)
+            if dest.exists():  # parallel runs with the same --seed would overwrite each other's packs
+                log.append({"task": task_id, "problems": ["task id already exists; use a distinct --seed"]})
+                return None
             shutil.move(str(staging / task_id), dest)
             return dest
         prompt = (req["prompt"] + "\n\nYour previous answer:\n" + r["text"] +
@@ -116,7 +117,7 @@ def main(argv=None) -> int:
     ap.add_argument("--plan", type=int, default=0, help="total planned requests (default: -n)")
     ap.add_argument("--conventions", action="store_true", help="batch-2 bulleted specs with explicit, varied status codes")
     ap.add_argument("--partial-consent", action="store_true", help="batch-3 partial-update consent route + no-body POST")
-    ap.add_argument("--kind", choices=["lifecycle", "logging", "crashproof", "minimize", "general"],
+    ap.add_argument("--kind", choices=["lifecycle", "logging", "crashproof", "minimize", "general", "specfollow", "deletion", "purpose"],
                     help="batch-4 slice (implies --conventions); general = rules-free functional tasks")
     ap.add_argument("--seeds", type=Path, help="repo seed ideas (pipeline.repo_ideas); round-robin by repo")
     ap.add_argument("--tag", default="pilot")

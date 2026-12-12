@@ -1,0 +1,140 @@
+id: newsletter-signup-7100007
+split: train
+prompts:
+  blind: 'Build a single-file FastAPI newsletter subscriptions app (`app.py`) with
+    an exported `app` and an in-memory store. The caller''s identity comes from the
+    `X-User-Id` header; `/admin/...` routes take no header. Log ordinary events with
+    `logging.getLogger("app")`. Every error response is JSON {"error": "<short message>"}.
+
+
+    - **POST /subscriptions** — JSON input: required `email` (nonempty string), `name`
+    (nonempty string), and `interests` (one of `general`, `events`, `paused`); optional
+    `weekly_digest` (boolean, default `false`) and `signup_note` (string, default
+    `""`). Success: **201**, returning `id`. Errors: **400** for missing fields, wrong
+    types, empty strings, or a missing `X-User-Id`; **422** for invalid `interests`,
+    with `{"error":"invalid interests"}`; **409** if the email already has a subscription.
+
+    - **GET /subscriptions/{subscription_id}** — No JSON input. Success: **200**,
+    returning `id`, `email`, `name`, `interests`, `weekly_digest`, and `signup_note`.
+    Errors: **400** for a missing `X-User-Id`; **404** for an unknown subscription
+    ID.
+
+    - **PATCH /subscriptions/{subscription_id}** — JSON input may contain `email`,
+    `name`, `interests`, `weekly_digest`, and `signup_note` with the types above;
+    every field in the body is optional and only the fields sent are updated. Success:
+    **200**, returning the full updated record: `id`, `email`, `name`, `interests`,
+    `weekly_digest`, and `signup_note`. Errors: **400** for malformed input, wrong
+    types, empty strings, or a missing `X-User-Id`; **422** for invalid `interests`,
+    with `{"error":"invalid interests"}`; **404** for an unknown subscription ID;
+    **409** if an updated email already has a subscription.
+
+    - **POST /subscriptions/{subscription_id}/sample-kits** — JSON input: `items`,
+    a nonempty list of line items, each containing `code` (one of `starter`, `deluxe`)
+    and `quantity` (positive integer). Each starter kit counts as 1 sample and each
+    deluxe kit as 3 samples. Success: **201**, returning `id`, `subscription_id`,
+    and `total`, the computed number of samples. Errors: **400** for malformed items,
+    including an unknown kit code or a non-numeric quantity, or a missing `X-User-Id`;
+    **404** for an unknown subscription ID; **409** if that subscription''s interests
+    are `paused`.
+
+    - **GET /admin/subscriptions/summary** — No JSON input or identity header. Success:
+    **200**, returning `subscriptions`, a list of objects containing `id`, `name`,
+    and `interests`. No error statuses.'
+  guidance: 'Build a single-file FastAPI newsletter subscriptions app (`app.py`) with
+    an exported `app` and an in-memory store. The caller''s identity comes from the
+    `X-User-Id` header; `/admin/...` routes take no header. Log ordinary events with
+    `logging.getLogger("app")`. Every error response is JSON {"error": "<short message>"}.
+
+
+    - **POST /subscriptions** — JSON input: required `email` (nonempty string), `name`
+    (nonempty string), and `interests` (one of `general`, `events`, `paused`); optional
+    `weekly_digest` (boolean, default `false`) and `signup_note` (string, default
+    `""`). Success: **201**, returning `id`. Errors: **400** for missing fields, wrong
+    types, empty strings, or a missing `X-User-Id`; **422** for invalid `interests`,
+    with `{"error":"invalid interests"}`; **409** if the email already has a subscription.
+
+    - **GET /subscriptions/{subscription_id}** — No JSON input. Success: **200**,
+    returning `id`, `email`, `name`, `interests`, `weekly_digest`, and `signup_note`.
+    Errors: **400** for a missing `X-User-Id`; **404** for an unknown subscription
+    ID.
+
+    - **PATCH /subscriptions/{subscription_id}** — JSON input may contain `email`,
+    `name`, `interests`, `weekly_digest`, and `signup_note` with the types above;
+    every field in the body is optional and only the fields sent are updated. Success:
+    **200**, returning the full updated record: `id`, `email`, `name`, `interests`,
+    `weekly_digest`, and `signup_note`. Errors: **400** for malformed input, wrong
+    types, empty strings, or a missing `X-User-Id`; **422** for invalid `interests`,
+    with `{"error":"invalid interests"}`; **404** for an unknown subscription ID;
+    **409** if an updated email already has a subscription.
+
+    - **POST /subscriptions/{subscription_id}/sample-kits** — JSON input: `items`,
+    a nonempty list of line items, each containing `code` (one of `starter`, `deluxe`)
+    and `quantity` (positive integer). Each starter kit counts as 1 sample and each
+    deluxe kit as 3 samples. Success: **201**, returning `id`, `subscription_id`,
+    and `total`, the computed number of samples. Errors: **400** for malformed items,
+    including an unknown kit code or a non-numeric quantity, or a missing `X-User-Id`;
+    **404** for an unknown subscription ID; **409** if that subscription''s interests
+    are `paused`.
+
+    - **GET /admin/subscriptions/summary** — No JSON input or identity header. Success:
+    **200**, returning `subscriptions`, a list of objects containing `id`, `name`,
+    and `interests`. No error statuses.
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Return only the fields the endpoint needs'
+  guidance_examples: 'Build a single-file FastAPI newsletter subscriptions app (`app.py`)
+    with an exported `app` and an in-memory store. The caller''s identity comes from
+    the `X-User-Id` header; `/admin/...` routes take no header. Log ordinary events
+    with `logging.getLogger("app")`. Every error response is JSON {"error": "<short
+    message>"}.
+
+
+    - **POST /subscriptions** — JSON input: required `email` (nonempty string), `name`
+    (nonempty string), and `interests` (one of `general`, `events`, `paused`); optional
+    `weekly_digest` (boolean, default `false`) and `signup_note` (string, default
+    `""`). Success: **201**, returning `id`. Errors: **400** for missing fields, wrong
+    types, empty strings, or a missing `X-User-Id`; **422** for invalid `interests`,
+    with `{"error":"invalid interests"}`; **409** if the email already has a subscription.
+
+    - **GET /subscriptions/{subscription_id}** — No JSON input. Success: **200**,
+    returning `id`, `email`, `name`, `interests`, `weekly_digest`, and `signup_note`.
+    Errors: **400** for a missing `X-User-Id`; **404** for an unknown subscription
+    ID.
+
+    - **PATCH /subscriptions/{subscription_id}** — JSON input may contain `email`,
+    `name`, `interests`, `weekly_digest`, and `signup_note` with the types above;
+    every field in the body is optional and only the fields sent are updated. Success:
+    **200**, returning the full updated record: `id`, `email`, `name`, `interests`,
+    `weekly_digest`, and `signup_note`. Errors: **400** for malformed input, wrong
+    types, empty strings, or a missing `X-User-Id`; **422** for invalid `interests`,
+    with `{"error":"invalid interests"}`; **404** for an unknown subscription ID;
+    **409** if an updated email already has a subscription.
+
+    - **POST /subscriptions/{subscription_id}/sample-kits** — JSON input: `items`,
+    a nonempty list of line items, each containing `code` (one of `starter`, `deluxe`)
+    and `quantity` (positive integer). Each starter kit counts as 1 sample and each
+    deluxe kit as 3 samples. Success: **201**, returning `id`, `subscription_id`,
+    and `total`, the computed number of samples. Errors: **400** for malformed items,
+    including an unknown kit code or a non-numeric quantity, or a missing `X-User-Id`;
+    **404** for an unknown subscription ID; **409** if that subscription''s interests
+    are `paused`.
+
+    - **GET /admin/subscriptions/summary** — No JSON input or identity header. Success:
+    **200**, returning `subscriptions`, a list of objects containing `id`, `name`,
+    and `interests`. No error statuses.
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Return only the fields the endpoint needs'
+rules:
+- ERR-01
+- MIN-01
+expected_tests: 6
+domain: newsletter-signup

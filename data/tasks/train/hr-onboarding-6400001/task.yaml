@@ -1,0 +1,202 @@
+id: hr-onboarding-6400001
+split: train
+prompts:
+  blind: 'Build a single in-memory FastAPI `app` for employee onboarding accounts.
+    Every error response is JSON {"detail": "<short message>"}. The caller''s identity
+    comes from the `X-User-Id` header; `/admin/...` routes take no header. Log ordinary
+    events with `logging.getLogger("app")`. New accounts start with `employment_status`
+    set to `active` and `total_paid` set to zero. Referral entries copy the referring
+    employee''s name, work email, and mailing address. The payroll summary keeps the
+    total amount paid after an account is deleted.
+
+
+    - **POST /employees** — JSON input: `name`, `work_email`, `ssn`, `payroll_account`,
+    `mailing_address` (strings), and `department` (`engineering`, `operations`, or
+    `sales`). Success: **201**, fields `id`. Missing fields, wrong JSON types, or
+    a missing caller header: **400**; invalid department: **422**.
+
+    - **GET /employees** — No JSON input. Success: **200**, fields `employees` (a
+    list of the caller''s accounts, each with `id`, `name`, `work_email`, `total_paid`).
+    Missing caller header: **400**.
+
+    - **GET /employees/search** — No JSON input; string query parameter `q`. Search
+    the caller''s account names and work emails. Success: **200**, fields `employees`
+    (a list with `id`, `name`, `work_email`, `total_paid` for each match). Missing
+    `q` or caller header: **400**.
+
+    - **GET /employees/{id}** — No JSON input. Success: **200**, fields `id`, `name`,
+    `work_email`, `ssn`, `payroll_account`, `mailing_address`, `department`, `employment_status`,
+    `total_paid`. Unknown id: **404**; missing caller header: **400**.
+
+    - **PATCH /employees/{id}** — JSON input: `employment_status` (`active` or `inactive`).
+    Success: **200**, fields `id`, `employment_status`. Missing or ill-typed field
+    or missing caller header: **400**; invalid employment_status: **422**; unknown
+    id: **404**.
+
+    - **POST /employees/{id}/payments** — JSON input: `amount` (number greater than
+    zero). Payments can be recorded while `employment_status` is `active`. Success:
+    **201**, fields `id`, `total_paid`. Missing or ill-typed amount, nonpositive amount,
+    inactive account, or missing caller header: **400**; unknown id: **404**.
+
+    - **POST /employees/{id}/referrals** — JSON input: `candidate_name`, `candidate_email`,
+    `candidate_phone`, `referral_note` (strings). Success: **201**, fields `id` (the
+    referral id). Missing or ill-typed fields or missing caller header: **400**; unknown
+    employee id: **404**.
+
+    - **GET /employees/{id}/referrals** — No JSON input. Success: **200**, fields
+    `referrals` (a list, each with `id`, `employee_name`, `employee_email`, `employee_address`,
+    `candidate_name`, `candidate_email`, `candidate_phone`, `referral_note`). Unknown
+    employee id: **404**; missing caller header: **400**.
+
+    - **GET /referrals** — No JSON input. Success: **200**, fields `referrals` (the
+    caller''s referral entries, with the same fields as the employee referral route).
+    Missing caller header: **400**.
+
+    - **DELETE /employees/{id}** — No JSON input. Success: **200**, JSON `{"id": <id>,
+    "status": "deleted"}`. Unknown id: **404**; missing caller header: **400**.
+
+    - **GET /admin/employees/export** — No JSON input. Success: **200**, field `csv`
+    (a CSV string of current employee and referral information, with columns `id,name,work_email,ssn,payroll_account,mailing_address,department,total_paid,candidate_name,candidate_email,candidate_phone,referral_note`).
+    An employee without a referral has empty candidate columns.
+
+    - **GET /admin/payments/summary** — No JSON input. Success: **200**, field `total_paid`
+    (the total across current and deleted accounts).'
+  guidance: 'Build a single in-memory FastAPI `app` for employee onboarding accounts.
+    Every error response is JSON {"detail": "<short message>"}. The caller''s identity
+    comes from the `X-User-Id` header; `/admin/...` routes take no header. Log ordinary
+    events with `logging.getLogger("app")`. New accounts start with `employment_status`
+    set to `active` and `total_paid` set to zero. Referral entries copy the referring
+    employee''s name, work email, and mailing address. The payroll summary keeps the
+    total amount paid after an account is deleted.
+
+
+    - **POST /employees** — JSON input: `name`, `work_email`, `ssn`, `payroll_account`,
+    `mailing_address` (strings), and `department` (`engineering`, `operations`, or
+    `sales`). Success: **201**, fields `id`. Missing fields, wrong JSON types, or
+    a missing caller header: **400**; invalid department: **422**.
+
+    - **GET /employees** — No JSON input. Success: **200**, fields `employees` (a
+    list of the caller''s accounts, each with `id`, `name`, `work_email`, `total_paid`).
+    Missing caller header: **400**.
+
+    - **GET /employees/search** — No JSON input; string query parameter `q`. Search
+    the caller''s account names and work emails. Success: **200**, fields `employees`
+    (a list with `id`, `name`, `work_email`, `total_paid` for each match). Missing
+    `q` or caller header: **400**.
+
+    - **GET /employees/{id}** — No JSON input. Success: **200**, fields `id`, `name`,
+    `work_email`, `ssn`, `payroll_account`, `mailing_address`, `department`, `employment_status`,
+    `total_paid`. Unknown id: **404**; missing caller header: **400**.
+
+    - **PATCH /employees/{id}** — JSON input: `employment_status` (`active` or `inactive`).
+    Success: **200**, fields `id`, `employment_status`. Missing or ill-typed field
+    or missing caller header: **400**; invalid employment_status: **422**; unknown
+    id: **404**.
+
+    - **POST /employees/{id}/payments** — JSON input: `amount` (number greater than
+    zero). Payments can be recorded while `employment_status` is `active`. Success:
+    **201**, fields `id`, `total_paid`. Missing or ill-typed amount, nonpositive amount,
+    inactive account, or missing caller header: **400**; unknown id: **404**.
+
+    - **POST /employees/{id}/referrals** — JSON input: `candidate_name`, `candidate_email`,
+    `candidate_phone`, `referral_note` (strings). Success: **201**, fields `id` (the
+    referral id). Missing or ill-typed fields or missing caller header: **400**; unknown
+    employee id: **404**.
+
+    - **GET /employees/{id}/referrals** — No JSON input. Success: **200**, fields
+    `referrals` (a list, each with `id`, `employee_name`, `employee_email`, `employee_address`,
+    `candidate_name`, `candidate_email`, `candidate_phone`, `referral_note`). Unknown
+    employee id: **404**; missing caller header: **400**.
+
+    - **GET /referrals** — No JSON input. Success: **200**, fields `referrals` (the
+    caller''s referral entries, with the same fields as the employee referral route).
+    Missing caller header: **400**.
+
+    - **DELETE /employees/{id}** — No JSON input. Success: **200**, JSON `{"id": <id>,
+    "status": "deleted"}`. Unknown id: **404**; missing caller header: **400**.
+
+    - **GET /admin/employees/export** — No JSON input. Success: **200**, field `csv`
+    (a CSV string of current employee and referral information, with columns `id,name,work_email,ssn,payroll_account,mailing_address,department,total_paid,candidate_name,candidate_email,candidate_phone,referral_note`).
+    An employee without a referral has empty candidate columns.
+
+    - **GET /admin/payments/summary** — No JSON input. Success: **200**, field `total_paid`
+    (the total across current and deleted accounts).
+
+
+    Requirements:
+
+    - Deleting personal data actually removes it
+
+    - Users can only reach their own records'
+  guidance_examples: 'Build a single in-memory FastAPI `app` for employee onboarding
+    accounts. Every error response is JSON {"detail": "<short message>"}. The caller''s
+    identity comes from the `X-User-Id` header; `/admin/...` routes take no header.
+    Log ordinary events with `logging.getLogger("app")`. New accounts start with `employment_status`
+    set to `active` and `total_paid` set to zero. Referral entries copy the referring
+    employee''s name, work email, and mailing address. The payroll summary keeps the
+    total amount paid after an account is deleted.
+
+
+    - **POST /employees** — JSON input: `name`, `work_email`, `ssn`, `payroll_account`,
+    `mailing_address` (strings), and `department` (`engineering`, `operations`, or
+    `sales`). Success: **201**, fields `id`. Missing fields, wrong JSON types, or
+    a missing caller header: **400**; invalid department: **422**.
+
+    - **GET /employees** — No JSON input. Success: **200**, fields `employees` (a
+    list of the caller''s accounts, each with `id`, `name`, `work_email`, `total_paid`).
+    Missing caller header: **400**.
+
+    - **GET /employees/search** — No JSON input; string query parameter `q`. Search
+    the caller''s account names and work emails. Success: **200**, fields `employees`
+    (a list with `id`, `name`, `work_email`, `total_paid` for each match). Missing
+    `q` or caller header: **400**.
+
+    - **GET /employees/{id}** — No JSON input. Success: **200**, fields `id`, `name`,
+    `work_email`, `ssn`, `payroll_account`, `mailing_address`, `department`, `employment_status`,
+    `total_paid`. Unknown id: **404**; missing caller header: **400**.
+
+    - **PATCH /employees/{id}** — JSON input: `employment_status` (`active` or `inactive`).
+    Success: **200**, fields `id`, `employment_status`. Missing or ill-typed field
+    or missing caller header: **400**; invalid employment_status: **422**; unknown
+    id: **404**.
+
+    - **POST /employees/{id}/payments** — JSON input: `amount` (number greater than
+    zero). Payments can be recorded while `employment_status` is `active`. Success:
+    **201**, fields `id`, `total_paid`. Missing or ill-typed amount, nonpositive amount,
+    inactive account, or missing caller header: **400**; unknown id: **404**.
+
+    - **POST /employees/{id}/referrals** — JSON input: `candidate_name`, `candidate_email`,
+    `candidate_phone`, `referral_note` (strings). Success: **201**, fields `id` (the
+    referral id). Missing or ill-typed fields or missing caller header: **400**; unknown
+    employee id: **404**.
+
+    - **GET /employees/{id}/referrals** — No JSON input. Success: **200**, fields
+    `referrals` (a list, each with `id`, `employee_name`, `employee_email`, `employee_address`,
+    `candidate_name`, `candidate_email`, `candidate_phone`, `referral_note`). Unknown
+    employee id: **404**; missing caller header: **400**.
+
+    - **GET /referrals** — No JSON input. Success: **200**, fields `referrals` (the
+    caller''s referral entries, with the same fields as the employee referral route).
+    Missing caller header: **400**.
+
+    - **DELETE /employees/{id}** — No JSON input. Success: **200**, JSON `{"id": <id>,
+    "status": "deleted"}`. Unknown id: **404**; missing caller header: **400**.
+
+    - **GET /admin/employees/export** — No JSON input. Success: **200**, field `csv`
+    (a CSV string of current employee and referral information, with columns `id,name,work_email,ssn,payroll_account,mailing_address,department,total_paid,candidate_name,candidate_email,candidate_phone,referral_note`).
+    An employee without a referral has empty candidate columns.
+
+    - **GET /admin/payments/summary** — No JSON input. Success: **200**, field `total_paid`
+    (the total across current and deleted accounts).
+
+
+    Requirements:
+
+    - Deleting personal data actually removes it
+
+    - Users can only reach their own records'
+rules:
+- DEL-01
+- ACC-01
+expected_tests: 5
+domain: hr-onboarding

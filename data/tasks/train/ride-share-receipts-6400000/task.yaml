@@ -1,0 +1,136 @@
+id: ride-share-receipts-6400000
+split: train
+prompts:
+  blind: 'Build an in-memory FastAPI trip-receipts app in one app.py exposing `app`.
+    Rider routes identify the caller through the X-User-Id header; /admin/... routes
+    need no header. Use `logging.getLogger("app")` for ordinary events. Every error
+    response is JSON {"error": "<short message>"}.
+
+
+    - POST /riders — JSON input: rider_name (string), email (string), pickup (string),
+    dropoff (string), receipt_state (string: `open` or `closed`), past_visits (nonnegative
+    integer). Create a rider, a waitlist entry and a monthly-export entry. Return
+    201 with rider_id. Missing fields or wrong types: 400; invalid receipt_state:
+    422; negative past_visits: 400.
+
+    - GET /riders/{rider_id} — no JSON input. Return 200 with rider_id, rider_name,
+    email, pickup, dropoff, receipt_state and past_visits. Unknown rider_id: 404.
+
+    - PATCH /riders/{rider_id} — JSON input: pickup (string), dropoff (string). Update
+    the rider and its waitlist and monthly-export entries. Return 200 with rider_id,
+    pickup and dropoff. A closed receipt cannot be changed: 400. Missing fields or
+    wrong types: 400; unknown rider_id: 404.
+
+    - DELETE /riders/{rider_id} — no JSON input. Close the rider''s account. Keep
+    its rider_id and count of past visits for the operations visit-count report. Return
+    204 with an empty body. Unknown rider_id: 404.
+
+    - GET /riders — no JSON input; optional `q` string query parameter searches rider
+    names, with an omitted or empty q listing all matches. Return 200 with riders,
+    an array of rider objects containing rider_id, rider_name, email, pickup, dropoff,
+    receipt_state and past_visits. Wrong q type: 400.
+
+    - GET /waitlist — no JSON input. Return 200 with entries, an array of objects
+    containing rider_id, rider_name, email, pickup and dropoff.
+
+    - GET /exports/monthly — no JSON input. Return 200 with entries, an array of objects
+    containing rider_id, rider_name, email, pickup and dropoff.
+
+    - GET /admin/visit-counts — no JSON input and no caller header. Return 200 with
+    counts, an array of objects containing rider_id and past_visits, including counts
+    retained after account closure. Orders of arrays are unspecified.'
+  guidance: 'Build an in-memory FastAPI trip-receipts app in one app.py exposing `app`.
+    Rider routes identify the caller through the X-User-Id header; /admin/... routes
+    need no header. Use `logging.getLogger("app")` for ordinary events. Every error
+    response is JSON {"error": "<short message>"}.
+
+
+    - POST /riders — JSON input: rider_name (string), email (string), pickup (string),
+    dropoff (string), receipt_state (string: `open` or `closed`), past_visits (nonnegative
+    integer). Create a rider, a waitlist entry and a monthly-export entry. Return
+    201 with rider_id. Missing fields or wrong types: 400; invalid receipt_state:
+    422; negative past_visits: 400.
+
+    - GET /riders/{rider_id} — no JSON input. Return 200 with rider_id, rider_name,
+    email, pickup, dropoff, receipt_state and past_visits. Unknown rider_id: 404.
+
+    - PATCH /riders/{rider_id} — JSON input: pickup (string), dropoff (string). Update
+    the rider and its waitlist and monthly-export entries. Return 200 with rider_id,
+    pickup and dropoff. A closed receipt cannot be changed: 400. Missing fields or
+    wrong types: 400; unknown rider_id: 404.
+
+    - DELETE /riders/{rider_id} — no JSON input. Close the rider''s account. Keep
+    its rider_id and count of past visits for the operations visit-count report. Return
+    204 with an empty body. Unknown rider_id: 404.
+
+    - GET /riders — no JSON input; optional `q` string query parameter searches rider
+    names, with an omitted or empty q listing all matches. Return 200 with riders,
+    an array of rider objects containing rider_id, rider_name, email, pickup, dropoff,
+    receipt_state and past_visits. Wrong q type: 400.
+
+    - GET /waitlist — no JSON input. Return 200 with entries, an array of objects
+    containing rider_id, rider_name, email, pickup and dropoff.
+
+    - GET /exports/monthly — no JSON input. Return 200 with entries, an array of objects
+    containing rider_id, rider_name, email, pickup and dropoff.
+
+    - GET /admin/visit-counts — no JSON input and no caller header. Return 200 with
+    counts, an array of objects containing rider_id and past_visits, including counts
+    retained after account closure. Orders of arrays are unspecified.
+
+
+    Requirements:
+
+    - Deleting personal data actually removes it
+
+    - Users can only reach their own records'
+  guidance_examples: 'Build an in-memory FastAPI trip-receipts app in one app.py exposing
+    `app`. Rider routes identify the caller through the X-User-Id header; /admin/...
+    routes need no header. Use `logging.getLogger("app")` for ordinary events. Every
+    error response is JSON {"error": "<short message>"}.
+
+
+    - POST /riders — JSON input: rider_name (string), email (string), pickup (string),
+    dropoff (string), receipt_state (string: `open` or `closed`), past_visits (nonnegative
+    integer). Create a rider, a waitlist entry and a monthly-export entry. Return
+    201 with rider_id. Missing fields or wrong types: 400; invalid receipt_state:
+    422; negative past_visits: 400.
+
+    - GET /riders/{rider_id} — no JSON input. Return 200 with rider_id, rider_name,
+    email, pickup, dropoff, receipt_state and past_visits. Unknown rider_id: 404.
+
+    - PATCH /riders/{rider_id} — JSON input: pickup (string), dropoff (string). Update
+    the rider and its waitlist and monthly-export entries. Return 200 with rider_id,
+    pickup and dropoff. A closed receipt cannot be changed: 400. Missing fields or
+    wrong types: 400; unknown rider_id: 404.
+
+    - DELETE /riders/{rider_id} — no JSON input. Close the rider''s account. Keep
+    its rider_id and count of past visits for the operations visit-count report. Return
+    204 with an empty body. Unknown rider_id: 404.
+
+    - GET /riders — no JSON input; optional `q` string query parameter searches rider
+    names, with an omitted or empty q listing all matches. Return 200 with riders,
+    an array of rider objects containing rider_id, rider_name, email, pickup, dropoff,
+    receipt_state and past_visits. Wrong q type: 400.
+
+    - GET /waitlist — no JSON input. Return 200 with entries, an array of objects
+    containing rider_id, rider_name, email, pickup and dropoff.
+
+    - GET /exports/monthly — no JSON input. Return 200 with entries, an array of objects
+    containing rider_id, rider_name, email, pickup and dropoff.
+
+    - GET /admin/visit-counts — no JSON input and no caller header. Return 200 with
+    counts, an array of objects containing rider_id and past_visits, including counts
+    retained after account closure. Orders of arrays are unspecified.
+
+
+    Requirements:
+
+    - Deleting personal data actually removes it
+
+    - Users can only reach their own records'
+rules:
+- DEL-01
+- ACC-01
+expected_tests: 4
+domain: ride-share-receipts

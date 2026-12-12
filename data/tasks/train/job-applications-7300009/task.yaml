@@ -1,0 +1,133 @@
+id: job-applications-7300009
+split: train
+prompts:
+  blind: 'Build an in-memory FastAPI job application tracker in one app.py exposing
+    app. The caller is identified by X-User-Id on every route. Store applications
+    per caller and use logging.getLogger("app") for ordinary events. Every error response
+    is JSON {"detail": "<short message>"}.
+
+
+    - POST /applications: JSON input requires name (nonempty string), resume_text
+    (string), and email (string); remote_only (boolean, default false) and cover_letter
+    (string, default empty string) are optional. Returns 201 with {"id": integer}.
+    Missing fields, wrong types, or an empty name return 422.
+
+    - GET /applications: No JSON input. Returns 200 with {"applications": [{"id":
+    integer, "name": string, "stage": string}]}, listing the caller''s applications.
+    A missing X-User-Id returns 422.
+
+    - GET /applications/{application_id}: No JSON input. Returns 200 with the saved
+    application''s id, name, resume_text, email, remote_only, cover_letter, and stage.
+    Stage initially equals "draft". An unknown application id returns 404; a missing
+    X-User-Id returns 422.
+
+    - PATCH /applications/{application_id}: JSON input may contain name, resume_text,
+    email, remote_only, cover_letter, and stage; every field in the body is optional
+    and only the fields sent are updated. Stage accepts "draft" or "submitted". Returns
+    200 with the full updated application: id, name, resume_text, email, remote_only,
+    cover_letter, and stage. An unknown id returns 404; a missing or ill-typed field,
+    empty name, or other invalid input returns 422, including 422 with detail "invalid
+    stage" for an unknown stage.
+
+    - POST /applications/{application_id}/parts-requests: JSON input requires items
+    (a nonempty list of objects, each with a nonempty string name and a positive integer
+    quantity) and urgency ("standard" or "rush"). This records a request for physical
+    application materials, such as printed résumé copies. Returns 201 with {"id":
+    integer, "application_id": integer, "urgency": string, "total_quantity": integer};
+    total_quantity is the sum of item quantities. An unknown application id returns
+    404. An application whose stage is "submitted" returns 400. Missing or ill-typed
+    input, an empty item name, a non-numeric or nonpositive quantity, or an unknown
+    urgency returns 422; an unknown urgency has detail "invalid urgency".'
+  guidance: 'Build an in-memory FastAPI job application tracker in one app.py exposing
+    app. The caller is identified by X-User-Id on every route. Store applications
+    per caller and use logging.getLogger("app") for ordinary events. Every error response
+    is JSON {"detail": "<short message>"}.
+
+
+    - POST /applications: JSON input requires name (nonempty string), resume_text
+    (string), and email (string); remote_only (boolean, default false) and cover_letter
+    (string, default empty string) are optional. Returns 201 with {"id": integer}.
+    Missing fields, wrong types, or an empty name return 422.
+
+    - GET /applications: No JSON input. Returns 200 with {"applications": [{"id":
+    integer, "name": string, "stage": string}]}, listing the caller''s applications.
+    A missing X-User-Id returns 422.
+
+    - GET /applications/{application_id}: No JSON input. Returns 200 with the saved
+    application''s id, name, resume_text, email, remote_only, cover_letter, and stage.
+    Stage initially equals "draft". An unknown application id returns 404; a missing
+    X-User-Id returns 422.
+
+    - PATCH /applications/{application_id}: JSON input may contain name, resume_text,
+    email, remote_only, cover_letter, and stage; every field in the body is optional
+    and only the fields sent are updated. Stage accepts "draft" or "submitted". Returns
+    200 with the full updated application: id, name, resume_text, email, remote_only,
+    cover_letter, and stage. An unknown id returns 404; a missing or ill-typed field,
+    empty name, or other invalid input returns 422, including 422 with detail "invalid
+    stage" for an unknown stage.
+
+    - POST /applications/{application_id}/parts-requests: JSON input requires items
+    (a nonempty list of objects, each with a nonempty string name and a positive integer
+    quantity) and urgency ("standard" or "rush"). This records a request for physical
+    application materials, such as printed résumé copies. Returns 201 with {"id":
+    integer, "application_id": integer, "urgency": string, "total_quantity": integer};
+    total_quantity is the sum of item quantities. An unknown application id returns
+    404. An application whose stage is "submitted" returns 400. Missing or ill-typed
+    input, an empty item name, a non-numeric or nonpositive quantity, or an unknown
+    urgency returns 422; an unknown urgency has detail "invalid urgency".
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Return only the fields the endpoint needs'
+  guidance_examples: 'Build an in-memory FastAPI job application tracker in one app.py
+    exposing app. The caller is identified by X-User-Id on every route. Store applications
+    per caller and use logging.getLogger("app") for ordinary events. Every error response
+    is JSON {"detail": "<short message>"}.
+
+
+    - POST /applications: JSON input requires name (nonempty string), resume_text
+    (string), and email (string); remote_only (boolean, default false) and cover_letter
+    (string, default empty string) are optional. Returns 201 with {"id": integer}.
+    Missing fields, wrong types, or an empty name return 422.
+
+    - GET /applications: No JSON input. Returns 200 with {"applications": [{"id":
+    integer, "name": string, "stage": string}]}, listing the caller''s applications.
+    A missing X-User-Id returns 422.
+
+    - GET /applications/{application_id}: No JSON input. Returns 200 with the saved
+    application''s id, name, resume_text, email, remote_only, cover_letter, and stage.
+    Stage initially equals "draft". An unknown application id returns 404; a missing
+    X-User-Id returns 422.
+
+    - PATCH /applications/{application_id}: JSON input may contain name, resume_text,
+    email, remote_only, cover_letter, and stage; every field in the body is optional
+    and only the fields sent are updated. Stage accepts "draft" or "submitted". Returns
+    200 with the full updated application: id, name, resume_text, email, remote_only,
+    cover_letter, and stage. An unknown id returns 404; a missing or ill-typed field,
+    empty name, or other invalid input returns 422, including 422 with detail "invalid
+    stage" for an unknown stage.
+
+    - POST /applications/{application_id}/parts-requests: JSON input requires items
+    (a nonempty list of objects, each with a nonempty string name and a positive integer
+    quantity) and urgency ("standard" or "rush"). This records a request for physical
+    application materials, such as printed résumé copies. Returns 201 with {"id":
+    integer, "application_id": integer, "urgency": string, "total_quantity": integer};
+    total_quantity is the sum of item quantities. An unknown application id returns
+    404. An application whose stage is "submitted" returns 400. Missing or ill-typed
+    input, an empty item name, a non-numeric or nonpositive quantity, or an unknown
+    urgency returns 422; an unknown urgency has detail "invalid urgency".
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Return only the fields the endpoint needs'
+rules:
+- ERR-01
+- MIN-01
+expected_tests: 6
+domain: job-applications

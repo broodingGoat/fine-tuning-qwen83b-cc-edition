@@ -1,0 +1,115 @@
+id: payroll-export-6500002
+split: train
+prompts:
+  blind: 'Build an in-memory FastAPI app for payroll CSV export profiles and their
+    supply requests. The caller''s identity comes from X-User-Id on every route; log
+    ordinary events with logging.getLogger("app"); every error response is JSON {"error":
+    "<short message>"}.
+
+    - POST /payroll-profiles — JSON input: required employee_id (string), salary (integer),
+    tax_id (string); optional locked (boolean, default false) and payroll_note (string,
+    default empty string). Success: 200 with {"id": integer}. Errors: 400 for a missing
+    field, wrong JSON type, or missing X-User-Id.
+
+    - GET /payroll-profiles/{profile_id} — No JSON input. Success: 200 with the saved
+    record''s id (integer), owner_id (string), employee_id (string), salary (integer),
+    tax_id (string), locked (boolean), and payroll_note (string). Errors: 400 for
+    a missing X-User-Id; 404 for an unavailable profile id.
+
+    - PUT /payroll-profiles/{profile_id} — JSON input: employee_id (string), salary
+    (integer), tax_id (string), locked (boolean), and payroll_note (string); every
+    field in the body is optional and only the fields sent are updated. Success: 200
+    with the full updated record: id, owner_id, employee_id, salary, tax_id, locked,
+    and payroll_note. A locked profile cannot be changed. Errors: 400 for a wrong
+    JSON type or missing X-User-Id; 404 for an unavailable profile id; 409 when the
+    profile is locked.
+
+    - POST /payroll-profiles/{profile_id}/supply-requests — JSON input: run_type (string,
+    either "regular" or "correction") and line_items (list of objects, each with code
+    (string) and quantity (positive integer)). Success: 200 with id (integer), profile_id
+    (integer), run_type (string), line_items (the submitted list), and total_quantity
+    (integer, the sum of quantities). Errors: 400 for a missing field, wrong JSON
+    type, zero quantity, or missing X-User-Id; 404 for an unavailable profile id;
+    422 with {"error": "invalid run_type"} for a run_type outside the two allowed
+    values.'
+  guidance: 'Build an in-memory FastAPI app for payroll CSV export profiles and their
+    supply requests. The caller''s identity comes from X-User-Id on every route; log
+    ordinary events with logging.getLogger("app"); every error response is JSON {"error":
+    "<short message>"}.
+
+    - POST /payroll-profiles — JSON input: required employee_id (string), salary (integer),
+    tax_id (string); optional locked (boolean, default false) and payroll_note (string,
+    default empty string). Success: 200 with {"id": integer}. Errors: 400 for a missing
+    field, wrong JSON type, or missing X-User-Id.
+
+    - GET /payroll-profiles/{profile_id} — No JSON input. Success: 200 with the saved
+    record''s id (integer), owner_id (string), employee_id (string), salary (integer),
+    tax_id (string), locked (boolean), and payroll_note (string). Errors: 400 for
+    a missing X-User-Id; 404 for an unavailable profile id.
+
+    - PUT /payroll-profiles/{profile_id} — JSON input: employee_id (string), salary
+    (integer), tax_id (string), locked (boolean), and payroll_note (string); every
+    field in the body is optional and only the fields sent are updated. Success: 200
+    with the full updated record: id, owner_id, employee_id, salary, tax_id, locked,
+    and payroll_note. A locked profile cannot be changed. Errors: 400 for a wrong
+    JSON type or missing X-User-Id; 404 for an unavailable profile id; 409 when the
+    profile is locked.
+
+    - POST /payroll-profiles/{profile_id}/supply-requests — JSON input: run_type (string,
+    either "regular" or "correction") and line_items (list of objects, each with code
+    (string) and quantity (positive integer)). Success: 200 with id (integer), profile_id
+    (integer), run_type (string), line_items (the submitted list), and total_quantity
+    (integer, the sum of quantities). Errors: 400 for a missing field, wrong JSON
+    type, zero quantity, or missing X-User-Id; 404 for an unavailable profile id;
+    422 with {"error": "invalid run_type"} for a run_type outside the two allowed
+    values.
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Users can only reach their own records'
+  guidance_examples: 'Build an in-memory FastAPI app for payroll CSV export profiles
+    and their supply requests. The caller''s identity comes from X-User-Id on every
+    route; log ordinary events with logging.getLogger("app"); every error response
+    is JSON {"error": "<short message>"}.
+
+    - POST /payroll-profiles — JSON input: required employee_id (string), salary (integer),
+    tax_id (string); optional locked (boolean, default false) and payroll_note (string,
+    default empty string). Success: 200 with {"id": integer}. Errors: 400 for a missing
+    field, wrong JSON type, or missing X-User-Id.
+
+    - GET /payroll-profiles/{profile_id} — No JSON input. Success: 200 with the saved
+    record''s id (integer), owner_id (string), employee_id (string), salary (integer),
+    tax_id (string), locked (boolean), and payroll_note (string). Errors: 400 for
+    a missing X-User-Id; 404 for an unavailable profile id.
+
+    - PUT /payroll-profiles/{profile_id} — JSON input: employee_id (string), salary
+    (integer), tax_id (string), locked (boolean), and payroll_note (string); every
+    field in the body is optional and only the fields sent are updated. Success: 200
+    with the full updated record: id, owner_id, employee_id, salary, tax_id, locked,
+    and payroll_note. A locked profile cannot be changed. Errors: 400 for a wrong
+    JSON type or missing X-User-Id; 404 for an unavailable profile id; 409 when the
+    profile is locked.
+
+    - POST /payroll-profiles/{profile_id}/supply-requests — JSON input: run_type (string,
+    either "regular" or "correction") and line_items (list of objects, each with code
+    (string) and quantity (positive integer)). Success: 200 with id (integer), profile_id
+    (integer), run_type (string), line_items (the submitted list), and total_quantity
+    (integer, the sum of quantities). Errors: 400 for a missing field, wrong JSON
+    type, zero quantity, or missing X-User-Id; 404 for an unavailable profile id;
+    422 with {"error": "invalid run_type"} for a run_type outside the two allowed
+    values.
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Users can only reach their own records'
+rules:
+- ERR-01
+- ACC-01
+expected_tests: 7
+domain: payroll-export

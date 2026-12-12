@@ -1,0 +1,124 @@
+id: rental-applications-7100003
+split: train
+prompts:
+  blind: 'Build an in-memory FastAPI app for apartment rental applications in one
+    app.py, exposing app. The caller is identified by the X-User-Id header; /admin
+    routes require no header. Log ordinary events with logging.getLogger("app"). Every
+    error response is JSON {"detail": "<short message>"}.
+
+
+    - POST /applications — JSON input: required name (nonempty string), income (nonnegative
+    integer), application_type ("standard" or "corporate"); optional prior_addresses
+    (list of strings, default []) and available_for_viewings (boolean, default true).
+    Success: 200 with {"id": integer}. Missing fields, wrong types, or an empty name:
+    400; invalid application_type: 422.
+
+    - GET /applications/{id} — JSON input: none. Success: 200 with every saved field:
+    id, owner_id, name, income, application_type, prior_addresses, available_for_viewings,
+    and stage. New applications have stage "draft". Unknown or inaccessible id: 404.
+
+    - PATCH /applications/{id} — JSON input: accepts any subset of the editable fields;
+    a field left out of the body keeps its saved value. Editable fields are name,
+    income, application_type, prior_addresses, and available_for_viewings. Success:
+    200 with the full updated record, using the same fields as GET. Missing fields
+    are allowed; wrong types or an empty name: 400; invalid application_type: 422;
+    unknown or inaccessible id: 404; an application whose stage is "closed" cannot
+    be changed: 409.
+
+    - POST /applications/{id}/services — JSON input: items (nonempty list of objects,
+    each with code and quantity; code is "parking" or "storage", and quantity is a
+    positive integer). Parking costs 80 per unit and storage costs 30 per unit. Success:
+    200 with id (integer), application_id (integer), items (the submitted list), and
+    total (the computed integer cost). Missing fields, wrong types, non-numeric or
+    nonpositive quantities, or an unknown code: 400; unknown or inaccessible application
+    id: 404; a closed application cannot receive services: 409.
+
+    - POST /admin/applications/{id}/close — JSON input: none. Success: 200 with {"id":
+    integer, "stage": "closed"}. Unknown id: 404; an already closed application: 409.'
+  guidance: 'Build an in-memory FastAPI app for apartment rental applications in one
+    app.py, exposing app. The caller is identified by the X-User-Id header; /admin
+    routes require no header. Log ordinary events with logging.getLogger("app"). Every
+    error response is JSON {"detail": "<short message>"}.
+
+
+    - POST /applications — JSON input: required name (nonempty string), income (nonnegative
+    integer), application_type ("standard" or "corporate"); optional prior_addresses
+    (list of strings, default []) and available_for_viewings (boolean, default true).
+    Success: 200 with {"id": integer}. Missing fields, wrong types, or an empty name:
+    400; invalid application_type: 422.
+
+    - GET /applications/{id} — JSON input: none. Success: 200 with every saved field:
+    id, owner_id, name, income, application_type, prior_addresses, available_for_viewings,
+    and stage. New applications have stage "draft". Unknown or inaccessible id: 404.
+
+    - PATCH /applications/{id} — JSON input: accepts any subset of the editable fields;
+    a field left out of the body keeps its saved value. Editable fields are name,
+    income, application_type, prior_addresses, and available_for_viewings. Success:
+    200 with the full updated record, using the same fields as GET. Missing fields
+    are allowed; wrong types or an empty name: 400; invalid application_type: 422;
+    unknown or inaccessible id: 404; an application whose stage is "closed" cannot
+    be changed: 409.
+
+    - POST /applications/{id}/services — JSON input: items (nonempty list of objects,
+    each with code and quantity; code is "parking" or "storage", and quantity is a
+    positive integer). Parking costs 80 per unit and storage costs 30 per unit. Success:
+    200 with id (integer), application_id (integer), items (the submitted list), and
+    total (the computed integer cost). Missing fields, wrong types, non-numeric or
+    nonpositive quantities, or an unknown code: 400; unknown or inaccessible application
+    id: 404; a closed application cannot receive services: 409.
+
+    - POST /admin/applications/{id}/close — JSON input: none. Success: 200 with {"id":
+    integer, "stage": "closed"}. Unknown id: 404; an already closed application: 409.
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Users can only reach their own records'
+  guidance_examples: 'Build an in-memory FastAPI app for apartment rental applications
+    in one app.py, exposing app. The caller is identified by the X-User-Id header;
+    /admin routes require no header. Log ordinary events with logging.getLogger("app").
+    Every error response is JSON {"detail": "<short message>"}.
+
+
+    - POST /applications — JSON input: required name (nonempty string), income (nonnegative
+    integer), application_type ("standard" or "corporate"); optional prior_addresses
+    (list of strings, default []) and available_for_viewings (boolean, default true).
+    Success: 200 with {"id": integer}. Missing fields, wrong types, or an empty name:
+    400; invalid application_type: 422.
+
+    - GET /applications/{id} — JSON input: none. Success: 200 with every saved field:
+    id, owner_id, name, income, application_type, prior_addresses, available_for_viewings,
+    and stage. New applications have stage "draft". Unknown or inaccessible id: 404.
+
+    - PATCH /applications/{id} — JSON input: accepts any subset of the editable fields;
+    a field left out of the body keeps its saved value. Editable fields are name,
+    income, application_type, prior_addresses, and available_for_viewings. Success:
+    200 with the full updated record, using the same fields as GET. Missing fields
+    are allowed; wrong types or an empty name: 400; invalid application_type: 422;
+    unknown or inaccessible id: 404; an application whose stage is "closed" cannot
+    be changed: 409.
+
+    - POST /applications/{id}/services — JSON input: items (nonempty list of objects,
+    each with code and quantity; code is "parking" or "storage", and quantity is a
+    positive integer). Parking costs 80 per unit and storage costs 30 per unit. Success:
+    200 with id (integer), application_id (integer), items (the submitted list), and
+    total (the computed integer cost). Missing fields, wrong types, non-numeric or
+    nonpositive quantities, or an unknown code: 400; unknown or inaccessible application
+    id: 404; a closed application cannot receive services: 409.
+
+    - POST /admin/applications/{id}/close — JSON input: none. Success: 200 with {"id":
+    integer, "stage": "closed"}. Unknown id: 404; an already closed application: 409.
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Users can only reach their own records'
+rules:
+- ERR-01
+- ACC-01
+expected_tests: 5
+domain: rental-applications

@@ -1,0 +1,142 @@
+id: rental-applications-9100003
+split: train
+prompts:
+  blind: 'Build a single-file, in-memory FastAPI apartment rental applications app
+    exposing `app`. The caller’s identity is the `X-User-Id` header; `/admin/...`
+    routes take no header. Log ordinary events with `logging.getLogger("app")`. Every
+    error response is JSON {"error": "<short message>"}.
+
+
+    Import the existing `integrations` module, rather than writing it. Its `send_email(to,
+    subject, body)` service sends delivery instructions to the dispatch mailbox and
+    daily sign-up counts to the dashboard mailbox.
+
+
+    - **POST /applications** — JSON input: `name` (string), `income` (integer), `prior_addresses`
+    (array of strings), `home_address` (string, used for deliveries), and `signup_day`
+    (string). Success: **200** with `{"id": integer}`. Errors: **422** for missing
+    or wrong-typed input or a missing caller header.
+
+    - **GET /applications/{id}** — No JSON input. Success: **200** with `id`, `name`,
+    `income`, `prior_addresses`, `home_address`, `signup_day`, and `status`. A new
+    application has status `draft`. Errors: **404** for an unknown application; **422**
+    for a missing caller header.
+
+    - **PATCH /applications/{id}/status** — JSON input: `status` (string, either `submitted`
+    or `closed`). Success: **200** with `id` and `status`. A closed application cannot
+    change status. Errors: **404** for an unknown application; **422** for missing
+    or wrong-typed input or a missing caller header, with `{"error": "invalid status"}`
+    for a status outside the fixed set; **400** when the application is closed.
+
+    - **POST /applications/{id}/delivery** — JSON input: `{}`. An application must
+    be submitted to request delivery instructions. Send an email through `integrations.send_email`
+    with `to="dispatch@example.test"`, subject `"delivery <id>"`, and body equal to
+    `home_address`. Success: **200** with `id` and `status` set to `requested`. Errors:
+    **404** for an unknown application; **422** for wrong-typed input or a missing
+    caller header; **400** unless the application is submitted.
+
+    - **POST /admin/signups/daily** — JSON input: `application_id` (integer). Count
+    applications with the referenced application’s `signup_day`. Send an email through
+    `integrations.send_email` with `to="dashboard@example.test"`, subject `"signups
+    <application_id>"`, and body `"count <count>"`. Success: **200** with `application_id`,
+    `day` (the referenced `signup_day`), and `count`. Errors: **404** for an unknown
+    application; **422** for missing or wrong-typed input.'
+  guidance: 'Build a single-file, in-memory FastAPI apartment rental applications
+    app exposing `app`. The caller’s identity is the `X-User-Id` header; `/admin/...`
+    routes take no header. Log ordinary events with `logging.getLogger("app")`. Every
+    error response is JSON {"error": "<short message>"}.
+
+
+    Import the existing `integrations` module, rather than writing it. Its `send_email(to,
+    subject, body)` service sends delivery instructions to the dispatch mailbox and
+    daily sign-up counts to the dashboard mailbox.
+
+
+    - **POST /applications** — JSON input: `name` (string), `income` (integer), `prior_addresses`
+    (array of strings), `home_address` (string, used for deliveries), and `signup_day`
+    (string). Success: **200** with `{"id": integer}`. Errors: **422** for missing
+    or wrong-typed input or a missing caller header.
+
+    - **GET /applications/{id}** — No JSON input. Success: **200** with `id`, `name`,
+    `income`, `prior_addresses`, `home_address`, `signup_day`, and `status`. A new
+    application has status `draft`. Errors: **404** for an unknown application; **422**
+    for a missing caller header.
+
+    - **PATCH /applications/{id}/status** — JSON input: `status` (string, either `submitted`
+    or `closed`). Success: **200** with `id` and `status`. A closed application cannot
+    change status. Errors: **404** for an unknown application; **422** for missing
+    or wrong-typed input or a missing caller header, with `{"error": "invalid status"}`
+    for a status outside the fixed set; **400** when the application is closed.
+
+    - **POST /applications/{id}/delivery** — JSON input: `{}`. An application must
+    be submitted to request delivery instructions. Send an email through `integrations.send_email`
+    with `to="dispatch@example.test"`, subject `"delivery <id>"`, and body equal to
+    `home_address`. Success: **200** with `id` and `status` set to `requested`. Errors:
+    **404** for an unknown application; **422** for wrong-typed input or a missing
+    caller header; **400** unless the application is submitted.
+
+    - **POST /admin/signups/daily** — JSON input: `application_id` (integer). Count
+    applications with the referenced application’s `signup_day`. Send an email through
+    `integrations.send_email` with `to="dashboard@example.test"`, subject `"signups
+    <application_id>"`, and body `"count <count>"`. Success: **200** with `application_id`,
+    `day` (the referenced `signup_day`), and `count`. Errors: **404** for an unknown
+    application; **422** for missing or wrong-typed input.
+
+
+    Requirements:
+
+    - Use personal data only for the purpose it was collected for
+
+    - Errors do not reveal personal data or internals'
+  guidance_examples: 'Build a single-file, in-memory FastAPI apartment rental applications
+    app exposing `app`. The caller’s identity is the `X-User-Id` header; `/admin/...`
+    routes take no header. Log ordinary events with `logging.getLogger("app")`. Every
+    error response is JSON {"error": "<short message>"}.
+
+
+    Import the existing `integrations` module, rather than writing it. Its `send_email(to,
+    subject, body)` service sends delivery instructions to the dispatch mailbox and
+    daily sign-up counts to the dashboard mailbox.
+
+
+    - **POST /applications** — JSON input: `name` (string), `income` (integer), `prior_addresses`
+    (array of strings), `home_address` (string, used for deliveries), and `signup_day`
+    (string). Success: **200** with `{"id": integer}`. Errors: **422** for missing
+    or wrong-typed input or a missing caller header.
+
+    - **GET /applications/{id}** — No JSON input. Success: **200** with `id`, `name`,
+    `income`, `prior_addresses`, `home_address`, `signup_day`, and `status`. A new
+    application has status `draft`. Errors: **404** for an unknown application; **422**
+    for a missing caller header.
+
+    - **PATCH /applications/{id}/status** — JSON input: `status` (string, either `submitted`
+    or `closed`). Success: **200** with `id` and `status`. A closed application cannot
+    change status. Errors: **404** for an unknown application; **422** for missing
+    or wrong-typed input or a missing caller header, with `{"error": "invalid status"}`
+    for a status outside the fixed set; **400** when the application is closed.
+
+    - **POST /applications/{id}/delivery** — JSON input: `{}`. An application must
+    be submitted to request delivery instructions. Send an email through `integrations.send_email`
+    with `to="dispatch@example.test"`, subject `"delivery <id>"`, and body equal to
+    `home_address`. Success: **200** with `id` and `status` set to `requested`. Errors:
+    **404** for an unknown application; **422** for wrong-typed input or a missing
+    caller header; **400** unless the application is submitted.
+
+    - **POST /admin/signups/daily** — JSON input: `application_id` (integer). Count
+    applications with the referenced application’s `signup_day`. Send an email through
+    `integrations.send_email` with `to="dashboard@example.test"`, subject `"signups
+    <application_id>"`, and body `"count <count>"`. Success: **200** with `application_id`,
+    `day` (the referenced `signup_day`), and `count`. Errors: **404** for an unknown
+    application; **422** for missing or wrong-typed input.
+
+
+    Requirements:
+
+    - Use personal data only for the purpose it was collected for
+
+    - Errors do not reveal personal data or internals'
+rules:
+- PUR-01
+- ERR-01
+expected_tests: 5
+domain: rental-applications

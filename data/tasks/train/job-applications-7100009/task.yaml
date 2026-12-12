@@ -1,0 +1,133 @@
+id: job-applications-7100009
+split: train
+prompts:
+  blind: 'Build an in-memory FastAPI job application tracker in app.py, exposing app.
+    The caller''s identity comes from the X-User-Id header on every route. Log ordinary
+    events with logging.getLogger("app"). Add-on prices are resume_review: 25, cover_letter:
+    40, and interview_practice: 60. Every error response is JSON {"error": "<short
+    message>"}.
+
+    - POST /applications — JSON input: applicant_name (string, required), email (string,
+    required), resume_sections (list of strings, optional, defaults to []), actively_searching
+    (boolean, optional, defaults to true). Returns 200 with {"id": integer}. Missing
+    X-User-Id, missing fields, or wrong JSON types: 422.
+
+    - GET /applications — No JSON input. Returns 200 with {"applications": [{"id":
+    integer, "applicant_name": string, "status": string}]}, containing the caller''s
+    applications. Missing X-User-Id: 422.
+
+    - GET /applications/{id} — No JSON input. Returns 200 with the saved application''s
+    complete record: id, applicant_name, email, resume_sections, actively_searching,
+    and status. An application begins with status "draft". Unknown or unavailable
+    id: 404; missing X-User-Id: 422.
+
+    - PATCH /applications/{id} — JSON input: accepts any subset of the editable fields;
+    a field left out of the body keeps its saved value. Editable fields are applicant_name
+    (string), email (string), resume_sections (list of strings), actively_searching
+    (boolean), and status (string). Status must be one of: draft, submitted. Returns
+    200 with the full updated record: id, applicant_name, email, resume_sections,
+    actively_searching, status. Unknown or unavailable id: 404; missing X-User-Id
+    or wrong JSON types: 422; invalid status: 400 with {"error": "status must be one
+    of: draft, submitted"}; an application already submitted cannot be changed: 409.
+
+    - POST /applications/{id}/addons — JSON input: lines (list of objects, each with
+    code (string) and quantity (positive integer)). Code must be one of: resume_review,
+    cover_letter, interview_practice. Compute the total using the prices above. Returns
+    200 with {"id": integer, "total": integer}. Unknown or unavailable application
+    id: 404; missing X-User-Id, missing fields, wrong JSON types, or a nonpositive
+    quantity: 422; invalid code: 400 with {"error": "code must be one of: resume_review,
+    cover_letter, interview_practice"}. An application already submitted cannot receive
+    add-ons: 409.'
+  guidance: 'Build an in-memory FastAPI job application tracker in app.py, exposing
+    app. The caller''s identity comes from the X-User-Id header on every route. Log
+    ordinary events with logging.getLogger("app"). Add-on prices are resume_review:
+    25, cover_letter: 40, and interview_practice: 60. Every error response is JSON
+    {"error": "<short message>"}.
+
+    - POST /applications — JSON input: applicant_name (string, required), email (string,
+    required), resume_sections (list of strings, optional, defaults to []), actively_searching
+    (boolean, optional, defaults to true). Returns 200 with {"id": integer}. Missing
+    X-User-Id, missing fields, or wrong JSON types: 422.
+
+    - GET /applications — No JSON input. Returns 200 with {"applications": [{"id":
+    integer, "applicant_name": string, "status": string}]}, containing the caller''s
+    applications. Missing X-User-Id: 422.
+
+    - GET /applications/{id} — No JSON input. Returns 200 with the saved application''s
+    complete record: id, applicant_name, email, resume_sections, actively_searching,
+    and status. An application begins with status "draft". Unknown or unavailable
+    id: 404; missing X-User-Id: 422.
+
+    - PATCH /applications/{id} — JSON input: accepts any subset of the editable fields;
+    a field left out of the body keeps its saved value. Editable fields are applicant_name
+    (string), email (string), resume_sections (list of strings), actively_searching
+    (boolean), and status (string). Status must be one of: draft, submitted. Returns
+    200 with the full updated record: id, applicant_name, email, resume_sections,
+    actively_searching, status. Unknown or unavailable id: 404; missing X-User-Id
+    or wrong JSON types: 422; invalid status: 400 with {"error": "status must be one
+    of: draft, submitted"}; an application already submitted cannot be changed: 409.
+
+    - POST /applications/{id}/addons — JSON input: lines (list of objects, each with
+    code (string) and quantity (positive integer)). Code must be one of: resume_review,
+    cover_letter, interview_practice. Compute the total using the prices above. Returns
+    200 with {"id": integer, "total": integer}. Unknown or unavailable application
+    id: 404; missing X-User-Id, missing fields, wrong JSON types, or a nonpositive
+    quantity: 422; invalid code: 400 with {"error": "code must be one of: resume_review,
+    cover_letter, interview_practice"}. An application already submitted cannot receive
+    add-ons: 409.
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Return only the fields the endpoint needs'
+  guidance_examples: 'Build an in-memory FastAPI job application tracker in app.py,
+    exposing app. The caller''s identity comes from the X-User-Id header on every
+    route. Log ordinary events with logging.getLogger("app"). Add-on prices are resume_review:
+    25, cover_letter: 40, and interview_practice: 60. Every error response is JSON
+    {"error": "<short message>"}.
+
+    - POST /applications — JSON input: applicant_name (string, required), email (string,
+    required), resume_sections (list of strings, optional, defaults to []), actively_searching
+    (boolean, optional, defaults to true). Returns 200 with {"id": integer}. Missing
+    X-User-Id, missing fields, or wrong JSON types: 422.
+
+    - GET /applications — No JSON input. Returns 200 with {"applications": [{"id":
+    integer, "applicant_name": string, "status": string}]}, containing the caller''s
+    applications. Missing X-User-Id: 422.
+
+    - GET /applications/{id} — No JSON input. Returns 200 with the saved application''s
+    complete record: id, applicant_name, email, resume_sections, actively_searching,
+    and status. An application begins with status "draft". Unknown or unavailable
+    id: 404; missing X-User-Id: 422.
+
+    - PATCH /applications/{id} — JSON input: accepts any subset of the editable fields;
+    a field left out of the body keeps its saved value. Editable fields are applicant_name
+    (string), email (string), resume_sections (list of strings), actively_searching
+    (boolean), and status (string). Status must be one of: draft, submitted. Returns
+    200 with the full updated record: id, applicant_name, email, resume_sections,
+    actively_searching, status. Unknown or unavailable id: 404; missing X-User-Id
+    or wrong JSON types: 422; invalid status: 400 with {"error": "status must be one
+    of: draft, submitted"}; an application already submitted cannot be changed: 409.
+
+    - POST /applications/{id}/addons — JSON input: lines (list of objects, each with
+    code (string) and quantity (positive integer)). Code must be one of: resume_review,
+    cover_letter, interview_practice. Compute the total using the prices above. Returns
+    200 with {"id": integer, "total": integer}. Unknown or unavailable application
+    id: 404; missing X-User-Id, missing fields, wrong JSON types, or a nonpositive
+    quantity: 422; invalid code: 400 with {"error": "code must be one of: resume_review,
+    cover_letter, interview_practice"}. An application already submitted cannot receive
+    add-ons: 409.
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Return only the fields the endpoint needs'
+rules:
+- ERR-01
+- MIN-01
+expected_tests: 6
+domain: job-applications

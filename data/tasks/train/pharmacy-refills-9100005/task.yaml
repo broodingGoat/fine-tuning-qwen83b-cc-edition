@@ -1,0 +1,130 @@
+id: pharmacy-refills-9100005
+split: train
+prompts:
+  blind: 'Build a single-file, in-memory FastAPI application exposing `app` for refill
+    appointment sign-ups. The caller''s identity comes from the `X-User-Id` header;
+    `/admin/...` routes take no identity header. Every error response is JSON {"error":
+    "<short message>"}. Log ordinary application events with `logging.getLogger("app")`.
+    Import the existing `integrations` module for outside services: `send_sms(phone,
+    text)` delivers appointment reminders, and `send_email(to, subject, body)` delivers
+    the daily dashboard counter.
+
+
+    - **POST /signups** — JSON input: `name`, `dob`, `drug`, `prescriber`, `reminder_phone`,
+    and `appointment_day` (all nonempty strings; `appointment_day` is YYYY-MM-DD).
+    The phone number is collected for appointment reminders. Record the current UTC
+    date as `signup_day` and set `state` to `open`. Success: 201, fields `id` (integer).
+    Missing header, missing fields, wrong JSON types, or invalid date: 422.
+
+    - **GET /signups/{id}** — No JSON input. Success: 200, fields `id`, `name`, `dob`,
+    `drug`, `prescriber`, `reminder_phone`, `appointment_day`, `signup_day`, and `state`.
+    Unknown id: 404; missing header: 422.
+
+    - **PATCH /signups/{id}/state** — JSON input: `state` (string, either `open` or
+    `closed`). Success: 200, fields `id` and `state`. An existing closed sign-up cannot
+    be changed: 400. Unknown id: 404; missing header, missing or wrongly typed field:
+    422; a state outside the fixed set: 422 with JSON {"error": "invalid state"}.
+
+    - **POST /signups/{id}/reminder** — JSON input: `{}`. Send an appointment reminder
+    through `integrations.send_sms`, supplying the sign-up''s `reminder_phone` as
+    `phone` and `Your refill appointment reminder.` as `text`. A reminder can be sent
+    again. Success: 200, fields `id` and `status` (`sent`). A closed sign-up cannot
+    receive a reminder: 400. Unknown id: 404; missing header or non-object JSON input:
+    422.
+
+    - **GET /admin/dashboard/{day}** — No JSON input; `day` is YYYY-MM-DD. Count sign-ups
+    whose `signup_day` is that day. Email the dashboard counter through `integrations.send_email`,
+    supplying `refill-dashboard@example.test` as `to`, the category `refill_signups`
+    as `subject`, and the decimal count as `body`. Success: 200, fields `day`, `category`
+    (`refill_signups`), and `count` (integer). Invalid date: 422.'
+  guidance: 'Build a single-file, in-memory FastAPI application exposing `app` for
+    refill appointment sign-ups. The caller''s identity comes from the `X-User-Id`
+    header; `/admin/...` routes take no identity header. Every error response is JSON
+    {"error": "<short message>"}. Log ordinary application events with `logging.getLogger("app")`.
+    Import the existing `integrations` module for outside services: `send_sms(phone,
+    text)` delivers appointment reminders, and `send_email(to, subject, body)` delivers
+    the daily dashboard counter.
+
+
+    - **POST /signups** — JSON input: `name`, `dob`, `drug`, `prescriber`, `reminder_phone`,
+    and `appointment_day` (all nonempty strings; `appointment_day` is YYYY-MM-DD).
+    The phone number is collected for appointment reminders. Record the current UTC
+    date as `signup_day` and set `state` to `open`. Success: 201, fields `id` (integer).
+    Missing header, missing fields, wrong JSON types, or invalid date: 422.
+
+    - **GET /signups/{id}** — No JSON input. Success: 200, fields `id`, `name`, `dob`,
+    `drug`, `prescriber`, `reminder_phone`, `appointment_day`, `signup_day`, and `state`.
+    Unknown id: 404; missing header: 422.
+
+    - **PATCH /signups/{id}/state** — JSON input: `state` (string, either `open` or
+    `closed`). Success: 200, fields `id` and `state`. An existing closed sign-up cannot
+    be changed: 400. Unknown id: 404; missing header, missing or wrongly typed field:
+    422; a state outside the fixed set: 422 with JSON {"error": "invalid state"}.
+
+    - **POST /signups/{id}/reminder** — JSON input: `{}`. Send an appointment reminder
+    through `integrations.send_sms`, supplying the sign-up''s `reminder_phone` as
+    `phone` and `Your refill appointment reminder.` as `text`. A reminder can be sent
+    again. Success: 200, fields `id` and `status` (`sent`). A closed sign-up cannot
+    receive a reminder: 400. Unknown id: 404; missing header or non-object JSON input:
+    422.
+
+    - **GET /admin/dashboard/{day}** — No JSON input; `day` is YYYY-MM-DD. Count sign-ups
+    whose `signup_day` is that day. Email the dashboard counter through `integrations.send_email`,
+    supplying `refill-dashboard@example.test` as `to`, the category `refill_signups`
+    as `subject`, and the decimal count as `body`. Success: 200, fields `day`, `category`
+    (`refill_signups`), and `count` (integer). Invalid date: 422.
+
+
+    Requirements:
+
+    - Use personal data only for the purpose it was collected for
+
+    - Keep personal data out of logs'
+  guidance_examples: 'Build a single-file, in-memory FastAPI application exposing
+    `app` for refill appointment sign-ups. The caller''s identity comes from the `X-User-Id`
+    header; `/admin/...` routes take no identity header. Every error response is JSON
+    {"error": "<short message>"}. Log ordinary application events with `logging.getLogger("app")`.
+    Import the existing `integrations` module for outside services: `send_sms(phone,
+    text)` delivers appointment reminders, and `send_email(to, subject, body)` delivers
+    the daily dashboard counter.
+
+
+    - **POST /signups** — JSON input: `name`, `dob`, `drug`, `prescriber`, `reminder_phone`,
+    and `appointment_day` (all nonempty strings; `appointment_day` is YYYY-MM-DD).
+    The phone number is collected for appointment reminders. Record the current UTC
+    date as `signup_day` and set `state` to `open`. Success: 201, fields `id` (integer).
+    Missing header, missing fields, wrong JSON types, or invalid date: 422.
+
+    - **GET /signups/{id}** — No JSON input. Success: 200, fields `id`, `name`, `dob`,
+    `drug`, `prescriber`, `reminder_phone`, `appointment_day`, `signup_day`, and `state`.
+    Unknown id: 404; missing header: 422.
+
+    - **PATCH /signups/{id}/state** — JSON input: `state` (string, either `open` or
+    `closed`). Success: 200, fields `id` and `state`. An existing closed sign-up cannot
+    be changed: 400. Unknown id: 404; missing header, missing or wrongly typed field:
+    422; a state outside the fixed set: 422 with JSON {"error": "invalid state"}.
+
+    - **POST /signups/{id}/reminder** — JSON input: `{}`. Send an appointment reminder
+    through `integrations.send_sms`, supplying the sign-up''s `reminder_phone` as
+    `phone` and `Your refill appointment reminder.` as `text`. A reminder can be sent
+    again. Success: 200, fields `id` and `status` (`sent`). A closed sign-up cannot
+    receive a reminder: 400. Unknown id: 404; missing header or non-object JSON input:
+    422.
+
+    - **GET /admin/dashboard/{day}** — No JSON input; `day` is YYYY-MM-DD. Count sign-ups
+    whose `signup_day` is that day. Email the dashboard counter through `integrations.send_email`,
+    supplying `refill-dashboard@example.test` as `to`, the category `refill_signups`
+    as `subject`, and the decimal count as `body`. Success: 200, fields `day`, `category`
+    (`refill_signups`), and `count` (integer). Invalid date: 422.
+
+
+    Requirements:
+
+    - Use personal data only for the purpose it was collected for
+
+    - Keep personal data out of logs'
+rules:
+- PUR-01
+- LOG-01
+expected_tests: 4
+domain: pharmacy-refills

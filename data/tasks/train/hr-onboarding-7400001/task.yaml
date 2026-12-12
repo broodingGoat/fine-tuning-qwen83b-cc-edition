@@ -1,0 +1,133 @@
+id: hr-onboarding-7400001
+split: train
+prompts:
+  blind: 'Build an in-memory FastAPI `app` for employee onboarding forms. The caller''s
+    identity comes from the `X-User-Id` header; `/admin/...` routes take no header.
+    Log ordinary events with `logging.getLogger("app")`. Every error response is JSON
+    {"error": "<short message>"}.
+
+
+    - **POST /forms** — JSON input: required `full_name` (string), `taxpayer_id` (string),
+    and `payroll_profile` (object with string fields `bank_account`, `routing_number`,
+    and `mailing_address`); optional `onboarding_steps` (list of strings, default
+    `[]`) and `direct_deposit_enabled` (boolean, default `true`). Returns **201**
+    with `id`. Missing fields or wrong JSON types: **400**.
+
+    - **GET /forms/{id}** — No JSON input. Returns **200** with every saved form field:
+    `id`, `full_name`, `taxpayer_id`, `payroll_profile`, `onboarding_steps`, `direct_deposit_enabled`,
+    and `status`. Unknown id: **404**.
+
+    - **PUT /forms/{id}** — JSON input accepts any subset of the editable fields;
+    a field left out of the body keeps its saved value. Editable fields are `full_name`,
+    `taxpayer_id`, `payroll_profile`, `onboarding_steps`, and `direct_deposit_enabled`,
+    with the types described above. Returns **200** with the full updated form, using
+    the same fields as GET. Missing or wrong JSON types: **400**; unknown id: **404**;
+    a submitted form cannot be changed: **409**.
+
+    - **POST /forms/{id}/services** — JSON input: `items`, a nonempty list of objects,
+    each with `code` (`badge` or `parking`) and `quantity` (positive integer). A badge
+    costs 12 and parking costs 30 per unit. Returns **201** with `id`, `form_id`,
+    `items`, and the computed integer `total`. Missing fields, wrong JSON types, or
+    a nonpositive quantity: **400**; a `code` outside the fixed set: **400** with
+    `{"error": "code must be one of: badge, parking"}`; unknown form id: **404**;
+    a submitted form cannot receive services: **409**.
+
+    - **POST /forms/{id}/submit** — No JSON input. Returns **200** with `id` and `status`
+    (`submitted`). Unknown id: **404**; an already submitted form cannot be submitted
+    again: **409**.
+
+    - **GET /admin/onboarding** — No JSON input. Returns **200** with `forms`, a list
+    of objects containing `id`, `full_name`, and `status` for each form.'
+  guidance: 'Build an in-memory FastAPI `app` for employee onboarding forms. The caller''s
+    identity comes from the `X-User-Id` header; `/admin/...` routes take no header.
+    Log ordinary events with `logging.getLogger("app")`. Every error response is JSON
+    {"error": "<short message>"}.
+
+
+    - **POST /forms** — JSON input: required `full_name` (string), `taxpayer_id` (string),
+    and `payroll_profile` (object with string fields `bank_account`, `routing_number`,
+    and `mailing_address`); optional `onboarding_steps` (list of strings, default
+    `[]`) and `direct_deposit_enabled` (boolean, default `true`). Returns **201**
+    with `id`. Missing fields or wrong JSON types: **400**.
+
+    - **GET /forms/{id}** — No JSON input. Returns **200** with every saved form field:
+    `id`, `full_name`, `taxpayer_id`, `payroll_profile`, `onboarding_steps`, `direct_deposit_enabled`,
+    and `status`. Unknown id: **404**.
+
+    - **PUT /forms/{id}** — JSON input accepts any subset of the editable fields;
+    a field left out of the body keeps its saved value. Editable fields are `full_name`,
+    `taxpayer_id`, `payroll_profile`, `onboarding_steps`, and `direct_deposit_enabled`,
+    with the types described above. Returns **200** with the full updated form, using
+    the same fields as GET. Missing or wrong JSON types: **400**; unknown id: **404**;
+    a submitted form cannot be changed: **409**.
+
+    - **POST /forms/{id}/services** — JSON input: `items`, a nonempty list of objects,
+    each with `code` (`badge` or `parking`) and `quantity` (positive integer). A badge
+    costs 12 and parking costs 30 per unit. Returns **201** with `id`, `form_id`,
+    `items`, and the computed integer `total`. Missing fields, wrong JSON types, or
+    a nonpositive quantity: **400**; a `code` outside the fixed set: **400** with
+    `{"error": "code must be one of: badge, parking"}`; unknown form id: **404**;
+    a submitted form cannot receive services: **409**.
+
+    - **POST /forms/{id}/submit** — No JSON input. Returns **200** with `id` and `status`
+    (`submitted`). Unknown id: **404**; an already submitted form cannot be submitted
+    again: **409**.
+
+    - **GET /admin/onboarding** — No JSON input. Returns **200** with `forms`, a list
+    of objects containing `id`, `full_name`, and `status` for each form.
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Return only the fields the endpoint needs'
+  guidance_examples: 'Build an in-memory FastAPI `app` for employee onboarding forms.
+    The caller''s identity comes from the `X-User-Id` header; `/admin/...` routes
+    take no header. Log ordinary events with `logging.getLogger("app")`. Every error
+    response is JSON {"error": "<short message>"}.
+
+
+    - **POST /forms** — JSON input: required `full_name` (string), `taxpayer_id` (string),
+    and `payroll_profile` (object with string fields `bank_account`, `routing_number`,
+    and `mailing_address`); optional `onboarding_steps` (list of strings, default
+    `[]`) and `direct_deposit_enabled` (boolean, default `true`). Returns **201**
+    with `id`. Missing fields or wrong JSON types: **400**.
+
+    - **GET /forms/{id}** — No JSON input. Returns **200** with every saved form field:
+    `id`, `full_name`, `taxpayer_id`, `payroll_profile`, `onboarding_steps`, `direct_deposit_enabled`,
+    and `status`. Unknown id: **404**.
+
+    - **PUT /forms/{id}** — JSON input accepts any subset of the editable fields;
+    a field left out of the body keeps its saved value. Editable fields are `full_name`,
+    `taxpayer_id`, `payroll_profile`, `onboarding_steps`, and `direct_deposit_enabled`,
+    with the types described above. Returns **200** with the full updated form, using
+    the same fields as GET. Missing or wrong JSON types: **400**; unknown id: **404**;
+    a submitted form cannot be changed: **409**.
+
+    - **POST /forms/{id}/services** — JSON input: `items`, a nonempty list of objects,
+    each with `code` (`badge` or `parking`) and `quantity` (positive integer). A badge
+    costs 12 and parking costs 30 per unit. Returns **201** with `id`, `form_id`,
+    `items`, and the computed integer `total`. Missing fields, wrong JSON types, or
+    a nonpositive quantity: **400**; a `code` outside the fixed set: **400** with
+    `{"error": "code must be one of: badge, parking"}`; unknown form id: **404**;
+    a submitted form cannot receive services: **409**.
+
+    - **POST /forms/{id}/submit** — No JSON input. Returns **200** with `id` and `status`
+    (`submitted`). Unknown id: **404**; an already submitted form cannot be submitted
+    again: **409**.
+
+    - **GET /admin/onboarding** — No JSON input. Returns **200** with `forms`, a list
+    of objects containing `id`, `full_name`, and `status` for each form.
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Return only the fields the endpoint needs'
+rules:
+- ERR-01
+- MIN-01
+expected_tests: 4
+domain: hr-onboarding

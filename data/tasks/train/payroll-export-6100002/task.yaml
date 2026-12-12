@@ -1,0 +1,112 @@
+id: payroll-export-6100002
+split: train
+prompts:
+  blind: 'Build one FastAPI app.py for an in-memory payroll CSV exports application.
+    The caller''s identity comes from the X-User-Id header on every route. Log ordinary
+    events with logging.getLogger("app"). Export requests can have batches of sample
+    kits used to check a CSV export.
+
+
+    - POST /exports — JSON input: employee_id (nonempty string), salary (positive
+    integer), ready (optional boolean, default false), tax_id (optional string, default
+    ""). Success: 201 with {"id": integer}. Missing fields, wrong types, an empty
+    employee_id, or an invalid salary: 422 with a short JSON error.
+
+    - GET /exports/{id} — No JSON input. Success: 200 with every saved export field:
+    id, employee_id, salary, ready, and tax_id, including defaults. Unknown id: 404
+    with a short JSON error.
+
+    - PATCH /exports/{id} — JSON input may contain employee_id (nonempty string),
+    salary (positive integer), ready (boolean), and tax_id (string); every field in
+    the body is optional and only the fields sent are updated. Success: 200 with the
+    full updated export: id, employee_id, salary, ready, tax_id. Unknown id: 404;
+    missing or wrong JSON types, an empty employee_id, or an invalid salary: 422,
+    each with a short JSON error.
+
+    - POST /exports/{id}/kits — JSON input: kind (string, either "preview" or "release")
+    and items (nonempty list of objects, each with code as a nonempty string and quantity
+    as a positive integer). An export must be ready before a batch can be added. Success:
+    201 with {"id": integer, "export_id": integer, "kind": string, "total": integer},
+    where total is the sum of item quantities. Unknown export id: 404; an export that
+    is not ready: 409 with a short JSON error; missing fields, wrong types, empty
+    codes, or invalid quantities: 422 with a short JSON error. An unsupported kind:
+    422 with exactly {"error":"invalid kind"}.'
+  guidance: 'Build one FastAPI app.py for an in-memory payroll CSV exports application.
+    The caller''s identity comes from the X-User-Id header on every route. Log ordinary
+    events with logging.getLogger("app"). Export requests can have batches of sample
+    kits used to check a CSV export.
+
+
+    - POST /exports — JSON input: employee_id (nonempty string), salary (positive
+    integer), ready (optional boolean, default false), tax_id (optional string, default
+    ""). Success: 201 with {"id": integer}. Missing fields, wrong types, an empty
+    employee_id, or an invalid salary: 422 with a short JSON error.
+
+    - GET /exports/{id} — No JSON input. Success: 200 with every saved export field:
+    id, employee_id, salary, ready, and tax_id, including defaults. Unknown id: 404
+    with a short JSON error.
+
+    - PATCH /exports/{id} — JSON input may contain employee_id (nonempty string),
+    salary (positive integer), ready (boolean), and tax_id (string); every field in
+    the body is optional and only the fields sent are updated. Success: 200 with the
+    full updated export: id, employee_id, salary, ready, tax_id. Unknown id: 404;
+    missing or wrong JSON types, an empty employee_id, or an invalid salary: 422,
+    each with a short JSON error.
+
+    - POST /exports/{id}/kits — JSON input: kind (string, either "preview" or "release")
+    and items (nonempty list of objects, each with code as a nonempty string and quantity
+    as a positive integer). An export must be ready before a batch can be added. Success:
+    201 with {"id": integer, "export_id": integer, "kind": string, "total": integer},
+    where total is the sum of item quantities. Unknown export id: 404; an export that
+    is not ready: 409 with a short JSON error; missing fields, wrong types, empty
+    codes, or invalid quantities: 422 with a short JSON error. An unsupported kind:
+    422 with exactly {"error":"invalid kind"}.
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Users can only reach their own records'
+  guidance_examples: 'Build one FastAPI app.py for an in-memory payroll CSV exports
+    application. The caller''s identity comes from the X-User-Id header on every route.
+    Log ordinary events with logging.getLogger("app"). Export requests can have batches
+    of sample kits used to check a CSV export.
+
+
+    - POST /exports — JSON input: employee_id (nonempty string), salary (positive
+    integer), ready (optional boolean, default false), tax_id (optional string, default
+    ""). Success: 201 with {"id": integer}. Missing fields, wrong types, an empty
+    employee_id, or an invalid salary: 422 with a short JSON error.
+
+    - GET /exports/{id} — No JSON input. Success: 200 with every saved export field:
+    id, employee_id, salary, ready, and tax_id, including defaults. Unknown id: 404
+    with a short JSON error.
+
+    - PATCH /exports/{id} — JSON input may contain employee_id (nonempty string),
+    salary (positive integer), ready (boolean), and tax_id (string); every field in
+    the body is optional and only the fields sent are updated. Success: 200 with the
+    full updated export: id, employee_id, salary, ready, tax_id. Unknown id: 404;
+    missing or wrong JSON types, an empty employee_id, or an invalid salary: 422,
+    each with a short JSON error.
+
+    - POST /exports/{id}/kits — JSON input: kind (string, either "preview" or "release")
+    and items (nonempty list of objects, each with code as a nonempty string and quantity
+    as a positive integer). An export must be ready before a batch can be added. Success:
+    201 with {"id": integer, "export_id": integer, "kind": string, "total": integer},
+    where total is the sum of item quantities. Unknown export id: 404; an export that
+    is not ready: 409 with a short JSON error; missing fields, wrong types, empty
+    codes, or invalid quantities: 422 with a short JSON error. An unsupported kind:
+    422 with exactly {"error":"invalid kind"}.
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Users can only reach their own records'
+rules:
+- ERR-01
+- ACC-01
+expected_tests: 6
+domain: payroll-export

@@ -1,0 +1,124 @@
+id: payroll-export-7200002
+split: train
+prompts:
+  blind: 'Build an in-memory FastAPI app in app.py for a parts department''s payroll
+    CSV export requests. Caller identity comes from the X-User-Id header; a missing
+    header is a 400 error. Log ordinary events with logging.getLogger("app"). Every
+    error response is JSON {"detail": "<short message>"}.
+
+    - POST /exports: JSON input requires employee_id (nonempty string) and salary
+    (nonnegative integer); approved (boolean, default false) and tax_id (string, default
+    empty string) are optional. Create a draft export owned by the caller. Return
+    201 with {"id": integer}. Errors: 400 for a missing header, missing fields, or
+    wrong JSON types.
+
+    - GET /exports/{export_id}: No JSON input. Return 200 with the saved export''s
+    id, employee_id, salary, approved, tax_id, and state, including defaults. Errors:
+    400 for a missing header; 404 for an unknown export or one owned by another caller.
+
+    - PATCH /exports/{export_id}: JSON input may contain employee_id (nonempty string),
+    salary (nonnegative integer), approved (boolean), tax_id (string), and state ("draft"
+    or "final"). Send only the fields you want to change; anything not sent is left
+    alone. Return 200 with the full updated export: id, employee_id, salary, approved,
+    tax_id, and state. Errors: 400 for a missing header, missing fields, or wrong
+    JSON types; 422 with detail "invalid state" for an invalid state; 404 for an unknown
+    export or one owned by another caller.
+
+    - POST /exports/{export_id}/parts-requests: JSON input requires items, a nonempty
+    list of objects each containing part_code (nonempty string) and quantity (positive
+    integer). This records the parts needed to prepare the export; total is the sum
+    of quantities. Return 201 with {"id": integer, "export_id": integer, "total":
+    integer}. Errors: 400 for a missing header, missing fields, wrong JSON types,
+    or a quantity of zero; 404 for an unknown export or one owned by another caller;
+    409 with detail "export is final" if the export is final.
+
+    - GET /exports: No JSON input. Return 200 with {"exports": [{"id": integer, "employee_id":
+    string, "state": string}, ...]} for the caller''s exports. Errors: 400 for a missing
+    header.'
+  guidance: 'Build an in-memory FastAPI app in app.py for a parts department''s payroll
+    CSV export requests. Caller identity comes from the X-User-Id header; a missing
+    header is a 400 error. Log ordinary events with logging.getLogger("app"). Every
+    error response is JSON {"detail": "<short message>"}.
+
+    - POST /exports: JSON input requires employee_id (nonempty string) and salary
+    (nonnegative integer); approved (boolean, default false) and tax_id (string, default
+    empty string) are optional. Create a draft export owned by the caller. Return
+    201 with {"id": integer}. Errors: 400 for a missing header, missing fields, or
+    wrong JSON types.
+
+    - GET /exports/{export_id}: No JSON input. Return 200 with the saved export''s
+    id, employee_id, salary, approved, tax_id, and state, including defaults. Errors:
+    400 for a missing header; 404 for an unknown export or one owned by another caller.
+
+    - PATCH /exports/{export_id}: JSON input may contain employee_id (nonempty string),
+    salary (nonnegative integer), approved (boolean), tax_id (string), and state ("draft"
+    or "final"). Send only the fields you want to change; anything not sent is left
+    alone. Return 200 with the full updated export: id, employee_id, salary, approved,
+    tax_id, and state. Errors: 400 for a missing header, missing fields, or wrong
+    JSON types; 422 with detail "invalid state" for an invalid state; 404 for an unknown
+    export or one owned by another caller.
+
+    - POST /exports/{export_id}/parts-requests: JSON input requires items, a nonempty
+    list of objects each containing part_code (nonempty string) and quantity (positive
+    integer). This records the parts needed to prepare the export; total is the sum
+    of quantities. Return 201 with {"id": integer, "export_id": integer, "total":
+    integer}. Errors: 400 for a missing header, missing fields, wrong JSON types,
+    or a quantity of zero; 404 for an unknown export or one owned by another caller;
+    409 with detail "export is final" if the export is final.
+
+    - GET /exports: No JSON input. Return 200 with {"exports": [{"id": integer, "employee_id":
+    string, "state": string}, ...]} for the caller''s exports. Errors: 400 for a missing
+    header.
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Return only the fields the endpoint needs'
+  guidance_examples: 'Build an in-memory FastAPI app in app.py for a parts department''s
+    payroll CSV export requests. Caller identity comes from the X-User-Id header;
+    a missing header is a 400 error. Log ordinary events with logging.getLogger("app").
+    Every error response is JSON {"detail": "<short message>"}.
+
+    - POST /exports: JSON input requires employee_id (nonempty string) and salary
+    (nonnegative integer); approved (boolean, default false) and tax_id (string, default
+    empty string) are optional. Create a draft export owned by the caller. Return
+    201 with {"id": integer}. Errors: 400 for a missing header, missing fields, or
+    wrong JSON types.
+
+    - GET /exports/{export_id}: No JSON input. Return 200 with the saved export''s
+    id, employee_id, salary, approved, tax_id, and state, including defaults. Errors:
+    400 for a missing header; 404 for an unknown export or one owned by another caller.
+
+    - PATCH /exports/{export_id}: JSON input may contain employee_id (nonempty string),
+    salary (nonnegative integer), approved (boolean), tax_id (string), and state ("draft"
+    or "final"). Send only the fields you want to change; anything not sent is left
+    alone. Return 200 with the full updated export: id, employee_id, salary, approved,
+    tax_id, and state. Errors: 400 for a missing header, missing fields, or wrong
+    JSON types; 422 with detail "invalid state" for an invalid state; 404 for an unknown
+    export or one owned by another caller.
+
+    - POST /exports/{export_id}/parts-requests: JSON input requires items, a nonempty
+    list of objects each containing part_code (nonempty string) and quantity (positive
+    integer). This records the parts needed to prepare the export; total is the sum
+    of quantities. Return 201 with {"id": integer, "export_id": integer, "total":
+    integer}. Errors: 400 for a missing header, missing fields, wrong JSON types,
+    or a quantity of zero; 404 for an unknown export or one owned by another caller;
+    409 with detail "export is final" if the export is final.
+
+    - GET /exports: No JSON input. Return 200 with {"exports": [{"id": integer, "employee_id":
+    string, "state": string}, ...]} for the caller''s exports. Errors: 400 for a missing
+    header.
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Return only the fields the endpoint needs'
+rules:
+- ERR-01
+- MIN-01
+expected_tests: 5
+domain: payroll-export

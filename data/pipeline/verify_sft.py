@@ -23,8 +23,10 @@ from . import harness
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--sample", type=int, default=0)
+    ap.add_argument("--path", default=None, help="SFT file to check (default data/sft/train.jsonl)")
     a = ap.parse_args(argv)
-    rows = [json.loads(l) for l in harness.SFT_PATH.read_text().splitlines() if l.strip()]
+    from pathlib import Path
+    rows = [json.loads(l) for l in (Path(a.path) if a.path else harness.SFT_PATH).read_text().splitlines() if l.strip()]
     if a.sample:
         rows = random.Random(0).sample(rows, min(a.sample, len(rows)))
     problems, items, owners = [], [], []

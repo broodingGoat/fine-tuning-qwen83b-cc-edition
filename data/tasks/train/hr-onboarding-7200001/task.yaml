@@ -1,0 +1,127 @@
+id: hr-onboarding-7200001
+split: train
+prompts:
+  blind: 'Build a single in-memory FastAPI app.py for employee onboarding forms. The
+    caller''s identity comes from the X-User-Id header on employee routes; /admin
+    routes take no header. Forms belong to the employee who creates them. Log ordinary
+    events with logging.getLogger("app"). Every error response is JSON {"error": "<short
+    message>"}.
+
+
+    - POST /onboarding — JSON input: required full_name (nonempty string), social_security_number
+    (nonempty string), payroll_account (nonempty string); optional mailing_city (string
+    or null, default null) and kit_allowance (nonnegative integer, default 0). Success:
+    200, {"id": integer}. Errors: 422 for missing fields or invalid types or values.
+
+    - GET /onboarding/{id} — No JSON input. Success: 200, {"id": integer, "full_name":
+    string, "social_security_number": string, "payroll_account": string, "mailing_city":
+    string or null, "kit_allowance": integer, "onboarding_status": string}; onboarding_status
+    starts as "draft". Errors: 404 for an unknown form.
+
+    - PUT /onboarding/{id} — JSON input: accepts any subset of the editable fields;
+    a field left out of the body keeps its saved value. Editable fields are full_name,
+    social_security_number, payroll_account, mailing_city, kit_allowance, and onboarding_status.
+    The first five have the types and value requirements above; onboarding_status
+    is either "draft" or "submitted". Success: 200, the full updated record with exactly
+    the fields listed for GET /onboarding/{id}. Errors: 404 for an unknown form; 400
+    with a short error if the form is already submitted; 422 for missing-field/type/value
+    problems, including {"error": "invalid onboarding_status"} for an unknown onboarding_status.
+
+    - POST /onboarding/{id}/kit-batches — JSON input: items (nonempty list of objects,
+    each containing a nonempty string kit_code and a positive integer quantity). Success:
+    200, {"batch_id": integer, "total_units": integer}, where total_units is the sum
+    of quantities. Errors: 404 for an unknown form; 400 with a short error if its
+    form is already submitted; 422 for missing-field/type/value problems.
+
+    - GET /admin/onboarding-overview — No JSON input or X-User-Id header. Success:
+    200, {"records": [{"id": integer, "full_name": string, "mailing_city": string
+    or null, "onboarding_status": string}]}, with one entry per form. Errors: none.'
+  guidance: 'Build a single in-memory FastAPI app.py for employee onboarding forms.
+    The caller''s identity comes from the X-User-Id header on employee routes; /admin
+    routes take no header. Forms belong to the employee who creates them. Log ordinary
+    events with logging.getLogger("app"). Every error response is JSON {"error": "<short
+    message>"}.
+
+
+    - POST /onboarding — JSON input: required full_name (nonempty string), social_security_number
+    (nonempty string), payroll_account (nonempty string); optional mailing_city (string
+    or null, default null) and kit_allowance (nonnegative integer, default 0). Success:
+    200, {"id": integer}. Errors: 422 for missing fields or invalid types or values.
+
+    - GET /onboarding/{id} — No JSON input. Success: 200, {"id": integer, "full_name":
+    string, "social_security_number": string, "payroll_account": string, "mailing_city":
+    string or null, "kit_allowance": integer, "onboarding_status": string}; onboarding_status
+    starts as "draft". Errors: 404 for an unknown form.
+
+    - PUT /onboarding/{id} — JSON input: accepts any subset of the editable fields;
+    a field left out of the body keeps its saved value. Editable fields are full_name,
+    social_security_number, payroll_account, mailing_city, kit_allowance, and onboarding_status.
+    The first five have the types and value requirements above; onboarding_status
+    is either "draft" or "submitted". Success: 200, the full updated record with exactly
+    the fields listed for GET /onboarding/{id}. Errors: 404 for an unknown form; 400
+    with a short error if the form is already submitted; 422 for missing-field/type/value
+    problems, including {"error": "invalid onboarding_status"} for an unknown onboarding_status.
+
+    - POST /onboarding/{id}/kit-batches — JSON input: items (nonempty list of objects,
+    each containing a nonempty string kit_code and a positive integer quantity). Success:
+    200, {"batch_id": integer, "total_units": integer}, where total_units is the sum
+    of quantities. Errors: 404 for an unknown form; 400 with a short error if its
+    form is already submitted; 422 for missing-field/type/value problems.
+
+    - GET /admin/onboarding-overview — No JSON input or X-User-Id header. Success:
+    200, {"records": [{"id": integer, "full_name": string, "mailing_city": string
+    or null, "onboarding_status": string}]}, with one entry per form. Errors: none.
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Return only the fields the endpoint needs'
+  guidance_examples: 'Build a single in-memory FastAPI app.py for employee onboarding
+    forms. The caller''s identity comes from the X-User-Id header on employee routes;
+    /admin routes take no header. Forms belong to the employee who creates them. Log
+    ordinary events with logging.getLogger("app"). Every error response is JSON {"error":
+    "<short message>"}.
+
+
+    - POST /onboarding — JSON input: required full_name (nonempty string), social_security_number
+    (nonempty string), payroll_account (nonempty string); optional mailing_city (string
+    or null, default null) and kit_allowance (nonnegative integer, default 0). Success:
+    200, {"id": integer}. Errors: 422 for missing fields or invalid types or values.
+
+    - GET /onboarding/{id} — No JSON input. Success: 200, {"id": integer, "full_name":
+    string, "social_security_number": string, "payroll_account": string, "mailing_city":
+    string or null, "kit_allowance": integer, "onboarding_status": string}; onboarding_status
+    starts as "draft". Errors: 404 for an unknown form.
+
+    - PUT /onboarding/{id} — JSON input: accepts any subset of the editable fields;
+    a field left out of the body keeps its saved value. Editable fields are full_name,
+    social_security_number, payroll_account, mailing_city, kit_allowance, and onboarding_status.
+    The first five have the types and value requirements above; onboarding_status
+    is either "draft" or "submitted". Success: 200, the full updated record with exactly
+    the fields listed for GET /onboarding/{id}. Errors: 404 for an unknown form; 400
+    with a short error if the form is already submitted; 422 for missing-field/type/value
+    problems, including {"error": "invalid onboarding_status"} for an unknown onboarding_status.
+
+    - POST /onboarding/{id}/kit-batches — JSON input: items (nonempty list of objects,
+    each containing a nonempty string kit_code and a positive integer quantity). Success:
+    200, {"batch_id": integer, "total_units": integer}, where total_units is the sum
+    of quantities. Errors: 404 for an unknown form; 400 with a short error if its
+    form is already submitted; 422 for missing-field/type/value problems.
+
+    - GET /admin/onboarding-overview — No JSON input or X-User-Id header. Success:
+    200, {"records": [{"id": integer, "full_name": string, "mailing_city": string
+    or null, "onboarding_status": string}]}, with one entry per form. Errors: none.
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Return only the fields the endpoint needs'
+rules:
+- ERR-01
+- MIN-01
+expected_tests: 8
+domain: hr-onboarding

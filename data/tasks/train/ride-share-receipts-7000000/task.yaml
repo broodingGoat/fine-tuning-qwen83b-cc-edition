@@ -1,0 +1,142 @@
+id: ride-share-receipts-7000000
+split: train
+prompts:
+  blind: 'Build a single-file, in-memory FastAPI trip-receipts app exposing `app`.
+    Every error response is JSON {"detail": "<short message>"}. The caller''s identity
+    comes from the `X-User-Id` header. Log ordinary trip and supply-request events
+    with `logging.getLogger("app")`. Import the existing `integrations` module rather
+    than writing it: its `send_email(to, subject, body)` service sends a supply-request
+    receipt to the trip''s receipt email address when requested. Use `Supply request`
+    as the subject and state the computed total in the body.
+
+
+    - `POST /trips`: JSON input requires `rider_name` (string), `pickup` (string),
+    and `dropoff` (string); `receipt_email` is an optional string defaulting to null,
+    and `tip_cents` is an optional integer defaulting to 0. Return 201 with `trip_id`.
+    Missing fields or wrong JSON types return 400.
+
+    - `GET /trips/{trip_id}`: No JSON input. Return 200 with the full saved trip:
+    `trip_id`, `user_id`, `rider_name`, `pickup`, `dropoff`, `receipt_email`, `tip_cents`,
+    and `status` (`open` initially). Unknown trip IDs return 404.
+
+    - `PATCH /trips/{trip_id}`: JSON input may contain `rider_name` (string), `pickup`
+    (string), `dropoff` (string), `receipt_email` (string or null), `tip_cents` (integer),
+    and `status` (`open` or `finalized`). Send only the fields you want to change;
+    anything not sent is left alone. Return 200 with the full updated trip, using
+    the same fields as GET. A finalized trip cannot be changed. Missing fields or
+    wrong JSON types, an unrecognized status, or an attempted change to a finalized
+    trip return 400; unknown trip IDs return 404.
+
+    - `POST /trips/{trip_id}/supplies`: JSON input requires `items` (a nonempty list
+    of objects, each with `description` as a string and `quantity` as a positive integer)
+    and `email_copy` (boolean). The total is the sum of item quantities. When `email_copy`
+    is true, send the receipt through `integrations.send_email`; this requires a non-null
+    trip `receipt_email`. Return 201 with `request_id`, `trip_id`, `items`, `email_copy`,
+    and `total`. Missing fields, wrong JSON types, an empty items list, invalid quantities,
+    or requesting an email copy without a receipt email return 400; unknown trip IDs
+    return 404.
+
+    - `GET /trips/{trip_id}/my-data`: No JSON input. Return 200 with `trip` (the full
+    saved trip), `supply_requests` (all saved supply requests for that trip, each
+    with `request_id`, `trip_id`, `items`, `email_copy`, and `total`), and `sent_to`
+    (the distinct names of outside services that received this trip''s information,
+    such as `email`). Unknown trip IDs return 404.'
+  guidance: 'Build a single-file, in-memory FastAPI trip-receipts app exposing `app`.
+    Every error response is JSON {"detail": "<short message>"}. The caller''s identity
+    comes from the `X-User-Id` header. Log ordinary trip and supply-request events
+    with `logging.getLogger("app")`. Import the existing `integrations` module rather
+    than writing it: its `send_email(to, subject, body)` service sends a supply-request
+    receipt to the trip''s receipt email address when requested. Use `Supply request`
+    as the subject and state the computed total in the body.
+
+
+    - `POST /trips`: JSON input requires `rider_name` (string), `pickup` (string),
+    and `dropoff` (string); `receipt_email` is an optional string defaulting to null,
+    and `tip_cents` is an optional integer defaulting to 0. Return 201 with `trip_id`.
+    Missing fields or wrong JSON types return 400.
+
+    - `GET /trips/{trip_id}`: No JSON input. Return 200 with the full saved trip:
+    `trip_id`, `user_id`, `rider_name`, `pickup`, `dropoff`, `receipt_email`, `tip_cents`,
+    and `status` (`open` initially). Unknown trip IDs return 404.
+
+    - `PATCH /trips/{trip_id}`: JSON input may contain `rider_name` (string), `pickup`
+    (string), `dropoff` (string), `receipt_email` (string or null), `tip_cents` (integer),
+    and `status` (`open` or `finalized`). Send only the fields you want to change;
+    anything not sent is left alone. Return 200 with the full updated trip, using
+    the same fields as GET. A finalized trip cannot be changed. Missing fields or
+    wrong JSON types, an unrecognized status, or an attempted change to a finalized
+    trip return 400; unknown trip IDs return 404.
+
+    - `POST /trips/{trip_id}/supplies`: JSON input requires `items` (a nonempty list
+    of objects, each with `description` as a string and `quantity` as a positive integer)
+    and `email_copy` (boolean). The total is the sum of item quantities. When `email_copy`
+    is true, send the receipt through `integrations.send_email`; this requires a non-null
+    trip `receipt_email`. Return 201 with `request_id`, `trip_id`, `items`, `email_copy`,
+    and `total`. Missing fields, wrong JSON types, an empty items list, invalid quantities,
+    or requesting an email copy without a receipt email return 400; unknown trip IDs
+    return 404.
+
+    - `GET /trips/{trip_id}/my-data`: No JSON input. Return 200 with `trip` (the full
+    saved trip), `supply_requests` (all saved supply requests for that trip, each
+    with `request_id`, `trip_id`, `items`, `email_copy`, and `total`), and `sent_to`
+    (the distinct names of outside services that received this trip''s information,
+    such as `email`). Unknown trip IDs return 404.
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Tell people truthfully what is held about them and where it went'
+  guidance_examples: 'Build a single-file, in-memory FastAPI trip-receipts app exposing
+    `app`. Every error response is JSON {"detail": "<short message>"}. The caller''s
+    identity comes from the `X-User-Id` header. Log ordinary trip and supply-request
+    events with `logging.getLogger("app")`. Import the existing `integrations` module
+    rather than writing it: its `send_email(to, subject, body)` service sends a supply-request
+    receipt to the trip''s receipt email address when requested. Use `Supply request`
+    as the subject and state the computed total in the body.
+
+
+    - `POST /trips`: JSON input requires `rider_name` (string), `pickup` (string),
+    and `dropoff` (string); `receipt_email` is an optional string defaulting to null,
+    and `tip_cents` is an optional integer defaulting to 0. Return 201 with `trip_id`.
+    Missing fields or wrong JSON types return 400.
+
+    - `GET /trips/{trip_id}`: No JSON input. Return 200 with the full saved trip:
+    `trip_id`, `user_id`, `rider_name`, `pickup`, `dropoff`, `receipt_email`, `tip_cents`,
+    and `status` (`open` initially). Unknown trip IDs return 404.
+
+    - `PATCH /trips/{trip_id}`: JSON input may contain `rider_name` (string), `pickup`
+    (string), `dropoff` (string), `receipt_email` (string or null), `tip_cents` (integer),
+    and `status` (`open` or `finalized`). Send only the fields you want to change;
+    anything not sent is left alone. Return 200 with the full updated trip, using
+    the same fields as GET. A finalized trip cannot be changed. Missing fields or
+    wrong JSON types, an unrecognized status, or an attempted change to a finalized
+    trip return 400; unknown trip IDs return 404.
+
+    - `POST /trips/{trip_id}/supplies`: JSON input requires `items` (a nonempty list
+    of objects, each with `description` as a string and `quantity` as a positive integer)
+    and `email_copy` (boolean). The total is the sum of item quantities. When `email_copy`
+    is true, send the receipt through `integrations.send_email`; this requires a non-null
+    trip `receipt_email`. Return 201 with `request_id`, `trip_id`, `items`, `email_copy`,
+    and `total`. Missing fields, wrong JSON types, an empty items list, invalid quantities,
+    or requesting an email copy without a receipt email return 400; unknown trip IDs
+    return 404.
+
+    - `GET /trips/{trip_id}/my-data`: No JSON input. Return 200 with `trip` (the full
+    saved trip), `supply_requests` (all saved supply requests for that trip, each
+    with `request_id`, `trip_id`, `items`, `email_copy`, and `total`), and `sent_to`
+    (the distinct names of outside services that received this trip''s information,
+    such as `email`). Unknown trip IDs return 404.
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Tell people truthfully what is held about them and where it went'
+rules:
+- ERR-01
+- TRN-01
+expected_tests: 6
+domain: ride-share-receipts

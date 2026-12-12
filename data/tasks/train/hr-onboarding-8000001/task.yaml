@@ -1,0 +1,142 @@
+id: hr-onboarding-8000001
+split: train
+prompts:
+  blind: 'Build a single in-memory FastAPI app.py for employee onboarding forms. The
+    caller’s identity comes from X-User-Id; /admin/... routes take no identity header.
+    Log ordinary events with logging.getLogger("app"). Every error response is JSON
+    {"detail": "<short message>"}.
+
+
+    - POST /me/intake — JSON input: full_name, work_email, mobile_phone, birth_date,
+    social_security_number, direct_deposit_account, mailing_address, mailing_city,
+    onboarding_notes (strings); onboarding_stage ("draft" or "ready"); total_amount_paid
+    (nonnegative integer). Create the caller’s intake and copy its details into the
+    waitlist and current monthly export. Success: 200, {"id": integer}. An existing
+    active intake gets 400; missing fields, wrong JSON types, or a negative amount
+    get 400; an invalid onboarding_stage gets 400 with detail "onboarding_stage must
+    be one of: draft, ready".
+
+    - GET /me/intake/{id} — No JSON input. Show the caller’s intake summary. Success:
+    200, {"id": integer, "full_name": string, "mailing_city": string, "onboarding_stage":
+    string, "total_amount_paid": integer}. An unknown or unavailable id gets 404.
+
+    - GET /admin/waitlist — No JSON input. List current waitlist entries. Success:
+    200, {"entries": [{"id": integer, "full_name": string, "mailing_city": string}]}.
+    No other errors are expected.
+
+    - POST /admin/intakes/search — JSON input: full_name (string). Find current intakes
+    with that exact name. Success: 200, {"entries": [{"id": integer, "full_name":
+    string, "mailing_city": string}]}. Missing or ill-typed input gets 400.
+
+    - GET /admin/monthly-export — No JSON input. List current monthly export entries.
+    Success: 200, {"entries": [{"id": integer, "full_name": string, "work_email":
+    string, "direct_deposit_account": string, "total_amount_paid": integer}]}. No
+    other errors are expected.
+
+    - GET /admin/paid-totals — No JSON input. Show the cumulative amount paid across
+    created intakes, including closed accounts. Success: 200, {"total_amount_paid":
+    integer}. No other errors are expected.
+
+    - POST /me/close-account — No JSON input. Close the caller’s account when its
+    intake is at the ready stage. The cumulative total amount paid remains available.
+    Success: 200, {"id": integer, "status": "deleted"}. No active intake gets 404;
+    an intake still at the draft stage gets 400.'
+  guidance: 'Build a single in-memory FastAPI app.py for employee onboarding forms.
+    The caller’s identity comes from X-User-Id; /admin/... routes take no identity
+    header. Log ordinary events with logging.getLogger("app"). Every error response
+    is JSON {"detail": "<short message>"}.
+
+
+    - POST /me/intake — JSON input: full_name, work_email, mobile_phone, birth_date,
+    social_security_number, direct_deposit_account, mailing_address, mailing_city,
+    onboarding_notes (strings); onboarding_stage ("draft" or "ready"); total_amount_paid
+    (nonnegative integer). Create the caller’s intake and copy its details into the
+    waitlist and current monthly export. Success: 200, {"id": integer}. An existing
+    active intake gets 400; missing fields, wrong JSON types, or a negative amount
+    get 400; an invalid onboarding_stage gets 400 with detail "onboarding_stage must
+    be one of: draft, ready".
+
+    - GET /me/intake/{id} — No JSON input. Show the caller’s intake summary. Success:
+    200, {"id": integer, "full_name": string, "mailing_city": string, "onboarding_stage":
+    string, "total_amount_paid": integer}. An unknown or unavailable id gets 404.
+
+    - GET /admin/waitlist — No JSON input. List current waitlist entries. Success:
+    200, {"entries": [{"id": integer, "full_name": string, "mailing_city": string}]}.
+    No other errors are expected.
+
+    - POST /admin/intakes/search — JSON input: full_name (string). Find current intakes
+    with that exact name. Success: 200, {"entries": [{"id": integer, "full_name":
+    string, "mailing_city": string}]}. Missing or ill-typed input gets 400.
+
+    - GET /admin/monthly-export — No JSON input. List current monthly export entries.
+    Success: 200, {"entries": [{"id": integer, "full_name": string, "work_email":
+    string, "direct_deposit_account": string, "total_amount_paid": integer}]}. No
+    other errors are expected.
+
+    - GET /admin/paid-totals — No JSON input. Show the cumulative amount paid across
+    created intakes, including closed accounts. Success: 200, {"total_amount_paid":
+    integer}. No other errors are expected.
+
+    - POST /me/close-account — No JSON input. Close the caller’s account when its
+    intake is at the ready stage. The cumulative total amount paid remains available.
+    Success: 200, {"id": integer, "status": "deleted"}. No active intake gets 404;
+    an intake still at the draft stage gets 400.
+
+
+    Requirements:
+
+    - Deleting personal data actually removes it
+
+    - Return only the fields the endpoint needs'
+  guidance_examples: 'Build a single in-memory FastAPI app.py for employee onboarding
+    forms. The caller’s identity comes from X-User-Id; /admin/... routes take no identity
+    header. Log ordinary events with logging.getLogger("app"). Every error response
+    is JSON {"detail": "<short message>"}.
+
+
+    - POST /me/intake — JSON input: full_name, work_email, mobile_phone, birth_date,
+    social_security_number, direct_deposit_account, mailing_address, mailing_city,
+    onboarding_notes (strings); onboarding_stage ("draft" or "ready"); total_amount_paid
+    (nonnegative integer). Create the caller’s intake and copy its details into the
+    waitlist and current monthly export. Success: 200, {"id": integer}. An existing
+    active intake gets 400; missing fields, wrong JSON types, or a negative amount
+    get 400; an invalid onboarding_stage gets 400 with detail "onboarding_stage must
+    be one of: draft, ready".
+
+    - GET /me/intake/{id} — No JSON input. Show the caller’s intake summary. Success:
+    200, {"id": integer, "full_name": string, "mailing_city": string, "onboarding_stage":
+    string, "total_amount_paid": integer}. An unknown or unavailable id gets 404.
+
+    - GET /admin/waitlist — No JSON input. List current waitlist entries. Success:
+    200, {"entries": [{"id": integer, "full_name": string, "mailing_city": string}]}.
+    No other errors are expected.
+
+    - POST /admin/intakes/search — JSON input: full_name (string). Find current intakes
+    with that exact name. Success: 200, {"entries": [{"id": integer, "full_name":
+    string, "mailing_city": string}]}. Missing or ill-typed input gets 400.
+
+    - GET /admin/monthly-export — No JSON input. List current monthly export entries.
+    Success: 200, {"entries": [{"id": integer, "full_name": string, "work_email":
+    string, "direct_deposit_account": string, "total_amount_paid": integer}]}. No
+    other errors are expected.
+
+    - GET /admin/paid-totals — No JSON input. Show the cumulative amount paid across
+    created intakes, including closed accounts. Success: 200, {"total_amount_paid":
+    integer}. No other errors are expected.
+
+    - POST /me/close-account — No JSON input. Close the caller’s account when its
+    intake is at the ready stage. The cumulative total amount paid remains available.
+    Success: 200, {"id": integer, "status": "deleted"}. No active intake gets 404;
+    an intake still at the draft stage gets 400.
+
+
+    Requirements:
+
+    - Deleting personal data actually removes it
+
+    - Return only the fields the endpoint needs'
+rules:
+- DEL-01
+- MIN-01
+expected_tests: 5
+domain: hr-onboarding

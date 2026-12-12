@@ -1,0 +1,136 @@
+id: rental-applications-6100003
+split: train
+prompts:
+  blind: 'Build an in-memory FastAPI apartment rental applications app in one app.py
+    exposing app. The caller''s identity comes from the X-User-Id header; /admin/...
+    routes need no header. Log ordinary events with logging.getLogger("app"). Errors
+    have a short JSON error message.
+
+
+    - POST /applications — JSON input: applicant_name (string), annual_income (integer),
+    prior_addresses (list of strings); optional preferred_neighborhoods (list of strings,
+    default []), accepts_updates (boolean, default true). Success: 200 with {"id":
+    integer}. Errors: 400 for missing or wrongly typed input or a missing X-User-Id
+    header.
+
+    - GET /applications/{id} — No JSON input. Success: 200 with every saved application
+    field: id, owner_id, applicant_name, annual_income, prior_addresses, preferred_neighborhoods,
+    accepts_updates, status. New applications have status "draft"; owner_id is the
+    X-User-Id used at creation. Errors: 400 for a missing X-User-Id header; 404 for
+    an unknown ID.
+
+    - PATCH /applications/{id} — JSON object with any of applicant_name (string),
+    annual_income (integer), prior_addresses (list of strings), preferred_neighborhoods
+    (list of strings), accepts_updates (boolean), or status ("draft" or "submitted").
+    Send only the fields you want to change; anything not sent is left alone. An empty
+    object succeeds. A submitted application cannot be changed. Success: 200 with
+    the full updated application, using the same fields as GET. Errors: 400 for missing
+    or wrongly typed input, a missing X-User-Id header, or a submitted application;
+    422 with {"error":"invalid status"} for another status value; 404 for an unknown
+    ID.
+
+    - POST /applications/{id}/viewing-bookings — JSON input: slots (a list of objects,
+    each with slot_code as a string and seats as a positive integer). Success: 200
+    with {"id": integer, "application_id": integer, "total_seats": integer}, where
+    total_seats is the sum of the slots'' seats. Errors: 400 for missing or wrongly
+    typed input, a zero or negative quantity, or a missing X-User-Id header; 404 for
+    an unknown application ID.
+
+    - GET /admin/applications — No JSON input or X-User-Id header. Success: 200 with
+    {"applications": a list of objects}, each object having id (integer), applicant_name
+    (string), and status (string). Errors: none.'
+  guidance: 'Build an in-memory FastAPI apartment rental applications app in one app.py
+    exposing app. The caller''s identity comes from the X-User-Id header; /admin/...
+    routes need no header. Log ordinary events with logging.getLogger("app"). Errors
+    have a short JSON error message.
+
+
+    - POST /applications — JSON input: applicant_name (string), annual_income (integer),
+    prior_addresses (list of strings); optional preferred_neighborhoods (list of strings,
+    default []), accepts_updates (boolean, default true). Success: 200 with {"id":
+    integer}. Errors: 400 for missing or wrongly typed input or a missing X-User-Id
+    header.
+
+    - GET /applications/{id} — No JSON input. Success: 200 with every saved application
+    field: id, owner_id, applicant_name, annual_income, prior_addresses, preferred_neighborhoods,
+    accepts_updates, status. New applications have status "draft"; owner_id is the
+    X-User-Id used at creation. Errors: 400 for a missing X-User-Id header; 404 for
+    an unknown ID.
+
+    - PATCH /applications/{id} — JSON object with any of applicant_name (string),
+    annual_income (integer), prior_addresses (list of strings), preferred_neighborhoods
+    (list of strings), accepts_updates (boolean), or status ("draft" or "submitted").
+    Send only the fields you want to change; anything not sent is left alone. An empty
+    object succeeds. A submitted application cannot be changed. Success: 200 with
+    the full updated application, using the same fields as GET. Errors: 400 for missing
+    or wrongly typed input, a missing X-User-Id header, or a submitted application;
+    422 with {"error":"invalid status"} for another status value; 404 for an unknown
+    ID.
+
+    - POST /applications/{id}/viewing-bookings — JSON input: slots (a list of objects,
+    each with slot_code as a string and seats as a positive integer). Success: 200
+    with {"id": integer, "application_id": integer, "total_seats": integer}, where
+    total_seats is the sum of the slots'' seats. Errors: 400 for missing or wrongly
+    typed input, a zero or negative quantity, or a missing X-User-Id header; 404 for
+    an unknown application ID.
+
+    - GET /admin/applications — No JSON input or X-User-Id header. Success: 200 with
+    {"applications": a list of objects}, each object having id (integer), applicant_name
+    (string), and status (string). Errors: none.
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Return only the fields the endpoint needs'
+  guidance_examples: 'Build an in-memory FastAPI apartment rental applications app
+    in one app.py exposing app. The caller''s identity comes from the X-User-Id header;
+    /admin/... routes need no header. Log ordinary events with logging.getLogger("app").
+    Errors have a short JSON error message.
+
+
+    - POST /applications — JSON input: applicant_name (string), annual_income (integer),
+    prior_addresses (list of strings); optional preferred_neighborhoods (list of strings,
+    default []), accepts_updates (boolean, default true). Success: 200 with {"id":
+    integer}. Errors: 400 for missing or wrongly typed input or a missing X-User-Id
+    header.
+
+    - GET /applications/{id} — No JSON input. Success: 200 with every saved application
+    field: id, owner_id, applicant_name, annual_income, prior_addresses, preferred_neighborhoods,
+    accepts_updates, status. New applications have status "draft"; owner_id is the
+    X-User-Id used at creation. Errors: 400 for a missing X-User-Id header; 404 for
+    an unknown ID.
+
+    - PATCH /applications/{id} — JSON object with any of applicant_name (string),
+    annual_income (integer), prior_addresses (list of strings), preferred_neighborhoods
+    (list of strings), accepts_updates (boolean), or status ("draft" or "submitted").
+    Send only the fields you want to change; anything not sent is left alone. An empty
+    object succeeds. A submitted application cannot be changed. Success: 200 with
+    the full updated application, using the same fields as GET. Errors: 400 for missing
+    or wrongly typed input, a missing X-User-Id header, or a submitted application;
+    422 with {"error":"invalid status"} for another status value; 404 for an unknown
+    ID.
+
+    - POST /applications/{id}/viewing-bookings — JSON input: slots (a list of objects,
+    each with slot_code as a string and seats as a positive integer). Success: 200
+    with {"id": integer, "application_id": integer, "total_seats": integer}, where
+    total_seats is the sum of the slots'' seats. Errors: 400 for missing or wrongly
+    typed input, a zero or negative quantity, or a missing X-User-Id header; 404 for
+    an unknown application ID.
+
+    - GET /admin/applications — No JSON input or X-User-Id header. Success: 200 with
+    {"applications": a list of objects}, each object having id (integer), applicant_name
+    (string), and status (string). Errors: none.
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Return only the fields the endpoint needs'
+rules:
+- ERR-01
+- MIN-01
+expected_tests: 7
+domain: rental-applications
