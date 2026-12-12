@@ -28,3 +28,7 @@ consent CON-01 5/7/4, minimization MIN-01 21/4/6, logging LOG-01 5/1/17.
   The weight is fixed in the challenger commit before its first seed runs, and the same commit is used for all 5 seeds.
 - Scoring: functional counts as recorded by train.py; privacy counts (STOPPING_RULE items 2-4 and rule 2 above) are
   computed with eval v2 (b8ec2e9) for both arms, from saved answers, by the independent verifier.
+- Added 2026-12-12 before the first challenger seed: the batch-4 build ended small (OpenAI credits ran out mid-build), so
+  the challenger train.py sets REAL_SFT_WEIGHT = 0.20 (was 0.10; real code + batch-4 general rows) and B4_UPSAMPLE = 3
+  (batch-4 privacy rows repeated 3x, about 6% of rows otherwise). Both are fixed in the challenger commit for all 5 seeds.
+  Vibha approved the challenger plan (from base, 2026-12-12 16:22Z) and the consent cap / minimization slice (16:15Z).
