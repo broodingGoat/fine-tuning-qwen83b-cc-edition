@@ -1,0 +1,7 @@
+{
+ "id": "gen-lib-csv-column-statistics-min-max-me-41300039",
+ "domain": "gen-lib-csv-column-statistics-min-max-me",
+ "family": "general lib",
+ "blind": "Write a self-contained app.py that defines calculate_column_stats(csv_text: str, column: str) -> dict[str, int | float]. Parse csv_text as CSV with a header row using Python's standard CSV rules. Ignore blank lines, including blank lines before the header. Match column against header labels exactly and case-sensitively. Every nonblank data row must have exactly as many fields as the header. For the selected column, strip surrounding whitespace from each field and skip empty fields; convert all other fields in that column to floats. Return a dictionary with exactly these keys: 'count' (an int), 'min', 'max', 'mean', and 'median' (floats). Count includes repeated values; for an even count, median is the average of the two middle values. Raise TypeError if either argument is not a string. Raise ValueError if column is empty, the CSV has no header row, the requested header occurs more than once, any data row has the wrong number of fields, a selected value is not a finite number, no selected numeric values remain, or the CSV is malformed. Raise KeyError if the requested header does not occur. Use no third-party packages.",
+ "n_tests": 13
+}

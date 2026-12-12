@@ -1,0 +1,7 @@
+{
+ "id": "gen-lib-a-shipping-container-load-planne-41300027",
+ "domain": "gen-lib-a-shipping-container-load-planne",
+ "family": "general lib",
+ "blind": "Create a plain-Python app.py for planning shipping-container loads by weight. Define plan_load(weights: list[int], capacity: int) -> list[list[int]]. Each weight represents one indivisible item, and every container has the same maximum weight, capacity. Use first-fit decreasing: sort the weights from largest to smallest, then place each weight in the first existing container that can hold it; open a new container only if none can. Return the containers in the order opened, with their weights in placement order. Return [] for an empty weights list. Validation: capacity must be an integer greater than zero; weights must be a list; every element must be an integer greater than zero and no greater than capacity. Booleans do not count as integers. Raise TypeError for an incorrect type (including a boolean where an integer is required), and ValueError for an integer outside the permitted range. Do not mutate the input list.",
+ "n_tests": 12
+}

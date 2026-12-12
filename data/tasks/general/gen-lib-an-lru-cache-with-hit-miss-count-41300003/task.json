@@ -1,0 +1,7 @@
+{
+ "id": "gen-lib-an-lru-cache-with-hit-miss-count-41300003",
+ "domain": "gen-lib-an-lru-cache-with-hit-miss-count",
+ "family": "general lib",
+ "blind": "Implement a plain-Python `app.py` defining `LRUCache`, a fixed-capacity least-recently-used cache. The constructor is `LRUCache(capacity: int)`. Raise `TypeError` if capacity is not an integer or is a boolean, and `ValueError` if capacity is less than 1. Define `put(self, key: object, value: object) -> None` to insert or replace a value and make its key most recently used. Inserting a new key beyond capacity evicts the least recently used key. Define `get(self, key: object, default: object = None) -> object` to return a stored value and make its key most recently used, or return default if absent. Each successful get increments a hit counter; each absent get increments a miss counter. Put and eviction do not change the counters. Define `stats(self) -> tuple[int, int]` returning `(hits, misses)`, `entries(self) -> list[tuple[object, object]]` returning key-value pairs from most to least recently used, `clear(self) -> None` removing all entries and resetting both counters, and `__len__(self) -> int` returning the number of entries. Get and put must raise `TypeError` for an unhashable key, including when the cache is empty. Values and defaults may be any Python objects.",
+ "n_tests": 13
+}

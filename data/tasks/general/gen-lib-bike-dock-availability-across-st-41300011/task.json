@@ -1,0 +1,7 @@
+{
+ "id": "gen-lib-bike-dock-availability-across-st-41300011",
+ "domain": "gen-lib-bike-dock-availability-across-st",
+ "family": "general lib",
+ "blind": "Create a plain-Python app.py defining station_availability(rows: list[dict], min_bikes: int = 1, min_docks: int = 1) -> dict[str, list[str]]. Each row represents a bike station and must contain a station_id string, a bikes integer, and a docks integer; additional keys are ignored. Return a dictionary with exactly three keys: pickup (station IDs with at least min_bikes bikes), return (IDs with at least min_docks empty docks), and both (IDs meeting both thresholds). Sort each list lexicographically by station ID. An empty rows list returns three empty lists. Thresholds may be zero. Require rows to be a list and each row to be a dict. Raise TypeError for a wrong type in rows, a row, either threshold, or any required field; bool is not a valid integer. Raise ValueError for a negative threshold or count, a missing required field, an empty or whitespace-only station_id, or a duplicate station_id. Preserve station IDs as supplied, and validate every row even if it would not meet either threshold.",
+ "n_tests": 12
+}

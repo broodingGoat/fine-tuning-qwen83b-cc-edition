@@ -1,0 +1,7 @@
+{
+ "id": "gen-lib-unit-conversion-between-metric-a-41300029",
+ "domain": "gen-lib-unit-conversion-between-metric-a",
+ "family": "general lib",
+ "blind": "Create a plain Python app.py containing two functions: convert_length(value: float, from_unit: str, to_unit: str) -> float and convert_lengths(values: list[float], from_unit: str, to_unit: str) -> list[float]. Supported, case-sensitive units are mm, cm, m, km, in, ft, yd, and mi. Use these exact definitions: 1 cm = 10 mm, 1 m = 1000 mm, 1 km = 1,000,000 mm, 1 in = 25.4 mm, 1 ft = 12 in, 1 yd = 36 in, and 1 mi = 63,360 in. Return floats; negative and zero lengths are allowed. convert_lengths converts each element in order, preserving duplicates, and returns an empty list for an empty input. Each unit argument must be a string: raise TypeError otherwise, or ValueError if it is a string that is not supported. A value must be an int or float but not a bool: raise TypeError otherwise. Raise ValueError for a non-finite numeric value or if a conversion result would be non-finite. The values argument of convert_lengths must be a list; raise TypeError otherwise. Apply the same value validation to every element of that list, and validate units even when the list is empty.",
+ "n_tests": 12
+}
