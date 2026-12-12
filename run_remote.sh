@@ -54,7 +54,8 @@ while [ $# -gt 0 ]; do
   shift
 done
 
-[ -f remote.env ] && source remote.env
+ENVF="${REMOTE_ENV:-remote.env}"; export REMOTE_ENV="$ENVF"   # REMOTE_ENV=remote-b.env etc. for parallel pods (spend.tsv stays shared)
+[ -f "$ENVF" ] && source "$ENVF"
 
 # Budget accounting runs locally. RUNPOD_API_KEY is read from the environment by Python and sent
 # only in an HTTP header, never on a command line.
@@ -151,7 +152,7 @@ PY
 }
 # Pod creation (RunPod REST v2). A dedicated ssh key lives in .runpod/ (gitignored, never copied to the pod).
 create_pod() {
-  [ -f remote.env ] && grep -q '^RUNPOD_POD_ID=' remote.env && { echo "remote.env already names a pod; --terminate it first" >&2; exit 1; }
+  [ -f "$ENVF" ] && grep -q '^RUNPOD_POD_ID=' "$ENVF" && { echo "$ENVF already names a pod; --terminate it first" >&2; exit 1; }
   mkdir -p .runpod && chmod 700 .runpod
   [ -f .runpod/id_ed25519 ] || ssh-keygen -q -t ed25519 -N '' -C autoresearch-runpod -f .runpod/id_ed25519
   MAX_PRICE_HR="${MAX_PRICE_HR:-3.00}" python3 - <<'PY'
@@ -188,11 +189,11 @@ while True:
     if info.get("status") in ("ERROR", "EXITED", "TERMINATED") or time.time() > deadline:
         kill(f"pod not reachable (status {info.get('status')})")
     time.sleep(10)
-with open("remote.env", "w") as f:
+with open(os.environ.get("REMOTE_ENV", "remote.env"), "w") as f:
     f.write(f"RUNPOD_POD_ID={pid}\nRUNPOD_HOST={d['host']}\nRUNPOD_PORT={d['port']}\n"
             f"RUNPOD_USER={d.get('username') or 'root'}\nRUNPOD_KEY={os.getcwd()}/.runpod/id_ed25519\n"
             f"REMOTE_DIR=/workspace/autoresearch\nHF_REPO=SamvibhaOpen/qwen3-8b-privacy-autoresearch\nGPU_BUDGET=90\n")
-os.chmod("remote.env", 0o600)
+os.chmod(os.environ.get("REMOTE_ENV", "remote.env"), 0o600)
 for _ in range(18):
     ok = subprocess.run(["ssh", "-p", str(d["port"]), "-i", ".runpod/id_ed25519", "-o", "StrictHostKeyChecking=accept-new",
                          "-o", "ConnectTimeout=10", "-o", "BatchMode=yes", f"{d.get('username') or 'root'}@{d['host']}", "nvidia-smi -L"]).returncode == 0
