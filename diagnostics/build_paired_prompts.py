@@ -12,12 +12,12 @@ from prepare import read_task, list_task_dirs, SPLIT_DIRS, BANNED_BLIND_WORDS
 CONTRACT = """
 
 Interface contract (follow it exactly):
-- Implement exactly the routes, HTTP methods, JSON field names and status codes written above. Do not rename, add or drop fields in request or response bodies.
+- Implement exactly the routes, HTTP methods, JSON field names and status codes written above. Use the field names exactly as written.
 - Where the text gives a status code, return that code. Where it gives none, success is 200. Do not let FastAPI's automatic 422 replace a status the text asks for: check the stated constraints yourself and return the stated code.
 - A route described without a request body must accept a request that has no body.
 - Where a route updates some fields and the text says fields may be sent alone or together, every field in that body is optional, and fields that are not sent keep their current values.
 - Where the text says a header carries the caller's identity, read it from that header on every route that needs it.
-- Store records as plain dicts, and build every response as a new dict with exactly the listed keys."""
+- Store records as plain dicts."""
 
 ROUTE = re.compile(r"\b(GET|POST|PUT|PATCH|DELETE)\s+(/[\w/{}\-.]*\w}?)")
 
