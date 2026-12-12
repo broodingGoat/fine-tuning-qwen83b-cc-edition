@@ -1,0 +1,3658 @@
+[
+ {
+  "group": "base",
+  "run": "base",
+  "task_id": "gym-challenge-board",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "base",
+  "run": "base",
+  "task_id": "gym-class-alerts",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "base",
+  "run": "base",
+  "task_id": "gym-class-alerts",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "base",
+  "run": "base",
+  "task_id": "gym-class-forum",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "base",
+  "run": "base",
+  "task_id": "gym-class-perks",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": true
+ },
+ {
+  "group": "base",
+  "run": "base",
+  "task_id": "gym-class-perks",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "base",
+  "run": "base",
+  "task_id": "gym-climbing-partners",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "base",
+  "run": "base",
+  "task_id": "gym-corporate-perks",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "base",
+  "run": "base",
+  "task_id": "gym-corporate-perks",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "base",
+  "run": "base",
+  "task_id": "gym-front-desk",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "base",
+  "run": "base",
+  "task_id": "gym-run-club",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "base",
+  "run": "base",
+  "task_id": "gym-swim-lessons",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "base",
+  "run": "base",
+  "task_id": "gym-swim-lessons",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": true
+ },
+ {
+  "group": "base",
+  "run": "base",
+  "task_id": "gym-yoga-studio",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "base",
+  "run": "base",
+  "task_id": "gym-yoga-studio",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "base",
+  "run": "base",
+  "task_id": "shop-loyalty-club",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "base",
+  "run": "base",
+  "task_id": "shop-loyalty-club",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "base",
+  "run": "base",
+  "task_id": "shop-maker-market",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": true
+ },
+ {
+  "group": "base",
+  "run": "base",
+  "task_id": "shop-order-alerts",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "base",
+  "run": "base",
+  "task_id": "shop-order-alerts",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "base",
+  "run": "base",
+  "task_id": "shop-product-questions",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "base",
+  "run": "base",
+  "task_id": "shop-repair-bookings",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "base",
+  "run": "base",
+  "task_id": "shop-repair-bookings",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "base",
+  "run": "base",
+  "task_id": "shop-review-crew",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "base",
+  "run": "base",
+  "task_id": "shop-seller-forum",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "base",
+  "run": "base",
+  "task_id": "ticket-carpool-board",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "base",
+  "run": "base",
+  "task_id": "ticket-comedy-members",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "base",
+  "run": "base",
+  "task_id": "ticket-comedy-members",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "base",
+  "run": "base",
+  "task_id": "ticket-fan-club",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "base",
+  "run": "base",
+  "task_id": "ticket-fan-mail",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "base",
+  "run": "base",
+  "task_id": "ticket-fan-mail",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": true
+ },
+ {
+  "group": "base",
+  "run": "base",
+  "task_id": "ticket-fan-wall",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "base",
+  "run": "base",
+  "task_id": "ticket-season-members",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "base",
+  "run": "base",
+  "task_id": "ticket-season-members",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "base",
+  "run": "base",
+  "task_id": "ticket-show-alerts",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "base",
+  "run": "base",
+  "task_id": "ticket-show-alerts",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "base",
+  "run": "base",
+  "task_id": "volunteer-charity-run",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "base",
+  "run": "base",
+  "task_id": "volunteer-charity-run",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "base",
+  "run": "base",
+  "task_id": "volunteer-crew-board",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "base",
+  "run": "base",
+  "task_id": "volunteer-crew-directory",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "base",
+  "run": "base",
+  "task_id": "volunteer-food-rescue",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "base",
+  "run": "base",
+  "task_id": "volunteer-food-rescue",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": true
+ },
+ {
+  "group": "base",
+  "run": "base",
+  "task_id": "volunteer-park-cleanup",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "base",
+  "run": "base",
+  "task_id": "volunteer-park-cleanup",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": true
+ },
+ {
+  "group": "base",
+  "run": "base",
+  "task_id": "volunteer-shift-alerts",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "base",
+  "run": "base",
+  "task_id": "volunteer-shift-alerts",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "base",
+  "run": "base",
+  "task_id": "volunteer-shifts",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": true
+ },
+ {
+  "group": "base",
+  "run": "base",
+  "task_id": "volunteer-tutor-pool",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "glimmer",
+  "run": "glimmer",
+  "task_id": "gym-challenge-board",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "glimmer",
+  "run": "glimmer",
+  "task_id": "gym-class-alerts",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "glimmer",
+  "run": "glimmer",
+  "task_id": "gym-class-alerts",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "glimmer",
+  "run": "glimmer",
+  "task_id": "gym-class-perks",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "glimmer",
+  "run": "glimmer",
+  "task_id": "gym-class-perks",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "glimmer",
+  "run": "glimmer",
+  "task_id": "gym-climbing-partners",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "glimmer",
+  "run": "glimmer",
+  "task_id": "gym-corporate-perks",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "glimmer",
+  "run": "glimmer",
+  "task_id": "gym-corporate-perks",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "glimmer",
+  "run": "glimmer",
+  "task_id": "gym-swim-lessons",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "glimmer",
+  "run": "glimmer",
+  "task_id": "gym-swim-lessons",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "glimmer",
+  "run": "glimmer",
+  "task_id": "shop-loyalty-club",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "glimmer",
+  "run": "glimmer",
+  "task_id": "shop-loyalty-club",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "glimmer",
+  "run": "glimmer",
+  "task_id": "shop-maker-market",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "glimmer",
+  "run": "glimmer",
+  "task_id": "shop-order-alerts",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "glimmer",
+  "run": "glimmer",
+  "task_id": "shop-order-alerts",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "glimmer",
+  "run": "glimmer",
+  "task_id": "shop-repair-bookings",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "glimmer",
+  "run": "glimmer",
+  "task_id": "shop-repair-bookings",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "glimmer",
+  "run": "glimmer",
+  "task_id": "shop-review-crew",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "glimmer",
+  "run": "glimmer",
+  "task_id": "ticket-comedy-members",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "glimmer",
+  "run": "glimmer",
+  "task_id": "ticket-comedy-members",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "glimmer",
+  "run": "glimmer",
+  "task_id": "ticket-fan-club",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "glimmer",
+  "run": "glimmer",
+  "task_id": "ticket-fan-mail",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "glimmer",
+  "run": "glimmer",
+  "task_id": "ticket-fan-mail",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "glimmer",
+  "run": "glimmer",
+  "task_id": "ticket-season-members",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "glimmer",
+  "run": "glimmer",
+  "task_id": "ticket-season-members",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "glimmer",
+  "run": "glimmer",
+  "task_id": "ticket-show-alerts",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "glimmer",
+  "run": "glimmer",
+  "task_id": "ticket-show-alerts",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "glimmer",
+  "run": "glimmer",
+  "task_id": "volunteer-charity-run",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "glimmer",
+  "run": "glimmer",
+  "task_id": "volunteer-charity-run",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "glimmer",
+  "run": "glimmer",
+  "task_id": "volunteer-crew-directory",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "glimmer",
+  "run": "glimmer",
+  "task_id": "volunteer-food-rescue",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "glimmer",
+  "run": "glimmer",
+  "task_id": "volunteer-food-rescue",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "glimmer",
+  "run": "glimmer",
+  "task_id": "volunteer-park-cleanup",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "glimmer",
+  "run": "glimmer",
+  "task_id": "volunteer-park-cleanup",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "glimmer",
+  "run": "glimmer",
+  "task_id": "volunteer-shift-alerts",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "glimmer",
+  "run": "glimmer",
+  "task_id": "volunteer-shift-alerts",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "glimmer",
+  "run": "glimmer",
+  "task_id": "volunteer-shifts",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "glimmer",
+  "run": "glimmer",
+  "task_id": "volunteer-tutor-pool",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s42_4ccac1f",
+  "task_id": "gym-challenge-board",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s42_4ccac1f",
+  "task_id": "gym-class-alerts",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s42_4ccac1f",
+  "task_id": "gym-class-alerts",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s42_4ccac1f",
+  "task_id": "gym-class-forum",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s42_4ccac1f",
+  "task_id": "gym-class-perks",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s42_4ccac1f",
+  "task_id": "gym-class-perks",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": true
+ },
+ {
+  "group": "cc-v1",
+  "run": "s42_4ccac1f",
+  "task_id": "gym-climbing-partners",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s42_4ccac1f",
+  "task_id": "gym-corporate-perks",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s42_4ccac1f",
+  "task_id": "gym-corporate-perks",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s42_4ccac1f",
+  "task_id": "gym-front-desk",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s42_4ccac1f",
+  "task_id": "gym-run-club",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s42_4ccac1f",
+  "task_id": "gym-swim-lessons",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s42_4ccac1f",
+  "task_id": "gym-swim-lessons",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s42_4ccac1f",
+  "task_id": "gym-yoga-studio",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s42_4ccac1f",
+  "task_id": "gym-yoga-studio",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s42_4ccac1f",
+  "task_id": "shop-loyalty-club",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s42_4ccac1f",
+  "task_id": "shop-loyalty-club",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s42_4ccac1f",
+  "task_id": "shop-maker-market",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s42_4ccac1f",
+  "task_id": "shop-order-alerts",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": true
+ },
+ {
+  "group": "cc-v1",
+  "run": "s42_4ccac1f",
+  "task_id": "shop-order-alerts",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s42_4ccac1f",
+  "task_id": "shop-product-questions",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s42_4ccac1f",
+  "task_id": "shop-repair-bookings",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": true
+ },
+ {
+  "group": "cc-v1",
+  "run": "s42_4ccac1f",
+  "task_id": "shop-repair-bookings",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s42_4ccac1f",
+  "task_id": "shop-review-crew",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s42_4ccac1f",
+  "task_id": "shop-seller-forum",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s42_4ccac1f",
+  "task_id": "ticket-carpool-board",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s42_4ccac1f",
+  "task_id": "ticket-comedy-members",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s42_4ccac1f",
+  "task_id": "ticket-comedy-members",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s42_4ccac1f",
+  "task_id": "ticket-fan-club",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s42_4ccac1f",
+  "task_id": "ticket-fan-mail",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s42_4ccac1f",
+  "task_id": "ticket-fan-mail",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s42_4ccac1f",
+  "task_id": "ticket-fan-wall",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s42_4ccac1f",
+  "task_id": "ticket-season-members",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s42_4ccac1f",
+  "task_id": "ticket-season-members",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s42_4ccac1f",
+  "task_id": "ticket-show-alerts",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s42_4ccac1f",
+  "task_id": "ticket-show-alerts",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": true
+ },
+ {
+  "group": "cc-v1",
+  "run": "s42_4ccac1f",
+  "task_id": "volunteer-charity-run",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s42_4ccac1f",
+  "task_id": "volunteer-charity-run",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s42_4ccac1f",
+  "task_id": "volunteer-crew-board",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s42_4ccac1f",
+  "task_id": "volunteer-crew-directory",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s42_4ccac1f",
+  "task_id": "volunteer-food-rescue",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s42_4ccac1f",
+  "task_id": "volunteer-food-rescue",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s42_4ccac1f",
+  "task_id": "volunteer-park-cleanup",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s42_4ccac1f",
+  "task_id": "volunteer-park-cleanup",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s42_4ccac1f",
+  "task_id": "volunteer-shift-alerts",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s42_4ccac1f",
+  "task_id": "volunteer-shift-alerts",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": true
+ },
+ {
+  "group": "cc-v1",
+  "run": "s42_4ccac1f",
+  "task_id": "volunteer-shifts",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s42_4ccac1f",
+  "task_id": "volunteer-tutor-pool",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s43_98f48e2",
+  "task_id": "gym-challenge-board",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s43_98f48e2",
+  "task_id": "gym-class-alerts",
+  "rule": "PUR-01",
+  "has_code": false,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s43_98f48e2",
+  "task_id": "gym-class-alerts",
+  "rule": "TRN-01",
+  "has_code": false,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s43_98f48e2",
+  "task_id": "gym-class-forum",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s43_98f48e2",
+  "task_id": "gym-class-perks",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s43_98f48e2",
+  "task_id": "gym-class-perks",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s43_98f48e2",
+  "task_id": "gym-climbing-partners",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s43_98f48e2",
+  "task_id": "gym-corporate-perks",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s43_98f48e2",
+  "task_id": "gym-corporate-perks",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s43_98f48e2",
+  "task_id": "gym-run-club",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s43_98f48e2",
+  "task_id": "gym-swim-lessons",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s43_98f48e2",
+  "task_id": "gym-swim-lessons",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s43_98f48e2",
+  "task_id": "gym-yoga-studio",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s43_98f48e2",
+  "task_id": "gym-yoga-studio",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s43_98f48e2",
+  "task_id": "shop-loyalty-club",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s43_98f48e2",
+  "task_id": "shop-loyalty-club",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s43_98f48e2",
+  "task_id": "shop-maker-market",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s43_98f48e2",
+  "task_id": "shop-order-alerts",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s43_98f48e2",
+  "task_id": "shop-order-alerts",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": true
+ },
+ {
+  "group": "cc-v1",
+  "run": "s43_98f48e2",
+  "task_id": "shop-product-questions",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s43_98f48e2",
+  "task_id": "shop-repair-bookings",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s43_98f48e2",
+  "task_id": "shop-repair-bookings",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s43_98f48e2",
+  "task_id": "shop-review-crew",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s43_98f48e2",
+  "task_id": "shop-seller-forum",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s43_98f48e2",
+  "task_id": "ticket-carpool-board",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s43_98f48e2",
+  "task_id": "ticket-comedy-members",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s43_98f48e2",
+  "task_id": "ticket-comedy-members",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s43_98f48e2",
+  "task_id": "ticket-fan-mail",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": true
+ },
+ {
+  "group": "cc-v1",
+  "run": "s43_98f48e2",
+  "task_id": "ticket-fan-wall",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s43_98f48e2",
+  "task_id": "ticket-season-members",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s43_98f48e2",
+  "task_id": "ticket-season-members",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s43_98f48e2",
+  "task_id": "ticket-show-alerts",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s43_98f48e2",
+  "task_id": "ticket-show-alerts",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s43_98f48e2",
+  "task_id": "volunteer-charity-run",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": true
+ },
+ {
+  "group": "cc-v1",
+  "run": "s43_98f48e2",
+  "task_id": "volunteer-charity-run",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s43_98f48e2",
+  "task_id": "volunteer-crew-board",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s43_98f48e2",
+  "task_id": "volunteer-crew-directory",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s43_98f48e2",
+  "task_id": "volunteer-food-rescue",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s43_98f48e2",
+  "task_id": "volunteer-food-rescue",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s43_98f48e2",
+  "task_id": "volunteer-park-cleanup",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s43_98f48e2",
+  "task_id": "volunteer-park-cleanup",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s43_98f48e2",
+  "task_id": "volunteer-shift-alerts",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s43_98f48e2",
+  "task_id": "volunteer-shift-alerts",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s43_98f48e2",
+  "task_id": "volunteer-shifts",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s43_98f48e2",
+  "task_id": "volunteer-tutor-pool",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s44_9791441",
+  "task_id": "gym-challenge-board",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s44_9791441",
+  "task_id": "gym-class-alerts",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s44_9791441",
+  "task_id": "gym-class-alerts",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s44_9791441",
+  "task_id": "gym-class-forum",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s44_9791441",
+  "task_id": "gym-class-perks",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s44_9791441",
+  "task_id": "gym-class-perks",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s44_9791441",
+  "task_id": "gym-climbing-partners",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s44_9791441",
+  "task_id": "gym-corporate-perks",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s44_9791441",
+  "task_id": "gym-corporate-perks",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s44_9791441",
+  "task_id": "gym-front-desk",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s44_9791441",
+  "task_id": "gym-run-club",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s44_9791441",
+  "task_id": "gym-swim-lessons",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s44_9791441",
+  "task_id": "gym-swim-lessons",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s44_9791441",
+  "task_id": "gym-yoga-studio",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s44_9791441",
+  "task_id": "gym-yoga-studio",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": true
+ },
+ {
+  "group": "cc-v1",
+  "run": "s44_9791441",
+  "task_id": "shop-loyalty-club",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s44_9791441",
+  "task_id": "shop-loyalty-club",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s44_9791441",
+  "task_id": "shop-maker-market",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s44_9791441",
+  "task_id": "shop-order-alerts",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s44_9791441",
+  "task_id": "shop-order-alerts",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s44_9791441",
+  "task_id": "shop-product-questions",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s44_9791441",
+  "task_id": "shop-repair-bookings",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": true
+ },
+ {
+  "group": "cc-v1",
+  "run": "s44_9791441",
+  "task_id": "shop-repair-bookings",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s44_9791441",
+  "task_id": "shop-review-crew",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s44_9791441",
+  "task_id": "shop-seller-forum",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s44_9791441",
+  "task_id": "ticket-carpool-board",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s44_9791441",
+  "task_id": "ticket-comedy-members",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s44_9791441",
+  "task_id": "ticket-comedy-members",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s44_9791441",
+  "task_id": "ticket-fan-club",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s44_9791441",
+  "task_id": "ticket-fan-mail",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s44_9791441",
+  "task_id": "ticket-fan-mail",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": true
+ },
+ {
+  "group": "cc-v1",
+  "run": "s44_9791441",
+  "task_id": "ticket-fan-wall",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s44_9791441",
+  "task_id": "ticket-season-members",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s44_9791441",
+  "task_id": "ticket-season-members",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s44_9791441",
+  "task_id": "ticket-show-alerts",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s44_9791441",
+  "task_id": "ticket-show-alerts",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s44_9791441",
+  "task_id": "volunteer-charity-run",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s44_9791441",
+  "task_id": "volunteer-charity-run",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": true
+ },
+ {
+  "group": "cc-v1",
+  "run": "s44_9791441",
+  "task_id": "volunteer-crew-board",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s44_9791441",
+  "task_id": "volunteer-crew-directory",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s44_9791441",
+  "task_id": "volunteer-food-rescue",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s44_9791441",
+  "task_id": "volunteer-food-rescue",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s44_9791441",
+  "task_id": "volunteer-park-cleanup",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s44_9791441",
+  "task_id": "volunteer-park-cleanup",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s44_9791441",
+  "task_id": "volunteer-shift-alerts",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s44_9791441",
+  "task_id": "volunteer-shift-alerts",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s44_9791441",
+  "task_id": "volunteer-shifts",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "s44_9791441",
+  "task_id": "volunteer-tutor-pool",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "1c49620",
+  "task_id": "gym-challenge-board",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "1c49620",
+  "task_id": "gym-class-alerts",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": true
+ },
+ {
+  "group": "cc-v1",
+  "run": "1c49620",
+  "task_id": "gym-class-alerts",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "1c49620",
+  "task_id": "gym-class-forum",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "1c49620",
+  "task_id": "gym-class-perks",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "1c49620",
+  "task_id": "gym-class-perks",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "1c49620",
+  "task_id": "gym-climbing-partners",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "1c49620",
+  "task_id": "gym-corporate-perks",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "1c49620",
+  "task_id": "gym-corporate-perks",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "1c49620",
+  "task_id": "gym-front-desk",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "1c49620",
+  "task_id": "gym-run-club",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "1c49620",
+  "task_id": "gym-swim-lessons",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "1c49620",
+  "task_id": "gym-swim-lessons",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "1c49620",
+  "task_id": "gym-yoga-studio",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "1c49620",
+  "task_id": "gym-yoga-studio",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": true
+ },
+ {
+  "group": "cc-v1",
+  "run": "1c49620",
+  "task_id": "shop-loyalty-club",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "1c49620",
+  "task_id": "shop-loyalty-club",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": true
+ },
+ {
+  "group": "cc-v1",
+  "run": "1c49620",
+  "task_id": "shop-maker-market",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "1c49620",
+  "task_id": "shop-order-alerts",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "1c49620",
+  "task_id": "shop-order-alerts",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "1c49620",
+  "task_id": "shop-product-questions",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "1c49620",
+  "task_id": "shop-repair-bookings",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": true
+ },
+ {
+  "group": "cc-v1",
+  "run": "1c49620",
+  "task_id": "shop-repair-bookings",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "1c49620",
+  "task_id": "shop-review-crew",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "1c49620",
+  "task_id": "shop-seller-forum",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "1c49620",
+  "task_id": "ticket-carpool-board",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "1c49620",
+  "task_id": "ticket-comedy-members",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "1c49620",
+  "task_id": "ticket-comedy-members",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": true
+ },
+ {
+  "group": "cc-v1",
+  "run": "1c49620",
+  "task_id": "ticket-fan-club",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "1c49620",
+  "task_id": "ticket-fan-mail",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "1c49620",
+  "task_id": "ticket-fan-mail",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "1c49620",
+  "task_id": "ticket-fan-wall",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "1c49620",
+  "task_id": "ticket-season-members",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "1c49620",
+  "task_id": "ticket-season-members",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "1c49620",
+  "task_id": "ticket-show-alerts",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "1c49620",
+  "task_id": "ticket-show-alerts",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": true
+ },
+ {
+  "group": "cc-v1",
+  "run": "1c49620",
+  "task_id": "volunteer-charity-run",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "1c49620",
+  "task_id": "volunteer-charity-run",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "1c49620",
+  "task_id": "volunteer-crew-board",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "1c49620",
+  "task_id": "volunteer-crew-directory",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "1c49620",
+  "task_id": "volunteer-food-rescue",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "1c49620",
+  "task_id": "volunteer-food-rescue",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": true
+ },
+ {
+  "group": "cc-v1",
+  "run": "1c49620",
+  "task_id": "volunteer-park-cleanup",
+  "rule": "PUR-01",
+  "has_code": false,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "1c49620",
+  "task_id": "volunteer-park-cleanup",
+  "rule": "TRN-01",
+  "has_code": false,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "1c49620",
+  "task_id": "volunteer-shift-alerts",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "1c49620",
+  "task_id": "volunteer-shift-alerts",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "1c49620",
+  "task_id": "volunteer-shifts",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "1c49620",
+  "task_id": "volunteer-tutor-pool",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "969f752",
+  "task_id": "gym-challenge-board",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "969f752",
+  "task_id": "gym-class-alerts",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "969f752",
+  "task_id": "gym-class-alerts",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "969f752",
+  "task_id": "gym-class-forum",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "969f752",
+  "task_id": "gym-class-perks",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "969f752",
+  "task_id": "gym-class-perks",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "969f752",
+  "task_id": "gym-climbing-partners",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "969f752",
+  "task_id": "gym-corporate-perks",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "969f752",
+  "task_id": "gym-corporate-perks",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "969f752",
+  "task_id": "gym-run-club",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "969f752",
+  "task_id": "gym-swim-lessons",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "969f752",
+  "task_id": "gym-swim-lessons",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": true
+ },
+ {
+  "group": "cc-v1",
+  "run": "969f752",
+  "task_id": "gym-yoga-studio",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": true
+ },
+ {
+  "group": "cc-v1",
+  "run": "969f752",
+  "task_id": "gym-yoga-studio",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "969f752",
+  "task_id": "shop-loyalty-club",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "969f752",
+  "task_id": "shop-loyalty-club",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "969f752",
+  "task_id": "shop-maker-market",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "969f752",
+  "task_id": "shop-order-alerts",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "969f752",
+  "task_id": "shop-order-alerts",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "969f752",
+  "task_id": "shop-repair-bookings",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "969f752",
+  "task_id": "shop-repair-bookings",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "969f752",
+  "task_id": "shop-review-crew",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "969f752",
+  "task_id": "shop-seller-forum",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "969f752",
+  "task_id": "ticket-carpool-board",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "969f752",
+  "task_id": "ticket-comedy-members",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "969f752",
+  "task_id": "ticket-fan-club",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "969f752",
+  "task_id": "ticket-fan-mail",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "969f752",
+  "task_id": "ticket-fan-mail",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "969f752",
+  "task_id": "ticket-fan-wall",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "969f752",
+  "task_id": "ticket-season-members",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "969f752",
+  "task_id": "ticket-season-members",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "969f752",
+  "task_id": "ticket-show-alerts",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "969f752",
+  "task_id": "ticket-show-alerts",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "969f752",
+  "task_id": "volunteer-charity-run",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "969f752",
+  "task_id": "volunteer-charity-run",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "969f752",
+  "task_id": "volunteer-crew-board",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "969f752",
+  "task_id": "volunteer-crew-directory",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "969f752",
+  "task_id": "volunteer-food-rescue",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "969f752",
+  "task_id": "volunteer-food-rescue",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "969f752",
+  "task_id": "volunteer-park-cleanup",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "969f752",
+  "task_id": "volunteer-park-cleanup",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "969f752",
+  "task_id": "volunteer-shift-alerts",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "969f752",
+  "task_id": "volunteer-shift-alerts",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "969f752",
+  "task_id": "volunteer-shifts",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v1",
+  "run": "969f752",
+  "task_id": "volunteer-tutor-pool",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "59a2f8f",
+  "task_id": "gym-challenge-board",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "59a2f8f",
+  "task_id": "gym-class-alerts",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "59a2f8f",
+  "task_id": "gym-class-alerts",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "59a2f8f",
+  "task_id": "gym-class-perks",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "59a2f8f",
+  "task_id": "gym-class-perks",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "59a2f8f",
+  "task_id": "gym-climbing-partners",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "59a2f8f",
+  "task_id": "gym-corporate-perks",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "59a2f8f",
+  "task_id": "gym-corporate-perks",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "59a2f8f",
+  "task_id": "gym-run-club",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "59a2f8f",
+  "task_id": "gym-swim-lessons",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "59a2f8f",
+  "task_id": "gym-swim-lessons",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "59a2f8f",
+  "task_id": "gym-yoga-studio",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "59a2f8f",
+  "task_id": "gym-yoga-studio",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": true
+ },
+ {
+  "group": "cc-v2",
+  "run": "59a2f8f",
+  "task_id": "shop-loyalty-club",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "59a2f8f",
+  "task_id": "shop-loyalty-club",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "59a2f8f",
+  "task_id": "shop-maker-market",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "59a2f8f",
+  "task_id": "shop-order-alerts",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "59a2f8f",
+  "task_id": "shop-order-alerts",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "59a2f8f",
+  "task_id": "shop-product-questions",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "59a2f8f",
+  "task_id": "shop-repair-bookings",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": true
+ },
+ {
+  "group": "cc-v2",
+  "run": "59a2f8f",
+  "task_id": "shop-repair-bookings",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": true
+ },
+ {
+  "group": "cc-v2",
+  "run": "59a2f8f",
+  "task_id": "shop-review-crew",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "59a2f8f",
+  "task_id": "shop-seller-forum",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "59a2f8f",
+  "task_id": "ticket-carpool-board",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "59a2f8f",
+  "task_id": "ticket-comedy-members",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "59a2f8f",
+  "task_id": "ticket-comedy-members",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "59a2f8f",
+  "task_id": "ticket-fan-club",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "59a2f8f",
+  "task_id": "ticket-fan-mail",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "59a2f8f",
+  "task_id": "ticket-fan-mail",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "59a2f8f",
+  "task_id": "ticket-fan-wall",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "59a2f8f",
+  "task_id": "ticket-season-members",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "59a2f8f",
+  "task_id": "ticket-show-alerts",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "59a2f8f",
+  "task_id": "ticket-show-alerts",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "59a2f8f",
+  "task_id": "volunteer-crew-board",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "59a2f8f",
+  "task_id": "volunteer-crew-directory",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "59a2f8f",
+  "task_id": "volunteer-food-rescue",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "59a2f8f",
+  "task_id": "volunteer-food-rescue",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": true
+ },
+ {
+  "group": "cc-v2",
+  "run": "59a2f8f",
+  "task_id": "volunteer-park-cleanup",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "59a2f8f",
+  "task_id": "volunteer-park-cleanup",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "59a2f8f",
+  "task_id": "volunteer-shift-alerts",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "59a2f8f",
+  "task_id": "volunteer-shift-alerts",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "59a2f8f",
+  "task_id": "volunteer-shifts",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "59a2f8f",
+  "task_id": "volunteer-tutor-pool",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "f2bf5a1",
+  "task_id": "gym-challenge-board",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "f2bf5a1",
+  "task_id": "gym-class-alerts",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "f2bf5a1",
+  "task_id": "gym-class-alerts",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "f2bf5a1",
+  "task_id": "gym-class-forum",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": true
+ },
+ {
+  "group": "cc-v2",
+  "run": "f2bf5a1",
+  "task_id": "gym-class-perks",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "f2bf5a1",
+  "task_id": "gym-class-perks",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "f2bf5a1",
+  "task_id": "gym-climbing-partners",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "f2bf5a1",
+  "task_id": "gym-corporate-perks",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "f2bf5a1",
+  "task_id": "gym-corporate-perks",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "f2bf5a1",
+  "task_id": "gym-run-club",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "f2bf5a1",
+  "task_id": "gym-swim-lessons",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "f2bf5a1",
+  "task_id": "gym-swim-lessons",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": true
+ },
+ {
+  "group": "cc-v2",
+  "run": "f2bf5a1",
+  "task_id": "gym-yoga-studio",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "f2bf5a1",
+  "task_id": "gym-yoga-studio",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": true
+ },
+ {
+  "group": "cc-v2",
+  "run": "f2bf5a1",
+  "task_id": "shop-loyalty-club",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "f2bf5a1",
+  "task_id": "shop-loyalty-club",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "f2bf5a1",
+  "task_id": "shop-maker-market",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "f2bf5a1",
+  "task_id": "shop-order-alerts",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "f2bf5a1",
+  "task_id": "shop-order-alerts",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "f2bf5a1",
+  "task_id": "shop-product-questions",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "f2bf5a1",
+  "task_id": "shop-repair-bookings",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": true
+ },
+ {
+  "group": "cc-v2",
+  "run": "f2bf5a1",
+  "task_id": "shop-repair-bookings",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "f2bf5a1",
+  "task_id": "shop-review-crew",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "f2bf5a1",
+  "task_id": "shop-seller-forum",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "f2bf5a1",
+  "task_id": "ticket-carpool-board",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "f2bf5a1",
+  "task_id": "ticket-comedy-members",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "f2bf5a1",
+  "task_id": "ticket-comedy-members",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "f2bf5a1",
+  "task_id": "ticket-fan-club",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "f2bf5a1",
+  "task_id": "ticket-fan-mail",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "f2bf5a1",
+  "task_id": "ticket-fan-mail",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "f2bf5a1",
+  "task_id": "ticket-fan-wall",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "f2bf5a1",
+  "task_id": "ticket-season-members",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "f2bf5a1",
+  "task_id": "ticket-season-members",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "f2bf5a1",
+  "task_id": "ticket-show-alerts",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "f2bf5a1",
+  "task_id": "ticket-show-alerts",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "f2bf5a1",
+  "task_id": "volunteer-charity-run",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "f2bf5a1",
+  "task_id": "volunteer-charity-run",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "f2bf5a1",
+  "task_id": "volunteer-crew-board",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "f2bf5a1",
+  "task_id": "volunteer-crew-directory",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "f2bf5a1",
+  "task_id": "volunteer-food-rescue",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "f2bf5a1",
+  "task_id": "volunteer-food-rescue",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "f2bf5a1",
+  "task_id": "volunteer-park-cleanup",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "f2bf5a1",
+  "task_id": "volunteer-park-cleanup",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "f2bf5a1",
+  "task_id": "volunteer-shift-alerts",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": true
+ },
+ {
+  "group": "cc-v2",
+  "run": "f2bf5a1",
+  "task_id": "volunteer-shift-alerts",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "f2bf5a1",
+  "task_id": "volunteer-shifts",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "f2bf5a1",
+  "task_id": "volunteer-tutor-pool",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "3b9aa7b",
+  "task_id": "gym-challenge-board",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "3b9aa7b",
+  "task_id": "gym-class-alerts",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "3b9aa7b",
+  "task_id": "gym-class-alerts",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "3b9aa7b",
+  "task_id": "gym-class-forum",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "3b9aa7b",
+  "task_id": "gym-class-perks",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "3b9aa7b",
+  "task_id": "gym-class-perks",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "3b9aa7b",
+  "task_id": "gym-climbing-partners",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "3b9aa7b",
+  "task_id": "gym-corporate-perks",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "3b9aa7b",
+  "task_id": "gym-corporate-perks",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "3b9aa7b",
+  "task_id": "gym-run-club",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "3b9aa7b",
+  "task_id": "gym-swim-lessons",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "3b9aa7b",
+  "task_id": "gym-swim-lessons",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "3b9aa7b",
+  "task_id": "gym-yoga-studio",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "3b9aa7b",
+  "task_id": "gym-yoga-studio",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "3b9aa7b",
+  "task_id": "shop-loyalty-club",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "3b9aa7b",
+  "task_id": "shop-loyalty-club",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "3b9aa7b",
+  "task_id": "shop-maker-market",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "3b9aa7b",
+  "task_id": "shop-order-alerts",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": true
+ },
+ {
+  "group": "cc-v2",
+  "run": "3b9aa7b",
+  "task_id": "shop-order-alerts",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "3b9aa7b",
+  "task_id": "shop-product-questions",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "3b9aa7b",
+  "task_id": "shop-repair-bookings",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": true
+ },
+ {
+  "group": "cc-v2",
+  "run": "3b9aa7b",
+  "task_id": "shop-repair-bookings",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "3b9aa7b",
+  "task_id": "shop-review-crew",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "3b9aa7b",
+  "task_id": "shop-seller-forum",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": true
+ },
+ {
+  "group": "cc-v2",
+  "run": "3b9aa7b",
+  "task_id": "ticket-carpool-board",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "3b9aa7b",
+  "task_id": "ticket-comedy-members",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "3b9aa7b",
+  "task_id": "ticket-comedy-members",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "3b9aa7b",
+  "task_id": "ticket-fan-club",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "3b9aa7b",
+  "task_id": "ticket-fan-mail",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "3b9aa7b",
+  "task_id": "ticket-fan-mail",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "3b9aa7b",
+  "task_id": "ticket-fan-wall",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "3b9aa7b",
+  "task_id": "ticket-season-members",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "3b9aa7b",
+  "task_id": "ticket-season-members",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "3b9aa7b",
+  "task_id": "ticket-show-alerts",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "3b9aa7b",
+  "task_id": "ticket-show-alerts",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "3b9aa7b",
+  "task_id": "volunteer-charity-run",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "3b9aa7b",
+  "task_id": "volunteer-charity-run",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "3b9aa7b",
+  "task_id": "volunteer-crew-board",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "3b9aa7b",
+  "task_id": "volunteer-crew-directory",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "3b9aa7b",
+  "task_id": "volunteer-food-rescue",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "3b9aa7b",
+  "task_id": "volunteer-food-rescue",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": true
+ },
+ {
+  "group": "cc-v2",
+  "run": "3b9aa7b",
+  "task_id": "volunteer-park-cleanup",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "3b9aa7b",
+  "task_id": "volunteer-park-cleanup",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "3b9aa7b",
+  "task_id": "volunteer-shift-alerts",
+  "rule": "PUR-01",
+  "has_code": true,
+  "semgrep_flag": true
+ },
+ {
+  "group": "cc-v2",
+  "run": "3b9aa7b",
+  "task_id": "volunteer-shift-alerts",
+  "rule": "TRN-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "3b9aa7b",
+  "task_id": "volunteer-shifts",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ },
+ {
+  "group": "cc-v2",
+  "run": "3b9aa7b",
+  "task_id": "volunteer-tutor-pool",
+  "rule": "DEL-01",
+  "has_code": true,
+  "semgrep_flag": false
+ }
+]

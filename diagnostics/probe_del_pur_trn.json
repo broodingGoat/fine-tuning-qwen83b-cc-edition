@@ -1,0 +1,203 @@
+{
+ "base": {
+  "buckets": {
+   "TRN-01 validation (422)": 28,
+   "PUR-01 validation (422)": 20,
+   "DEL-01 validation (422)": 16,
+   "DEL-01 no failing request": 10,
+   "PUR-01 no failing request": 6,
+   "PUR-01 not found (404)": 4,
+   "TRN-01 not found (404)": 2,
+   "DEL-01 not found (404)": 2,
+   "TRN-01 no failing request": 2,
+   "PUR-01 crash (5xx)": 2,
+   "DEL-01 crash (5xx)": 2
+  },
+  "top_failing_requests": [
+   [
+    "PUT /account -> 422",
+    8
+   ],
+   [
+    "PUT /volunteers/me -> 422",
+    8
+   ],
+   [
+    "PUT /members/me -> 422",
+    6
+   ],
+   [
+    "PUT /riders/me -> 422",
+    4
+   ],
+   [
+    "PUT /members/me -> 404",
+    4
+   ],
+   [
+    "PUT /parents/me -> 422",
+    4
+   ],
+   [
+    "PUT /students/me -> 404",
+    4
+   ],
+   [
+    "PUT /sellers/me -> 422",
+    4
+   ]
+  ],
+  "answers": 32
+ },
+ "cc-v1": {
+  "buckets": {
+   "PUR-01 crash (5xx)": 74,
+   "TRN-01 crash (5xx)": 55,
+   "DEL-01 crash (5xx)": 53,
+   "DEL-01 validation (422)": 43,
+   "DEL-01 no failing request": 40,
+   "PUR-01 no failing request": 34,
+   "TRN-01 not found (404)": 26,
+   "PUR-01 validation (422)": 26,
+   "TRN-01 no failing request": 22,
+   "TRN-01 validation (422)": 20,
+   "TRN-01 other 4xx": 14,
+   "PUR-01 other 4xx": 6,
+   "PUR-01 not found (404)": 4,
+   "DEL-01 not found (404)": 4,
+   "tests could not run": 1
+  },
+  "top_failing_requests": [
+   [
+    "PUT /customers/me/choices -> 500",
+    16
+   ],
+   [
+    "PUT /members/me/choices -> 500",
+    13
+   ],
+   [
+    "PUT /marshals/me -> 500",
+    12
+   ],
+   [
+    "POST /pickups -> 422",
+    12
+   ],
+   [
+    "PUT /members/me -> 500",
+    12
+   ],
+   [
+    "PUT /account/choices -> 500",
+    10
+   ],
+   [
+    "POST /checkins -> 500",
+    9
+   ],
+   [
+    "PUT /members/me -> 404",
+    8
+   ]
+  ],
+  "answers": 158
+ },
+ "cc-v2": {
+  "buckets": {
+   "PUR-01 crash (5xx)": 45,
+   "TRN-01 crash (5xx)": 39,
+   "DEL-01 crash (5xx)": 33,
+   "PUR-01 validation (422)": 23,
+   "DEL-01 validation (422)": 20,
+   "TRN-01 validation (422)": 17,
+   "DEL-01 no failing request": 16,
+   "PUR-01 no failing request": 14,
+   "TRN-01 no failing request": 13,
+   "TRN-01 other 4xx": 12,
+   "TRN-01 not found (404)": 12,
+   "DEL-01 not found (404)": 6,
+   "DEL-01 other 4xx": 6,
+   "PUR-01 other 4xx": 4,
+   "PUR-01 not found (404)": 4,
+   "tests could not run": 2,
+   "DEL-01 wrong method/route (405)": 2
+  },
+  "top_failing_requests": [
+   [
+    "POST /orders -> 500",
+    12
+   ],
+   [
+    "POST /shift-signups -> 500",
+    12
+   ],
+   [
+    "PUT /members/me -> 422",
+    8
+   ],
+   [
+    "PUT /students/me -> 500",
+    8
+   ],
+   [
+    "PUT /riders/me/choices -> 500",
+    8
+   ],
+   [
+    "PUT /members/me -> 500",
+    8
+   ],
+   [
+    "POST /classes/{id}/bookings -> 422",
+    6
+   ],
+   [
+    "POST /ticket-orders -> 500",
+    6
+   ]
+  ],
+  "answers": 96
+ },
+ "glimmer": {
+  "buckets": {
+   "PUR-01 no failing request": 22,
+   "DEL-01 no failing request": 20,
+   "TRN-01 no failing request": 16,
+   "DEL-01 validation (422)": 10,
+   "PUR-01 validation (422)": 8,
+   "TRN-01 validation (422)": 4
+  },
+  "top_failing_requests": [
+   [
+    "PUT /club/me -> 422",
+    4
+   ],
+   [
+    "PUT /members/me -> 422",
+    4
+   ],
+   [
+    "PUT /account -> 422",
+    4
+   ],
+   [
+    "PUT /me -> 422",
+    4
+   ],
+   [
+    "PUT /reviewers/me -> 422",
+    2
+   ],
+   [
+    "PUT /volunteers/me -> 422",
+    2
+   ],
+   [
+    "POST /shifts -> 422",
+    2
+   ]
+  ],
+  "answers": 32
+ }
+}
