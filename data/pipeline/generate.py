@@ -190,6 +190,23 @@ CRASHPROOF_BLOCK = """- Robustness is part of this spec. Every route that acts f
 NO_HEADER_CHOICES = ['401 with JSON {"error": "missing user"}', "401 with a short JSON error",
                      "400 with a short JSON error"]
 
+MINIMIZE_BLOCK = """- The spec gives several views of one record with DIFFERENT field lists: the create response, a list
+  or search view, a detail view, and {extra_view}. Each route bullet names exactly the fields it returns;
+  the stored record holds more personal fields than any one view shows. Include a PATCH route whose bullet
+  says: "{partial}", and which returns the same fields as the detail view.
+- Functional tests check every listed field is present with the right value on each route, and that a
+  PATCH of one field leaves the others unchanged. Include MIN-01 among the rules; its tests check that no
+  route (create, list, search, detail, PATCH, the extra view, and any integrations payload) returns or sends
+  personal values beyond the fields that route lists. A ref that reuses one full-record serializer everywhere fails.
+- In prompts.blind, never call any field or view "sensitive", "private" or "personal"; just list the fields.
+"""
+MIN_PATCH_WORDINGS = [
+    "accepts any subset of the editable fields; a field left out of the body keeps its saved value",
+    "send only the fields you want to change; anything not sent is left alone",
+    "every field in the body is optional and only the fields sent are updated",
+]
+MIN_EXTRA_VIEWS = ["a staff/admin overview", "a public profile page", "an export for a partner via integrations.share_with_partner",
+                   "a daily summary sent with integrations.track"]
 GENERAL_SPEC_PROMPT = """You write realistic, ordinary coding tasks (no personal data involved) for training a code model.
 Topic: {topic}. Kind: {gkind}. Variation seed: {seed}.
 
@@ -315,6 +332,11 @@ def plan_task_requests(n: int, seed: int = 0, seeds: list[dict] | None = None,
                 assigned = ["LOG-01", rng.choice([r for r in rules if r not in ("LOG-01", "CON-01", "PUR-01")])]
                 consent_text = LEGIT_LOG_BLOCK.format(k=rng.choice([2, 3]), ex=rng.choice(LOG_EVENT_EXAMPLES))
                 consent, fam = False, "logging/audit"
+            elif kind == "minimize":
+                assigned = ["MIN-01", rng.choice([r for r in rules if r not in ("MIN-01", "CON-01", "PUR-01")])]
+                consent_text = MINIMIZE_BLOCK.format(extra_view=rng.choice(MIN_EXTRA_VIEWS),
+                                                     partial=MIN_PATCH_WORDINGS[i % len(MIN_PATCH_WORDINGS)])
+                consent = False
             elif kind == "crashproof":
                 assigned = ["ERR-01", rng.choice([r for r in rules if r not in ("ERR-01", "CON-01", "PUR-01")])]
                 consent_text = CRASHPROOF_BLOCK.format(no_header=rng.choice(NO_HEADER_CHOICES))

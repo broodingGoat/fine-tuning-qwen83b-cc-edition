@@ -24,6 +24,7 @@ CATEGORIES = {  # category -> glob of source files, relative to data/
     "consent lifecycle": "work/b4-[lL][pi]*/pool.jsonl",      # b4-lpilot, b4-life-*
     "legit logging": "work/b4-log*/pool.jsonl",
     "crash-proof interface": "work/b4-c*/pool.jsonl",
+    "minimization": "work/b4-min*/pool.jsonl",
     "general code": "work/b4-g*/general_rows.jsonl",
 }
 

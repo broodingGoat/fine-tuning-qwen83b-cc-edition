@@ -116,7 +116,7 @@ def main(argv=None) -> int:
     ap.add_argument("--plan", type=int, default=0, help="total planned requests (default: -n)")
     ap.add_argument("--conventions", action="store_true", help="batch-2 bulleted specs with explicit, varied status codes")
     ap.add_argument("--partial-consent", action="store_true", help="batch-3 partial-update consent route + no-body POST")
-    ap.add_argument("--kind", choices=["lifecycle", "logging", "crashproof", "general"],
+    ap.add_argument("--kind", choices=["lifecycle", "logging", "crashproof", "minimize", "general"],
                     help="batch-4 slice (implies --conventions); general = rules-free functional tasks")
     ap.add_argument("--seeds", type=Path, help="repo seed ideas (pipeline.repo_ideas); round-robin by repo")
     ap.add_argument("--tag", default="pilot")
