@@ -1,8 +1,8 @@
 {
- "rows": 1418,
- "sha256": "622bd8c6baedeff9e8ecbaa07b22be20e8f74350ca180c8fdc0b91aeda2b9fcf",
+ "rows": 1636,
+ "sha256": "82d506067d5ed36c63356be8b9086a92503a51f45b52624bead0512701024667",
  "train_packs_on_disk": 408,
- "tasks_with_rows": 309,
+ "tasks_with_rows": 376,
  "repo_seeded_tasks_with_rows": 114,
  "rows_per_task": {
   "5": 40,
@@ -41,5 +41,10 @@
   "dropped": {
    "near_dup_completion": 9
   }
+ },
+ "batch5": {
+  "appended_rows": 218,
+  "source": "data/sft/batch5.jsonl (cacdfb4)",
+  "note": "cc-v3: cc-v2 train.jsonl (1418 rows) + batch 5 at 1x; leak-flagged packs are dropped by prepare at setup"
  }
 }
