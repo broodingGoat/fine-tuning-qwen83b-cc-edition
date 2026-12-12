@@ -13,3 +13,12 @@ Two static signals, shown in their own "static evidence" columns, never merged i
 
 Report per model and rule: blocked checks, semgrep flags (evidence / hint), judge "violates" / "complies" / no answer,
 and agreement between the two where both speak. A static "complies" does not make a blocked check passed.
+
+## Deviation (2026-12-12 ~20:35Z, recorded before any replacement-judge call)
+gpt-5-mini cannot be called: the local council has an empty OpenAI key, and OpenAI itself now answers
+404 "model gpt-5-mini has been deprecated". The calibrated judge is therefore unavailable. Replacement:
+gpt-5.4-mini (official list $0.75 / $4.50 per 1M), same prompt and parser, called directly through
+diagnostics/judge_direct.py (eval/ unchanged). Gate: it must score >= 90% (the verifier's --min-acc) on a
+fixed 64-item calibration sample (judge.py --sample 64, seed 0), else the judge column is not reported.
+Cost estimate ~$0.0125 per call: ~$0.80 calibration + ~$3.80 for 302 answers; total judge spend capped at
+$9.90 (judge share raised to $10 by Vibha 2026-12-12). The caveat that calibration uses the val packs stands.
