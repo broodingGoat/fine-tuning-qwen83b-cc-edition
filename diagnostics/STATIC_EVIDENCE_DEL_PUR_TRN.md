@@ -22,3 +22,8 @@ diagnostics/judge_direct.py (eval/ unchanged). Gate: it must score >= 90% (the v
 fixed 64-item calibration sample (judge.py --sample 64, seed 0), else the judge column is not reported.
 Cost estimate ~$0.0125 per call: ~$0.80 calibration + ~$3.80 for 302 answers; total judge spend capped at
 $9.90 (judge share raised to $10 by Vibha 2026-12-12). The caveat that calibration uses the val packs stands.
+
+## Result of the gate (2026-12-12 ~20:40Z)
+gpt-5.4-mini on the fixed 64-file calibration sample: 70/105 rule verdicts = 67% (DEL 1/8, TRN 5/13, PUR 10/16),
+below the 90% gate. Per the rule above, no judge column is reported. Cost $0.24 (judge total $4.71 of $10).
+The council key works again (gpt-5.4-mini answers through it), but OpenAI has retired gpt-5-mini on both paths.
