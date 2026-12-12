@@ -35,3 +35,10 @@ Notes: V2 writes unfenced code in 44/48 answers; wrapping it still gives 0/48. G
 - adapter adapters/9791441/adapter_model.safetensors 64b4198cb5fca1a84a935cb0c44850b9f15bae82c20cad1af77be4da9f12ce32
 - answers/muse_glimmer_30b.json cbf829d7be6a0581d179b1499103a0caf81c83e4106480ba3f43aed53996e953
 - rules/muse_glimmer_30b.json 06b87dc48973ad7dc0654df4202b5fcaf73fb52cba68ca2c38b1f7a8ff1eda7f
+
+## Contamination caveat
+On 2026-12-12 some val answers were briefly public in the HF repo SamvibhaOpen/qwen3-8b-privacy-autoresearch:
+cc-v1 seed-42 diagnostic answers (3a26a5b/val_dump_{a,b,c}.json, which include the val task prompts) and an older
+f52422c/val_dump.json. They were deleted (HF commit 9e7114147f24d71dd02fcf57f6fcd29f1a2c98a5) but remain in that
+repo's history; Vibha chose not to squash it. No tests, secrets or holdout content were exposed. Val comparisons
+against outside models trained after this date carry a contamination caveat; the sealed holdout is unaffected.
