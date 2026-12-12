@@ -584,6 +584,10 @@ def check_spend():
             m = re.search(r"^GPU_BUDGET=(\S+)", open(e).read(), re.M)
             if m:
                 vals[os.path.basename(e)] = m.group(1)
+        if not vals:   # no pod env file (pods torn down): the guard falls back to run_remote.sh's default
+            m = re.search(r'GPU_BUDGET="\$\{GPU_BUDGET:-([0-9.]+)\}"', open(os.path.join(ROOT, "run_remote.sh")).read())
+            if m:
+                vals["run_remote.sh default"] = m.group(1)
         ok = bool(vals) and all(float(v) == GPU_CAP for v in vals.values())
         say("PASS" if ok else "FAIL", "every pod env file's GPU_BUDGET equals the locked cap",
             ", ".join(f"{k}={v}" for k, v in vals.items()) or "no GPU_BUDGET in any remote*.env")

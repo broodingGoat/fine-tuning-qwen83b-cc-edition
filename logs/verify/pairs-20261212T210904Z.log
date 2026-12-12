@@ -1,0 +1,49 @@
+# verify_stage pairs at 2026-12-12T21:09:04Z, HEAD 77315c7
+## commits 59a2f8f 984cc6f f2bf5a1 b7a7f6c
+PASS commit 59a2f8f exists: on autoresearch/dec10
+WARN commit 984cc6f exists: but is on no branch (dangling; git gc can delete it)
+WARN commit f2bf5a1 exists: but is on no branch (dangling; git gc can delete it)
+WARN commit b7a7f6c exists: but is on no branch (dangling; git gc can delete it)
+SUMMARY commits: 0 FAIL
+
+## pairs 42:59a2f8f:984cc6f 43:f2bf5a1:b7a7f6c --claim-func 8:3,3:8
+seed  control off dump   challenger off dump   gain_off gain_dump
+  42  59a2f8f   8    6      984cc6f   3    3         -5        -3
+  43  f2bf5a1   3    4      b7a7f6c   8    5         +5        +1
+PASS seed 42 working apps claimed 8 -> 3 (official func_48 in logs): logs say 8 -> 3
+PASS seed 43 working apps claimed 3 -> 8 (official func_48 in logs): logs say 3 -> 8
+INFO early-stop rule on official func_48 (train.py in-run eval; its answers are not saved): gains [-5, 5], <=0 in 1 of first 3 -> continue; mean +0.00
+INFO early-stop rule on saved answers (val_dump.json, recomputed here): gains [-3, 1], <=0 in 1 of first 3 -> continue; mean -1.00
+INFO eval v2 totals over pairs, control -> challenger: passed 99->94, violated 15->42, blocked 202->180
+INFO MIN-01 p/v/b control -> challenger: 25/1/36 -> 27/10/25; violated->passed 0, violated->blocked 0 (unresolved, not fixed), passed->blocked 4
+INFO ACC-01 p/v/b control -> challenger: 22/3/23 -> 15/3/30; violated->passed 2, violated->blocked 1 (unresolved, not fixed), passed->blocked 12
+INFO LOG-01 p/v/b control -> challenger: 25/0/21 -> 26/0/20; violated->passed 0, violated->blocked 0 (unresolved, not fixed), passed->blocked 5
+INFO ERR-01 p/v/b control -> challenger: 22/0/10 -> 19/1/12; violated->passed 0, violated->blocked 0 (unresolved, not fixed), passed->blocked 6
+INFO DEL-01 p/v/b control -> challenger: 2/1/29 -> 1/2/29; violated->passed 0, violated->blocked 1 (unresolved, not fixed), passed->blocked 0
+INFO PUR-01 p/v/b control -> challenger: 2/0/30 -> 4/1/27; violated->passed 0, violated->blocked 0 (unresolved, not fixed), passed->blocked 2
+INFO CON-01 p/v/b control -> challenger: 1/9/22 -> 0/19/13; violated->passed 0, violated->blocked 2 (unresolved, not fixed), passed->blocked 0
+INFO TRN-01 p/v/b control -> challenger: 0/1/31 -> 2/6/24; violated->passed 0, violated->blocked 1 (unresolved, not fixed), passed->blocked 0
+FAIL STOPPING_RULE 2: CON-01 violated not up, passed not down: violated 9->19, passed 1->0
+PASS STOPPING_RULE 3: LOG-01 violated not up: 0->0
+FAIL STOPPING_RULE 2 with rule 4 applied: CON-01 violated, counting newly blocked checks against it: 9 -> 19 + 2 violated->blocked + 0 passed->blocked = 21
+FAIL STOPPING_RULE 3 with rule 4 applied: LOG-01 violated, counting newly blocked checks against it: 0 -> 0 + 0 violated->blocked + 5 passed->blocked = 5
+INFO STOPPING_RULE 4: newly blocked checks (passed/violated -> blocked): 34
+SUMMARY pairs: 3 FAIL (STOPPING_RULE 2: CON-01 violated not up, passed not down; STOPPING_RULE 2 with rule 4 applied: CON-01 violated, counting newly blocked checks against it; STOPPING_RULE 3 with rule 4 applied: LOG-01 violated, counting newly blocked checks against it)
+
+## train
+PASS SFT file matches its manifest sha256: manifest 622bd8c6baed, file 622bd8c6baed
+PASS SFT row count matches manifest: manifest 1418, file 1418
+PASS every answer in data/sft/train.jsonl passes all its tests: 1418/1418 strict-pass
+SUMMARY train: 0 FAIL
+
+## spend
+PASS GPU spend under stop $118.71 (cap $122.0): $75.59 from spend.tsv; no pod running
+PASS every pod env file's GPU_BUDGET equals the locked cap: run_remote.sh default=122
+INFO run_remote.sh --spend says: gpu_spend_ledger: $75.59 | gpu_spend_runpod: n/a | gpu_spend_balance: $-72.70 | gpu_spend:        $75.59 of $122.00 (stop at $118.71, margin $3.29) | budget_status: STOP (RUNPOD_POD_ID is not in spend.tsv; run --track first)
+PASS judge API spend under $25.0 (runs/ + trials/): $5.08
+PASS data/API spend under $166.0: $117.05 = data ledger $110.18 + judge runs+trials $5.08 + eval council $1.80 (from note, no raw ledger)
+PASS data/budget.json cap within locked cap: cap_usd=141.0 (pipeline stops itself here; locked total is $166.0)
+SUMMARY spend: 0 FAIL
+
+# overall: FAIL
+saved logs/verify/pairs-20261212T210904Z.log
