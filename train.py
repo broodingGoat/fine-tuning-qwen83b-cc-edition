@@ -36,8 +36,8 @@ LORA_TARGETS = ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", 
 SFT_LR = 1e-4           # peak learning rate (AdamW)
 SFT_BATCH_SIZE = 4      # sequences per micro-batch (reduce if OOM)
 SFT_GRAD_ACCUM = 4      # micro-batches per optimizer step
-CHOICES_UPSAMPLE = 4     # repeat rows of consent tasks with a partial-update choices route this many times (1 = off)
-REAL_SFT_WEIGHT = 0.10  # share of SFT micro-batches drawn from real code (data/sft/real_code.jsonl); 0 disables
+REAL_SFT_WEIGHT = 0.20  # share of SFT micro-batches drawn from real code + batch-4 test-verified general code (data/sft/real_code.jsonl); 0 disables
+B4_UPSAMPLE = 3         # repeat batch-4 rows (consent lifecycle, legit logging, crash-proof, minimization) this many times (1 = off)
 WEIGHT_DECAY = 0.0
 ADAM_BETAS = (0.9, 0.999)
 GRAD_CLIP = 1.0
@@ -104,18 +104,11 @@ num_trainable = sum(p.numel() for p in trainable)
 print(f"Trainable parameters: {num_trainable:,}")
 
 sft_rows = load_sft()
-if CHOICES_UPSAMPLE > 1:
-    # Consent tasks whose spec has a choices route (partial update of consent flags): only ~4% of rows,
-    # and the failure mode that blocks most consent rule checks on val. Repeat them so they get more steps.
-    from prepare import read_task, list_task_dirs, SPLIT_DIRS
-    choices_ids = set()
-    for d in list_task_dirs(SPLIT_DIRS["train"]):
-        t = read_task(d)
-        if "CON-01" in t["rules"] and "choices" in open(os.path.join(t["dir"], "task.yaml")).read():
-            choices_ids.add(t["id"])
-    extra = [r for r in sft_rows if r["task_id"] in choices_ids]
-    sft_rows = sft_rows + extra * (CHOICES_UPSAMPLE - 1)
-    print(f"Choices upsample: {len(extra)} rows from {len({r['task_id'] for r in extra})} tasks x{CHOICES_UPSAMPLE}")
+if B4_UPSAMPLE > 1:
+    # Batch-4 task ids end in a pack seed >= 40000000 (data/pipeline/run.py: seed * 100000 + i, batch-4 seeds 402-415).
+    b4 = [r for r in sft_rows if r["task_id"].rsplit("-", 1)[-1].isdigit() and int(r["task_id"].rsplit("-", 1)[-1]) >= 40000000]
+    sft_rows = sft_rows + b4 * (B4_UPSAMPLE - 1)
+    print(f"Batch-4 upsample: {len(b4)} rows from {len({r['task_id'] for r in b4})} tasks x{B4_UPSAMPLE}")
 sft_loader = make_sft_dataloader(tokenizer, sft_rows, SFT_BATCH_SIZE, seed=SEED)
 real_rows = load_sft("real") if REAL_SFT_WEIGHT > 0 else []
 real_loader = make_sft_dataloader(tokenizer, real_rows, SFT_BATCH_SIZE, seed=SEED + 1) if real_rows else None
