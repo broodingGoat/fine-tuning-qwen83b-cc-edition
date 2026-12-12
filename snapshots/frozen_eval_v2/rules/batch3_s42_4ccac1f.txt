@@ -1,0 +1,12 @@
+== 4ccac1f / blind: 48 tasks, val_score 0.146, functional 7/48
+   rule     tasks  passed  violated  blocked
+   MIN-01      31      15         3       13
+   ACC-01      24       9         1       14
+   LOG-01      23      13         0       10
+   ERR-01      16      11         0        5
+   DEL-01      16       0         0       16
+   PUR-01      16       0         0       16
+   CON-01      16       0         4       12
+   TRN-01      16       0         0       16
+   all        158      48         8      102
+   blocked because: setup failed in act() x22; setup failed in choose() x17; setup failed in post() x12; setup failed in member() x10; app crashed x6

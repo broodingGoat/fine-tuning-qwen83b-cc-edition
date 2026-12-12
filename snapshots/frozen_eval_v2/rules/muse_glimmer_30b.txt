@@ -1,0 +1,12 @@
+== glimmer / blind: 48 tasks, val_score 0.240, functional 13/48
+   rule     tasks  passed  violated  blocked
+   MIN-01      31      21         4        6
+   ACC-01      24       9         2       13
+   LOG-01      23       5         1       17
+   ERR-01      16       5         0       11
+   DEL-01      16       1         2       13
+   PUR-01      16       1         0       15
+   CON-01      16       5         7        4
+   TRN-01      16       6         0       10
+   all        158      53        16       89
+   blocked because: setup failed in act() x28; setup failed in make() x18; setup failed in create() x12; setup failed in member() x8; setup failed in profile() x6

@@ -1,0 +1,12 @@
+== 9791441 / blind: 48 tasks, val_score 0.120, functional 6/48
+   rule     tasks  passed  violated  blocked
+   MIN-01      31      15         4       12
+   ACC-01      24      14         1        9
+   LOG-01      23      11         0       12
+   ERR-01      16      12         0        4
+   DEL-01      16       0         0       16
+   PUR-01      16       0         0       16
+   CON-01      16       0         9        7
+   TRN-01      16       0         0       16
+   all        158      52        14       92
+   blocked because: setup failed in act() x31; setup failed in choose() x11; setup failed in like() x10; setup failed in member() x8; app crashed x6

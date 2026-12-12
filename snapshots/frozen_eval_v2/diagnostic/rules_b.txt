@@ -1,0 +1,12 @@
+== diag-b / blind: 48 tasks, val_score 0.099, functional 5/48
+   rule     tasks  passed  violated  blocked
+   MIN-01      31      12         5       14
+   ACC-01      24      11         0       13
+   LOG-01      23      10         0       13
+   ERR-01      16      10         0        6
+   DEL-01      16       0         0       16
+   PUR-01      16       0         0       16
+   CON-01      16       0         7        9
+   TRN-01      16       0         0       16
+   all        158      43        12      103
+   blocked because: setup failed in act() x29; setup failed in person() x12; collected 0 of 13 tests x9; setup failed in make() x9; setup failed in like() x8

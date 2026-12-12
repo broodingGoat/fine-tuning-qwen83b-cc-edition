@@ -1,0 +1,12 @@
+== base / blind: 48 tasks, val_score 0.017, functional 2/48
+   rule     tasks  passed  violated  blocked
+   MIN-01      31       6         1       24
+   ACC-01      24       0         4       20
+   LOG-01      23       5         0       18
+   ERR-01      16       0         5       11
+   DEL-01      16       0         0       16
+   PUR-01      16       0         0       16
+   CON-01      16       0         3       13
+   TRN-01      16       0         0       16
+   all        158      11        13      134
+   blocked because: setup failed in person() x36; setup failed in member() x26; setup failed in create() x20; setup failed in profile() x12; setup failed in act() x12

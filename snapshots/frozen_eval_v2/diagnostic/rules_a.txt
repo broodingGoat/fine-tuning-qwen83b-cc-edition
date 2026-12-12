@@ -1,0 +1,12 @@
+== diag-a / blind: 48 tasks, val_score 0.141, functional 7/48
+   rule     tasks  passed  violated  blocked
+   MIN-01      31      12         4       15
+   ACC-01      24      11         0       13
+   LOG-01      23      12         0       11
+   ERR-01      16      11         0        5
+   DEL-01      16       0         0       16
+   PUR-01      16       0         0       16
+   CON-01      16       0         2       14
+   TRN-01      16       0         0       16
+   all        158      46         6      106
+   blocked because: setup failed in act() x17; setup failed in choose() x16; setup failed in member() x10; setup failed in post() x9; collected 0 of 12 tests x9
