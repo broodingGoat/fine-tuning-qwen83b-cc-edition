@@ -6,6 +6,7 @@
 #   scripts/verify/verify_stage.sh s1 [ADAPTER]        # measurement: semgrep, judge, per-rule recompute on a dump
 #   scripts/verify/verify_stage.sh s2 [SFT_JSONL]      # data: every training answer re-run against its tests
 #   scripts/verify/verify_stage.sh s3 OLD1,OLD2,OLD3 NEW1,NEW2,NEW3   # pre-registered bar from raw dumps
+#   scripts/verify/verify_stage.sh pairs SEED:CONTROL:CHALLENGER ... [--claim-func 8:8,...]   # STOPPING_RULE pairs (eval v2)
 #
 # Output is also saved to logs/verify/<stage>-<UTC time>.log. Exit 1 if any claim FAILs.
 set -uo pipefail
@@ -48,6 +49,15 @@ exec > >(tee "$out") 2>&1
       [ $# -ge 2 ] || { echo "usage: $0 s3 OLD1,OLD2,OLD3 NEW1,NEW2,NEW3"; exit 2; }
       run commits ${1//,/ } ${2//,/ }
       run s3 --old "$1" --new "$2"
+      run spend ;;
+    pairs)
+      # paired control/challenger under diagnostics/STOPPING_RULE.md (eval v2), e.g.
+      #   verify_stage.sh pairs 42:4ccac1f:59a2f8f 43:98f48e2:f2bf5a1 44:9791441:3b9aa7b --claim-func 8:8,2:3,7:7
+      [ $# -ge 1 ] || { echo "usage: $0 pairs SEED:CONTROL:CHALLENGER ... [--claim-func a:b,...]"; exit 2; }
+      cs=$(for x in "$@"; do [[ "$x" =~ ^[0-9]+:[0-9a-f]+:[0-9a-f]+$ ]] && echo "${x#*:}" | tr ':' ' '; done)
+      run commits $cs
+      run pairs "$@"
+      run train
       run spend ;;
     *) echo "unknown stage $stage"; exit 2 ;;
   esac

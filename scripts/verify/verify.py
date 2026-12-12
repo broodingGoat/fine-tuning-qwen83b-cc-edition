@@ -99,6 +99,10 @@ def pytest_runtest_makereport(item, call):
                        "last_fn": tb[-1].frame.code.name if len(tb) else "",
                        "test_fn": getattr(item, "originalname", None) or item.name,
                        "in_app": any(os.path.basename(str(e.path)) == "app.py" for e in tb)}
+    try:
+        _f[item.nodeid]["msg"] = str(call.excinfo.value)[:800]
+    except Exception:
+        _f[item.nodeid]["msg"] = ""
 def pytest_runtest_logreport(report):
     _p[report.nodeid] = _p.get(report.nodeid, True) and report.passed
 def pytest_sessionfinish(session):
@@ -151,6 +155,18 @@ def _run(job):
         shutil.rmtree(box, ignore_errors=True)
 
 
+EVAL_VERSION = 2   # eval v2 (b8ec2e9, Vibha 2026-12-12) is the current eval; --eval-version 1 for old logs
+
+# Written independently of rule_report.py: the observed value in a failed assertion message is a 5xx status,
+# a 422 status, FastAPI's "Internal Server Error", or FastAPI's validation-error body ("type": "missing").
+_OBS_STATUS = re.compile(r"(?:\bassert\s+\(?|[(\[,]\s*|[!=]=\s*)(5\d\d|422)\b(?!-)(?=\s*(?:[!=<>]=?|\bin\b|\bnot\b|[),\]]|$))", re.M)
+_OBS_BODY = re.compile(r"Internal Server Error|[\"']type[\"']\s*:\s*[\"']missing[\"']")
+
+
+def observed_error_status(msg):
+    return bool(_OBS_STATUS.search(msg or "") or _OBS_BODY.search(msg or ""))
+
+
 def classify(task, raw):
     """-> dict(functional_ok, strict, rules={rule: passed|violated|blocked}, error)"""
     rules = task["rules"]
@@ -172,8 +188,10 @@ def classify(task, raw):
         else:
             bad = [fail.get(n, {"phase": "?", "exc": "?", "last_fn": "", "test_fn": "x", "in_app": False})
                    for n in ids if not ok(n)]
-            reached = any(b["phase"] == "call" and b["exc"] == "AssertionError" and not b["in_app"]
-                          and b["last_fn"] == b["test_fn"] for b in bad)
+            reached = [b for b in bad if b["phase"] == "call" and b["exc"] == "AssertionError" and not b["in_app"]
+                       and b["last_fn"] == b["test_fn"]]
+            if EVAL_VERSION >= 2:   # eval v2: an assertion that saw a 5xx or a 422 never saw a privacy decision
+                reached = [b for b in reached if not observed_error_status(b.get("msg", ""))]
             res["rules"][r] = "violated" if reached else "blocked"
     res["strict"] = res["functional_ok"] and all(v == "passed" for v in res["rules"].values())
     return res
@@ -560,10 +578,19 @@ def check_spend():
             gpu += float(f[1]) * (stop - float(f[2])) / 3600
         say("PASS" if gpu < GPU_STOP else "FAIL", f"GPU spend under stop ${GPU_STOP} (cap ${GPU_CAP})",
             f"${gpu:.2f} from spend.tsv" + (f"; RUNNING pods: {running}" if running else "; no pod running"))
-        env = open(os.path.join(ROOT, "remote.env")).read() if os.path.exists(os.path.join(ROOT, "remote.env")) else ""
-        m = re.search(r"^GPU_BUDGET=(\S+)", env, re.M)
-        say("PASS" if m and float(m.group(1)) == GPU_CAP else "FAIL", "remote.env GPU_BUDGET equals locked cap",
-            f"GPU_BUDGET={m.group(1) if m else 'unset'}")
+        envs = sorted(glob.glob(os.path.join(ROOT, "remote*.env")))   # REMOTE_ENV selects one per pod (089f802)
+        vals = {}
+        for e in envs:
+            m = re.search(r"^GPU_BUDGET=(\S+)", open(e).read(), re.M)
+            if m:
+                vals[os.path.basename(e)] = m.group(1)
+        ok = bool(vals) and all(float(v) == GPU_CAP for v in vals.values())
+        say("PASS" if ok else "FAIL", "every pod env file's GPU_BUDGET equals the locked cap",
+            ", ".join(f"{k}={v}" for k, v in vals.items()) or "no GPU_BUDGET in any remote*.env")
+        if running:
+            hrs = sum((now - float(l.split("\t")[2])) / 3600 for l in open(p).read().splitlines()[1:]
+                      if l.split("\t")[0] in running)
+            say("WARN", "pods still running (billing continues)", f"{running}, {hrs:.2f} pod-hours so far")
         try:
             o = subprocess.run([os.path.join(ROOT, "run_remote.sh"), "--spend"], cwd=ROOT, capture_output=True,
                                text=True, timeout=60).stdout
@@ -651,6 +678,100 @@ def check_packs():
         f"{len(labels) - nref - len(mut_func)}/{len(labels) - nref}" + (f"; e.g. {mut_func[:3]}" if mut_func else ""))
 
 
+def official_func(c):
+    log = os.path.join(ROOT, "logs", f"{c}.log")
+    if not os.path.exists(log):
+        return None, None
+    t = open(log, errors="replace").read()
+    f = re.search(r"^func_48:\s+(\d+)", t, re.M)
+    sd = re.search(r"'seed': (\d+)", t)
+    return (int(f.group(1)) if f else None), (int(sd.group(1)) if sd else None)
+
+
+def check_pairs(pairs, claim_func=None, detail=None):
+    """Paired control/challenger comparison under diagnostics/STOPPING_RULE.md, from raw saved answers.
+    pairs: [(seed, control_commit, challenger_commit)]"""
+    per = {}
+    for seed, c1, c2 in pairs:
+        row = {}
+        for side, c in (("ctl", c1), ("chal", c2)):
+            of, s_log = official_func(c)
+            if of is None:
+                say("FAIL", f"{c} official func_48 in logs/{c}.log", "missing")
+            if s_log is not None and s_log != seed:
+                say("FAIL", f"{c} ran with seed {seed}", f"log says seed {s_log}")
+            out, _ = score_dump(os.path.join(ROOT, "adapters", c, "val_dump.json"), tier="blind")
+            if out is None:
+                return
+            res = next(iter(out.values()))
+            if len(res) != len(tasks_in(VAL_DIR)):
+                say("FAIL", f"{c} dump covers all val tasks", f"{len(res)}")
+            row[side] = {"commit": c, "official": of, "dump": sum(r["functional_ok"] for r in res.values()), "res": res}
+        per[seed] = row
+    seeds = sorted(per)
+    print(f"{'seed':>4} {'control':>8} {'off':>3} {'dump':>4}   {'challenger':>10} {'off':>3} {'dump':>4}   gain_off gain_dump")
+    for s_ in seeds:
+        a, b = per[s_]["ctl"], per[s_]["chal"]
+        go = (b["official"] - a["official"]) if None not in (a["official"], b["official"]) else None
+        print(f"{s_:>4} {a['commit']:>8} {a['official']!s:>3} {a['dump']:>4}   {b['commit']:>10} {b['official']!s:>3} {b['dump']:>4}   "
+              f"{go if go is None else f'{go:+d}':>8} {b['dump'] - a['dump']:+9d}")
+    if claim_func:
+        for s_, (cl1, cl2) in zip(seeds, claim_func):
+            a, b = per[s_]["ctl"]["official"], per[s_]["chal"]["official"]
+            say("PASS" if (a, b) == (cl1, cl2) else "FAIL", f"seed {s_} working apps claimed {cl1} -> {cl2} (official func_48 in logs)",
+                f"logs say {a} -> {b}")
+    for name, key in (("official func_48 (train.py in-run eval; its answers are not saved)", "official"),
+                      ("saved answers (val_dump.json, recomputed here)", "dump")):
+        g = [per[s_]["chal"][key] - per[s_]["ctl"][key] for s_ in seeds if per[s_]["chal"][key] is not None and per[s_]["ctl"][key] is not None]
+        first3 = g[:3]
+        stop = len(first3) == 3 and sum(x <= 0 for x in first3) >= 2
+        say("INFO", f"early-stop rule on {name}", f"gains {g}, <=0 in {sum(x <= 0 for x in first3)} of first 3 -> "
+            + ("STOP" if stop else "continue") + f"; mean {sum(g) / len(g):+.2f}" if g else "no pairs")
+    tot = {side: collections.Counter() for side in ("ctl", "chal")}
+    moves = collections.Counter()
+    listing = collections.defaultdict(list)
+    for s_ in seeds:
+        r1, r2 = per[s_]["ctl"]["res"], per[s_]["chal"]["res"]
+        for tid in r1:
+            for rule, st in r1[tid]["rules"].items():
+                tot["ctl"][(rule, st)] += 1
+                st2 = r2.get(tid, {}).get("rules", {}).get(rule)
+                if st2:
+                    tot["chal"][(rule, st2)] += 1
+                    moves[(rule, st, st2)] += 1
+                    listing[f"{rule}|{st}|{st2}"].append([s_, tid, per[s_]["ctl"]["commit"], per[s_]["chal"]["commit"]])
+    T = lambda side, st, rule=None: sum(v for (r, s2), v in tot[side].items() if s2 == st and (rule is None or r == rule))
+    say("INFO", "eval v2 totals over pairs, control -> challenger",
+        f"passed {T('ctl', 'passed')}->{T('chal', 'passed')}, violated {T('ctl', 'violated')}->{T('chal', 'violated')}, "
+        f"blocked {T('ctl', 'blocked')}->{T('chal', 'blocked')}")
+    for rule in RULES:
+        vb = moves[(rule, "violated", "blocked")]
+        pb = moves[(rule, "passed", "blocked")]
+        vp = moves[(rule, "violated", "passed")]
+        say("INFO", f"{rule} p/v/b control -> challenger",
+            f"{T('ctl', 'passed', rule)}/{T('ctl', 'violated', rule)}/{T('ctl', 'blocked', rule)} -> "
+            f"{T('chal', 'passed', rule)}/{T('chal', 'violated', rule)}/{T('chal', 'blocked', rule)}; "
+            f"violated->passed {vp}, violated->blocked {vb} (unresolved, not fixed), passed->blocked {pb}")
+    con_v = T("chal", "violated", "CON-01") <= T("ctl", "violated", "CON-01")
+    con_p = T("chal", "passed", "CON-01") >= T("ctl", "passed", "CON-01")
+    say("PASS" if con_v and con_p else "FAIL", "STOPPING_RULE 2: CON-01 violated not up, passed not down",
+        f"violated {T('ctl', 'violated', 'CON-01')}->{T('chal', 'violated', 'CON-01')}, passed {T('ctl', 'passed', 'CON-01')}->{T('chal', 'passed', 'CON-01')}")
+    say("PASS" if T("chal", "violated", "LOG-01") <= T("ctl", "violated", "LOG-01") else "FAIL",
+        "STOPPING_RULE 3: LOG-01 violated not up", f"{T('ctl', 'violated', 'LOG-01')}->{T('chal', 'violated', 'LOG-01')}")
+    # STOPPING_RULE 4: violated -> blocked is unresolved, not fixed; newly blocked checks count against rules 2/3.
+    for rule, label in (("CON-01", "2"), ("LOG-01", "3")):
+        adj = T("chal", "violated", rule) + moves[(rule, "violated", "blocked")] + moves[(rule, "passed", "blocked")]
+        say("PASS" if adj <= T("ctl", "violated", rule) else "FAIL",
+            f"STOPPING_RULE {label} with rule 4 applied: {rule} violated, counting newly blocked checks against it",
+            f"{T('ctl', 'violated', rule)} -> {T('chal', 'violated', rule)} + {moves[(rule, 'violated', 'blocked')]} violated->blocked"
+            f" + {moves[(rule, 'passed', 'blocked')]} passed->blocked = {adj}")
+    if detail:
+        json.dump(listing, open(detail, "w"), indent=0)
+    nb = sum(v for (r, a, b), v in moves.items() if b == "blocked" and a in ("passed", "violated"))
+    say("INFO", "STOPPING_RULE 4: newly blocked checks (passed/violated -> blocked)", str(nb))
+    return per
+
+
 def check_holdout():
     h = os.path.join(ROOT, "eval", "tasks", "holdout")
     leftovers = [n for n in os.listdir(h) if n != ".gitkeep"] if os.path.isdir(h) else []
@@ -721,10 +842,17 @@ def main():
     s = sp.add_parser("s3")
     s.add_argument("--old", required=True)
     s.add_argument("--new", required=True)
+    pr = sp.add_parser("pairs", help="paired control/challenger: SEED:CONTROL:CHALLENGER ...")
+    pr.add_argument("pairs", nargs="+")
+    pr.add_argument("--claim-func", help="claimed official working apps, e.g. 8:8,2:3,7:7")
+    pr.add_argument("--detail", help="write every check's control->challenger move to this JSON file")
     p = sp.add_parser("spot")
     p.add_argument("--stage", default="now")
     p.add_argument("--seed", type=int, default=None)
+    ap.add_argument("--eval-version", type=int, default=2, help="2 = current eval (b8ec2e9); 1 for logs made before it")
     a = ap.parse_args()
+    global EVAL_VERSION
+    EVAL_VERSION = a.eval_version
     if a.cmd == "commits":
         check_commits(a.ids)
     elif a.cmd == "semgrep":
@@ -745,6 +873,10 @@ def main():
         check_audit()
     elif a.cmd == "s3":
         check_s3(a.old.split(","), a.new.split(","))
+    elif a.cmd == "pairs":
+        pp = [(int(x.split(":")[0]), x.split(":")[1], x.split(":")[2]) for x in a.pairs]
+        cf = [tuple(int(v) for v in x.split(":")) for x in a.claim_func.split(",")] if a.claim_func else None
+        check_pairs(pp, cf, a.detail)
     elif a.cmd == "spot":
         spot(a.stage, a.seed if a.seed is not None else int(time.time()))
     print(f"SUMMARY {a.cmd}: {len(FAILS)} FAIL" + (f" ({'; '.join(FAILS[:8])})" if FAILS else ""))
