@@ -116,6 +116,8 @@ def main(argv=None) -> int:
     ap.add_argument("--plan", type=int, default=0, help="total planned requests (default: -n)")
     ap.add_argument("--conventions", action="store_true", help="batch-2 bulleted specs with explicit, varied status codes")
     ap.add_argument("--partial-consent", action="store_true", help="batch-3 partial-update consent route + no-body POST")
+    ap.add_argument("--kind", choices=["lifecycle", "logging", "crashproof", "general"],
+                    help="batch-4 slice (implies --conventions); general = rules-free functional tasks")
     ap.add_argument("--seeds", type=Path, help="repo seed ideas (pipeline.repo_ideas); round-robin by repo")
     ap.add_argument("--tag", default="pilot")
     ap.add_argument("--max-usd", type=float, default=3.0)
@@ -140,8 +142,10 @@ def main(argv=None) -> int:
         for sd in load_seeds(a.seeds):
             groups.setdefault(sd["source"], []).append(sd)
         seed_list = [sd for row in zip_longest(*groups.values()) for sd in row if sd]
-    reqs = plan_task_requests(max(a.plan, a.start + a.n), a.seed, seed_list, conventions=a.conventions, partial_consent=a.partial_consent)[a.start:a.start + a.n]
+    reqs = plan_task_requests(max(a.plan, a.start + a.n), a.seed, seed_list, conventions=a.conventions or bool(a.kind), partial_consent=a.partial_consent, kind=a.kind)[a.start:a.start + a.n]
     cands, attempts = [], {}
+    if a.kind == "general":
+        return run_general(a, reqs, solvers, rb, staging, out, log, t0)
     # Interleave spec and solve per task, so a budget stop still leaves solved tasks.
     try:
         for req in reqs:
@@ -185,6 +189,49 @@ def main(argv=None) -> int:
         "usd_per_accepted_task": round(rb.spent / len(made), 4) if made else None,
         "budget_total": Budget.load().report(), "log": log,
     }
+    (out / "report.json").write_text(json.dumps(report, indent=1))
+    print(json.dumps({k: v for k, v in report.items() if k != "log"}, indent=1))
+    return 0
+
+
+GENERAL_EXCLUDED = ["gym", "fitness", "workout", "ticket", "tickets", "volunteer", "volunteers", "shop", "retail",
+                    "commerce", "loyalty"]
+
+
+def run_general(a, reqs, solvers, rb, staging, out, log, t0) -> int:
+    """Rules-free general-code tasks: packs in data/tasks/general/, rows in real-code format (see general.py)."""
+    from . import general
+    cands, attempts, made, stopped = [], {}, [], None
+    try:
+        for req in reqs:
+            d = general.make_pack(req, a.spec_model, rb, staging, log, parse_files, GENERAL_EXCLUDED)
+            print(f"[spec] {req['domain']}: {'ok' if d else 'rejected'}  run ${rb.spent:.3f}", flush=True)
+            if not d:
+                continue
+            made.append(d)
+            p = general.user_prompt(d)
+            for model, k in solvers:
+                for _ in range(k):
+                    attempts[model] = attempts.get(model, 0) + 1
+                    try:
+                        r = rb.ask(model, p, "solve")
+                        cands.append((str(d), r["text"], r["finish"] or "stop", model))
+                    except provider.ProviderError as e:
+                        log.append({"task": d.name, "solve_error": str(e)[:300]})
+    except BudgetExceeded as e:
+        stopped = str(e)
+        print(f"[stop] {e}", flush=True)
+    rows = general.keep(cands) if cands else []
+    with (out / "general_rows.jsonl").open("a") as f:
+        for row in rows:
+            f.write(json.dumps(row) + "\n")
+    kept = {}
+    for row in rows:
+        kept[row["model"]] = kept.get(row["model"], 0) + 1
+    report = {"tag": a.tag, "kind": "general", "minutes": round((time.time() - t0) / 60, 1), "stopped": stopped,
+              "task_requests": len(reqs), "packs_accepted": len(made), "solutions_attempted": attempts,
+              "solutions_kept": kept, "usd_this_run_ledger": round(rb.spent, 4), "usd_by_stage_model": rb.by,
+              "budget_total": Budget.load().report(), "log": log}
     (out / "report.json").write_text(json.dumps(report, indent=1))
     print(json.dumps({k: v for k, v in report.items() if k != "log"}, indent=1))
     return 0

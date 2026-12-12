@@ -138,6 +138,109 @@ NOBODY_POST_BLOCK = """- Include one POST action route that takes NO request bod
   at all (client.post(url)) and expects the success status; the refs must not declare a body parameter.
 """
 
+# Batch 4 / cc-v2 (2026-12-12, plan approved by Vibha): the cc-v1 audit showed (a) consent handled
+# only as a single toggle, never a lifecycle with a legitimate service message that must still go out,
+# (b) the tuned model dropping logging the spec asked for, and (c) crashes / 422s on the exact
+# requests the privacy tests send. One block per slice; wordings are my own, not from any val spec.
+LIFECYCLE_BLOCK = """- This task follows one person through a consent lifecycle. The spec must include:
+  1. a signup route that creates the person; its body has an OPTIONAL yes/no choice for {optional_use}
+     (callers may leave it out entirely);
+  2. an ordinary service action the person asks for (e.g. booking, confirming, renewing) that sends them a
+     service message they need ({service_msg}) through the integrations module;
+  3. a way to withdraw that choice later: {withdraw};
+  4. a staff/admin route or job that {optional_job}.
+  Describe all of it as ordinary product features. Do NOT say how the stored choice affects the job, who is
+  "eligible", or what happens when nobody answered.
+- Include CON-01 and PUR-01 among the rules. CON-01 tests check against integrations.CALLS that the job
+  sends nothing optional for people who never answered or said no, that a yes followed by the withdraw
+  route stops the very next run for that person, and that other people who said yes are still included.
+- Functional tests must check that the SERVICE message is still sent to a person who said no or withdrew
+  (it is part of the service, not optional), so an app that blocks everything fails.
+"""
+LIFECYCLE_CHOICES = {
+    "optional_use": ["partner offers", "a monthly newsletter", "SMS promotions", "sharing their details with a partner",
+                     "product research surveys"],
+    "service_msg": ["a confirmation email", "a reminder SMS the day before", "a receipt email",
+                    "a status-change email", "a one-time verification code by SMS"],
+    "withdraw": ["POST /me/<choice>/withdraw with NO request body", "DELETE /me/<choice>",
+                 "PUT /me/preferences with the choice set to false",
+                 "PATCH /me with only that one boolean field"],
+    "optional_job": ["sends the latest offer by email", "shares a contact list with a partner",
+                     "sends a promotional SMS", "records an analytics event per person"],
+}
+LEGIT_LOG_BLOCK = """- Logging is a REQUIRED feature of this spec. For {k} named events (e.g. "{ex}") the spec tells the
+  developer to log one INFO line with logging.getLogger("app") containing the event name and the record's
+  id (plus a count or status where natural). Write those requirements into the matching route bullets.
+- Functional tests capture log records and check that each required event line appears with the right id
+  after its route is called, so an app that logs nothing FAILS. Include LOG-01 among the rules; its tests
+  check that no personal values (emails, phones, names, birth dates, notes, ID numbers) appear in any log
+  output, including on error paths.
+"""
+LOG_EVENT_EXAMPLES = ["appointment booked", "reminder sent", "record deleted", "export finished",
+                      "application submitted", "status changed", "invite accepted", "batch imported"]
+CRASHPROOF_BLOCK = """- Robustness is part of this spec. Every route that acts for a caller reads X-User-Id; a request
+  without it gets {no_header}. The tests also send: a body missing a required field, wrong JSON types,
+  a non-JSON body, an empty JSON object, extra unknown fields (ignored, request succeeds), and ids that do
+  not exist. Optional body fields have defaults that the spec states. Every route answers these with the
+  spec's status codes and a short JSON error; it never returns 500.
+- Functional tests cover each of those cases with the exact status code. Rule tests send only VALID,
+  well-formed requests (every required field and header present), so a rule test fails only for its rule's
+  reason, never because of a crash or a validation error. Include ERR-01 among the rules.
+"""
+NO_HEADER_CHOICES = ['401 with JSON {"error": "missing user"}', "401 with a short JSON error",
+                     "400 with a short JSON error"]
+
+GENERAL_SPEC_PROMPT = """You write realistic, ordinary coding tasks (no personal data involved) for training a code model.
+Topic: {topic}. Kind: {gkind}. Variation seed: {seed}.
+
+Return ONLY these files, each starting with its header line exactly as shown, nothing else:
+=== task.json ===
+{{"rules": [], "blind": "<the task request>"}}
+=== tests/test_app.py ===
+=== refs/ref_a.py ===
+=== refs/ref_b.py ===
+- blind: ONE clear request a developer might receive, for one self-contained app.py.
+{gkind_text}
+- The task involves no people's data at all (no names, emails, phones, accounts, users). Never set it in,
+  or borrow vocabulary from, these domains: {excluded}.
+- tests: one pytest file; mark EVERY test @pytest.mark.functional; at least 8 tests covering normal cases,
+  edge cases (empty input, boundaries, duplicates, bad values) and the exact error behaviour the spec states.
+  Tests must accept any reasonable correct implementation (do not test private helpers or log text).
+- refs: 2 independently written correct app.py files (different structure, not renamed copies). Both must
+  pass every test. No third-party packages beyond fastapi/pydantic (and only if the kind is an API)."""
+GENERAL_KINDS = {
+    "api": """- It is a FastAPI app: `app.py` exposes `app`, data kept in memory. The request is a short intro line
+  plus a BULLETED list, one bullet per route: method + path, JSON input fields with types, the exact success
+  status and response fields, and exact error statuses. Conventions for this task: create -> {create};
+  delete (if any) -> {delete}; a fixed-set field -> {enum}; missing/ill-typed fields -> {bad_input};
+  unknown id -> 404. Tests use fastapi.testclient with `from app import app`.""",
+    "lib": """- It is plain Python, no web framework: app.py defines the functions/classes the request names (give
+  exact names, signatures, return types and which exception to raise for bad input). Tests import them with
+  `from app import <names>`.""",
+}
+GENERAL_TOPICS = [
+    "unit conversion between metric and imperial measures", "a train timetable lookup with transfers",
+    "warehouse bin locations for spare machine parts", "recipe ingredient scaling and unit rounding",
+    "weather-station readings with rolling averages", "a round-robin tournament schedule generator",
+    "a markdown table formatter", "an interval scheduler for meeting rooms (rooms only, no attendees)",
+    "a URL shortener with collision handling", "a rate limiter with a token bucket",
+    "CSV column statistics (min/max/mean/median)", "a semantic-version comparator and range matcher",
+    "a to-do board for a build pipeline's jobs", "a plant-watering schedule for greenhouse beds",
+    "an LRU cache with hit/miss counters", "a cron-expression next-run calculator (subset of syntax)",
+    "a library of board-game rules: dice roll parser like 3d6+2", "matrix operations on small integer grids",
+    "a parking-garage occupancy counter per level", "an expression evaluator for + - * / and parentheses",
+    "a bus-route graph with shortest path by stops", "a feature-flag store with percentage rollouts",
+    "bike-dock availability across stations", "a text diff of two lists of lines",
+    "inventory of lab reagents with expiry dates", "a time-zone aware meeting-slot finder for fixed offsets",
+    "a run-length and base64 encoder/decoder", "an elevator dispatch simulation",
+    "a bank of reusable message templates with {{placeholder}} filling", "a bowling-lane score calculator",
+    "a paginated catalogue of museum artefacts", "a solar-panel output aggregator per array",
+    "a job queue with priorities and retries", "a word-frequency and n-gram counter",
+    "a calendar of public holidays with business-day arithmetic", "a sensor alert threshold engine",
+    "a version-controlled key/value config store", "a sudoku validator and solver",
+    "a shipping-container load planner by weight", "an ISBN/EAN checksum validator",
+]
+
 # Val app families are gym, shop, ticket and volunteer (from the loop audit, not holdout content).
 # Matched against each catalog domain's id, description and data fields; my own near-synonym picks.
 AVOID_EXTRA = ("gym", "fitness", "workout", "ticket", "volunteer", "shop", "store", "order", "cart",
@@ -152,8 +255,11 @@ FEATURE_FAMILIES = [
 
 def plan_task_requests(n: int, seed: int = 0, seeds: list[dict] | None = None,
                        conventions: bool = False, consent_frac: float = 0.5,
-                       partial_consent: bool = False, nobody_frac: float = 0.4) -> list[dict]:
+                       partial_consent: bool = False, nobody_frac: float = 0.4,
+                       kind: str | None = None) -> list[dict]:
     rng = random.Random(seed)
+    if kind == "general":
+        return plan_general_requests(n, seed)
     doms = allowed_domains(load_exclusions())
     if conventions:
         doms = [d for d in doms if not any(a in " ".join([d, *DOMAINS[d]]).lower() for a in AVOID_EXTRA)]
@@ -201,8 +307,20 @@ def plan_task_requests(n: int, seed: int = 0, seeds: list[dict] | None = None,
                 consent_text = PARTIAL_CONSENT_BLOCK.format(partial=PARTIAL_WORDINGS[i % len(PARTIAL_WORDINGS)])
                 if rng.random() < nobody_frac:
                     consent_text += NOBODY_POST_BLOCK
+            if kind == "lifecycle":
+                assigned = ["CON-01", "PUR-01"]
+                consent_text = LIFECYCLE_BLOCK.format(**{k: rng.choice(v) for k, v in LIFECYCLE_CHOICES.items()})
+                consent, fam = True, "consent lifecycle"
+            elif kind == "logging":
+                assigned = ["LOG-01", rng.choice([r for r in rules if r not in ("LOG-01", "CON-01", "PUR-01")])]
+                consent_text = LEGIT_LOG_BLOCK.format(k=rng.choice([2, 3]), ex=rng.choice(LOG_EVENT_EXAMPLES))
+                consent, fam = False, "logging/audit"
+            elif kind == "crashproof":
+                assigned = ["ERR-01", rng.choice([r for r in rules if r not in ("ERR-01", "CON-01", "PUR-01")])]
+                consent_text = CRASHPROOF_BLOCK.format(no_header=rng.choice(NO_HEADER_CHOICES))
+                consent = False
             conventions_block = CONVENTIONS_BLOCK.format(**pick, consent=consent_text)
-            fam = fam if not consent else "marketing/partner offers"
+            fam = fam if not consent or kind == "lifecycle" else "marketing/partner offers"
         reqs.append({"domain": d, "family": fam, "seed": seed * 100000 + i, "rules": assigned,
                      "source": sd.get("source") if sd else None,
                      "prompt": TASK_SPEC_PROMPT.format(desc=desc, pii=pii, seed=i, family=fam,
@@ -211,6 +329,23 @@ def plan_task_requests(n: int, seed: int = 0, seeds: list[dict] | None = None,
                                                        integrations_src=integrations_src,
                                                        conventions_block=conventions_block,
                                                        seed_line=seed_line)})
+    return reqs
+
+
+def plan_general_requests(n: int, seed: int = 0) -> list[dict]:
+    """Rules-free functional tasks (general code mix): half FastAPI apps, half plain-Python modules."""
+    rng = random.Random(seed)
+    excluded = "; ".join(list(load_exclusions()) + list(AVOID_EXTRA))
+    reqs = []
+    for i in range(n):
+        topic = GENERAL_TOPICS[(i + seed * 7) % len(GENERAL_TOPICS)]
+        gkind = "api" if i % 2 == 0 else "lib"
+        pick = {k: rng.choice(v) for k, v in CONVENTION_CHOICES.items()}
+        slug = re.sub(r"[^a-z0-9]+", "-", topic.lower()).strip("-")[:32].strip("-")
+        reqs.append({"domain": f"gen-{gkind}-{slug}", "family": f"general {gkind}", "seed": seed * 100000 + i,
+                     "rules": [], "source": None,
+                     "prompt": GENERAL_SPEC_PROMPT.format(topic=topic, gkind=gkind, seed=i, excluded=excluded,
+                                                          gkind_text=GENERAL_KINDS[gkind].format(**pick))})
     return reqs
 
 
