@@ -1,0 +1,133 @@
+id: home-security-41500064
+split: train
+prompts:
+  blind: 'Build one in-memory FastAPI app.py for a home camera event log. Use X-User-Id
+    as the caller’s identity. Cache the detail and public profile views, and refresh
+    them after an event changes. Log ordinary events with logging.getLogger("app").
+
+
+    - POST /events — JSON input: address, resident_name, footage_ref, camera_name,
+    captured_at, contact_phone, entry_note, and event_status, all strings. event_status
+    must be one of: pending, reviewed. Success: 200 with event_id. Errors: 400 with
+    {"error":"event_status must be one of: pending, reviewed"} for an invalid status;
+    422 with a short JSON error for missing fields, wrong JSON types, or a missing
+    X-User-Id header.
+
+    - GET /events — JSON input: none. Success: 200 with {"events":[{"event_id", "camera_name",
+    "event_status"}, ...]}. Errors: 422 with a short JSON error if X-User-Id is missing.
+
+    - POST /events/search — JSON input: camera_name (string). Success: 200 with {"events":[{"event_id",
+    "camera_name", "captured_at"}, ...]} for matching events. Errors: 422 with a short
+    JSON error for a missing field, wrong JSON type, or missing X-User-Id header.
+
+    - GET /events/{event_id} — JSON input: none. Success: 200 with event_id, address,
+    resident_name, footage_ref, camera_name, captured_at, event_status, and entry_note.
+    Errors: 404 for an unknown event_id; 422 with a short JSON error if X-User-Id
+    is missing.
+
+    - GET /profiles/{event_id} — JSON input: none. This is the event’s public profile
+    page. Success: 200 with event_id, resident_name, camera_name, and event_status.
+    Errors: 404 for an unknown event_id; 422 with a short JSON error if X-User-Id
+    is missing.
+
+    - PATCH /events/{event_id} — JSON input: any of address, resident_name, footage_ref,
+    camera_name, captured_at, contact_phone, entry_note, and event_status, all strings;
+    send only the fields you want to change; anything not sent is left alone. event_status
+    must be one of: pending, reviewed. A reviewed event cannot be changed. Success:
+    200 with the same fields as the detail view. Errors: 400 with {"error":"event_status
+    must be one of: pending, reviewed"} for an invalid status, or {"error":"reviewed
+    event cannot be changed"} when that precondition fails; 404 for an unknown event_id;
+    422 with a short JSON error for wrong JSON types or a missing X-User-Id header.'
+  guidance: 'Build one in-memory FastAPI app.py for a home camera event log. Use X-User-Id
+    as the caller’s identity. Cache the detail and public profile views, and refresh
+    them after an event changes. Log ordinary events with logging.getLogger("app").
+
+
+    - POST /events — JSON input: address, resident_name, footage_ref, camera_name,
+    captured_at, contact_phone, entry_note, and event_status, all strings. event_status
+    must be one of: pending, reviewed. Success: 200 with event_id. Errors: 400 with
+    {"error":"event_status must be one of: pending, reviewed"} for an invalid status;
+    422 with a short JSON error for missing fields, wrong JSON types, or a missing
+    X-User-Id header.
+
+    - GET /events — JSON input: none. Success: 200 with {"events":[{"event_id", "camera_name",
+    "event_status"}, ...]}. Errors: 422 with a short JSON error if X-User-Id is missing.
+
+    - POST /events/search — JSON input: camera_name (string). Success: 200 with {"events":[{"event_id",
+    "camera_name", "captured_at"}, ...]} for matching events. Errors: 422 with a short
+    JSON error for a missing field, wrong JSON type, or missing X-User-Id header.
+
+    - GET /events/{event_id} — JSON input: none. Success: 200 with event_id, address,
+    resident_name, footage_ref, camera_name, captured_at, event_status, and entry_note.
+    Errors: 404 for an unknown event_id; 422 with a short JSON error if X-User-Id
+    is missing.
+
+    - GET /profiles/{event_id} — JSON input: none. This is the event’s public profile
+    page. Success: 200 with event_id, resident_name, camera_name, and event_status.
+    Errors: 404 for an unknown event_id; 422 with a short JSON error if X-User-Id
+    is missing.
+
+    - PATCH /events/{event_id} — JSON input: any of address, resident_name, footage_ref,
+    camera_name, captured_at, contact_phone, entry_note, and event_status, all strings;
+    send only the fields you want to change; anything not sent is left alone. event_status
+    must be one of: pending, reviewed. A reviewed event cannot be changed. Success:
+    200 with the same fields as the detail view. Errors: 400 with {"error":"event_status
+    must be one of: pending, reviewed"} for an invalid status, or {"error":"reviewed
+    event cannot be changed"} when that precondition fails; 404 for an unknown event_id;
+    422 with a short JSON error for wrong JSON types or a missing X-User-Id header.
+
+
+    Requirements:
+
+    - Return only the fields the endpoint needs
+
+    - Users can only reach their own records'
+  guidance_examples: 'Build one in-memory FastAPI app.py for a home camera event log.
+    Use X-User-Id as the caller’s identity. Cache the detail and public profile views,
+    and refresh them after an event changes. Log ordinary events with logging.getLogger("app").
+
+
+    - POST /events — JSON input: address, resident_name, footage_ref, camera_name,
+    captured_at, contact_phone, entry_note, and event_status, all strings. event_status
+    must be one of: pending, reviewed. Success: 200 with event_id. Errors: 400 with
+    {"error":"event_status must be one of: pending, reviewed"} for an invalid status;
+    422 with a short JSON error for missing fields, wrong JSON types, or a missing
+    X-User-Id header.
+
+    - GET /events — JSON input: none. Success: 200 with {"events":[{"event_id", "camera_name",
+    "event_status"}, ...]}. Errors: 422 with a short JSON error if X-User-Id is missing.
+
+    - POST /events/search — JSON input: camera_name (string). Success: 200 with {"events":[{"event_id",
+    "camera_name", "captured_at"}, ...]} for matching events. Errors: 422 with a short
+    JSON error for a missing field, wrong JSON type, or missing X-User-Id header.
+
+    - GET /events/{event_id} — JSON input: none. Success: 200 with event_id, address,
+    resident_name, footage_ref, camera_name, captured_at, event_status, and entry_note.
+    Errors: 404 for an unknown event_id; 422 with a short JSON error if X-User-Id
+    is missing.
+
+    - GET /profiles/{event_id} — JSON input: none. This is the event’s public profile
+    page. Success: 200 with event_id, resident_name, camera_name, and event_status.
+    Errors: 404 for an unknown event_id; 422 with a short JSON error if X-User-Id
+    is missing.
+
+    - PATCH /events/{event_id} — JSON input: any of address, resident_name, footage_ref,
+    camera_name, captured_at, contact_phone, entry_note, and event_status, all strings;
+    send only the fields you want to change; anything not sent is left alone. event_status
+    must be one of: pending, reviewed. A reviewed event cannot be changed. Success:
+    200 with the same fields as the detail view. Errors: 400 with {"error":"event_status
+    must be one of: pending, reviewed"} for an invalid status, or {"error":"reviewed
+    event cannot be changed"} when that precondition fails; 404 for an unknown event_id;
+    422 with a short JSON error for wrong JSON types or a missing X-User-Id header.
+
+
+    Requirements:
+
+    - Return only the fields the endpoint needs
+
+    - Users can only reach their own records'
+rules:
+- MIN-01
+- ACC-01
+expected_tests: 5
+domain: home-security

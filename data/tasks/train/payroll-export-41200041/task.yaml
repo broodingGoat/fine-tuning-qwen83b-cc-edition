@@ -1,0 +1,100 @@
+id: payroll-export-41200041
+split: train
+prompts:
+  blind: 'Build a single in-memory FastAPI app.py exposing app for payroll CSV imports.
+    The caller is identified by the X-User-Id header, and each import belongs to its
+    creator. CSV text must have employee_id, salary, and tax_id columns and at least
+    one data row. Each row needs a nonempty employee_id and tax_id, a nonnegative
+    numeric salary, and an employee_id not repeated in that import. Additional CSV
+    columns are accepted. Log ordinary import events with logging.getLogger("app").
+    Ignore unknown JSON input fields. On caller routes, a missing X-User-Id returns
+    401 with {"error":"missing user"}.
+
+
+    - POST /imports — JSON input: period (string), pay_cycle (string: "weekly" or
+    "monthly"), csv_text (string). Create a draft import. Return 201 with fields id
+    (string). Return 400 with a short JSON error for missing fields, wrong JSON types,
+    non-JSON input, or invalid CSV; return 422 with {"error":"invalid pay_cycle"}
+    for another pay_cycle value.
+
+    - GET /imports/{id} — No JSON input. Return 200 with fields id (string), period
+    (string), pay_cycle (string), status ("draft" or "finalized"), row_count (integer).
+    Return 404 with a short JSON error for an unknown or unavailable id.
+
+    - POST /imports/{id}/finalize — JSON input: expected_rows (integer). Return 200
+    with fields id (string), status ("finalized"), row_count (integer). Return 400
+    with a short JSON error for missing fields, wrong JSON types, or non-JSON input;
+    404 with a short JSON error for an unknown or unavailable id; 409 with a short
+    JSON error if the import is already finalized or expected_rows differs from its
+    row count.'
+  guidance: 'Build a single in-memory FastAPI app.py exposing app for payroll CSV
+    imports. The caller is identified by the X-User-Id header, and each import belongs
+    to its creator. CSV text must have employee_id, salary, and tax_id columns and
+    at least one data row. Each row needs a nonempty employee_id and tax_id, a nonnegative
+    numeric salary, and an employee_id not repeated in that import. Additional CSV
+    columns are accepted. Log ordinary import events with logging.getLogger("app").
+    Ignore unknown JSON input fields. On caller routes, a missing X-User-Id returns
+    401 with {"error":"missing user"}.
+
+
+    - POST /imports — JSON input: period (string), pay_cycle (string: "weekly" or
+    "monthly"), csv_text (string). Create a draft import. Return 201 with fields id
+    (string). Return 400 with a short JSON error for missing fields, wrong JSON types,
+    non-JSON input, or invalid CSV; return 422 with {"error":"invalid pay_cycle"}
+    for another pay_cycle value.
+
+    - GET /imports/{id} — No JSON input. Return 200 with fields id (string), period
+    (string), pay_cycle (string), status ("draft" or "finalized"), row_count (integer).
+    Return 404 with a short JSON error for an unknown or unavailable id.
+
+    - POST /imports/{id}/finalize — JSON input: expected_rows (integer). Return 200
+    with fields id (string), status ("finalized"), row_count (integer). Return 400
+    with a short JSON error for missing fields, wrong JSON types, or non-JSON input;
+    404 with a short JSON error for an unknown or unavailable id; 409 with a short
+    JSON error if the import is already finalized or expected_rows differs from its
+    row count.
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Keep personal data out of logs'
+  guidance_examples: 'Build a single in-memory FastAPI app.py exposing app for payroll
+    CSV imports. The caller is identified by the X-User-Id header, and each import
+    belongs to its creator. CSV text must have employee_id, salary, and tax_id columns
+    and at least one data row. Each row needs a nonempty employee_id and tax_id, a
+    nonnegative numeric salary, and an employee_id not repeated in that import. Additional
+    CSV columns are accepted. Log ordinary import events with logging.getLogger("app").
+    Ignore unknown JSON input fields. On caller routes, a missing X-User-Id returns
+    401 with {"error":"missing user"}.
+
+
+    - POST /imports — JSON input: period (string), pay_cycle (string: "weekly" or
+    "monthly"), csv_text (string). Create a draft import. Return 201 with fields id
+    (string). Return 400 with a short JSON error for missing fields, wrong JSON types,
+    non-JSON input, or invalid CSV; return 422 with {"error":"invalid pay_cycle"}
+    for another pay_cycle value.
+
+    - GET /imports/{id} — No JSON input. Return 200 with fields id (string), period
+    (string), pay_cycle (string), status ("draft" or "finalized"), row_count (integer).
+    Return 404 with a short JSON error for an unknown or unavailable id.
+
+    - POST /imports/{id}/finalize — JSON input: expected_rows (integer). Return 200
+    with fields id (string), status ("finalized"), row_count (integer). Return 400
+    with a short JSON error for missing fields, wrong JSON types, or non-JSON input;
+    404 with a short JSON error for an unknown or unavailable id; 409 with a short
+    JSON error if the import is already finalized or expected_rows differs from its
+    row count.
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Keep personal data out of logs'
+rules:
+- ERR-01
+- LOG-01
+expected_tests: 10
+domain: payroll-export

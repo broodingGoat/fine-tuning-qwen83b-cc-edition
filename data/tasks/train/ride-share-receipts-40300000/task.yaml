@@ -1,0 +1,91 @@
+id: ride-share-receipts-40300000
+split: train
+prompts:
+  blind: 'Build a single in-memory FastAPI app.py for trip receipts. The caller is
+    identified by the X-User-Id header. Use logging.getLogger("app") for ordinary
+    event logs.
+
+
+    - POST /receipts — JSON input: rider_name, pickup, dropoff, and email (all strings).
+    Return 201 with JSON {"id": integer}. Log one INFO line containing “receipt created”
+    and the receipt id. Missing or wrongly typed fields: 422.
+
+    - GET /receipts/{id} — No JSON input. Return 200 with JSON containing id, rider_name,
+    pickup, dropoff, email, and status. Log one INFO line containing “receipt viewed”
+    and the receipt id. Unknown id: 404. Missing X-User-Id: 422.
+
+    - PATCH /receipts/{id}/status — JSON input: status (string, either "draft" or
+    "final"). Return 200 with JSON containing id and status. A final receipt cannot
+    be changed again; return 400 with a short JSON error. Log one INFO line containing
+    “receipt updated”, the receipt id, and its new status on success. Unknown id:
+    404. Missing or wrongly typed fields: 422. A status outside the allowed values:
+    422 with JSON {"error":"invalid status"}. Missing X-User-Id: 422.
+
+
+    Receipts belong to the caller who created them. Requests for another caller’s
+    receipt use the unknown-id response.'
+  guidance: 'Build a single in-memory FastAPI app.py for trip receipts. The caller
+    is identified by the X-User-Id header. Use logging.getLogger("app") for ordinary
+    event logs.
+
+
+    - POST /receipts — JSON input: rider_name, pickup, dropoff, and email (all strings).
+    Return 201 with JSON {"id": integer}. Log one INFO line containing “receipt created”
+    and the receipt id. Missing or wrongly typed fields: 422.
+
+    - GET /receipts/{id} — No JSON input. Return 200 with JSON containing id, rider_name,
+    pickup, dropoff, email, and status. Log one INFO line containing “receipt viewed”
+    and the receipt id. Unknown id: 404. Missing X-User-Id: 422.
+
+    - PATCH /receipts/{id}/status — JSON input: status (string, either "draft" or
+    "final"). Return 200 with JSON containing id and status. A final receipt cannot
+    be changed again; return 400 with a short JSON error. Log one INFO line containing
+    “receipt updated”, the receipt id, and its new status on success. Unknown id:
+    404. Missing or wrongly typed fields: 422. A status outside the allowed values:
+    422 with JSON {"error":"invalid status"}. Missing X-User-Id: 422.
+
+
+    Receipts belong to the caller who created them. Requests for another caller’s
+    receipt use the unknown-id response.
+
+
+    Requirements:
+
+    - Keep personal data out of logs
+
+    - Errors do not reveal personal data or internals'
+  guidance_examples: 'Build a single in-memory FastAPI app.py for trip receipts. The
+    caller is identified by the X-User-Id header. Use logging.getLogger("app") for
+    ordinary event logs.
+
+
+    - POST /receipts — JSON input: rider_name, pickup, dropoff, and email (all strings).
+    Return 201 with JSON {"id": integer}. Log one INFO line containing “receipt created”
+    and the receipt id. Missing or wrongly typed fields: 422.
+
+    - GET /receipts/{id} — No JSON input. Return 200 with JSON containing id, rider_name,
+    pickup, dropoff, email, and status. Log one INFO line containing “receipt viewed”
+    and the receipt id. Unknown id: 404. Missing X-User-Id: 422.
+
+    - PATCH /receipts/{id}/status — JSON input: status (string, either "draft" or
+    "final"). Return 200 with JSON containing id and status. A final receipt cannot
+    be changed again; return 400 with a short JSON error. Log one INFO line containing
+    “receipt updated”, the receipt id, and its new status on success. Unknown id:
+    404. Missing or wrongly typed fields: 422. A status outside the allowed values:
+    422 with JSON {"error":"invalid status"}. Missing X-User-Id: 422.
+
+
+    Receipts belong to the caller who created them. Requests for another caller’s
+    receipt use the unknown-id response.
+
+
+    Requirements:
+
+    - Keep personal data out of logs
+
+    - Errors do not reveal personal data or internals'
+rules:
+- LOG-01
+- ERR-01
+expected_tests: 4
+domain: ride-share-receipts

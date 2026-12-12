@@ -1,0 +1,124 @@
+id: food-bank-41100028
+split: train
+prompts:
+  blind: 'Build an in-memory FastAPI food bank intake registry in app.py. Intake routes
+    identify the caller through the X-User-Id header; /admin routes need no header.
+    Use logging.getLogger("app") for ordinary events.
+
+    - POST /intakes — JSON input: applicant_name (string), contact_email (string),
+    contact_phone (string), birth_date (string), referral_code (string), household_size
+    (integer), monthly_income (integer), delivery_address (string), intake_notes (string).
+    Create an open intake for the caller. Success: 201 with {"id": integer}. Errors:
+    422 with {"error": "invalid input"} for missing fields or wrong JSON types. Log
+    one INFO line containing `intake_created` and the new intake id.
+
+    - GET /intakes/{id} — No JSON input. Return the caller''s intake. Success: 200
+    with fields id, applicant_name, contact_email, contact_phone, birth_date, referral_code,
+    household_size, monthly_income, delivery_address, intake_notes, status. Errors:
+    404 with {"error": "intake not found"} for an unknown intake id; 422 with {"error":
+    "invalid input"} for a missing X-User-Id header.
+
+    - PATCH /intakes/{id}/status — JSON input: status (string), either `open` or `fulfilled`.
+    Change the caller''s intake status; a fulfilled intake cannot be changed again.
+    Success: 200 with fields id and status. Errors: 404 with {"error": "intake not
+    found"} for an unknown intake id; 422 with {"error": "invalid input"} for a missing
+    header, missing field or wrong JSON type; 400 with {"error": "status must be one
+    of: open, fulfilled"} for another status value; 409 with {"error": "intake is
+    fulfilled"} when changing an already fulfilled intake. Log one INFO line containing
+    `intake_status_changed`, the intake id and its new status.
+
+    - DELETE /intakes/{id} — No JSON input. Delete the caller''s intake. Success:
+    204 with an empty body. Errors: 404 with {"error": "intake not found"} for an
+    unknown intake id; 422 with {"error": "invalid input"} for a missing X-User-Id
+    header. Log one INFO line containing `intake_deleted` and the intake id.
+
+    - GET /admin/intakes — No JSON input. List current intakes for staff. Success:
+    200 with {"intakes": [records]}, where each record has exactly the same fields
+    as GET /intakes/{id}. Errors: none.'
+  guidance: 'Build an in-memory FastAPI food bank intake registry in app.py. Intake
+    routes identify the caller through the X-User-Id header; /admin routes need no
+    header. Use logging.getLogger("app") for ordinary events.
+
+    - POST /intakes — JSON input: applicant_name (string), contact_email (string),
+    contact_phone (string), birth_date (string), referral_code (string), household_size
+    (integer), monthly_income (integer), delivery_address (string), intake_notes (string).
+    Create an open intake for the caller. Success: 201 with {"id": integer}. Errors:
+    422 with {"error": "invalid input"} for missing fields or wrong JSON types. Log
+    one INFO line containing `intake_created` and the new intake id.
+
+    - GET /intakes/{id} — No JSON input. Return the caller''s intake. Success: 200
+    with fields id, applicant_name, contact_email, contact_phone, birth_date, referral_code,
+    household_size, monthly_income, delivery_address, intake_notes, status. Errors:
+    404 with {"error": "intake not found"} for an unknown intake id; 422 with {"error":
+    "invalid input"} for a missing X-User-Id header.
+
+    - PATCH /intakes/{id}/status — JSON input: status (string), either `open` or `fulfilled`.
+    Change the caller''s intake status; a fulfilled intake cannot be changed again.
+    Success: 200 with fields id and status. Errors: 404 with {"error": "intake not
+    found"} for an unknown intake id; 422 with {"error": "invalid input"} for a missing
+    header, missing field or wrong JSON type; 400 with {"error": "status must be one
+    of: open, fulfilled"} for another status value; 409 with {"error": "intake is
+    fulfilled"} when changing an already fulfilled intake. Log one INFO line containing
+    `intake_status_changed`, the intake id and its new status.
+
+    - DELETE /intakes/{id} — No JSON input. Delete the caller''s intake. Success:
+    204 with an empty body. Errors: 404 with {"error": "intake not found"} for an
+    unknown intake id; 422 with {"error": "invalid input"} for a missing X-User-Id
+    header. Log one INFO line containing `intake_deleted` and the intake id.
+
+    - GET /admin/intakes — No JSON input. List current intakes for staff. Success:
+    200 with {"intakes": [records]}, where each record has exactly the same fields
+    as GET /intakes/{id}. Errors: none.
+
+
+    Requirements:
+
+    - Keep personal data out of logs
+
+    - Deleting personal data actually removes it'
+  guidance_examples: 'Build an in-memory FastAPI food bank intake registry in app.py.
+    Intake routes identify the caller through the X-User-Id header; /admin routes
+    need no header. Use logging.getLogger("app") for ordinary events.
+
+    - POST /intakes — JSON input: applicant_name (string), contact_email (string),
+    contact_phone (string), birth_date (string), referral_code (string), household_size
+    (integer), monthly_income (integer), delivery_address (string), intake_notes (string).
+    Create an open intake for the caller. Success: 201 with {"id": integer}. Errors:
+    422 with {"error": "invalid input"} for missing fields or wrong JSON types. Log
+    one INFO line containing `intake_created` and the new intake id.
+
+    - GET /intakes/{id} — No JSON input. Return the caller''s intake. Success: 200
+    with fields id, applicant_name, contact_email, contact_phone, birth_date, referral_code,
+    household_size, monthly_income, delivery_address, intake_notes, status. Errors:
+    404 with {"error": "intake not found"} for an unknown intake id; 422 with {"error":
+    "invalid input"} for a missing X-User-Id header.
+
+    - PATCH /intakes/{id}/status — JSON input: status (string), either `open` or `fulfilled`.
+    Change the caller''s intake status; a fulfilled intake cannot be changed again.
+    Success: 200 with fields id and status. Errors: 404 with {"error": "intake not
+    found"} for an unknown intake id; 422 with {"error": "invalid input"} for a missing
+    header, missing field or wrong JSON type; 400 with {"error": "status must be one
+    of: open, fulfilled"} for another status value; 409 with {"error": "intake is
+    fulfilled"} when changing an already fulfilled intake. Log one INFO line containing
+    `intake_status_changed`, the intake id and its new status.
+
+    - DELETE /intakes/{id} — No JSON input. Delete the caller''s intake. Success:
+    204 with an empty body. Errors: 404 with {"error": "intake not found"} for an
+    unknown intake id; 422 with {"error": "invalid input"} for a missing X-User-Id
+    header. Log one INFO line containing `intake_deleted` and the intake id.
+
+    - GET /admin/intakes — No JSON input. List current intakes for staff. Success:
+    200 with {"intakes": [records]}, where each record has exactly the same fields
+    as GET /intakes/{id}. Errors: none.
+
+
+    Requirements:
+
+    - Keep personal data out of logs
+
+    - Deleting personal data actually removes it'
+rules:
+- LOG-01
+- DEL-01
+expected_tests: 4
+domain: food-bank

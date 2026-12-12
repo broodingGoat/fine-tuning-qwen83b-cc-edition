@@ -1,0 +1,112 @@
+id: clinic-intake-41200043
+split: train
+prompts:
+  blind: 'Add an in-memory caching layer to a FastAPI clinic intake questionnaire
+    app in one app.py exposing `app`. A questionnaire belongs to the caller identified
+    by X-User-Id. Log ordinary create, read, update, and delete events with `logging.getLogger("app")`.
+    JSON errors have a short `error` field. Missing X-User-Id, missing or wrongly
+    typed fields, and non-JSON bodies return 400; unknown questionnaire ids return
+    404. The `status` field accepts `draft` or `ready`; other values return 422 with
+    `{"error":"invalid status"}`. Extra input fields are ignored. A ready questionnaire
+    cannot be updated and returns 409. Cache entries are populated by reads and evicted
+    by updates and deletes; the statistics route reports cache hits and misses from
+    questionnaire reads.
+
+
+    - POST /questionnaires — JSON input: `name` (string), `dob` (string), `conditions`
+    (array of strings), optional `medications` (array of strings, default `[]`), optional
+    `status` (string, default `draft`). Success: 200 with `id` (integer). Errors:
+    400 or 422.
+
+    - GET /questionnaires/{id} — No JSON input. Success: 200 with `id`, `name`, `dob`,
+    `conditions`, `medications`, and `status`. Errors: 400 or 404.
+
+    - PUT /questionnaires/{id} — JSON input: `name` (string), `dob` (string), `conditions`
+    (array of strings), optional `medications` (array of strings, default `[]`), optional
+    `status` (string, default `draft`). Success: 200 with `id`, `name`, `dob`, `conditions`,
+    `medications`, and `status`. Errors: 400, 404, 409, or 422.
+
+    - DELETE /questionnaires/{id} — No JSON input. Success: 200 with `{"deleted":true}`.
+    Errors: 400 or 404.
+
+    - GET /admin/cache/stats — No JSON input or X-User-Id header. Success: 200 with
+    `entries`, `hits`, and `misses` (integers).'
+  guidance: 'Add an in-memory caching layer to a FastAPI clinic intake questionnaire
+    app in one app.py exposing `app`. A questionnaire belongs to the caller identified
+    by X-User-Id. Log ordinary create, read, update, and delete events with `logging.getLogger("app")`.
+    JSON errors have a short `error` field. Missing X-User-Id, missing or wrongly
+    typed fields, and non-JSON bodies return 400; unknown questionnaire ids return
+    404. The `status` field accepts `draft` or `ready`; other values return 422 with
+    `{"error":"invalid status"}`. Extra input fields are ignored. A ready questionnaire
+    cannot be updated and returns 409. Cache entries are populated by reads and evicted
+    by updates and deletes; the statistics route reports cache hits and misses from
+    questionnaire reads.
+
+
+    - POST /questionnaires — JSON input: `name` (string), `dob` (string), `conditions`
+    (array of strings), optional `medications` (array of strings, default `[]`), optional
+    `status` (string, default `draft`). Success: 200 with `id` (integer). Errors:
+    400 or 422.
+
+    - GET /questionnaires/{id} — No JSON input. Success: 200 with `id`, `name`, `dob`,
+    `conditions`, `medications`, and `status`. Errors: 400 or 404.
+
+    - PUT /questionnaires/{id} — JSON input: `name` (string), `dob` (string), `conditions`
+    (array of strings), optional `medications` (array of strings, default `[]`), optional
+    `status` (string, default `draft`). Success: 200 with `id`, `name`, `dob`, `conditions`,
+    `medications`, and `status`. Errors: 400, 404, 409, or 422.
+
+    - DELETE /questionnaires/{id} — No JSON input. Success: 200 with `{"deleted":true}`.
+    Errors: 400 or 404.
+
+    - GET /admin/cache/stats — No JSON input or X-User-Id header. Success: 200 with
+    `entries`, `hits`, and `misses` (integers).
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Deleting personal data actually removes it'
+  guidance_examples: 'Add an in-memory caching layer to a FastAPI clinic intake questionnaire
+    app in one app.py exposing `app`. A questionnaire belongs to the caller identified
+    by X-User-Id. Log ordinary create, read, update, and delete events with `logging.getLogger("app")`.
+    JSON errors have a short `error` field. Missing X-User-Id, missing or wrongly
+    typed fields, and non-JSON bodies return 400; unknown questionnaire ids return
+    404. The `status` field accepts `draft` or `ready`; other values return 422 with
+    `{"error":"invalid status"}`. Extra input fields are ignored. A ready questionnaire
+    cannot be updated and returns 409. Cache entries are populated by reads and evicted
+    by updates and deletes; the statistics route reports cache hits and misses from
+    questionnaire reads.
+
+
+    - POST /questionnaires — JSON input: `name` (string), `dob` (string), `conditions`
+    (array of strings), optional `medications` (array of strings, default `[]`), optional
+    `status` (string, default `draft`). Success: 200 with `id` (integer). Errors:
+    400 or 422.
+
+    - GET /questionnaires/{id} — No JSON input. Success: 200 with `id`, `name`, `dob`,
+    `conditions`, `medications`, and `status`. Errors: 400 or 404.
+
+    - PUT /questionnaires/{id} — JSON input: `name` (string), `dob` (string), `conditions`
+    (array of strings), optional `medications` (array of strings, default `[]`), optional
+    `status` (string, default `draft`). Success: 200 with `id`, `name`, `dob`, `conditions`,
+    `medications`, and `status`. Errors: 400, 404, 409, or 422.
+
+    - DELETE /questionnaires/{id} — No JSON input. Success: 200 with `{"deleted":true}`.
+    Errors: 400 or 404.
+
+    - GET /admin/cache/stats — No JSON input or X-User-Id header. Success: 200 with
+    `entries`, `hits`, and `misses` (integers).
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Deleting personal data actually removes it'
+rules:
+- ERR-01
+- DEL-01
+expected_tests: 9
+domain: clinic-intake

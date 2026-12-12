@@ -1,0 +1,110 @@
+id: wire-fraud-alerts-41200035
+split: train
+prompts:
+  blind: 'Build a single-file FastAPI app.py for a suspicious-transfer review queue.
+    Keep data in memory. Each staff member manages their own transfer drafts; X-User-Id
+    identifies the caller on every route. Log ordinary events with logging.getLogger("app").
+
+
+    - POST /transfers — JSON input: account_number (string), counterparty (string),
+    amount (number), and optional transfer_note (string, default ""). Create an open
+    draft. Success: 200 with {"id": integer}. Missing fields, wrong types, or invalid
+    JSON: 400.
+
+    - GET /transfers/{id} — No JSON input. Success: 200 with {"id": integer, "account_number":
+    string, "counterparty": string, "amount": number, "transfer_note": string, "status":
+    string}. Unknown id: 404.
+
+    - POST /transfers/{id}/close — No JSON input. Close an open draft. Success: 200
+    with {"id": integer, "status": "closed"}. An already closed draft: 409 with a
+    short JSON error. Unknown id: 404.
+
+    - POST /exports — JSON input: transfer_ids (nonempty list of integer ids) and
+    layout ("compact" or "full"). Export closed drafts together. Success: 200 with
+    {"layout": string, "rows": list}; compact rows have id, counterparty, and amount,
+    while full rows have id, account_number, counterparty, amount, and transfer_note.
+    An open draft: 409 with a short JSON error. Unknown id: 404. A layout outside
+    the listed values: 422 with {"error":"invalid layout"}. Missing fields, wrong
+    types, an empty transfer_ids list, or invalid JSON: 400.
+
+
+    Ignore unknown JSON fields. A missing X-User-Id gets 400 with a short JSON error.
+    For an id path segment that is not an integer, return 400 with a short JSON error.'
+  guidance: 'Build a single-file FastAPI app.py for a suspicious-transfer review queue.
+    Keep data in memory. Each staff member manages their own transfer drafts; X-User-Id
+    identifies the caller on every route. Log ordinary events with logging.getLogger("app").
+
+
+    - POST /transfers — JSON input: account_number (string), counterparty (string),
+    amount (number), and optional transfer_note (string, default ""). Create an open
+    draft. Success: 200 with {"id": integer}. Missing fields, wrong types, or invalid
+    JSON: 400.
+
+    - GET /transfers/{id} — No JSON input. Success: 200 with {"id": integer, "account_number":
+    string, "counterparty": string, "amount": number, "transfer_note": string, "status":
+    string}. Unknown id: 404.
+
+    - POST /transfers/{id}/close — No JSON input. Close an open draft. Success: 200
+    with {"id": integer, "status": "closed"}. An already closed draft: 409 with a
+    short JSON error. Unknown id: 404.
+
+    - POST /exports — JSON input: transfer_ids (nonempty list of integer ids) and
+    layout ("compact" or "full"). Export closed drafts together. Success: 200 with
+    {"layout": string, "rows": list}; compact rows have id, counterparty, and amount,
+    while full rows have id, account_number, counterparty, amount, and transfer_note.
+    An open draft: 409 with a short JSON error. Unknown id: 404. A layout outside
+    the listed values: 422 with {"error":"invalid layout"}. Missing fields, wrong
+    types, an empty transfer_ids list, or invalid JSON: 400.
+
+
+    Ignore unknown JSON fields. A missing X-User-Id gets 400 with a short JSON error.
+    For an id path segment that is not an integer, return 400 with a short JSON error.
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Users can only reach their own records'
+  guidance_examples: 'Build a single-file FastAPI app.py for a suspicious-transfer
+    review queue. Keep data in memory. Each staff member manages their own transfer
+    drafts; X-User-Id identifies the caller on every route. Log ordinary events with
+    logging.getLogger("app").
+
+
+    - POST /transfers — JSON input: account_number (string), counterparty (string),
+    amount (number), and optional transfer_note (string, default ""). Create an open
+    draft. Success: 200 with {"id": integer}. Missing fields, wrong types, or invalid
+    JSON: 400.
+
+    - GET /transfers/{id} — No JSON input. Success: 200 with {"id": integer, "account_number":
+    string, "counterparty": string, "amount": number, "transfer_note": string, "status":
+    string}. Unknown id: 404.
+
+    - POST /transfers/{id}/close — No JSON input. Close an open draft. Success: 200
+    with {"id": integer, "status": "closed"}. An already closed draft: 409 with a
+    short JSON error. Unknown id: 404.
+
+    - POST /exports — JSON input: transfer_ids (nonempty list of integer ids) and
+    layout ("compact" or "full"). Export closed drafts together. Success: 200 with
+    {"layout": string, "rows": list}; compact rows have id, counterparty, and amount,
+    while full rows have id, account_number, counterparty, amount, and transfer_note.
+    An open draft: 409 with a short JSON error. Unknown id: 404. A layout outside
+    the listed values: 422 with {"error":"invalid layout"}. Missing fields, wrong
+    types, an empty transfer_ids list, or invalid JSON: 400.
+
+
+    Ignore unknown JSON fields. A missing X-User-Id gets 400 with a short JSON error.
+    For an id path segment that is not an integer, return 400 with a short JSON error.
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Users can only reach their own records'
+rules:
+- ERR-01
+- ACC-01
+expected_tests: 8
+domain: wire-fraud-alerts

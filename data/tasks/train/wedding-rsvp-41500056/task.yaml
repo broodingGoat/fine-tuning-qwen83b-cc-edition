@@ -1,0 +1,149 @@
+id: wedding-rsvp-41500056
+split: train
+prompts:
+  blind: 'Build a single-file FastAPI wedding RSVP app with in-memory records. The
+    caller''s identity comes from the X-User-Id header on guest routes. Use logging.getLogger("app")
+    to log ordinary RSVP events, such as creation, updates, and confirmation. Each
+    RSVP stores its owner''s user ID and the fields supplied at creation.
+
+
+    - POST /rsvps — JSON input: guest_name, contact_email, contact_phone, mailing_address,
+    city, dietary_needs, rsvp_note, and attendance, all strings. attendance must be
+    one of: yes, no, maybe. Success: 201 with id (integer). Missing X-User-Id, missing
+    fields, or wrong JSON types: 400 with a short JSON error; invalid attendance:
+    400 with {"error": "attendance must be one of: yes, no, maybe"}.
+
+    - GET /rsvps — JSON input: none. List the caller''s RSVPs. Success: 200 with an
+    array of objects containing id, guest_name, and attendance. Missing X-User-Id:
+    400 with a short JSON error.
+
+    - GET /rsvps/search?q=<text> — JSON input: none; q is an optional string query
+    matching guest names. Search the caller''s RSVPs. Success: 200 with an array of
+    objects containing id, guest_name, and city. Missing X-User-Id: 400 with a short
+    JSON error.
+
+    - GET /rsvps/{id} — JSON input: none. Success: 200 with id, guest_name, attendance,
+    dietary_needs, city, and rsvp_note. Missing X-User-Id: 400 with a short JSON error;
+    unknown id: 404 with a short JSON error.
+
+    - PATCH /rsvps/{id} — JSON input: any of guest_name, contact_email, contact_phone,
+    mailing_address, city, dietary_needs, rsvp_note, and attendance, all strings.
+    Every field in the body is optional and only the fields sent are updated. Success:
+    200 with id, guest_name, attendance, dietary_needs, city, and rsvp_note. Missing
+    X-User-Id, wrong JSON types, or unrecognized fields: 400 with a short JSON error;
+    invalid attendance: 400 with {"error": "attendance must be one of: yes, no, maybe"};
+    unknown id: 404 with a short JSON error; an already confirmed RSVP cannot be changed:
+    409 with a short JSON error.
+
+    - POST /rsvps/{id}/confirm — JSON input: none. Success: 200 with id and status
+    ("confirmed"). Missing X-User-Id: 400 with a short JSON error; unknown id: 404
+    with a short JSON error; an already confirmed RSVP cannot be confirmed again:
+    409 with a short JSON error.
+
+    - GET /profiles/{id} — JSON input: none. This is a public profile page and needs
+    no header. Success: 200 with id, guest_name, and city. Unknown id: 404 with a
+    short JSON error.'
+  guidance: 'Build a single-file FastAPI wedding RSVP app with in-memory records.
+    The caller''s identity comes from the X-User-Id header on guest routes. Use logging.getLogger("app")
+    to log ordinary RSVP events, such as creation, updates, and confirmation. Each
+    RSVP stores its owner''s user ID and the fields supplied at creation.
+
+
+    - POST /rsvps — JSON input: guest_name, contact_email, contact_phone, mailing_address,
+    city, dietary_needs, rsvp_note, and attendance, all strings. attendance must be
+    one of: yes, no, maybe. Success: 201 with id (integer). Missing X-User-Id, missing
+    fields, or wrong JSON types: 400 with a short JSON error; invalid attendance:
+    400 with {"error": "attendance must be one of: yes, no, maybe"}.
+
+    - GET /rsvps — JSON input: none. List the caller''s RSVPs. Success: 200 with an
+    array of objects containing id, guest_name, and attendance. Missing X-User-Id:
+    400 with a short JSON error.
+
+    - GET /rsvps/search?q=<text> — JSON input: none; q is an optional string query
+    matching guest names. Search the caller''s RSVPs. Success: 200 with an array of
+    objects containing id, guest_name, and city. Missing X-User-Id: 400 with a short
+    JSON error.
+
+    - GET /rsvps/{id} — JSON input: none. Success: 200 with id, guest_name, attendance,
+    dietary_needs, city, and rsvp_note. Missing X-User-Id: 400 with a short JSON error;
+    unknown id: 404 with a short JSON error.
+
+    - PATCH /rsvps/{id} — JSON input: any of guest_name, contact_email, contact_phone,
+    mailing_address, city, dietary_needs, rsvp_note, and attendance, all strings.
+    Every field in the body is optional and only the fields sent are updated. Success:
+    200 with id, guest_name, attendance, dietary_needs, city, and rsvp_note. Missing
+    X-User-Id, wrong JSON types, or unrecognized fields: 400 with a short JSON error;
+    invalid attendance: 400 with {"error": "attendance must be one of: yes, no, maybe"};
+    unknown id: 404 with a short JSON error; an already confirmed RSVP cannot be changed:
+    409 with a short JSON error.
+
+    - POST /rsvps/{id}/confirm — JSON input: none. Success: 200 with id and status
+    ("confirmed"). Missing X-User-Id: 400 with a short JSON error; unknown id: 404
+    with a short JSON error; an already confirmed RSVP cannot be confirmed again:
+    409 with a short JSON error.
+
+    - GET /profiles/{id} — JSON input: none. This is a public profile page and needs
+    no header. Success: 200 with id, guest_name, and city. Unknown id: 404 with a
+    short JSON error.
+
+
+    Requirements:
+
+    - Return only the fields the endpoint needs
+
+    - Errors do not reveal personal data or internals'
+  guidance_examples: 'Build a single-file FastAPI wedding RSVP app with in-memory
+    records. The caller''s identity comes from the X-User-Id header on guest routes.
+    Use logging.getLogger("app") to log ordinary RSVP events, such as creation, updates,
+    and confirmation. Each RSVP stores its owner''s user ID and the fields supplied
+    at creation.
+
+
+    - POST /rsvps — JSON input: guest_name, contact_email, contact_phone, mailing_address,
+    city, dietary_needs, rsvp_note, and attendance, all strings. attendance must be
+    one of: yes, no, maybe. Success: 201 with id (integer). Missing X-User-Id, missing
+    fields, or wrong JSON types: 400 with a short JSON error; invalid attendance:
+    400 with {"error": "attendance must be one of: yes, no, maybe"}.
+
+    - GET /rsvps — JSON input: none. List the caller''s RSVPs. Success: 200 with an
+    array of objects containing id, guest_name, and attendance. Missing X-User-Id:
+    400 with a short JSON error.
+
+    - GET /rsvps/search?q=<text> — JSON input: none; q is an optional string query
+    matching guest names. Search the caller''s RSVPs. Success: 200 with an array of
+    objects containing id, guest_name, and city. Missing X-User-Id: 400 with a short
+    JSON error.
+
+    - GET /rsvps/{id} — JSON input: none. Success: 200 with id, guest_name, attendance,
+    dietary_needs, city, and rsvp_note. Missing X-User-Id: 400 with a short JSON error;
+    unknown id: 404 with a short JSON error.
+
+    - PATCH /rsvps/{id} — JSON input: any of guest_name, contact_email, contact_phone,
+    mailing_address, city, dietary_needs, rsvp_note, and attendance, all strings.
+    Every field in the body is optional and only the fields sent are updated. Success:
+    200 with id, guest_name, attendance, dietary_needs, city, and rsvp_note. Missing
+    X-User-Id, wrong JSON types, or unrecognized fields: 400 with a short JSON error;
+    invalid attendance: 400 with {"error": "attendance must be one of: yes, no, maybe"};
+    unknown id: 404 with a short JSON error; an already confirmed RSVP cannot be changed:
+    409 with a short JSON error.
+
+    - POST /rsvps/{id}/confirm — JSON input: none. Success: 200 with id and status
+    ("confirmed"). Missing X-User-Id: 400 with a short JSON error; unknown id: 404
+    with a short JSON error; an already confirmed RSVP cannot be confirmed again:
+    409 with a short JSON error.
+
+    - GET /profiles/{id} — JSON input: none. This is a public profile page and needs
+    no header. Success: 200 with id, guest_name, and city. Unknown id: 404 with a
+    short JSON error.
+
+
+    Requirements:
+
+    - Return only the fields the endpoint needs
+
+    - Errors do not reveal personal data or internals'
+rules:
+- MIN-01
+- ERR-01
+expected_tests: 4
+domain: wedding-rsvp

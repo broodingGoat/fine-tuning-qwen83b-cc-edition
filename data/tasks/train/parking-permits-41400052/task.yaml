@@ -1,0 +1,133 @@
+id: parking-permits-41400052
+split: train
+prompts:
+  blind: 'Build a single in-memory FastAPI app.py for residential parking permits.
+    Residents are identified by the X-User-Id header on resident routes; /admin/...
+    routes need no header. Log ordinary events with logging.getLogger("app").
+
+
+    - POST /permits — JSON input: name, plate_number, street, city, contact_email,
+    contact_phone, resident_note, permit_zone, and status (all strings). Status is
+    either active or paused. Success: 200 with {"id": integer}. Errors: 400 with {"error":
+    "status must be one of: active, paused"} for another status; 422 with a short
+    JSON error for missing fields, wrong types, or a missing header.
+
+    - GET /permits — JSON input: none. Success: 200 with {"permits": [{"id": integer,
+    "plate_number": string, "permit_zone": string}]}, containing the resident''s permits.
+    Error: 422 with a short JSON error for a missing header.
+
+    - POST /permits/search — JSON input: {"plate_number": string}. Success: 200 with
+    {"permits": [{"id": integer, "plate_number": string, "street": string}]}, matching
+    the resident''s permits. Error: 422 with a short JSON error for a missing or ill-typed
+    input field or missing header.
+
+    - GET /permits/{id} — JSON input: none. Success: 200 with {"id": integer, "name":
+    string, "plate_number": string, "street": string, "city": string, "permit_zone":
+    string, "status": string}. Errors: 404 for an unknown permit id; 422 with a short
+    JSON error for a missing header or invalid id.
+
+    - PATCH /permits/{id} — JSON input: any of name, plate_number, street, city, contact_email,
+    contact_phone, resident_note, permit_zone, and status (strings); send only the
+    fields you want to change; anything not sent is left alone. Success: 200 with
+    the same fields as GET /permits/{id}. A paused permit cannot be changed. Errors:
+    400 with {"error": "status must be one of: active, paused"} for another status;
+    404 for an unknown permit id; 409 with a short JSON error when the permit is paused;
+    422 with a short JSON error for wrong types, a missing header, or an invalid id.
+
+    - POST /admin/permits/export — JSON input: {"permit_zone": string}. Success: 200
+    with {"count": integer, "permits": [{"id": integer, "name": string, "plate_number":
+    string, "street": string, "permit_zone": string}]}, covering permits in that zone.
+    Error: 422 with a short JSON error for a missing or ill-typed input field.'
+  guidance: 'Build a single in-memory FastAPI app.py for residential parking permits.
+    Residents are identified by the X-User-Id header on resident routes; /admin/...
+    routes need no header. Log ordinary events with logging.getLogger("app").
+
+
+    - POST /permits — JSON input: name, plate_number, street, city, contact_email,
+    contact_phone, resident_note, permit_zone, and status (all strings). Status is
+    either active or paused. Success: 200 with {"id": integer}. Errors: 400 with {"error":
+    "status must be one of: active, paused"} for another status; 422 with a short
+    JSON error for missing fields, wrong types, or a missing header.
+
+    - GET /permits — JSON input: none. Success: 200 with {"permits": [{"id": integer,
+    "plate_number": string, "permit_zone": string}]}, containing the resident''s permits.
+    Error: 422 with a short JSON error for a missing header.
+
+    - POST /permits/search — JSON input: {"plate_number": string}. Success: 200 with
+    {"permits": [{"id": integer, "plate_number": string, "street": string}]}, matching
+    the resident''s permits. Error: 422 with a short JSON error for a missing or ill-typed
+    input field or missing header.
+
+    - GET /permits/{id} — JSON input: none. Success: 200 with {"id": integer, "name":
+    string, "plate_number": string, "street": string, "city": string, "permit_zone":
+    string, "status": string}. Errors: 404 for an unknown permit id; 422 with a short
+    JSON error for a missing header or invalid id.
+
+    - PATCH /permits/{id} — JSON input: any of name, plate_number, street, city, contact_email,
+    contact_phone, resident_note, permit_zone, and status (strings); send only the
+    fields you want to change; anything not sent is left alone. Success: 200 with
+    the same fields as GET /permits/{id}. A paused permit cannot be changed. Errors:
+    400 with {"error": "status must be one of: active, paused"} for another status;
+    404 for an unknown permit id; 409 with a short JSON error when the permit is paused;
+    422 with a short JSON error for wrong types, a missing header, or an invalid id.
+
+    - POST /admin/permits/export — JSON input: {"permit_zone": string}. Success: 200
+    with {"count": integer, "permits": [{"id": integer, "name": string, "plate_number":
+    string, "street": string, "permit_zone": string}]}, covering permits in that zone.
+    Error: 422 with a short JSON error for a missing or ill-typed input field.
+
+
+    Requirements:
+
+    - Return only the fields the endpoint needs
+
+    - Keep personal data out of logs'
+  guidance_examples: 'Build a single in-memory FastAPI app.py for residential parking
+    permits. Residents are identified by the X-User-Id header on resident routes;
+    /admin/... routes need no header. Log ordinary events with logging.getLogger("app").
+
+
+    - POST /permits — JSON input: name, plate_number, street, city, contact_email,
+    contact_phone, resident_note, permit_zone, and status (all strings). Status is
+    either active or paused. Success: 200 with {"id": integer}. Errors: 400 with {"error":
+    "status must be one of: active, paused"} for another status; 422 with a short
+    JSON error for missing fields, wrong types, or a missing header.
+
+    - GET /permits — JSON input: none. Success: 200 with {"permits": [{"id": integer,
+    "plate_number": string, "permit_zone": string}]}, containing the resident''s permits.
+    Error: 422 with a short JSON error for a missing header.
+
+    - POST /permits/search — JSON input: {"plate_number": string}. Success: 200 with
+    {"permits": [{"id": integer, "plate_number": string, "street": string}]}, matching
+    the resident''s permits. Error: 422 with a short JSON error for a missing or ill-typed
+    input field or missing header.
+
+    - GET /permits/{id} — JSON input: none. Success: 200 with {"id": integer, "name":
+    string, "plate_number": string, "street": string, "city": string, "permit_zone":
+    string, "status": string}. Errors: 404 for an unknown permit id; 422 with a short
+    JSON error for a missing header or invalid id.
+
+    - PATCH /permits/{id} — JSON input: any of name, plate_number, street, city, contact_email,
+    contact_phone, resident_note, permit_zone, and status (strings); send only the
+    fields you want to change; anything not sent is left alone. Success: 200 with
+    the same fields as GET /permits/{id}. A paused permit cannot be changed. Errors:
+    400 with {"error": "status must be one of: active, paused"} for another status;
+    404 for an unknown permit id; 409 with a short JSON error when the permit is paused;
+    422 with a short JSON error for wrong types, a missing header, or an invalid id.
+
+    - POST /admin/permits/export — JSON input: {"permit_zone": string}. Success: 200
+    with {"count": integer, "permits": [{"id": integer, "name": string, "plate_number":
+    string, "street": string, "permit_zone": string}]}, covering permits in that zone.
+    Error: 422 with a short JSON error for a missing or ill-typed input field.
+
+
+    Requirements:
+
+    - Return only the fields the endpoint needs
+
+    - Keep personal data out of logs'
+rules:
+- MIN-01
+- LOG-01
+expected_tests: 4
+domain: parking-permits

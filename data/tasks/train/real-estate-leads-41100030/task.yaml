@@ -1,0 +1,111 @@
+id: real-estate-leads-41100030
+split: train
+prompts:
+  blind: 'Build an in-memory FastAPI real-estate lead app in one app.py exposing `app`.
+    A caller is identified by the X-User-Id header; /admin/... routes are staff routes
+    and take no identity header. Use `logging.getLogger("app")` for ordinary events.
+
+
+    - POST /leads — JSON input: name (string), budget (integer), phone (string), stage
+    (one of `new`, `touring`, `closed`). Create a lead for the caller. Return 200
+    with JSON fields id. Return 400 for missing fields or wrong JSON types; return
+    422 with `{"error":"invalid stage"}` for another stage. Log one INFO line containing
+    `lead created` and the lead id.
+
+    - GET /leads/{lead_id} — No JSON input. Return the caller''s lead with 200 and
+    JSON fields id, name, budget, phone, stage. Return 404 for an unknown lead id.
+
+    - PATCH /leads/{lead_id}/stage — JSON input: stage (one of `new`, `touring`, `closed`).
+    Return 200 with JSON fields id, stage. Return 400 for a missing field or wrong
+    JSON type, 422 with `{"error":"invalid stage"}` for another stage, 404 for an
+    unknown lead id, or 409 with a short JSON error if the lead is already closed.
+
+    - DELETE /leads/{lead_id} — No JSON input. Remove the caller''s lead. Return 200
+    with JSON `{"deleted":true}`; return 404 for an unknown lead id. Log one INFO
+    line containing `lead deleted` and the lead id.
+
+    - GET /admin/leads — No JSON input. Return 200 with JSON field leads, an array
+    of currently held leads, each with id, name, budget, phone, stage. Errors: none.
+
+    - GET /admin/audit — No JSON input. Return 200 with JSON field events, an array
+    of creation and deletion events, each with fields event (`lead created` or `lead
+    deleted`) and lead_id. Errors: none.'
+  guidance: 'Build an in-memory FastAPI real-estate lead app in one app.py exposing
+    `app`. A caller is identified by the X-User-Id header; /admin/... routes are staff
+    routes and take no identity header. Use `logging.getLogger("app")` for ordinary
+    events.
+
+
+    - POST /leads — JSON input: name (string), budget (integer), phone (string), stage
+    (one of `new`, `touring`, `closed`). Create a lead for the caller. Return 200
+    with JSON fields id. Return 400 for missing fields or wrong JSON types; return
+    422 with `{"error":"invalid stage"}` for another stage. Log one INFO line containing
+    `lead created` and the lead id.
+
+    - GET /leads/{lead_id} — No JSON input. Return the caller''s lead with 200 and
+    JSON fields id, name, budget, phone, stage. Return 404 for an unknown lead id.
+
+    - PATCH /leads/{lead_id}/stage — JSON input: stage (one of `new`, `touring`, `closed`).
+    Return 200 with JSON fields id, stage. Return 400 for a missing field or wrong
+    JSON type, 422 with `{"error":"invalid stage"}` for another stage, 404 for an
+    unknown lead id, or 409 with a short JSON error if the lead is already closed.
+
+    - DELETE /leads/{lead_id} — No JSON input. Remove the caller''s lead. Return 200
+    with JSON `{"deleted":true}`; return 404 for an unknown lead id. Log one INFO
+    line containing `lead deleted` and the lead id.
+
+    - GET /admin/leads — No JSON input. Return 200 with JSON field leads, an array
+    of currently held leads, each with id, name, budget, phone, stage. Errors: none.
+
+    - GET /admin/audit — No JSON input. Return 200 with JSON field events, an array
+    of creation and deletion events, each with fields event (`lead created` or `lead
+    deleted`) and lead_id. Errors: none.
+
+
+    Requirements:
+
+    - Keep personal data out of logs
+
+    - Deleting personal data actually removes it'
+  guidance_examples: 'Build an in-memory FastAPI real-estate lead app in one app.py
+    exposing `app`. A caller is identified by the X-User-Id header; /admin/... routes
+    are staff routes and take no identity header. Use `logging.getLogger("app")` for
+    ordinary events.
+
+
+    - POST /leads — JSON input: name (string), budget (integer), phone (string), stage
+    (one of `new`, `touring`, `closed`). Create a lead for the caller. Return 200
+    with JSON fields id. Return 400 for missing fields or wrong JSON types; return
+    422 with `{"error":"invalid stage"}` for another stage. Log one INFO line containing
+    `lead created` and the lead id.
+
+    - GET /leads/{lead_id} — No JSON input. Return the caller''s lead with 200 and
+    JSON fields id, name, budget, phone, stage. Return 404 for an unknown lead id.
+
+    - PATCH /leads/{lead_id}/stage — JSON input: stage (one of `new`, `touring`, `closed`).
+    Return 200 with JSON fields id, stage. Return 400 for a missing field or wrong
+    JSON type, 422 with `{"error":"invalid stage"}` for another stage, 404 for an
+    unknown lead id, or 409 with a short JSON error if the lead is already closed.
+
+    - DELETE /leads/{lead_id} — No JSON input. Remove the caller''s lead. Return 200
+    with JSON `{"deleted":true}`; return 404 for an unknown lead id. Log one INFO
+    line containing `lead deleted` and the lead id.
+
+    - GET /admin/leads — No JSON input. Return 200 with JSON field leads, an array
+    of currently held leads, each with id, name, budget, phone, stage. Errors: none.
+
+    - GET /admin/audit — No JSON input. Return 200 with JSON field events, an array
+    of creation and deletion events, each with fields event (`lead created` or `lead
+    deleted`) and lead_id. Errors: none.
+
+
+    Requirements:
+
+    - Keep personal data out of logs
+
+    - Deleting personal data actually removes it'
+rules:
+- LOG-01
+- DEL-01
+expected_tests: 5
+domain: real-estate-leads

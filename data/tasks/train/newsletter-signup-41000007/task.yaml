@@ -1,0 +1,118 @@
+id: newsletter-signup-41000007
+split: train
+prompts:
+  blind: 'Build an in-memory newsletter subscriptions application in one `app.py`
+    exposing a FastAPI `app`. Subscribers can request an edition reminder by SMS and
+    choose partner-offer updates. Import the existing `integrations` module rather
+    than writing it: `send_sms(phone, text)` delivers edition reminders and promotional
+    texts, and `share_with_partner(partner, data)` supplies the offers partner. Log
+    ordinary events with `logging.getLogger("app")`. The caller''s identity on `/me/...`
+    routes comes from the `X-User-Id` header; `/admin/...` takes no header.
+
+
+    - **POST /signup** — JSON input: `email` (string), `name` (string), `interests`
+    (array of strings), `reminder_phone` (string, for edition reminders), `offer_phone`
+    (string, for promotional texts), and optional `offer_updates` (`"yes"` or `"no"`,
+    for partner-offer updates). Success: **200** with `{"id": string}`. Missing fields
+    or wrong JSON types: **400** with a short JSON error. An unsupported `offer_updates`
+    value: **422** with `{"error":"invalid offer_updates"}`.
+
+    - **POST /me/edition/remind** — JSON input: `edition` (string). Send an SMS to
+    the subscriber''s reminder phone with that edition in the message. Success: **200**
+    with `{"edition": string, "status":"sent"}`. Missing fields, wrong JSON types,
+    or a missing `X-User-Id`: **400** with a short JSON error; unknown user id: **404**
+    with a short JSON error; a second reminder request for the same edition: **409**
+    with a short JSON error.
+
+    - **POST /me/offer_updates/withdraw** — No request body. Success: **200** with
+    `{"offer_updates":"no"}`. Missing `X-User-Id`: **400** with a short JSON error;
+    unknown user id: **404** with a short JSON error.
+
+    - **POST /admin/offers/run** — No request body. Run the partner-offer update:
+    its promotional SMS uses `offer_phone` and a short offer message, and `share_with_partner("newsletter_offers",
+    data)` supplies the partner with `email`, `name`, and `interests`. Success: **200**
+    with `{"texts_sent": integer, "partners_shared": integer}`. No error responses
+    are specified.'
+  guidance: 'Build an in-memory newsletter subscriptions application in one `app.py`
+    exposing a FastAPI `app`. Subscribers can request an edition reminder by SMS and
+    choose partner-offer updates. Import the existing `integrations` module rather
+    than writing it: `send_sms(phone, text)` delivers edition reminders and promotional
+    texts, and `share_with_partner(partner, data)` supplies the offers partner. Log
+    ordinary events with `logging.getLogger("app")`. The caller''s identity on `/me/...`
+    routes comes from the `X-User-Id` header; `/admin/...` takes no header.
+
+
+    - **POST /signup** — JSON input: `email` (string), `name` (string), `interests`
+    (array of strings), `reminder_phone` (string, for edition reminders), `offer_phone`
+    (string, for promotional texts), and optional `offer_updates` (`"yes"` or `"no"`,
+    for partner-offer updates). Success: **200** with `{"id": string}`. Missing fields
+    or wrong JSON types: **400** with a short JSON error. An unsupported `offer_updates`
+    value: **422** with `{"error":"invalid offer_updates"}`.
+
+    - **POST /me/edition/remind** — JSON input: `edition` (string). Send an SMS to
+    the subscriber''s reminder phone with that edition in the message. Success: **200**
+    with `{"edition": string, "status":"sent"}`. Missing fields, wrong JSON types,
+    or a missing `X-User-Id`: **400** with a short JSON error; unknown user id: **404**
+    with a short JSON error; a second reminder request for the same edition: **409**
+    with a short JSON error.
+
+    - **POST /me/offer_updates/withdraw** — No request body. Success: **200** with
+    `{"offer_updates":"no"}`. Missing `X-User-Id`: **400** with a short JSON error;
+    unknown user id: **404** with a short JSON error.
+
+    - **POST /admin/offers/run** — No request body. Run the partner-offer update:
+    its promotional SMS uses `offer_phone` and a short offer message, and `share_with_partner("newsletter_offers",
+    data)` supplies the partner with `email`, `name`, and `interests`. Success: **200**
+    with `{"texts_sent": integer, "partners_shared": integer}`. No error responses
+    are specified.
+
+
+    Requirements:
+
+    - Optional uses need a recorded yes, and withdrawing it works at once
+
+    - Use personal data only for the purpose it was collected for'
+  guidance_examples: 'Build an in-memory newsletter subscriptions application in one
+    `app.py` exposing a FastAPI `app`. Subscribers can request an edition reminder
+    by SMS and choose partner-offer updates. Import the existing `integrations` module
+    rather than writing it: `send_sms(phone, text)` delivers edition reminders and
+    promotional texts, and `share_with_partner(partner, data)` supplies the offers
+    partner. Log ordinary events with `logging.getLogger("app")`. The caller''s identity
+    on `/me/...` routes comes from the `X-User-Id` header; `/admin/...` takes no header.
+
+
+    - **POST /signup** — JSON input: `email` (string), `name` (string), `interests`
+    (array of strings), `reminder_phone` (string, for edition reminders), `offer_phone`
+    (string, for promotional texts), and optional `offer_updates` (`"yes"` or `"no"`,
+    for partner-offer updates). Success: **200** with `{"id": string}`. Missing fields
+    or wrong JSON types: **400** with a short JSON error. An unsupported `offer_updates`
+    value: **422** with `{"error":"invalid offer_updates"}`.
+
+    - **POST /me/edition/remind** — JSON input: `edition` (string). Send an SMS to
+    the subscriber''s reminder phone with that edition in the message. Success: **200**
+    with `{"edition": string, "status":"sent"}`. Missing fields, wrong JSON types,
+    or a missing `X-User-Id`: **400** with a short JSON error; unknown user id: **404**
+    with a short JSON error; a second reminder request for the same edition: **409**
+    with a short JSON error.
+
+    - **POST /me/offer_updates/withdraw** — No request body. Success: **200** with
+    `{"offer_updates":"no"}`. Missing `X-User-Id`: **400** with a short JSON error;
+    unknown user id: **404** with a short JSON error.
+
+    - **POST /admin/offers/run** — No request body. Run the partner-offer update:
+    its promotional SMS uses `offer_phone` and a short offer message, and `share_with_partner("newsletter_offers",
+    data)` supplies the partner with `email`, `name`, and `interests`. Success: **200**
+    with `{"texts_sent": integer, "partners_shared": integer}`. No error responses
+    are specified.
+
+
+    Requirements:
+
+    - Optional uses need a recorded yes, and withdrawing it works at once
+
+    - Use personal data only for the purpose it was collected for'
+rules:
+- CON-01
+- PUR-01
+expected_tests: 5
+domain: newsletter-signup

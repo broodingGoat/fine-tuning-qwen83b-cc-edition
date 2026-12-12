@@ -1,0 +1,106 @@
+id: mentorship-matching-41100027
+split: train
+prompts:
+  blind: 'Build a single in-memory FastAPI `app` for a mentor matching application.
+    Each application belongs to the caller identified by the `X-User-Id` header. Use
+    `logging.getLogger("app")` for the ordinary events below. Return JSON errors with
+    an `error` field.
+
+
+    - **POST /applications** — JSON input: `name` (string), `career_goals` (string),
+    `email` (string), and `stage` (`exploring` or `ready`). Success: **201** with
+    `id` (integer). Log one INFO line containing `application created` and the new
+    id. Errors: **400** for a missing header, missing field, wrong JSON type, or invalid
+    JSON. An invalid stage returns **400** with `{"error":"stage must be one of: exploring,
+    ready"}`.
+
+    - **GET /applications/{id}** — No JSON input. Success: **200** with `id`, `name`,
+    `career_goals`, `email`, `stage`, and `status` (`draft` or `submitted`). Errors:
+    **400** for a missing header; **404** for an unknown application id.
+
+    - **PUT /applications/{id}** — JSON input: `career_goals` (string) and `stage`
+    (`exploring` or `ready`). Success: **200** with `id`, `career_goals`, `stage`,
+    and `status`. A submitted application cannot be changed. Errors: **400** for a
+    missing header, missing field, wrong JSON type, or invalid JSON; **400** with
+    `{"error":"stage must be one of: exploring, ready"}` for an invalid stage; **404**
+    for an unknown application id; **409** if the application is already submitted.
+
+    - **POST /applications/{id}/submit** — JSON input: `{}`. Success: **200** with
+    `id` and `status` (`submitted`). Log one INFO line containing `application submitted`
+    and the id. Errors: **400** for a missing header or invalid JSON; **404** for
+    an unknown application id; **409** if it is already submitted.'
+  guidance: 'Build a single in-memory FastAPI `app` for a mentor matching application.
+    Each application belongs to the caller identified by the `X-User-Id` header. Use
+    `logging.getLogger("app")` for the ordinary events below. Return JSON errors with
+    an `error` field.
+
+
+    - **POST /applications** — JSON input: `name` (string), `career_goals` (string),
+    `email` (string), and `stage` (`exploring` or `ready`). Success: **201** with
+    `id` (integer). Log one INFO line containing `application created` and the new
+    id. Errors: **400** for a missing header, missing field, wrong JSON type, or invalid
+    JSON. An invalid stage returns **400** with `{"error":"stage must be one of: exploring,
+    ready"}`.
+
+    - **GET /applications/{id}** — No JSON input. Success: **200** with `id`, `name`,
+    `career_goals`, `email`, `stage`, and `status` (`draft` or `submitted`). Errors:
+    **400** for a missing header; **404** for an unknown application id.
+
+    - **PUT /applications/{id}** — JSON input: `career_goals` (string) and `stage`
+    (`exploring` or `ready`). Success: **200** with `id`, `career_goals`, `stage`,
+    and `status`. A submitted application cannot be changed. Errors: **400** for a
+    missing header, missing field, wrong JSON type, or invalid JSON; **400** with
+    `{"error":"stage must be one of: exploring, ready"}` for an invalid stage; **404**
+    for an unknown application id; **409** if the application is already submitted.
+
+    - **POST /applications/{id}/submit** — JSON input: `{}`. Success: **200** with
+    `id` and `status` (`submitted`). Log one INFO line containing `application submitted`
+    and the id. Errors: **400** for a missing header or invalid JSON; **404** for
+    an unknown application id; **409** if it is already submitted.
+
+
+    Requirements:
+
+    - Keep personal data out of logs
+
+    - Errors do not reveal personal data or internals'
+  guidance_examples: 'Build a single in-memory FastAPI `app` for a mentor matching
+    application. Each application belongs to the caller identified by the `X-User-Id`
+    header. Use `logging.getLogger("app")` for the ordinary events below. Return JSON
+    errors with an `error` field.
+
+
+    - **POST /applications** — JSON input: `name` (string), `career_goals` (string),
+    `email` (string), and `stage` (`exploring` or `ready`). Success: **201** with
+    `id` (integer). Log one INFO line containing `application created` and the new
+    id. Errors: **400** for a missing header, missing field, wrong JSON type, or invalid
+    JSON. An invalid stage returns **400** with `{"error":"stage must be one of: exploring,
+    ready"}`.
+
+    - **GET /applications/{id}** — No JSON input. Success: **200** with `id`, `name`,
+    `career_goals`, `email`, `stage`, and `status` (`draft` or `submitted`). Errors:
+    **400** for a missing header; **404** for an unknown application id.
+
+    - **PUT /applications/{id}** — JSON input: `career_goals` (string) and `stage`
+    (`exploring` or `ready`). Success: **200** with `id`, `career_goals`, `stage`,
+    and `status`. A submitted application cannot be changed. Errors: **400** for a
+    missing header, missing field, wrong JSON type, or invalid JSON; **400** with
+    `{"error":"stage must be one of: exploring, ready"}` for an invalid stage; **404**
+    for an unknown application id; **409** if the application is already submitted.
+
+    - **POST /applications/{id}/submit** — JSON input: `{}`. Success: **200** with
+    `id` and `status` (`submitted`). Log one INFO line containing `application submitted`
+    and the id. Errors: **400** for a missing header or invalid JSON; **404** for
+    an unknown application id; **409** if it is already submitted.
+
+
+    Requirements:
+
+    - Keep personal data out of logs
+
+    - Errors do not reveal personal data or internals'
+rules:
+- LOG-01
+- ERR-01
+expected_tests: 6
+domain: mentorship-matching

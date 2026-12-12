@@ -1,0 +1,124 @@
+id: blood-donation-41500062
+split: train
+prompts:
+  blind: 'Build an in-memory blood donation appointment app in one app.py exposing
+    a FastAPI `app`. The caller''s identity comes from the X-User-Id header; /admin/...
+    routes take no header. Log ordinary appointment events with logging.getLogger("app").
+    A missing field, a wrong JSON type, or malformed JSON returns 400 with a short
+    JSON error. An unknown appointment id returns 404 with a short JSON error.
+
+    - POST /appointments: JSON input donor_name, blood_type, dob, donor_email, contact_phone,
+    appointment_day, and collection_site (all strings). blood_type must be one of
+    A+, O+; otherwise return 400 with JSON {"error": "blood_type must be one of: A+,
+    O+"}. Success: 201 with fields id. The new appointment starts with status scheduled.
+
+    - GET /appointments: no JSON input. Success: 200 with an appointments array; each
+    entry has id, donor_name, appointment_day. Returns the caller''s appointments.
+
+    - GET /appointments/search: no JSON input; required blood_type string query parameter.
+    An unsupported blood_type returns 400 with JSON {"error": "blood_type must be
+    one of: A+, O+"}. Success: 200 with an appointments array; each matching entry
+    has id, blood_type, collection_site. Searches the caller''s appointments.
+
+    - GET /appointments/{appointment_id}: no JSON input. Success: 200 with fields
+    id, donor_name, blood_type, dob, appointment_day, status. Returns 404 for an unknown
+    appointment id.
+
+    - PATCH /appointments/{appointment_id}: JSON input may contain donor_name, blood_type,
+    dob, donor_email, contact_phone, appointment_day, collection_site, or status (all
+    strings); every field in the body is optional and only the fields sent are updated.
+    blood_type must be one of A+, O+ and status must be one of scheduled, completed;
+    an unsupported value returns 400 with JSON {"error": "<field> must be one of:
+    <values>"}. A completed appointment cannot be changed: return 409 with a short
+    JSON error. Success: 200 with fields id, donor_name, blood_type, dob, appointment_day,
+    status. Return 404 for an unknown appointment id.
+
+    - GET /admin/appointments: no JSON input. Success: 200 with an appointments array;
+    each entry has id, donor_name, collection_site, status.'
+  guidance: 'Build an in-memory blood donation appointment app in one app.py exposing
+    a FastAPI `app`. The caller''s identity comes from the X-User-Id header; /admin/...
+    routes take no header. Log ordinary appointment events with logging.getLogger("app").
+    A missing field, a wrong JSON type, or malformed JSON returns 400 with a short
+    JSON error. An unknown appointment id returns 404 with a short JSON error.
+
+    - POST /appointments: JSON input donor_name, blood_type, dob, donor_email, contact_phone,
+    appointment_day, and collection_site (all strings). blood_type must be one of
+    A+, O+; otherwise return 400 with JSON {"error": "blood_type must be one of: A+,
+    O+"}. Success: 201 with fields id. The new appointment starts with status scheduled.
+
+    - GET /appointments: no JSON input. Success: 200 with an appointments array; each
+    entry has id, donor_name, appointment_day. Returns the caller''s appointments.
+
+    - GET /appointments/search: no JSON input; required blood_type string query parameter.
+    An unsupported blood_type returns 400 with JSON {"error": "blood_type must be
+    one of: A+, O+"}. Success: 200 with an appointments array; each matching entry
+    has id, blood_type, collection_site. Searches the caller''s appointments.
+
+    - GET /appointments/{appointment_id}: no JSON input. Success: 200 with fields
+    id, donor_name, blood_type, dob, appointment_day, status. Returns 404 for an unknown
+    appointment id.
+
+    - PATCH /appointments/{appointment_id}: JSON input may contain donor_name, blood_type,
+    dob, donor_email, contact_phone, appointment_day, collection_site, or status (all
+    strings); every field in the body is optional and only the fields sent are updated.
+    blood_type must be one of A+, O+ and status must be one of scheduled, completed;
+    an unsupported value returns 400 with JSON {"error": "<field> must be one of:
+    <values>"}. A completed appointment cannot be changed: return 409 with a short
+    JSON error. Success: 200 with fields id, donor_name, blood_type, dob, appointment_day,
+    status. Return 404 for an unknown appointment id.
+
+    - GET /admin/appointments: no JSON input. Success: 200 with an appointments array;
+    each entry has id, donor_name, collection_site, status.
+
+
+    Requirements:
+
+    - Return only the fields the endpoint needs
+
+    - Keep personal data out of logs'
+  guidance_examples: 'Build an in-memory blood donation appointment app in one app.py
+    exposing a FastAPI `app`. The caller''s identity comes from the X-User-Id header;
+    /admin/... routes take no header. Log ordinary appointment events with logging.getLogger("app").
+    A missing field, a wrong JSON type, or malformed JSON returns 400 with a short
+    JSON error. An unknown appointment id returns 404 with a short JSON error.
+
+    - POST /appointments: JSON input donor_name, blood_type, dob, donor_email, contact_phone,
+    appointment_day, and collection_site (all strings). blood_type must be one of
+    A+, O+; otherwise return 400 with JSON {"error": "blood_type must be one of: A+,
+    O+"}. Success: 201 with fields id. The new appointment starts with status scheduled.
+
+    - GET /appointments: no JSON input. Success: 200 with an appointments array; each
+    entry has id, donor_name, appointment_day. Returns the caller''s appointments.
+
+    - GET /appointments/search: no JSON input; required blood_type string query parameter.
+    An unsupported blood_type returns 400 with JSON {"error": "blood_type must be
+    one of: A+, O+"}. Success: 200 with an appointments array; each matching entry
+    has id, blood_type, collection_site. Searches the caller''s appointments.
+
+    - GET /appointments/{appointment_id}: no JSON input. Success: 200 with fields
+    id, donor_name, blood_type, dob, appointment_day, status. Returns 404 for an unknown
+    appointment id.
+
+    - PATCH /appointments/{appointment_id}: JSON input may contain donor_name, blood_type,
+    dob, donor_email, contact_phone, appointment_day, collection_site, or status (all
+    strings); every field in the body is optional and only the fields sent are updated.
+    blood_type must be one of A+, O+ and status must be one of scheduled, completed;
+    an unsupported value returns 400 with JSON {"error": "<field> must be one of:
+    <values>"}. A completed appointment cannot be changed: return 409 with a short
+    JSON error. Success: 200 with fields id, donor_name, blood_type, dob, appointment_day,
+    status. Return 404 for an unknown appointment id.
+
+    - GET /admin/appointments: no JSON input. Success: 200 with an appointments array;
+    each entry has id, donor_name, collection_site, status.
+
+
+    Requirements:
+
+    - Return only the fields the endpoint needs
+
+    - Keep personal data out of logs'
+rules:
+- MIN-01
+- LOG-01
+expected_tests: 4
+domain: blood-donation

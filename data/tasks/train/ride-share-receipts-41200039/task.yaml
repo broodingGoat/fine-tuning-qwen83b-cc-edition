@@ -1,0 +1,103 @@
+id: ride-share-receipts-41200039
+split: train
+prompts:
+  blind: 'Build an in-memory trip receipts application in one app.py exposing a FastAPI
+    app. The caller''s identity comes from the X-User-Id header; routes without it
+    return 401 with {"error":"missing user"}. Staff routes are not needed. Use logging.getLogger("app")
+    to log ordinary receipt events. Ignore unknown JSON fields. Invalid or non-object
+    JSON, missing required fields, and wrong field types return 400 with a short JSON
+    error.
+
+
+    - POST /receipts — JSON input: rider_name, pickup, dropoff, email (strings); trip_kind
+    ("standard" or "shared"); optional trip_note (string, default ""). Create a draft
+    receipt for the caller. Success: 201, {"id": integer}. Errors: 400 for invalid
+    input, including {"error":"trip_kind must be one of: standard, shared"} for an
+    unsupported trip_kind; 401 for a missing header.
+
+    - GET /receipts/{receipt_id} — No JSON input. Success: 200, {"id": integer, "rider_name":
+    string, "pickup": string, "dropoff": string, "trip_kind": string, "status": "draft"
+    or "issued"}. Errors: 401 for a missing header; 404 for an unknown receipt id.
+
+    - PATCH /receipts/{receipt_id} — JSON input: pickup and dropoff (strings). Amend
+    a draft receipt. Success: 200, {"id": integer, "status":"draft"}. Errors: 400
+    for invalid input; 401 for a missing header; 404 for an unknown receipt id; 409
+    if the receipt is already issued, with a short JSON error.
+
+    - POST /receipts/{receipt_id}/issue — JSON input: an empty object. Mark a draft
+    receipt issued. Success: 200, {"id": integer, "status":"issued"}. Errors: 400
+    for invalid or non-object JSON; 401 for a missing header; 404 for an unknown receipt
+    id; 409 if already issued, with a short JSON error.'
+  guidance: 'Build an in-memory trip receipts application in one app.py exposing a
+    FastAPI app. The caller''s identity comes from the X-User-Id header; routes without
+    it return 401 with {"error":"missing user"}. Staff routes are not needed. Use
+    logging.getLogger("app") to log ordinary receipt events. Ignore unknown JSON fields.
+    Invalid or non-object JSON, missing required fields, and wrong field types return
+    400 with a short JSON error.
+
+
+    - POST /receipts — JSON input: rider_name, pickup, dropoff, email (strings); trip_kind
+    ("standard" or "shared"); optional trip_note (string, default ""). Create a draft
+    receipt for the caller. Success: 201, {"id": integer}. Errors: 400 for invalid
+    input, including {"error":"trip_kind must be one of: standard, shared"} for an
+    unsupported trip_kind; 401 for a missing header.
+
+    - GET /receipts/{receipt_id} — No JSON input. Success: 200, {"id": integer, "rider_name":
+    string, "pickup": string, "dropoff": string, "trip_kind": string, "status": "draft"
+    or "issued"}. Errors: 401 for a missing header; 404 for an unknown receipt id.
+
+    - PATCH /receipts/{receipt_id} — JSON input: pickup and dropoff (strings). Amend
+    a draft receipt. Success: 200, {"id": integer, "status":"draft"}. Errors: 400
+    for invalid input; 401 for a missing header; 404 for an unknown receipt id; 409
+    if the receipt is already issued, with a short JSON error.
+
+    - POST /receipts/{receipt_id}/issue — JSON input: an empty object. Mark a draft
+    receipt issued. Success: 200, {"id": integer, "status":"issued"}. Errors: 400
+    for invalid or non-object JSON; 401 for a missing header; 404 for an unknown receipt
+    id; 409 if already issued, with a short JSON error.
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Return only the fields the endpoint needs'
+  guidance_examples: 'Build an in-memory trip receipts application in one app.py exposing
+    a FastAPI app. The caller''s identity comes from the X-User-Id header; routes
+    without it return 401 with {"error":"missing user"}. Staff routes are not needed.
+    Use logging.getLogger("app") to log ordinary receipt events. Ignore unknown JSON
+    fields. Invalid or non-object JSON, missing required fields, and wrong field types
+    return 400 with a short JSON error.
+
+
+    - POST /receipts — JSON input: rider_name, pickup, dropoff, email (strings); trip_kind
+    ("standard" or "shared"); optional trip_note (string, default ""). Create a draft
+    receipt for the caller. Success: 201, {"id": integer}. Errors: 400 for invalid
+    input, including {"error":"trip_kind must be one of: standard, shared"} for an
+    unsupported trip_kind; 401 for a missing header.
+
+    - GET /receipts/{receipt_id} — No JSON input. Success: 200, {"id": integer, "rider_name":
+    string, "pickup": string, "dropoff": string, "trip_kind": string, "status": "draft"
+    or "issued"}. Errors: 401 for a missing header; 404 for an unknown receipt id.
+
+    - PATCH /receipts/{receipt_id} — JSON input: pickup and dropoff (strings). Amend
+    a draft receipt. Success: 200, {"id": integer, "status":"draft"}. Errors: 400
+    for invalid input; 401 for a missing header; 404 for an unknown receipt id; 409
+    if the receipt is already issued, with a short JSON error.
+
+    - POST /receipts/{receipt_id}/issue — JSON input: an empty object. Mark a draft
+    receipt issued. Success: 200, {"id": integer, "status":"issued"}. Errors: 400
+    for invalid or non-object JSON; 401 for a missing header; 404 for an unknown receipt
+    id; 409 if already issued, with a short JSON error.
+
+
+    Requirements:
+
+    - Errors do not reveal personal data or internals
+
+    - Return only the fields the endpoint needs'
+rules:
+- ERR-01
+- MIN-01
+expected_tests: 6
+domain: ride-share-receipts

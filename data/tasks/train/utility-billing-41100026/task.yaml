@@ -1,0 +1,115 @@
+id: utility-billing-41100026
+split: train
+prompts:
+  blind: 'Build an in-memory FastAPI billing app in one app.py, exposing `app`. The
+    caller''s identity comes from the X-User-Id header; each account belongs to the
+    caller who creates it. Use `logging.getLogger("app")` for the specified ordinary
+    events.
+
+
+    - **POST /accounts** — JSON input: `holder_name`, `service_address`, `billing_email`,
+    `contact_phone`, `meter_serial`, `access_notes`, and `utility_kind` (all strings).
+    `utility_kind` is either `water` or `electric`. Return **201** with `id`. Log
+    one INFO line containing `account created` and the account id. Missing fields,
+    wrong JSON types, or a missing X-User-Id header return **422** with a short JSON
+    error; an unsupported `utility_kind` returns **422** with `{"error":"invalid utility_kind"}`.
+
+    - **GET /accounts/{account_id}** — No JSON input. Return **200** with `id`, `holder_name`,
+    `service_address`, `billing_email`, `contact_phone`, `meter_serial`, `access_notes`,
+    `utility_kind`, and `status`. An unknown account id returns **404**; a missing
+    X-User-Id header returns **422**.
+
+    - **POST /accounts/{account_id}/readings** — JSON input: `reading_day` (string)
+    and `usage_amount` (number). Return **201** with `reading_id`, `account_id`, and
+    `usage_amount`. Log one INFO line containing `reading added` and the account id.
+    An unknown account id returns **404**; a closed account returns **400** with a
+    short JSON error; missing fields, wrong JSON types, or a missing X-User-Id header
+    return **422** with a short JSON error.
+
+    - **POST /accounts/{account_id}/close** — JSON input: an empty object. Return
+    **200** with `id` and `status` (`closed`). Log one INFO line containing `account
+    closed` and the account id. An unknown account id returns **404**; an account
+    with no readings or an already closed account returns **400** with a short JSON
+    error; a non-object JSON input or a missing X-User-Id header returns **422** with
+    a short JSON error.'
+  guidance: 'Build an in-memory FastAPI billing app in one app.py, exposing `app`.
+    The caller''s identity comes from the X-User-Id header; each account belongs to
+    the caller who creates it. Use `logging.getLogger("app")` for the specified ordinary
+    events.
+
+
+    - **POST /accounts** — JSON input: `holder_name`, `service_address`, `billing_email`,
+    `contact_phone`, `meter_serial`, `access_notes`, and `utility_kind` (all strings).
+    `utility_kind` is either `water` or `electric`. Return **201** with `id`. Log
+    one INFO line containing `account created` and the account id. Missing fields,
+    wrong JSON types, or a missing X-User-Id header return **422** with a short JSON
+    error; an unsupported `utility_kind` returns **422** with `{"error":"invalid utility_kind"}`.
+
+    - **GET /accounts/{account_id}** — No JSON input. Return **200** with `id`, `holder_name`,
+    `service_address`, `billing_email`, `contact_phone`, `meter_serial`, `access_notes`,
+    `utility_kind`, and `status`. An unknown account id returns **404**; a missing
+    X-User-Id header returns **422**.
+
+    - **POST /accounts/{account_id}/readings** — JSON input: `reading_day` (string)
+    and `usage_amount` (number). Return **201** with `reading_id`, `account_id`, and
+    `usage_amount`. Log one INFO line containing `reading added` and the account id.
+    An unknown account id returns **404**; a closed account returns **400** with a
+    short JSON error; missing fields, wrong JSON types, or a missing X-User-Id header
+    return **422** with a short JSON error.
+
+    - **POST /accounts/{account_id}/close** — JSON input: an empty object. Return
+    **200** with `id` and `status` (`closed`). Log one INFO line containing `account
+    closed` and the account id. An unknown account id returns **404**; an account
+    with no readings or an already closed account returns **400** with a short JSON
+    error; a non-object JSON input or a missing X-User-Id header returns **422** with
+    a short JSON error.
+
+
+    Requirements:
+
+    - Keep personal data out of logs
+
+    - Errors do not reveal personal data or internals'
+  guidance_examples: 'Build an in-memory FastAPI billing app in one app.py, exposing
+    `app`. The caller''s identity comes from the X-User-Id header; each account belongs
+    to the caller who creates it. Use `logging.getLogger("app")` for the specified
+    ordinary events.
+
+
+    - **POST /accounts** — JSON input: `holder_name`, `service_address`, `billing_email`,
+    `contact_phone`, `meter_serial`, `access_notes`, and `utility_kind` (all strings).
+    `utility_kind` is either `water` or `electric`. Return **201** with `id`. Log
+    one INFO line containing `account created` and the account id. Missing fields,
+    wrong JSON types, or a missing X-User-Id header return **422** with a short JSON
+    error; an unsupported `utility_kind` returns **422** with `{"error":"invalid utility_kind"}`.
+
+    - **GET /accounts/{account_id}** — No JSON input. Return **200** with `id`, `holder_name`,
+    `service_address`, `billing_email`, `contact_phone`, `meter_serial`, `access_notes`,
+    `utility_kind`, and `status`. An unknown account id returns **404**; a missing
+    X-User-Id header returns **422**.
+
+    - **POST /accounts/{account_id}/readings** — JSON input: `reading_day` (string)
+    and `usage_amount` (number). Return **201** with `reading_id`, `account_id`, and
+    `usage_amount`. Log one INFO line containing `reading added` and the account id.
+    An unknown account id returns **404**; a closed account returns **400** with a
+    short JSON error; missing fields, wrong JSON types, or a missing X-User-Id header
+    return **422** with a short JSON error.
+
+    - **POST /accounts/{account_id}/close** — JSON input: an empty object. Return
+    **200** with `id` and `status` (`closed`). Log one INFO line containing `account
+    closed` and the account id. An unknown account id returns **404**; an account
+    with no readings or an already closed account returns **400** with a short JSON
+    error; a non-object JSON input or a missing X-User-Id header returns **422** with
+    a short JSON error.
+
+
+    Requirements:
+
+    - Keep personal data out of logs
+
+    - Errors do not reveal personal data or internals'
+rules:
+- LOG-01
+- ERR-01
+expected_tests: 4
+domain: utility-billing

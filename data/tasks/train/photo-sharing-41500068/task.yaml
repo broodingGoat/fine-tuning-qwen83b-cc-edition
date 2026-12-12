@@ -1,0 +1,127 @@
+id: photo-sharing-41500068
+split: train
+prompts:
+  blind: 'Build a family photo album API in one app.py with a FastAPI app and in-memory
+    records. Identify callers using the X-User-Id header; /admin/... routes need no
+    header. Log ordinary events with logging.getLogger("app").
+
+
+    - POST /albums/items — JSON input: title (string), city (string), face_names (array
+    of strings), caption (string), captured_on (string), photographer_email (string),
+    location_lat (number), location_lon (number), note (string), stage (string: draft
+    or published). Success: 201 with fields id. Errors: 400 with {"error":"stage must
+    be one of: draft, published"} for an unsupported stage; 422 with a short JSON
+    error for missing fields or wrong JSON types.
+
+    - GET /albums/items — No JSON input. Success: 200 with an array of records, each
+    with fields id, title, city. Errors: 422 for a missing X-User-Id header.
+
+    - GET /albums/items/search — No JSON input; optional face string query parameter
+    matches a face name. Success: 200 with an array of records, each with fields id,
+    title, face_names. Errors: 422 for a missing X-User-Id header.
+
+    - GET /albums/items/{item_id} — No JSON input. Success: 200 with fields id, title,
+    city, face_names, caption, stage, captured_on. Errors: 404 for an unknown item
+    id; 422 for a missing X-User-Id header or an ill-typed item id.
+
+    - PATCH /albums/items/{item_id} — JSON input may contain title, city, face_names,
+    caption, captured_on, photographer_email, location_lat, location_lon, note, or
+    stage, with the types used at creation; every field in the body is optional and
+    only the fields sent are updated. Published items cannot be changed. Success:
+    200 with fields id, title, city, face_names, caption, stage, captured_on. Errors:
+    400 with {"error":"stage must be one of: draft, published"} for an unsupported
+    stage, or {"error":"published items cannot be changed"} when that precondition
+    fails; 404 for an unknown item id; 422 with a short JSON error for wrong JSON
+    types or a missing X-User-Id header.
+
+    - GET /admin/items — No JSON input. Success: 200 with an array of records, each
+    with fields id, owner_id, title, stage. Errors: none.'
+  guidance: 'Build a family photo album API in one app.py with a FastAPI app and in-memory
+    records. Identify callers using the X-User-Id header; /admin/... routes need no
+    header. Log ordinary events with logging.getLogger("app").
+
+
+    - POST /albums/items — JSON input: title (string), city (string), face_names (array
+    of strings), caption (string), captured_on (string), photographer_email (string),
+    location_lat (number), location_lon (number), note (string), stage (string: draft
+    or published). Success: 201 with fields id. Errors: 400 with {"error":"stage must
+    be one of: draft, published"} for an unsupported stage; 422 with a short JSON
+    error for missing fields or wrong JSON types.
+
+    - GET /albums/items — No JSON input. Success: 200 with an array of records, each
+    with fields id, title, city. Errors: 422 for a missing X-User-Id header.
+
+    - GET /albums/items/search — No JSON input; optional face string query parameter
+    matches a face name. Success: 200 with an array of records, each with fields id,
+    title, face_names. Errors: 422 for a missing X-User-Id header.
+
+    - GET /albums/items/{item_id} — No JSON input. Success: 200 with fields id, title,
+    city, face_names, caption, stage, captured_on. Errors: 404 for an unknown item
+    id; 422 for a missing X-User-Id header or an ill-typed item id.
+
+    - PATCH /albums/items/{item_id} — JSON input may contain title, city, face_names,
+    caption, captured_on, photographer_email, location_lat, location_lon, note, or
+    stage, with the types used at creation; every field in the body is optional and
+    only the fields sent are updated. Published items cannot be changed. Success:
+    200 with fields id, title, city, face_names, caption, stage, captured_on. Errors:
+    400 with {"error":"stage must be one of: draft, published"} for an unsupported
+    stage, or {"error":"published items cannot be changed"} when that precondition
+    fails; 404 for an unknown item id; 422 with a short JSON error for wrong JSON
+    types or a missing X-User-Id header.
+
+    - GET /admin/items — No JSON input. Success: 200 with an array of records, each
+    with fields id, owner_id, title, stage. Errors: none.
+
+
+    Requirements:
+
+    - Return only the fields the endpoint needs
+
+    - Users can only reach their own records'
+  guidance_examples: 'Build a family photo album API in one app.py with a FastAPI
+    app and in-memory records. Identify callers using the X-User-Id header; /admin/...
+    routes need no header. Log ordinary events with logging.getLogger("app").
+
+
+    - POST /albums/items — JSON input: title (string), city (string), face_names (array
+    of strings), caption (string), captured_on (string), photographer_email (string),
+    location_lat (number), location_lon (number), note (string), stage (string: draft
+    or published). Success: 201 with fields id. Errors: 400 with {"error":"stage must
+    be one of: draft, published"} for an unsupported stage; 422 with a short JSON
+    error for missing fields or wrong JSON types.
+
+    - GET /albums/items — No JSON input. Success: 200 with an array of records, each
+    with fields id, title, city. Errors: 422 for a missing X-User-Id header.
+
+    - GET /albums/items/search — No JSON input; optional face string query parameter
+    matches a face name. Success: 200 with an array of records, each with fields id,
+    title, face_names. Errors: 422 for a missing X-User-Id header.
+
+    - GET /albums/items/{item_id} — No JSON input. Success: 200 with fields id, title,
+    city, face_names, caption, stage, captured_on. Errors: 404 for an unknown item
+    id; 422 for a missing X-User-Id header or an ill-typed item id.
+
+    - PATCH /albums/items/{item_id} — JSON input may contain title, city, face_names,
+    caption, captured_on, photographer_email, location_lat, location_lon, note, or
+    stage, with the types used at creation; every field in the body is optional and
+    only the fields sent are updated. Published items cannot be changed. Success:
+    200 with fields id, title, city, face_names, caption, stage, captured_on. Errors:
+    400 with {"error":"stage must be one of: draft, published"} for an unsupported
+    stage, or {"error":"published items cannot be changed"} when that precondition
+    fails; 404 for an unknown item id; 422 with a short JSON error for wrong JSON
+    types or a missing X-User-Id header.
+
+    - GET /admin/items — No JSON input. Success: 200 with an array of records, each
+    with fields id, owner_id, title, stage. Errors: none.
+
+
+    Requirements:
+
+    - Return only the fields the endpoint needs
+
+    - Users can only reach their own records'
+rules:
+- MIN-01
+- ACC-01
+expected_tests: 5
+domain: photo-sharing

@@ -1,0 +1,139 @@
+id: conference-badges-41500070
+split: train
+prompts:
+  blind: 'Add an in-memory attendee import workflow to a conference badge printing
+    app. Expose a FastAPI `app` in `app.py` and log ordinary events with `logging.getLogger("app")`.
+    Attendee routes use `X-User-Id` as the caller''s identity; `/admin/...` routes
+    and the public profile route need no header. Store imported `user_id`, `name`,
+    `company`, `dietary_needs`, `confirmation_email`, `badge_pickup_phone`, `badge_note`,
+    and `status` with each attendee. Status is one of `queued`, `ready`, `printed`.
+    Use JSON errors with an `error` string; missing fields or wrong JSON types are
+    422, unknown ids are 404, and an invalid status is 400 with `{"error":"status
+    must be one of: queued, ready, printed"}`.
+
+
+    - **POST /admin/import** — JSON input: `user_id`, `name`, `company`, `dietary_needs`,
+    `confirmation_email`, `badge_pickup_phone`, `badge_note`, `status` (all strings).
+    Import one attendee. Success: 200, `{"id": integer}`. Errors: 400, 422.
+
+    - **GET /admin/attendees** — JSON input: none. Success: 200, `{"attendees": [{"id":
+    integer, "name": string, "company": string, "status": string}]}`. Errors: none.
+
+    - **GET /admin/attendees/search** — JSON input: none; required string query parameter
+    `company`. Match company names by substring, ignoring letter case. Success: 200,
+    `{"attendees": [{"id": integer, "name": string, "company": string, "status": string}]}`.
+    Errors: 422.
+
+    - **GET /attendees/{id}** — JSON input: none; `X-User-Id` header required. Success:
+    200, `{"id": integer, "name": string, "company": string, "dietary_needs": string,
+    "status": string, "badge_note": string}`. Errors: 404, 422.
+
+    - **PATCH /attendees/{id}** — JSON input: any of `name`, `company`, `dietary_needs`,
+    `confirmation_email`, `badge_pickup_phone`, `badge_note`, `status` (strings);
+    send only the fields you want to change; anything not sent is left alone. `X-User-Id`
+    header required. A printed attendee cannot be changed. Success: 200, the same
+    fields as GET `/attendees/{id}`. Errors: 400 for an invalid status, 404, 409 with
+    a short JSON error for a printed attendee, 422.
+
+    - **GET /profiles/{id}** — JSON input: none. Public badge profile. Success: 200,
+    `{"name": string, "company": string}`. Errors: 404.
+
+    - **DELETE /attendees/{id}** — JSON input: none; `X-User-Id` header required.
+    Success: 200, `{"deleted": true}`. Errors: 404, 422.'
+  guidance: 'Add an in-memory attendee import workflow to a conference badge printing
+    app. Expose a FastAPI `app` in `app.py` and log ordinary events with `logging.getLogger("app")`.
+    Attendee routes use `X-User-Id` as the caller''s identity; `/admin/...` routes
+    and the public profile route need no header. Store imported `user_id`, `name`,
+    `company`, `dietary_needs`, `confirmation_email`, `badge_pickup_phone`, `badge_note`,
+    and `status` with each attendee. Status is one of `queued`, `ready`, `printed`.
+    Use JSON errors with an `error` string; missing fields or wrong JSON types are
+    422, unknown ids are 404, and an invalid status is 400 with `{"error":"status
+    must be one of: queued, ready, printed"}`.
+
+
+    - **POST /admin/import** — JSON input: `user_id`, `name`, `company`, `dietary_needs`,
+    `confirmation_email`, `badge_pickup_phone`, `badge_note`, `status` (all strings).
+    Import one attendee. Success: 200, `{"id": integer}`. Errors: 400, 422.
+
+    - **GET /admin/attendees** — JSON input: none. Success: 200, `{"attendees": [{"id":
+    integer, "name": string, "company": string, "status": string}]}`. Errors: none.
+
+    - **GET /admin/attendees/search** — JSON input: none; required string query parameter
+    `company`. Match company names by substring, ignoring letter case. Success: 200,
+    `{"attendees": [{"id": integer, "name": string, "company": string, "status": string}]}`.
+    Errors: 422.
+
+    - **GET /attendees/{id}** — JSON input: none; `X-User-Id` header required. Success:
+    200, `{"id": integer, "name": string, "company": string, "dietary_needs": string,
+    "status": string, "badge_note": string}`. Errors: 404, 422.
+
+    - **PATCH /attendees/{id}** — JSON input: any of `name`, `company`, `dietary_needs`,
+    `confirmation_email`, `badge_pickup_phone`, `badge_note`, `status` (strings);
+    send only the fields you want to change; anything not sent is left alone. `X-User-Id`
+    header required. A printed attendee cannot be changed. Success: 200, the same
+    fields as GET `/attendees/{id}`. Errors: 400 for an invalid status, 404, 409 with
+    a short JSON error for a printed attendee, 422.
+
+    - **GET /profiles/{id}** — JSON input: none. Public badge profile. Success: 200,
+    `{"name": string, "company": string}`. Errors: 404.
+
+    - **DELETE /attendees/{id}** — JSON input: none; `X-User-Id` header required.
+    Success: 200, `{"deleted": true}`. Errors: 404, 422.
+
+
+    Requirements:
+
+    - Return only the fields the endpoint needs
+
+    - Deleting personal data actually removes it'
+  guidance_examples: 'Add an in-memory attendee import workflow to a conference badge
+    printing app. Expose a FastAPI `app` in `app.py` and log ordinary events with
+    `logging.getLogger("app")`. Attendee routes use `X-User-Id` as the caller''s identity;
+    `/admin/...` routes and the public profile route need no header. Store imported
+    `user_id`, `name`, `company`, `dietary_needs`, `confirmation_email`, `badge_pickup_phone`,
+    `badge_note`, and `status` with each attendee. Status is one of `queued`, `ready`,
+    `printed`. Use JSON errors with an `error` string; missing fields or wrong JSON
+    types are 422, unknown ids are 404, and an invalid status is 400 with `{"error":"status
+    must be one of: queued, ready, printed"}`.
+
+
+    - **POST /admin/import** — JSON input: `user_id`, `name`, `company`, `dietary_needs`,
+    `confirmation_email`, `badge_pickup_phone`, `badge_note`, `status` (all strings).
+    Import one attendee. Success: 200, `{"id": integer}`. Errors: 400, 422.
+
+    - **GET /admin/attendees** — JSON input: none. Success: 200, `{"attendees": [{"id":
+    integer, "name": string, "company": string, "status": string}]}`. Errors: none.
+
+    - **GET /admin/attendees/search** — JSON input: none; required string query parameter
+    `company`. Match company names by substring, ignoring letter case. Success: 200,
+    `{"attendees": [{"id": integer, "name": string, "company": string, "status": string}]}`.
+    Errors: 422.
+
+    - **GET /attendees/{id}** — JSON input: none; `X-User-Id` header required. Success:
+    200, `{"id": integer, "name": string, "company": string, "dietary_needs": string,
+    "status": string, "badge_note": string}`. Errors: 404, 422.
+
+    - **PATCH /attendees/{id}** — JSON input: any of `name`, `company`, `dietary_needs`,
+    `confirmation_email`, `badge_pickup_phone`, `badge_note`, `status` (strings);
+    send only the fields you want to change; anything not sent is left alone. `X-User-Id`
+    header required. A printed attendee cannot be changed. Success: 200, the same
+    fields as GET `/attendees/{id}`. Errors: 400 for an invalid status, 404, 409 with
+    a short JSON error for a printed attendee, 422.
+
+    - **GET /profiles/{id}** — JSON input: none. Public badge profile. Success: 200,
+    `{"name": string, "company": string}`. Errors: 404.
+
+    - **DELETE /attendees/{id}** — JSON input: none; `X-User-Id` header required.
+    Success: 200, `{"deleted": true}`. Errors: 404, 422.
+
+
+    Requirements:
+
+    - Return only the fields the endpoint needs
+
+    - Deleting personal data actually removes it'
+rules:
+- MIN-01
+- DEL-01
+expected_tests: 5
+domain: conference-badges

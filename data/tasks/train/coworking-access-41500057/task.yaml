@@ -1,0 +1,164 @@
+id: coworking-access-41500057
+split: train
+prompts:
+  blind: 'Build a single in-memory FastAPI app.py for coworking badge accounts. Member
+    routes use X-User-Id as the caller''s identity; /admin routes need no header.
+    Log ordinary events with logging.getLogger("app"). Import the existing integrations
+    module for daily-total analytics: call integrations.track with event "daily_entry_summary"
+    and properties {"day": day, "entry_count": entry_count} when a summary is generated.
+
+
+    - POST /accounts — JSON input: member_name, badge_id, entry_time, desk_zone, emergency_contact_phone,
+    access_note (all strings). desk_zone is one of north, south. Creates an account
+    for the caller. Success: 201, {"id": integer}. Errors: 400 for missing fields,
+    wrong JSON types, or a missing X-User-Id; an invalid zone returns 400, {"error":
+    "desk_zone must be one of: north, south"}; 409 with a short JSON error if the
+    caller already has an account.
+
+    - GET /admin/accounts — no JSON input. Success: 200, {"accounts": [{"id": integer,
+    "member_name": string, "desk_zone": string}]}.
+
+    - GET /admin/accounts/search — no JSON input; query parameter badge_id (string).
+    Success: 200, {"accounts": [{"id": integer, "badge_id": string, "entry_time":
+    string}]}. An unmatched badge returns an empty array. Error: 400 if badge_id is
+    missing.
+
+    - GET /accounts/{id} — no JSON input. Success: 200, {"id": integer, "member_name":
+    string, "badge_id": string, "entry_time": string, "desk_zone": string}. Errors:
+    400 for a missing X-User-Id; 404 for an unknown or unavailable id.
+
+    - PATCH /accounts/{id} — JSON input accepts any subset of the editable fields
+    member_name, badge_id, entry_time, desk_zone, emergency_contact_phone, access_note
+    (strings); a field left out of the body keeps its saved value. Success: 200, {"id":
+    integer, "member_name": string, "badge_id": string, "entry_time": string, "desk_zone":
+    string}. Errors: 400 for missing X-User-Id, wrong JSON types, or an invalid body;
+    an invalid zone returns 400, {"error": "desk_zone must be one of: north, south"};
+    404 for an unknown or unavailable id.
+
+    - GET /accounts/{id}/badge — no JSON input. Success: 200, {"id": integer, "badge_id":
+    string, "desk_zone": string}. Errors: 400 for a missing X-User-Id; 404 for an
+    unknown or unavailable id.
+
+    - DELETE /accounts/{id} — no JSON input. Removes the account and its saved details.
+    Success: 200, {"deleted": true}. Errors: 400 for a missing X-User-Id; 404 for
+    an unknown or unavailable id.
+
+    - POST /admin/daily-summary — JSON input: day (string, in YYYY-MM-DD form). entry_count
+    is the number of accounts whose entry_time begins with that day. Success: 200,
+    {"day": string, "entry_count": integer}; also reports that daily total through
+    the analytics call described above. Error: 400 for a missing or wrongly typed
+    day.'
+  guidance: 'Build a single in-memory FastAPI app.py for coworking badge accounts.
+    Member routes use X-User-Id as the caller''s identity; /admin routes need no header.
+    Log ordinary events with logging.getLogger("app"). Import the existing integrations
+    module for daily-total analytics: call integrations.track with event "daily_entry_summary"
+    and properties {"day": day, "entry_count": entry_count} when a summary is generated.
+
+
+    - POST /accounts — JSON input: member_name, badge_id, entry_time, desk_zone, emergency_contact_phone,
+    access_note (all strings). desk_zone is one of north, south. Creates an account
+    for the caller. Success: 201, {"id": integer}. Errors: 400 for missing fields,
+    wrong JSON types, or a missing X-User-Id; an invalid zone returns 400, {"error":
+    "desk_zone must be one of: north, south"}; 409 with a short JSON error if the
+    caller already has an account.
+
+    - GET /admin/accounts — no JSON input. Success: 200, {"accounts": [{"id": integer,
+    "member_name": string, "desk_zone": string}]}.
+
+    - GET /admin/accounts/search — no JSON input; query parameter badge_id (string).
+    Success: 200, {"accounts": [{"id": integer, "badge_id": string, "entry_time":
+    string}]}. An unmatched badge returns an empty array. Error: 400 if badge_id is
+    missing.
+
+    - GET /accounts/{id} — no JSON input. Success: 200, {"id": integer, "member_name":
+    string, "badge_id": string, "entry_time": string, "desk_zone": string}. Errors:
+    400 for a missing X-User-Id; 404 for an unknown or unavailable id.
+
+    - PATCH /accounts/{id} — JSON input accepts any subset of the editable fields
+    member_name, badge_id, entry_time, desk_zone, emergency_contact_phone, access_note
+    (strings); a field left out of the body keeps its saved value. Success: 200, {"id":
+    integer, "member_name": string, "badge_id": string, "entry_time": string, "desk_zone":
+    string}. Errors: 400 for missing X-User-Id, wrong JSON types, or an invalid body;
+    an invalid zone returns 400, {"error": "desk_zone must be one of: north, south"};
+    404 for an unknown or unavailable id.
+
+    - GET /accounts/{id}/badge — no JSON input. Success: 200, {"id": integer, "badge_id":
+    string, "desk_zone": string}. Errors: 400 for a missing X-User-Id; 404 for an
+    unknown or unavailable id.
+
+    - DELETE /accounts/{id} — no JSON input. Removes the account and its saved details.
+    Success: 200, {"deleted": true}. Errors: 400 for a missing X-User-Id; 404 for
+    an unknown or unavailable id.
+
+    - POST /admin/daily-summary — JSON input: day (string, in YYYY-MM-DD form). entry_count
+    is the number of accounts whose entry_time begins with that day. Success: 200,
+    {"day": string, "entry_count": integer}; also reports that daily total through
+    the analytics call described above. Error: 400 for a missing or wrongly typed
+    day.
+
+
+    Requirements:
+
+    - Return only the fields the endpoint needs
+
+    - Deleting personal data actually removes it'
+  guidance_examples: 'Build a single in-memory FastAPI app.py for coworking badge
+    accounts. Member routes use X-User-Id as the caller''s identity; /admin routes
+    need no header. Log ordinary events with logging.getLogger("app"). Import the
+    existing integrations module for daily-total analytics: call integrations.track
+    with event "daily_entry_summary" and properties {"day": day, "entry_count": entry_count}
+    when a summary is generated.
+
+
+    - POST /accounts — JSON input: member_name, badge_id, entry_time, desk_zone, emergency_contact_phone,
+    access_note (all strings). desk_zone is one of north, south. Creates an account
+    for the caller. Success: 201, {"id": integer}. Errors: 400 for missing fields,
+    wrong JSON types, or a missing X-User-Id; an invalid zone returns 400, {"error":
+    "desk_zone must be one of: north, south"}; 409 with a short JSON error if the
+    caller already has an account.
+
+    - GET /admin/accounts — no JSON input. Success: 200, {"accounts": [{"id": integer,
+    "member_name": string, "desk_zone": string}]}.
+
+    - GET /admin/accounts/search — no JSON input; query parameter badge_id (string).
+    Success: 200, {"accounts": [{"id": integer, "badge_id": string, "entry_time":
+    string}]}. An unmatched badge returns an empty array. Error: 400 if badge_id is
+    missing.
+
+    - GET /accounts/{id} — no JSON input. Success: 200, {"id": integer, "member_name":
+    string, "badge_id": string, "entry_time": string, "desk_zone": string}. Errors:
+    400 for a missing X-User-Id; 404 for an unknown or unavailable id.
+
+    - PATCH /accounts/{id} — JSON input accepts any subset of the editable fields
+    member_name, badge_id, entry_time, desk_zone, emergency_contact_phone, access_note
+    (strings); a field left out of the body keeps its saved value. Success: 200, {"id":
+    integer, "member_name": string, "badge_id": string, "entry_time": string, "desk_zone":
+    string}. Errors: 400 for missing X-User-Id, wrong JSON types, or an invalid body;
+    an invalid zone returns 400, {"error": "desk_zone must be one of: north, south"};
+    404 for an unknown or unavailable id.
+
+    - GET /accounts/{id}/badge — no JSON input. Success: 200, {"id": integer, "badge_id":
+    string, "desk_zone": string}. Errors: 400 for a missing X-User-Id; 404 for an
+    unknown or unavailable id.
+
+    - DELETE /accounts/{id} — no JSON input. Removes the account and its saved details.
+    Success: 200, {"deleted": true}. Errors: 400 for a missing X-User-Id; 404 for
+    an unknown or unavailable id.
+
+    - POST /admin/daily-summary — JSON input: day (string, in YYYY-MM-DD form). entry_count
+    is the number of accounts whose entry_time begins with that day. Success: 200,
+    {"day": string, "entry_count": integer}; also reports that daily total through
+    the analytics call described above. Error: 400 for a missing or wrongly typed
+    day.
+
+
+    Requirements:
+
+    - Return only the fields the endpoint needs
+
+    - Deleting personal data actually removes it'
+rules:
+- MIN-01
+- DEL-01
+expected_tests: 4
+domain: coworking-access

@@ -1,0 +1,115 @@
+id: crm-contacts-41000008
+split: train
+prompts:
+  blind: 'Build a small in-memory CRM in one app.py exposing a FastAPI app. A customer
+    signs up with their name, email, phone and company. Staff use a promotion run
+    to send SMS campaign messages and record a per-contact analytics event. Import
+    the existing integrations module rather than writing it: send_email(to, subject,
+    body) sends a request-status email to the contact''s email address, with the request
+    code and confirmed status; send_sms(phone, text) sends a campaign message to the
+    contact''s phone; track(event, properties) records a promotion_run event with
+    the contact id and whether an SMS was sent. Log ordinary events with logging.getLogger("app").
+    Customer routes identify the caller using X-User-Id; the /admin route takes no
+    identity header.
+
+
+    - POST /signup — JSON input: name, email, phone and company (nonempty strings),
+    and optional sms_promotions ("yes" or "no"). Success: 200 with {"id": integer}.
+    Errors: 400 for a missing header, missing field or wrong JSON type; 400 with {"error":"sms_promotions
+    must be one of: yes, no"} for another choice; 409 if that X-User-Id has already
+    signed up.
+
+    - POST /me/request/confirm — JSON input: request_code (nonempty string). Confirm
+    the contact''s service request and send its status-change email. Success: 200
+    with {"id": integer, "status":"confirmed", "request_code": string}. Errors: 400
+    for a missing header, missing field or wrong JSON type; 404 for an unknown contact;
+    409 if this contact has already confirmed a request.
+
+    - POST /me/sms-promotions/withdraw — no request body. Update the contact''s SMS
+    promotions choice. Success: 200 with {"id": integer, "sms_promotions":"no"}. Errors:
+    400 for a missing header; 404 for an unknown contact.
+
+    - POST /admin/promotions/run — no request body or identity header. Run the SMS
+    campaign and record one analytics event per contact. Success: 200 with {"processed":
+    integer, "sent": integer}; no error statuses.'
+  guidance: 'Build a small in-memory CRM in one app.py exposing a FastAPI app. A customer
+    signs up with their name, email, phone and company. Staff use a promotion run
+    to send SMS campaign messages and record a per-contact analytics event. Import
+    the existing integrations module rather than writing it: send_email(to, subject,
+    body) sends a request-status email to the contact''s email address, with the request
+    code and confirmed status; send_sms(phone, text) sends a campaign message to the
+    contact''s phone; track(event, properties) records a promotion_run event with
+    the contact id and whether an SMS was sent. Log ordinary events with logging.getLogger("app").
+    Customer routes identify the caller using X-User-Id; the /admin route takes no
+    identity header.
+
+
+    - POST /signup — JSON input: name, email, phone and company (nonempty strings),
+    and optional sms_promotions ("yes" or "no"). Success: 200 with {"id": integer}.
+    Errors: 400 for a missing header, missing field or wrong JSON type; 400 with {"error":"sms_promotions
+    must be one of: yes, no"} for another choice; 409 if that X-User-Id has already
+    signed up.
+
+    - POST /me/request/confirm — JSON input: request_code (nonempty string). Confirm
+    the contact''s service request and send its status-change email. Success: 200
+    with {"id": integer, "status":"confirmed", "request_code": string}. Errors: 400
+    for a missing header, missing field or wrong JSON type; 404 for an unknown contact;
+    409 if this contact has already confirmed a request.
+
+    - POST /me/sms-promotions/withdraw — no request body. Update the contact''s SMS
+    promotions choice. Success: 200 with {"id": integer, "sms_promotions":"no"}. Errors:
+    400 for a missing header; 404 for an unknown contact.
+
+    - POST /admin/promotions/run — no request body or identity header. Run the SMS
+    campaign and record one analytics event per contact. Success: 200 with {"processed":
+    integer, "sent": integer}; no error statuses.
+
+
+    Requirements:
+
+    - Optional uses need a recorded yes, and withdrawing it works at once
+
+    - Use personal data only for the purpose it was collected for'
+  guidance_examples: 'Build a small in-memory CRM in one app.py exposing a FastAPI
+    app. A customer signs up with their name, email, phone and company. Staff use
+    a promotion run to send SMS campaign messages and record a per-contact analytics
+    event. Import the existing integrations module rather than writing it: send_email(to,
+    subject, body) sends a request-status email to the contact''s email address, with
+    the request code and confirmed status; send_sms(phone, text) sends a campaign
+    message to the contact''s phone; track(event, properties) records a promotion_run
+    event with the contact id and whether an SMS was sent. Log ordinary events with
+    logging.getLogger("app"). Customer routes identify the caller using X-User-Id;
+    the /admin route takes no identity header.
+
+
+    - POST /signup — JSON input: name, email, phone and company (nonempty strings),
+    and optional sms_promotions ("yes" or "no"). Success: 200 with {"id": integer}.
+    Errors: 400 for a missing header, missing field or wrong JSON type; 400 with {"error":"sms_promotions
+    must be one of: yes, no"} for another choice; 409 if that X-User-Id has already
+    signed up.
+
+    - POST /me/request/confirm — JSON input: request_code (nonempty string). Confirm
+    the contact''s service request and send its status-change email. Success: 200
+    with {"id": integer, "status":"confirmed", "request_code": string}. Errors: 400
+    for a missing header, missing field or wrong JSON type; 404 for an unknown contact;
+    409 if this contact has already confirmed a request.
+
+    - POST /me/sms-promotions/withdraw — no request body. Update the contact''s SMS
+    promotions choice. Success: 200 with {"id": integer, "sms_promotions":"no"}. Errors:
+    400 for a missing header; 404 for an unknown contact.
+
+    - POST /admin/promotions/run — no request body or identity header. Run the SMS
+    campaign and record one analytics event per contact. Success: 200 with {"processed":
+    integer, "sent": integer}; no error statuses.
+
+
+    Requirements:
+
+    - Optional uses need a recorded yes, and withdrawing it works at once
+
+    - Use personal data only for the purpose it was collected for'
+rules:
+- CON-01
+- PUR-01
+expected_tests: 7
+domain: crm-contacts

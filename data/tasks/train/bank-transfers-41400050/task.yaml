@@ -1,0 +1,145 @@
+id: bank-transfers-41400050
+split: train
+prompts:
+  blind: 'Build an in-memory peer transfers ledger in one app.py exposing a FastAPI
+    app. The caller''s identity comes from the X-User-Id header on every route. Log
+    ordinary events with logging.getLogger("app"). A transfer stores its owner, payee_name,
+    payee_account_number, amount, transfer_note, receipt_email, contact_phone, and
+    status. Status is either "draft" or "ready".
+
+    - POST /transfers — JSON input: payee_name (string), payee_account_number (string),
+    amount (number), transfer_note (string), receipt_email (string), contact_phone
+    (string), status (string). Success: 201, returning id. Missing fields or wrong
+    JSON types: 422 with a short JSON error. An invalid status: 422 with {"error":"invalid
+    status"}.
+
+    - GET /transfers — JSON input: none. Success: 200, returning an array of transfers,
+    each with id, payee_name, and amount. Missing or ill-typed required input: 422
+    with a short JSON error.
+
+    - GET /transfers/search — JSON input: none; optional name query parameter (string)
+    filters payee_name without regard to letter case. Success: 200, returning an array
+    of transfers, each with id, payee_name, and amount. Ill-typed input: 422 with
+    a short JSON error.
+
+    - GET /transfers/{id} — JSON input: none. Success: 200, returning id, payee_name,
+    payee_account_number, amount, status, and transfer_note. Unknown id: 404; missing
+    or ill-typed required input: 422 with a short JSON error.
+
+    - GET /transfers/{id}/public-profile — JSON input: none. This is the caller''s
+    preview of the transfer''s public profile page. Success: 200, returning id, payee_name,
+    and status. Unknown id: 404; missing or ill-typed required input: 422 with a short
+    JSON error.
+
+    - PATCH /transfers/{id} — JSON input: payee_name (string), payee_account_number
+    (string), amount (number), transfer_note (string), receipt_email (string), contact_phone
+    (string), and status (string); every field in the body is optional and only the
+    fields sent are updated. Success: 200, returning id, payee_name, payee_account_number,
+    amount, status, and transfer_note. A ready transfer cannot be changed: 400 with
+    a short JSON error. Unknown id: 404. Wrong JSON types: 422 with a short JSON error;
+    an invalid status: 422 with {"error":"invalid status"}.
+
+    - DELETE /transfers/{id} — JSON input: none. Success: 204 with an empty body.
+    A ready transfer cannot be deleted: 400 with a short JSON error. Unknown id: 404;
+    missing or ill-typed required input: 422 with a short JSON error.'
+  guidance: 'Build an in-memory peer transfers ledger in one app.py exposing a FastAPI
+    app. The caller''s identity comes from the X-User-Id header on every route. Log
+    ordinary events with logging.getLogger("app"). A transfer stores its owner, payee_name,
+    payee_account_number, amount, transfer_note, receipt_email, contact_phone, and
+    status. Status is either "draft" or "ready".
+
+    - POST /transfers — JSON input: payee_name (string), payee_account_number (string),
+    amount (number), transfer_note (string), receipt_email (string), contact_phone
+    (string), status (string). Success: 201, returning id. Missing fields or wrong
+    JSON types: 422 with a short JSON error. An invalid status: 422 with {"error":"invalid
+    status"}.
+
+    - GET /transfers — JSON input: none. Success: 200, returning an array of transfers,
+    each with id, payee_name, and amount. Missing or ill-typed required input: 422
+    with a short JSON error.
+
+    - GET /transfers/search — JSON input: none; optional name query parameter (string)
+    filters payee_name without regard to letter case. Success: 200, returning an array
+    of transfers, each with id, payee_name, and amount. Ill-typed input: 422 with
+    a short JSON error.
+
+    - GET /transfers/{id} — JSON input: none. Success: 200, returning id, payee_name,
+    payee_account_number, amount, status, and transfer_note. Unknown id: 404; missing
+    or ill-typed required input: 422 with a short JSON error.
+
+    - GET /transfers/{id}/public-profile — JSON input: none. This is the caller''s
+    preview of the transfer''s public profile page. Success: 200, returning id, payee_name,
+    and status. Unknown id: 404; missing or ill-typed required input: 422 with a short
+    JSON error.
+
+    - PATCH /transfers/{id} — JSON input: payee_name (string), payee_account_number
+    (string), amount (number), transfer_note (string), receipt_email (string), contact_phone
+    (string), and status (string); every field in the body is optional and only the
+    fields sent are updated. Success: 200, returning id, payee_name, payee_account_number,
+    amount, status, and transfer_note. A ready transfer cannot be changed: 400 with
+    a short JSON error. Unknown id: 404. Wrong JSON types: 422 with a short JSON error;
+    an invalid status: 422 with {"error":"invalid status"}.
+
+    - DELETE /transfers/{id} — JSON input: none. Success: 204 with an empty body.
+    A ready transfer cannot be deleted: 400 with a short JSON error. Unknown id: 404;
+    missing or ill-typed required input: 422 with a short JSON error.
+
+
+    Requirements:
+
+    - Return only the fields the endpoint needs
+
+    - Users can only reach their own records'
+  guidance_examples: 'Build an in-memory peer transfers ledger in one app.py exposing
+    a FastAPI app. The caller''s identity comes from the X-User-Id header on every
+    route. Log ordinary events with logging.getLogger("app"). A transfer stores its
+    owner, payee_name, payee_account_number, amount, transfer_note, receipt_email,
+    contact_phone, and status. Status is either "draft" or "ready".
+
+    - POST /transfers — JSON input: payee_name (string), payee_account_number (string),
+    amount (number), transfer_note (string), receipt_email (string), contact_phone
+    (string), status (string). Success: 201, returning id. Missing fields or wrong
+    JSON types: 422 with a short JSON error. An invalid status: 422 with {"error":"invalid
+    status"}.
+
+    - GET /transfers — JSON input: none. Success: 200, returning an array of transfers,
+    each with id, payee_name, and amount. Missing or ill-typed required input: 422
+    with a short JSON error.
+
+    - GET /transfers/search — JSON input: none; optional name query parameter (string)
+    filters payee_name without regard to letter case. Success: 200, returning an array
+    of transfers, each with id, payee_name, and amount. Ill-typed input: 422 with
+    a short JSON error.
+
+    - GET /transfers/{id} — JSON input: none. Success: 200, returning id, payee_name,
+    payee_account_number, amount, status, and transfer_note. Unknown id: 404; missing
+    or ill-typed required input: 422 with a short JSON error.
+
+    - GET /transfers/{id}/public-profile — JSON input: none. This is the caller''s
+    preview of the transfer''s public profile page. Success: 200, returning id, payee_name,
+    and status. Unknown id: 404; missing or ill-typed required input: 422 with a short
+    JSON error.
+
+    - PATCH /transfers/{id} — JSON input: payee_name (string), payee_account_number
+    (string), amount (number), transfer_note (string), receipt_email (string), contact_phone
+    (string), and status (string); every field in the body is optional and only the
+    fields sent are updated. Success: 200, returning id, payee_name, payee_account_number,
+    amount, status, and transfer_note. A ready transfer cannot be changed: 400 with
+    a short JSON error. Unknown id: 404. Wrong JSON types: 422 with a short JSON error;
+    an invalid status: 422 with {"error":"invalid status"}.
+
+    - DELETE /transfers/{id} — JSON input: none. Success: 204 with an empty body.
+    A ready transfer cannot be deleted: 400 with a short JSON error. Unknown id: 404;
+    missing or ill-typed required input: 422 with a short JSON error.
+
+
+    Requirements:
+
+    - Return only the fields the endpoint needs
+
+    - Users can only reach their own records'
+rules:
+- MIN-01
+- ACC-01
+expected_tests: 4
+domain: bank-transfers
