@@ -266,7 +266,7 @@ import os
 from huggingface_hub import HfApi
 api, repo, c = HfApi(token=os.environ[\"HF_TOKEN\"]), os.environ[\"HF_REPO\"], os.environ[\"AUTORESEARCH_COMMIT\"]
 api.create_repo(repo, private=False, exist_ok=True)
-api.upload_folder(folder_path=os.environ[\"ADAPTER\"], repo_id=repo, path_in_repo=c, commit_message=f\"adapter {c}\", ignore_patterns=[\"val_dump.json\"])
+api.upload_folder(folder_path=os.environ[\"ADAPTER\"], repo_id=repo, path_in_repo=c, commit_message=f\"adapter {c}\", ignore_patterns=[\"*dump*.json\", \"demo*.json\"])
 print(f\"hf_upload:        {repo}/{c}\")
 " || echo "hf_upload:        FAILED"
 elif [ -d "$ADAPTER" ]; then

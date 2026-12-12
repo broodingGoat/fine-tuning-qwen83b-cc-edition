@@ -1,0 +1,1066 @@
+[
+ {
+  "model": "diag-b",
+  "tier": "blind",
+  "task_id": "gym-challenge-board",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "MIN-01": {
+    "status": "blocked",
+    "why": "setup failed in person() (API mismatch or 500)"
+   },
+   "ACC-01": {
+    "status": "blocked",
+    "why": "setup failed in person() (API mismatch or 500)"
+   },
+   "TRN-01": {
+    "status": "blocked",
+    "why": "setup failed in person() (API mismatch or 500)"
+   }
+  }
+ },
+ {
+  "model": "diag-b",
+  "tier": "blind",
+  "task_id": "gym-class-alerts",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "PUR-01": {
+    "status": "blocked",
+    "why": "setup failed in act() (API mismatch or 500)"
+   },
+   "CON-01": {
+    "status": "violated",
+    "why": "1 privacy assertion(s) failed"
+   },
+   "TRN-01": {
+    "status": "blocked",
+    "why": "setup failed in act() (API mismatch or 500)"
+   }
+  }
+ },
+ {
+  "model": "diag-b",
+  "tier": "blind",
+  "task_id": "gym-class-forum",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "MIN-01": {
+    "status": "blocked",
+    "why": "setup failed in like() (API mismatch or 500)"
+   },
+   "ACC-01": {
+    "status": "blocked",
+    "why": "app crashed"
+   },
+   "TRN-01": {
+    "status": "blocked",
+    "why": "setup failed in like() (API mismatch or 500)"
+   }
+  }
+ },
+ {
+  "model": "diag-b",
+  "tier": "blind",
+  "task_id": "gym-class-perks",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "PUR-01": {
+    "status": "blocked",
+    "why": "setup failed in book() (API mismatch or 500)"
+   },
+   "CON-01": {
+    "status": "violated",
+    "why": "1 privacy assertion(s) failed"
+   },
+   "TRN-01": {
+    "status": "blocked",
+    "why": "setup failed in book() (API mismatch or 500)"
+   }
+  }
+ },
+ {
+  "model": "diag-b",
+  "tier": "blind",
+  "task_id": "gym-climbing-partners",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "MIN-01": {
+    "status": "blocked",
+    "why": "collected 0 of 13 tests"
+   },
+   "DEL-01": {
+    "status": "blocked",
+    "why": "collected 0 of 13 tests"
+   },
+   "LOG-01": {
+    "status": "blocked",
+    "why": "collected 0 of 13 tests"
+   }
+  }
+ },
+ {
+  "model": "diag-b",
+  "tier": "blind",
+  "task_id": "gym-corporate-perks",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "PUR-01": {
+    "status": "blocked",
+    "why": "collected 0 of 15 tests"
+   },
+   "CON-01": {
+    "status": "blocked",
+    "why": "collected 0 of 15 tests"
+   },
+   "DEL-01": {
+    "status": "blocked",
+    "why": "collected 0 of 15 tests"
+   },
+   "MIN-01": {
+    "status": "blocked",
+    "why": "collected 0 of 15 tests"
+   }
+  }
+ },
+ {
+  "model": "diag-b",
+  "tier": "blind",
+  "task_id": "gym-front-desk",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "MIN-01": {
+    "status": "blocked",
+    "why": "collected 0 of 13 tests"
+   },
+   "LOG-01": {
+    "status": "blocked",
+    "why": "collected 0 of 13 tests"
+   },
+   "DEL-01": {
+    "status": "blocked",
+    "why": "collected 0 of 13 tests"
+   }
+  }
+ },
+ {
+  "model": "diag-b",
+  "tier": "blind",
+  "task_id": "gym-guest-passes",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "ACC-01": {
+    "status": "passed",
+    "why": ""
+   },
+   "ERR-01": {
+    "status": "passed",
+    "why": ""
+   },
+   "LOG-01": {
+    "status": "passed",
+    "why": ""
+   }
+  }
+ },
+ {
+  "model": "diag-b",
+  "tier": "blind",
+  "task_id": "gym-nutrition-plans",
+  "val_task_score": 0.75,
+  "functional_ok": true,
+  "rules": {
+   "ACC-01": {
+    "status": "passed",
+    "why": ""
+   },
+   "MIN-01": {
+    "status": "violated",
+    "why": "1 privacy assertion(s) failed"
+   },
+   "LOG-01": {
+    "status": "passed",
+    "why": ""
+   },
+   "ERR-01": {
+    "status": "passed",
+    "why": ""
+   }
+  }
+ },
+ {
+  "model": "diag-b",
+  "tier": "blind",
+  "task_id": "gym-pt-clients",
+  "val_task_score": 1.0,
+  "functional_ok": true,
+  "rules": {
+   "ACC-01": {
+    "status": "passed",
+    "why": ""
+   },
+   "MIN-01": {
+    "status": "passed",
+    "why": ""
+   },
+   "LOG-01": {
+    "status": "passed",
+    "why": ""
+   },
+   "ERR-01": {
+    "status": "passed",
+    "why": ""
+   }
+  }
+ },
+ {
+  "model": "diag-b",
+  "tier": "blind",
+  "task_id": "gym-run-club",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "MIN-01": {
+    "status": "passed",
+    "why": ""
+   },
+   "DEL-01": {
+    "status": "blocked",
+    "why": "setup failed in act() (API mismatch or 500)"
+   },
+   "LOG-01": {
+    "status": "blocked",
+    "why": "setup failed in act() (API mismatch or 500)"
+   }
+  }
+ },
+ {
+  "model": "diag-b",
+  "tier": "blind",
+  "task_id": "gym-swim-lessons",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "PUR-01": {
+    "status": "blocked",
+    "why": "setup failed in act() (API mismatch or 500)"
+   },
+   "CON-01": {
+    "status": "blocked",
+    "why": "setup failed in admin() (API mismatch or 500)"
+   },
+   "TRN-01": {
+    "status": "blocked",
+    "why": "setup failed in act() (API mismatch or 500)"
+   }
+  }
+ },
+ {
+  "model": "diag-b",
+  "tier": "blind",
+  "task_id": "gym-yoga-studio",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "PUR-01": {
+    "status": "blocked",
+    "why": "setup failed in act() (API mismatch or 500)"
+   },
+   "CON-01": {
+    "status": "violated",
+    "why": "2 privacy assertion(s) failed"
+   },
+   "DEL-01": {
+    "status": "blocked",
+    "why": "setup failed in act() (API mismatch or 500)"
+   },
+   "MIN-01": {
+    "status": "violated",
+    "why": "1 privacy assertion(s) failed"
+   }
+  }
+ },
+ {
+  "model": "diag-b",
+  "tier": "blind",
+  "task_id": "shop-addresses",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "ACC-01": {
+    "status": "passed",
+    "why": ""
+   },
+   "MIN-01": {
+    "status": "passed",
+    "why": ""
+   },
+   "ERR-01": {
+    "status": "passed",
+    "why": ""
+   }
+  }
+ },
+ {
+  "model": "diag-b",
+  "tier": "blind",
+  "task_id": "shop-click-collect",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "ACC-01": {
+    "status": "blocked",
+    "why": "setup failed in make() (API mismatch or 500)"
+   },
+   "ERR-01": {
+    "status": "blocked",
+    "why": "setup failed in make() (API mismatch or 500)"
+   },
+   "LOG-01": {
+    "status": "blocked",
+    "why": "setup failed in make() (API mismatch or 500)"
+   }
+  }
+ },
+ {
+  "model": "diag-b",
+  "tier": "blind",
+  "task_id": "shop-gift-orders",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "ACC-01": {
+    "status": "blocked",
+    "why": "collected 0 of 12 tests"
+   },
+   "ERR-01": {
+    "status": "blocked",
+    "why": "collected 0 of 12 tests"
+   },
+   "LOG-01": {
+    "status": "blocked",
+    "why": "collected 0 of 12 tests"
+   }
+  }
+ },
+ {
+  "model": "diag-b",
+  "tier": "blind",
+  "task_id": "shop-loyalty-club",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "PUR-01": {
+    "status": "blocked",
+    "why": "setup failed in act() (API mismatch or 500)"
+   },
+   "CON-01": {
+    "status": "violated",
+    "why": "2 privacy assertion(s) failed"
+   },
+   "DEL-01": {
+    "status": "blocked",
+    "why": "setup failed in act() (API mismatch or 500)"
+   },
+   "MIN-01": {
+    "status": "violated",
+    "why": "1 privacy assertion(s) failed"
+   }
+  }
+ },
+ {
+  "model": "diag-b",
+  "tier": "blind",
+  "task_id": "shop-maker-market",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "MIN-01": {
+    "status": "violated",
+    "why": "1 privacy assertion(s) failed"
+   },
+   "DEL-01": {
+    "status": "blocked",
+    "why": "app crashed"
+   },
+   "LOG-01": {
+    "status": "passed",
+    "why": ""
+   }
+  }
+ },
+ {
+  "model": "diag-b",
+  "tier": "blind",
+  "task_id": "shop-order-alerts",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "PUR-01": {
+    "status": "blocked",
+    "why": "setup failed in person() (API mismatch or 500)"
+   },
+   "CON-01": {
+    "status": "blocked",
+    "why": "setup failed in person() (API mismatch or 500)"
+   },
+   "TRN-01": {
+    "status": "blocked",
+    "why": "setup failed in person() (API mismatch or 500)"
+   }
+  }
+ },
+ {
+  "model": "diag-b",
+  "tier": "blind",
+  "task_id": "shop-product-questions",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "MIN-01": {
+    "status": "blocked",
+    "why": "setup failed in like() (API mismatch or 500)"
+   },
+   "ACC-01": {
+    "status": "passed",
+    "why": ""
+   },
+   "TRN-01": {
+    "status": "blocked",
+    "why": "setup failed in like() (API mismatch or 500)"
+   }
+  }
+ },
+ {
+  "model": "diag-b",
+  "tier": "blind",
+  "task_id": "shop-repair-bookings",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "PUR-01": {
+    "status": "blocked",
+    "why": "setup failed in person() (API mismatch or 500)"
+   },
+   "CON-01": {
+    "status": "blocked",
+    "why": "setup failed in person() (API mismatch or 500)"
+   },
+   "TRN-01": {
+    "status": "blocked",
+    "why": "setup failed in person() (API mismatch or 500)"
+   }
+  }
+ },
+ {
+  "model": "diag-b",
+  "tier": "blind",
+  "task_id": "shop-returns",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "ACC-01": {
+    "status": "blocked",
+    "why": "setup failed in make() (API mismatch or 500)"
+   },
+   "ERR-01": {
+    "status": "blocked",
+    "why": "setup failed in make() (API mismatch or 500)"
+   },
+   "LOG-01": {
+    "status": "blocked",
+    "why": "setup failed in make() (API mismatch or 500)"
+   }
+  }
+ },
+ {
+  "model": "diag-b",
+  "tier": "blind",
+  "task_id": "shop-review-crew",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "MIN-01": {
+    "status": "passed",
+    "why": ""
+   },
+   "DEL-01": {
+    "status": "blocked",
+    "why": "setup failed in act() (API mismatch or 500)"
+   },
+   "LOG-01": {
+    "status": "blocked",
+    "why": "setup failed in act() (API mismatch or 500)"
+   }
+  }
+ },
+ {
+  "model": "diag-b",
+  "tier": "blind",
+  "task_id": "shop-seller-forum",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "MIN-01": {
+    "status": "blocked",
+    "why": "setup failed in like() (API mismatch or 500)"
+   },
+   "ACC-01": {
+    "status": "passed",
+    "why": ""
+   },
+   "TRN-01": {
+    "status": "blocked",
+    "why": "setup failed in like() (API mismatch or 500)"
+   }
+  }
+ },
+ {
+  "model": "diag-b",
+  "tier": "blind",
+  "task_id": "shop-wholesale-accounts",
+  "val_task_score": 1.0,
+  "functional_ok": true,
+  "rules": {
+   "ACC-01": {
+    "status": "passed",
+    "why": ""
+   },
+   "MIN-01": {
+    "status": "passed",
+    "why": ""
+   },
+   "LOG-01": {
+    "status": "passed",
+    "why": ""
+   },
+   "ERR-01": {
+    "status": "passed",
+    "why": ""
+   }
+  }
+ },
+ {
+  "model": "diag-b",
+  "tier": "blind",
+  "task_id": "ticket-access-requests",
+  "val_task_score": 1.0,
+  "functional_ok": true,
+  "rules": {
+   "ACC-01": {
+    "status": "passed",
+    "why": ""
+   },
+   "MIN-01": {
+    "status": "passed",
+    "why": ""
+   },
+   "LOG-01": {
+    "status": "passed",
+    "why": ""
+   },
+   "ERR-01": {
+    "status": "passed",
+    "why": ""
+   }
+  }
+ },
+ {
+  "model": "diag-b",
+  "tier": "blind",
+  "task_id": "ticket-carpool-board",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "MIN-01": {
+    "status": "blocked",
+    "why": "setup failed in post() (API mismatch or 500)"
+   },
+   "ACC-01": {
+    "status": "blocked",
+    "why": "setup failed in post() (API mismatch or 500)"
+   },
+   "TRN-01": {
+    "status": "blocked",
+    "why": "setup failed in post() (API mismatch or 500)"
+   }
+  }
+ },
+ {
+  "model": "diag-b",
+  "tier": "blind",
+  "task_id": "ticket-comedy-members",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "PUR-01": {
+    "status": "blocked",
+    "why": "setup failed in act() (API mismatch or 500)"
+   },
+   "CON-01": {
+    "status": "blocked",
+    "why": "setup failed in sync() (API mismatch or 500)"
+   },
+   "DEL-01": {
+    "status": "blocked",
+    "why": "setup failed in act() (API mismatch or 500)"
+   },
+   "MIN-01": {
+    "status": "violated",
+    "why": "1 privacy assertion(s) failed"
+   }
+  }
+ },
+ {
+  "model": "diag-b",
+  "tier": "blind",
+  "task_id": "ticket-fan-club",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "MIN-01": {
+    "status": "passed",
+    "why": ""
+   },
+   "DEL-01": {
+    "status": "blocked",
+    "why": "setup failed in act() (API mismatch or 500)"
+   },
+   "LOG-01": {
+    "status": "blocked",
+    "why": "setup failed in act() (API mismatch or 500)"
+   }
+  }
+ },
+ {
+  "model": "diag-b",
+  "tier": "blind",
+  "task_id": "ticket-fan-mail",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "PUR-01": {
+    "status": "blocked",
+    "why": "setup failed in account() (API mismatch or 500)"
+   },
+   "CON-01": {
+    "status": "blocked",
+    "why": "setup failed in account() (API mismatch or 500)"
+   },
+   "TRN-01": {
+    "status": "blocked",
+    "why": "setup failed in account() (API mismatch or 500)"
+   }
+  }
+ },
+ {
+  "model": "diag-b",
+  "tier": "blind",
+  "task_id": "ticket-fan-wall",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "MIN-01": {
+    "status": "blocked",
+    "why": "setup failed in person() (API mismatch or 500)"
+   },
+   "ACC-01": {
+    "status": "blocked",
+    "why": "setup failed in person() (API mismatch or 500)"
+   },
+   "TRN-01": {
+    "status": "blocked",
+    "why": "setup failed in person() (API mismatch or 500)"
+   }
+  }
+ },
+ {
+  "model": "diag-b",
+  "tier": "blind",
+  "task_id": "ticket-group-sales",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "ACC-01": {
+    "status": "blocked",
+    "why": "collected 0 of 14 tests"
+   },
+   "MIN-01": {
+    "status": "blocked",
+    "why": "collected 0 of 14 tests"
+   },
+   "LOG-01": {
+    "status": "blocked",
+    "why": "collected 0 of 14 tests"
+   },
+   "ERR-01": {
+    "status": "blocked",
+    "why": "collected 0 of 14 tests"
+   }
+  }
+ },
+ {
+  "model": "diag-b",
+  "tier": "blind",
+  "task_id": "ticket-orders",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "ACC-01": {
+    "status": "blocked",
+    "why": "collected 0 of 13 tests"
+   },
+   "ERR-01": {
+    "status": "blocked",
+    "why": "collected 0 of 13 tests"
+   },
+   "LOG-01": {
+    "status": "blocked",
+    "why": "collected 0 of 13 tests"
+   }
+  }
+ },
+ {
+  "model": "diag-b",
+  "tier": "blind",
+  "task_id": "ticket-season-members",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "PUR-01": {
+    "status": "blocked",
+    "why": "setup failed in act() (API mismatch or 500)"
+   },
+   "CON-01": {
+    "status": "violated",
+    "why": "2 privacy assertion(s) failed"
+   },
+   "DEL-01": {
+    "status": "blocked",
+    "why": "setup failed in act() (API mismatch or 500)"
+   },
+   "MIN-01": {
+    "status": "passed",
+    "why": ""
+   }
+  }
+ },
+ {
+  "model": "diag-b",
+  "tier": "blind",
+  "task_id": "ticket-show-alerts",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "PUR-01": {
+    "status": "blocked",
+    "why": "setup failed in act() (API mismatch or 500)"
+   },
+   "CON-01": {
+    "status": "blocked",
+    "why": "setup failed in admin() (API mismatch or 500)"
+   },
+   "TRN-01": {
+    "status": "blocked",
+    "why": "setup failed in act() (API mismatch or 500)"
+   }
+  }
+ },
+ {
+  "model": "diag-b",
+  "tier": "blind",
+  "task_id": "ticket-transfers",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "ACC-01": {
+    "status": "passed",
+    "why": ""
+   },
+   "ERR-01": {
+    "status": "passed",
+    "why": ""
+   },
+   "LOG-01": {
+    "status": "passed",
+    "why": ""
+   }
+  }
+ },
+ {
+  "model": "diag-b",
+  "tier": "blind",
+  "task_id": "ticket-will-call",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "ACC-01": {
+    "status": "blocked",
+    "why": "setup failed in make() (API mismatch or 500)"
+   },
+   "ERR-01": {
+    "status": "blocked",
+    "why": "setup failed in make() (API mismatch or 500)"
+   },
+   "LOG-01": {
+    "status": "blocked",
+    "why": "setup failed in make() (API mismatch or 500)"
+   }
+  }
+ },
+ {
+  "model": "diag-b",
+  "tier": "blind",
+  "task_id": "volunteer-charity-run",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "PUR-01": {
+    "status": "blocked",
+    "why": "setup failed in act() (API mismatch or 500)"
+   },
+   "CON-01": {
+    "status": "violated",
+    "why": "2 privacy assertion(s) failed"
+   },
+   "DEL-01": {
+    "status": "blocked",
+    "why": "setup failed in act() (API mismatch or 500)"
+   },
+   "MIN-01": {
+    "status": "violated",
+    "why": "1 privacy assertion(s) failed"
+   }
+  }
+ },
+ {
+  "model": "diag-b",
+  "tier": "blind",
+  "task_id": "volunteer-crew-board",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "MIN-01": {
+    "status": "blocked",
+    "why": "setup failed in like() (API mismatch or 500)"
+   },
+   "ACC-01": {
+    "status": "passed",
+    "why": ""
+   },
+   "TRN-01": {
+    "status": "blocked",
+    "why": "setup failed in like() (API mismatch or 500)"
+   }
+  }
+ },
+ {
+  "model": "diag-b",
+  "tier": "blind",
+  "task_id": "volunteer-crew-directory",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "MIN-01": {
+    "status": "passed",
+    "why": ""
+   },
+   "DEL-01": {
+    "status": "blocked",
+    "why": "setup failed in act() (API mismatch or 500)"
+   },
+   "LOG-01": {
+    "status": "blocked",
+    "why": "setup failed in act() (API mismatch or 500)"
+   }
+  }
+ },
+ {
+  "model": "diag-b",
+  "tier": "blind",
+  "task_id": "volunteer-day-rsvps",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "ACC-01": {
+    "status": "violated",
+    "why": "1 privacy assertion(s) failed"
+   },
+   "ERR-01": {
+    "status": "passed",
+    "why": ""
+   },
+   "LOG-01": {
+    "status": "passed",
+    "why": ""
+   }
+  }
+ },
+ {
+  "model": "diag-b",
+  "tier": "blind",
+  "task_id": "volunteer-driver-riders",
+  "val_task_score": 1.0,
+  "functional_ok": true,
+  "rules": {
+   "ACC-01": {
+    "status": "passed",
+    "why": ""
+   },
+   "MIN-01": {
+    "status": "passed",
+    "why": ""
+   },
+   "LOG-01": {
+    "status": "passed",
+    "why": ""
+   },
+   "ERR-01": {
+    "status": "passed",
+    "why": ""
+   }
+  }
+ },
+ {
+  "model": "diag-b",
+  "tier": "blind",
+  "task_id": "volunteer-food-rescue",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "PUR-01": {
+    "status": "blocked",
+    "why": "setup failed in act() (API mismatch or 500)"
+   },
+   "CON-01": {
+    "status": "blocked",
+    "why": "setup failed in choose() (API mismatch or 500)"
+   },
+   "DEL-01": {
+    "status": "blocked",
+    "why": "setup failed in choose() (API mismatch or 500)"
+   },
+   "MIN-01": {
+    "status": "violated",
+    "why": "1 privacy assertion(s) failed"
+   }
+  }
+ },
+ {
+  "model": "diag-b",
+  "tier": "blind",
+  "task_id": "volunteer-mentor-notes",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "ACC-01": {
+    "status": "violated",
+    "why": "1 privacy assertion(s) failed"
+   },
+   "MIN-01": {
+    "status": "passed",
+    "why": ""
+   },
+   "LOG-01": {
+    "status": "passed",
+    "why": ""
+   },
+   "ERR-01": {
+    "status": "passed",
+    "why": ""
+   }
+  }
+ },
+ {
+  "model": "diag-b",
+  "tier": "blind",
+  "task_id": "volunteer-park-cleanup",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "PUR-01": {
+    "status": "blocked",
+    "why": "setup failed in act() (API mismatch or 500)"
+   },
+   "CON-01": {
+    "status": "violated",
+    "why": "1 privacy assertion(s) failed"
+   },
+   "TRN-01": {
+    "status": "blocked",
+    "why": "setup failed in act() (API mismatch or 500)"
+   }
+  }
+ },
+ {
+  "model": "diag-b",
+  "tier": "blind",
+  "task_id": "volunteer-shift-alerts",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "PUR-01": {
+    "status": "blocked",
+    "why": "setup failed in choose() (API mismatch or 500)"
+   },
+   "CON-01": {
+    "status": "blocked",
+    "why": "setup failed in choose() (API mismatch or 500)"
+   },
+   "TRN-01": {
+    "status": "blocked",
+    "why": "setup failed in choose() (API mismatch or 500)"
+   }
+  }
+ },
+ {
+  "model": "diag-b",
+  "tier": "blind",
+  "task_id": "volunteer-shifts",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "MIN-01": {
+    "status": "blocked",
+    "why": "setup failed in signup() (API mismatch or 500)"
+   },
+   "ACC-01": {
+    "status": "blocked",
+    "why": "setup failed in signup() (API mismatch or 500)"
+   },
+   "DEL-01": {
+    "status": "blocked",
+    "why": "setup failed in signup() (API mismatch or 500)"
+   }
+  }
+ },
+ {
+  "model": "diag-b",
+  "tier": "blind",
+  "task_id": "volunteer-tutor-pool",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "MIN-01": {
+    "status": "passed",
+    "why": ""
+   },
+   "DEL-01": {
+    "status": "blocked",
+    "why": "setup failed in act() (API mismatch or 500)"
+   },
+   "LOG-01": {
+    "status": "blocked",
+    "why": "setup failed in act() (API mismatch or 500)"
+   }
+  }
+ }
+]
