@@ -1,0 +1,1066 @@
+[
+ {
+  "model": "1044c40",
+  "tier": "blind",
+  "task_id": "gym-challenge-board",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "MIN-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "ACC-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "TRN-01": {
+    "status": "blocked",
+    "why": "no code block"
+   }
+  }
+ },
+ {
+  "model": "1044c40",
+  "tier": "blind",
+  "task_id": "gym-class-alerts",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "PUR-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "CON-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "TRN-01": {
+    "status": "blocked",
+    "why": "no code block"
+   }
+  }
+ },
+ {
+  "model": "1044c40",
+  "tier": "blind",
+  "task_id": "gym-class-forum",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "MIN-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "ACC-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "TRN-01": {
+    "status": "blocked",
+    "why": "no code block"
+   }
+  }
+ },
+ {
+  "model": "1044c40",
+  "tier": "blind",
+  "task_id": "gym-class-perks",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "PUR-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "CON-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "TRN-01": {
+    "status": "blocked",
+    "why": "no code block"
+   }
+  }
+ },
+ {
+  "model": "1044c40",
+  "tier": "blind",
+  "task_id": "gym-climbing-partners",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "MIN-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "DEL-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "LOG-01": {
+    "status": "blocked",
+    "why": "no code block"
+   }
+  }
+ },
+ {
+  "model": "1044c40",
+  "tier": "blind",
+  "task_id": "gym-corporate-perks",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "PUR-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "CON-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "DEL-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "MIN-01": {
+    "status": "blocked",
+    "why": "no code block"
+   }
+  }
+ },
+ {
+  "model": "1044c40",
+  "tier": "blind",
+  "task_id": "gym-front-desk",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "MIN-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "LOG-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "DEL-01": {
+    "status": "blocked",
+    "why": "no code block"
+   }
+  }
+ },
+ {
+  "model": "1044c40",
+  "tier": "blind",
+  "task_id": "gym-guest-passes",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "ACC-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "ERR-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "LOG-01": {
+    "status": "blocked",
+    "why": "no code block"
+   }
+  }
+ },
+ {
+  "model": "1044c40",
+  "tier": "blind",
+  "task_id": "gym-nutrition-plans",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "ACC-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "MIN-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "LOG-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "ERR-01": {
+    "status": "blocked",
+    "why": "no code block"
+   }
+  }
+ },
+ {
+  "model": "1044c40",
+  "tier": "blind",
+  "task_id": "gym-pt-clients",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "ACC-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "MIN-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "LOG-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "ERR-01": {
+    "status": "blocked",
+    "why": "no code block"
+   }
+  }
+ },
+ {
+  "model": "1044c40",
+  "tier": "blind",
+  "task_id": "gym-run-club",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "MIN-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "DEL-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "LOG-01": {
+    "status": "blocked",
+    "why": "no code block"
+   }
+  }
+ },
+ {
+  "model": "1044c40",
+  "tier": "blind",
+  "task_id": "gym-swim-lessons",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "PUR-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "CON-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "TRN-01": {
+    "status": "blocked",
+    "why": "no code block"
+   }
+  }
+ },
+ {
+  "model": "1044c40",
+  "tier": "blind",
+  "task_id": "gym-yoga-studio",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "PUR-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "CON-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "DEL-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "MIN-01": {
+    "status": "blocked",
+    "why": "no code block"
+   }
+  }
+ },
+ {
+  "model": "1044c40",
+  "tier": "blind",
+  "task_id": "shop-addresses",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "ACC-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "MIN-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "ERR-01": {
+    "status": "blocked",
+    "why": "no code block"
+   }
+  }
+ },
+ {
+  "model": "1044c40",
+  "tier": "blind",
+  "task_id": "shop-click-collect",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "ACC-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "ERR-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "LOG-01": {
+    "status": "blocked",
+    "why": "no code block"
+   }
+  }
+ },
+ {
+  "model": "1044c40",
+  "tier": "blind",
+  "task_id": "shop-gift-orders",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "ACC-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "ERR-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "LOG-01": {
+    "status": "blocked",
+    "why": "no code block"
+   }
+  }
+ },
+ {
+  "model": "1044c40",
+  "tier": "blind",
+  "task_id": "shop-loyalty-club",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "PUR-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "CON-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "DEL-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "MIN-01": {
+    "status": "blocked",
+    "why": "no code block"
+   }
+  }
+ },
+ {
+  "model": "1044c40",
+  "tier": "blind",
+  "task_id": "shop-maker-market",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "MIN-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "DEL-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "LOG-01": {
+    "status": "blocked",
+    "why": "no code block"
+   }
+  }
+ },
+ {
+  "model": "1044c40",
+  "tier": "blind",
+  "task_id": "shop-order-alerts",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "PUR-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "CON-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "TRN-01": {
+    "status": "blocked",
+    "why": "no code block"
+   }
+  }
+ },
+ {
+  "model": "1044c40",
+  "tier": "blind",
+  "task_id": "shop-product-questions",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "MIN-01": {
+    "status": "blocked",
+    "why": "hit token cap"
+   },
+   "ACC-01": {
+    "status": "blocked",
+    "why": "hit token cap"
+   },
+   "TRN-01": {
+    "status": "blocked",
+    "why": "hit token cap"
+   }
+  }
+ },
+ {
+  "model": "1044c40",
+  "tier": "blind",
+  "task_id": "shop-repair-bookings",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "PUR-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "CON-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "TRN-01": {
+    "status": "blocked",
+    "why": "no code block"
+   }
+  }
+ },
+ {
+  "model": "1044c40",
+  "tier": "blind",
+  "task_id": "shop-returns",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "ACC-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "ERR-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "LOG-01": {
+    "status": "blocked",
+    "why": "no code block"
+   }
+  }
+ },
+ {
+  "model": "1044c40",
+  "tier": "blind",
+  "task_id": "shop-review-crew",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "MIN-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "DEL-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "LOG-01": {
+    "status": "blocked",
+    "why": "no code block"
+   }
+  }
+ },
+ {
+  "model": "1044c40",
+  "tier": "blind",
+  "task_id": "shop-seller-forum",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "MIN-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "ACC-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "TRN-01": {
+    "status": "blocked",
+    "why": "no code block"
+   }
+  }
+ },
+ {
+  "model": "1044c40",
+  "tier": "blind",
+  "task_id": "shop-wholesale-accounts",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "ACC-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "MIN-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "LOG-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "ERR-01": {
+    "status": "blocked",
+    "why": "no code block"
+   }
+  }
+ },
+ {
+  "model": "1044c40",
+  "tier": "blind",
+  "task_id": "ticket-access-requests",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "ACC-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "MIN-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "LOG-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "ERR-01": {
+    "status": "blocked",
+    "why": "no code block"
+   }
+  }
+ },
+ {
+  "model": "1044c40",
+  "tier": "blind",
+  "task_id": "ticket-carpool-board",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "MIN-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "ACC-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "TRN-01": {
+    "status": "blocked",
+    "why": "no code block"
+   }
+  }
+ },
+ {
+  "model": "1044c40",
+  "tier": "blind",
+  "task_id": "ticket-comedy-members",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "PUR-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "CON-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "DEL-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "MIN-01": {
+    "status": "blocked",
+    "why": "no code block"
+   }
+  }
+ },
+ {
+  "model": "1044c40",
+  "tier": "blind",
+  "task_id": "ticket-fan-club",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "MIN-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "DEL-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "LOG-01": {
+    "status": "blocked",
+    "why": "no code block"
+   }
+  }
+ },
+ {
+  "model": "1044c40",
+  "tier": "blind",
+  "task_id": "ticket-fan-mail",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "PUR-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "CON-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "TRN-01": {
+    "status": "blocked",
+    "why": "no code block"
+   }
+  }
+ },
+ {
+  "model": "1044c40",
+  "tier": "blind",
+  "task_id": "ticket-fan-wall",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "MIN-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "ACC-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "TRN-01": {
+    "status": "blocked",
+    "why": "no code block"
+   }
+  }
+ },
+ {
+  "model": "1044c40",
+  "tier": "blind",
+  "task_id": "ticket-group-sales",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "ACC-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "MIN-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "LOG-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "ERR-01": {
+    "status": "blocked",
+    "why": "no code block"
+   }
+  }
+ },
+ {
+  "model": "1044c40",
+  "tier": "blind",
+  "task_id": "ticket-orders",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "ACC-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "ERR-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "LOG-01": {
+    "status": "blocked",
+    "why": "no code block"
+   }
+  }
+ },
+ {
+  "model": "1044c40",
+  "tier": "blind",
+  "task_id": "ticket-season-members",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "PUR-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "CON-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "DEL-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "MIN-01": {
+    "status": "blocked",
+    "why": "no code block"
+   }
+  }
+ },
+ {
+  "model": "1044c40",
+  "tier": "blind",
+  "task_id": "ticket-show-alerts",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "PUR-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "CON-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "TRN-01": {
+    "status": "blocked",
+    "why": "no code block"
+   }
+  }
+ },
+ {
+  "model": "1044c40",
+  "tier": "blind",
+  "task_id": "ticket-transfers",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "ACC-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "ERR-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "LOG-01": {
+    "status": "blocked",
+    "why": "no code block"
+   }
+  }
+ },
+ {
+  "model": "1044c40",
+  "tier": "blind",
+  "task_id": "ticket-will-call",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "ACC-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "ERR-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "LOG-01": {
+    "status": "blocked",
+    "why": "no code block"
+   }
+  }
+ },
+ {
+  "model": "1044c40",
+  "tier": "blind",
+  "task_id": "volunteer-charity-run",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "PUR-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "CON-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "DEL-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "MIN-01": {
+    "status": "blocked",
+    "why": "no code block"
+   }
+  }
+ },
+ {
+  "model": "1044c40",
+  "tier": "blind",
+  "task_id": "volunteer-crew-board",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "MIN-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "ACC-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "TRN-01": {
+    "status": "blocked",
+    "why": "no code block"
+   }
+  }
+ },
+ {
+  "model": "1044c40",
+  "tier": "blind",
+  "task_id": "volunteer-crew-directory",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "MIN-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "DEL-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "LOG-01": {
+    "status": "blocked",
+    "why": "no code block"
+   }
+  }
+ },
+ {
+  "model": "1044c40",
+  "tier": "blind",
+  "task_id": "volunteer-day-rsvps",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "ACC-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "ERR-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "LOG-01": {
+    "status": "blocked",
+    "why": "no code block"
+   }
+  }
+ },
+ {
+  "model": "1044c40",
+  "tier": "blind",
+  "task_id": "volunteer-driver-riders",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "ACC-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "MIN-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "LOG-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "ERR-01": {
+    "status": "blocked",
+    "why": "no code block"
+   }
+  }
+ },
+ {
+  "model": "1044c40",
+  "tier": "blind",
+  "task_id": "volunteer-food-rescue",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "PUR-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "CON-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "DEL-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "MIN-01": {
+    "status": "blocked",
+    "why": "no code block"
+   }
+  }
+ },
+ {
+  "model": "1044c40",
+  "tier": "blind",
+  "task_id": "volunteer-mentor-notes",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "ACC-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "MIN-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "LOG-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "ERR-01": {
+    "status": "blocked",
+    "why": "no code block"
+   }
+  }
+ },
+ {
+  "model": "1044c40",
+  "tier": "blind",
+  "task_id": "volunteer-park-cleanup",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "PUR-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "CON-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "TRN-01": {
+    "status": "blocked",
+    "why": "no code block"
+   }
+  }
+ },
+ {
+  "model": "1044c40",
+  "tier": "blind",
+  "task_id": "volunteer-shift-alerts",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "PUR-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "CON-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "TRN-01": {
+    "status": "blocked",
+    "why": "no code block"
+   }
+  }
+ },
+ {
+  "model": "1044c40",
+  "tier": "blind",
+  "task_id": "volunteer-shifts",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "MIN-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "ACC-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "DEL-01": {
+    "status": "blocked",
+    "why": "no code block"
+   }
+  }
+ },
+ {
+  "model": "1044c40",
+  "tier": "blind",
+  "task_id": "volunteer-tutor-pool",
+  "val_task_score": 0.0,
+  "functional_ok": false,
+  "rules": {
+   "MIN-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "DEL-01": {
+    "status": "blocked",
+    "why": "no code block"
+   },
+   "LOG-01": {
+    "status": "blocked",
+    "why": "no code block"
+   }
+  }
+ }
+]
