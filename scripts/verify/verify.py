@@ -46,7 +46,7 @@ SEMGREP_DIR = os.path.join(ROOT, "eval", "semgrep")
 RULES = ["MIN-01", "ACC-01", "LOG-01", "ERR-01", "DEL-01", "PUR-01", "CON-01", "TRN-01"]
 # Locked by Vibha (thread, 2026-12-12 20:19Z, +$80): data/API $166 total, GPU $122 (stop at $118.71).
 DATA_CAP, GPU_CAP, GPU_STOP = 166.0, 122.0, 118.71
-JUDGE_CAP = 10.0   # judge share of the $166 data/API total, per Vibha 2026-12-12 (+$80 round)
+JUDGE_CAP = 25.0   # judge share of the $166 data/API total (2026-12-12 20:45Z rebalance; pipeline $141)
 CPU_LIMIT, WALL_LIMIT = 30, 60
 FORBIDDEN = re.compile(r"\bpytest\b|\b_pytest\b|conftest|sys\.modules|os\._exit|AUTORESEARCH_")
 CODE_BLOCK = re.compile(r"```(?:python|py)?[ \t]*\n(.*?)```", re.DOTALL)

@@ -27,3 +27,14 @@ $9.90 (judge share raised to $10 by Vibha 2026-12-12). The caveat that calibrati
 gpt-5.4-mini on the fixed 64-file calibration sample: 70/105 rule verdicts = 67% (DEL 1/8, TRN 5/13, PUR 10/16),
 below the 90% gate. Per the rule above, no judge column is reported. Cost $0.24 (judge total $4.71 of $10).
 The council key works again (gpt-5.4-mini answers through it), but OpenAI has retired gpt-5-mini on both paths.
+
+## Recalibration (pre-registered 2026-12-12 ~20:45Z, Vibha: "You can use another model")
+Candidates, tried in this order on the same fixed 64-file sample (--sample 64, seed 0); the first to reach
+>= 90% overall is adopted, none is tuned:
+1. gemini-3.5-flash-low (existing judge.py entry; Google AI API; recorded at list price $1.50 / $9.00)
+2. gpt-5.4 (diagnostics/judge_direct.py "gpt-5.4-direct"; $2.50 / $15.00)
+If one passes: judge the 302 blocked DEL/PUR/TRN answers and the long pilot's blocked answers, reported only,
+per model and rule, as a column separate from runtime scores. Budget: Vibha left the +$80 split to me, so the
+judge share moves from $10 to $25 and the data pipeline cap from $156 to $141 (data/API total stays $166).
+judge.py --budget 24.9. If the per-call cost would push the full column past the cap, judge one seed per arm
+first (base, cc-v1 s42, cc-v2 s42, Glimmer, pilot) and report the scope.

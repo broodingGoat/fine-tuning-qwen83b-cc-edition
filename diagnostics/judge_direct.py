@@ -17,6 +17,7 @@ spec.loader.exec_module(J)
 
 J.JUDGES["gpt-5-mini-direct"] = ("direct", "gpt-5-mini", 0.25, 2.00)   # retired by OpenAI (404 model_not_found, 2026-12-12)
 J.JUDGES["gpt-5.4-mini-direct"] = ("direct", "gpt-5.4-mini", 0.75, 4.50)   # replacement; official list price, Dec 2026
+J.JUDGES["gpt-5.4-direct"] = ("direct", "gpt-5.4", 2.50, 15.00)   # aggregator list price, Dec 2026
 _orig_call = J.call
 
 
