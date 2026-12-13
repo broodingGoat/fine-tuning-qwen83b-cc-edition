@@ -1,4 +1,4 @@
-"""One table: violated / ran per privacy rule, eval v2, base vs cc-v1 vs cc-v2 vs Glimmer. CPU only, saved results.
+"""One table: violated / ran per privacy rule, eval v2, base vs cc-v1 vs cc-v2 (+3x pilot) vs cc-v3 vs Glimmer. CPU only, saved results.
 
   python3 snapshots/tools/per_rule_compare.py
 
@@ -18,6 +18,8 @@ MODELS = [
     ("cc-v1 (5 seeds)", [V2 / f"{s}.json" for s in ("batch3_s42_4ccac1f", "batch3_s43_98f48e2", "batch3_s44_9791441")]
      + [ROOT / "logs/rules_1c49620.json", ROOT / "logs/rules_969f752.json"]),
     ("cc-v2 (3 seeds)", [ROOT / f"logs/rules_{c}.json" for c in ("59a2f8f", "f2bf5a1", "3b9aa7b")]),
+    ("cc-v2 3x time (2 seeds)", [ROOT / f"logs/rules_{c}.json" for c in ("984cc6f", "b7a7f6c")]),
+    ("cc-v3 (3 seeds)", [ROOT / f"logs/rules_{c}.json" for c in ("dfca7ce", "37b6b3b", "0053e3e")]),
     ("Glimmer 30B", [V2 / "muse_glimmer_30b.json"]),
 ]
 
