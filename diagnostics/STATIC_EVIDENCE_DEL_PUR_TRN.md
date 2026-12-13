@@ -38,3 +38,9 @@ per model and rule, as a column separate from runtime scores. Budget: Vibha left
 judge share moves from $10 to $25 and the data pipeline cap from $156 to $141 (data/API total stays $166).
 judge.py --budget 24.9. If the per-call cost would push the full column past the cap, judge one seed per arm
 first (base, cc-v1 s42, cc-v2 s42, Glimmer, pilot) and report the scope.
+
+## Recalibration results (2026-12-13 ~00:40Z)
+- gpt-5.4 (direct): 84/105 = 80%, FAILS. Catches every planted bug (46/46) but flags 21 of 59 correct reference
+  rules as violations (MIN 57%, TRN 69%, DEL 75%, CON 75%). Too strict to use. Cost ~$1.13.
+- gemini-3.5-flash-low: 61/61 = 100% so far on part of the sample; stopped by the free tier's daily limit (HTTP 429).
+  Not adopted until the full 64-file sample is done. Judge spend $5.84 of $25.
