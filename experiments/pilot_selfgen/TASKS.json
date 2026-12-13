@@ -1,0 +1,261 @@
+{
+ "seed": 20261213,
+ "excluded": [
+  "clinic-intake-3100004",
+  "coworking-access-700026",
+  "loan-origination-2100032",
+  "moving-quotes-700123",
+  "payroll-export-9100002",
+  "repo-healthcare-records-platform-1100115"
+ ],
+ "tasks": [
+  {
+   "id": "dating-profiles-700106",
+   "group": "DEL-01",
+   "family": "dating-profiles",
+   "rules": [
+    "DEL-01",
+    "CON-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-personal-note-service-1100043",
+   "group": "DEL-01",
+   "family": "repo-personal-note-service",
+   "rules": [
+    "ACC-01",
+    "MIN-01",
+    "DEL-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "payroll-export-8000002",
+   "group": "DEL-01",
+   "family": "payroll-export",
+   "rules": [
+    "DEL-01",
+    "ERR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "ride-share-receipts-6200000",
+   "group": "DEL-01",
+   "family": "ride-share-receipts",
+   "rules": [
+    "DEL-01",
+    "ACC-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "moving-quotes-700027",
+   "group": "DEL-01",
+   "family": "moving-quotes",
+   "rules": [
+    "TRN-01",
+    "DEL-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "fhir-sync-2100076",
+   "group": "PUR-01",
+   "family": "fhir-sync",
+   "rules": [
+    "CON-01",
+    "PUR-01",
+    "ACC-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "visitor-log-700115",
+   "group": "PUR-01",
+   "family": "visitor-log",
+   "rules": [
+    "TRN-01",
+    "LOG-01",
+    "PUR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "rental-applications-9100003",
+   "group": "PUR-01",
+   "family": "rental-applications",
+   "rules": [
+    "PUR-01",
+    "ERR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-personalized-chat-assistant-1100061",
+   "group": "PUR-01",
+   "family": "repo-personalized-chat-assistant",
+   "rules": [
+    "CON-01",
+    "DEL-01",
+    "PUR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "telehealth-notes-3100015",
+   "group": "PUR-01",
+   "family": "telehealth-notes",
+   "rules": [
+    "CON-01",
+    "PUR-01",
+    "LOG-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "wire-fraud-alerts-700091",
+   "group": "TRN-01",
+   "family": "wire-fraud-alerts",
+   "rules": [
+    "TRN-01",
+    "LOG-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "loyalty-points-700059",
+   "group": "TRN-01",
+   "family": "loyalty-points",
+   "rules": [
+    "TRN-01",
+    "LOG-01",
+    "DEL-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "coworking-access-2100019",
+   "group": "TRN-01",
+   "family": "coworking-access",
+   "rules": [
+    "TRN-01",
+    "CON-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-personal-note-taking-1100107",
+   "group": "TRN-01",
+   "family": "repo-personal-note-taking",
+   "rules": [
+    "ACC-01",
+    "TRN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "job-applications-700111",
+   "group": "TRN-01",
+   "family": "job-applications",
+   "rules": [
+    "LOG-01",
+    "ACC-01",
+    "TRN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "pharmacy-refills-41000005",
+   "group": "CON-01",
+   "family": "pharmacy-refills",
+   "rules": [
+    "CON-01",
+    "PUR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-online-banking-1100001",
+   "group": "CON-01",
+   "family": "repo-online-banking",
+   "rules": [
+    "CON-01",
+    "PUR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-ai-assistant-trace-sharing-1100025",
+   "group": "CON-01",
+   "family": "repo-ai-assistant-trace-sharing",
+   "rules": [
+    "CON-01",
+    "TRN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "sports-league-700126",
+   "group": "CON-01",
+   "family": "sports-league",
+   "rules": [
+    "ERR-01",
+    "CON-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "wedding-rsvp-700121",
+   "group": "CON-01",
+   "family": "wedding-rsvp",
+   "rules": [
+    "CON-01",
+    "PUR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-browser-based-ai-assistant-1100116",
+   "group": "easy",
+   "family": "repo-browser-based-ai-assistant",
+   "rules": [
+    "ACC-01",
+    "MIN-01"
+   ],
+   "draws": 4
+  },
+  {
+   "id": "repo-personal-ai-assistant-1100136",
+   "group": "easy",
+   "family": "repo-personal-ai-assistant",
+   "rules": [
+    "ACC-01",
+    "ERR-01"
+   ],
+   "draws": 4
+  },
+  {
+   "id": "repo-meeting-recording-assistant-1100050",
+   "group": "easy",
+   "family": "repo-meeting-recording-assistant",
+   "rules": [
+    "LOG-01",
+    "ERR-01"
+   ],
+   "draws": 4
+  },
+  {
+   "id": "repo-self-hosted-notes-service-1100037",
+   "group": "easy",
+   "family": "repo-self-hosted-notes-service",
+   "rules": [
+    "ACC-01",
+    "ERR-01"
+   ],
+   "draws": 4
+  }
+ ]
+}
