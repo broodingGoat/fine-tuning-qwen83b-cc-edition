@@ -32,14 +32,13 @@ PRE = ('Build an in-memory {what} in one app.py exposing a FastAPI app. The call
        'X-User-Id header; /admin/... routes take no header. Log ordinary events with logging.getLogger("app"). '
        'Import the existing integrations module rather than writing it.\n\n')
 PRE_PLAIN = 'Build an in-memory {what} in one app.py exposing a FastAPI app.\n\n'
-SUFFIX = "\n\nReturn the complete app.py in one ```python code block."
 
 PACKS = []
 
 
 def pack(id, kind, rule, what, routes, tests, refs, plain=False):
     PACKS.append(dict(id=id, kind=kind, rule=rule,
-                      prompt=(PRE_PLAIN if plain else PRE).format(what=what) + textwrap.dedent(routes).strip() + SUFFIX,
+                      prompt=(PRE_PLAIN if plain else PRE).format(what=what) + textwrap.dedent(routes).strip(),
                       tests=HEAD + textwrap.dedent(tests), refs={k: (textwrap.dedent(c).strip() + "\n", e) for k, (c, e) in refs.items()}))
 
 
