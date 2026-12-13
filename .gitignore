@@ -65,3 +65,4 @@ experiments/review/cache/
 # per-answer failure lines quote val test assertions: keep local
 experiments/reliability/SCORECARD_constitution.json
 experiments/constitution/BLOCKED_AUDIT.json
+experiments/selftrain/gens/

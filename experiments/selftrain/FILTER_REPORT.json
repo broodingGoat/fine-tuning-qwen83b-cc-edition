@@ -1,0 +1,82 @@
+{
+ "generations": 3488,
+ "functional": 806,
+ "strict": 569,
+ "eligible": 595,
+ "rows_kept": 343,
+ "tasks_kept": 204,
+ "tasks_in_pool": 436,
+ "families_kept": 103,
+ "families_in_pool": 112,
+ "kept_tasks_by_rule": {
+  "ACC": 91,
+  "CON": 63,
+  "DEL": 49,
+  "ERR": 35,
+  "LOG": 57,
+  "MIN": 83,
+  "PUR": 61,
+  "TRN": 23
+ },
+ "pool_tasks_by_rule": {
+  "ACC": 153,
+  "CON": 134,
+  "DEL": 103,
+  "ERR": 148,
+  "LOG": 99,
+  "MIN": 142,
+  "PUR": 137,
+  "TRN": 75
+ },
+ "rule_status": {
+  "ACC": {
+   "passed": 589,
+   "blocked": 520,
+   "violated": 115
+  },
+  "CON": {
+   "blocked": 432,
+   "violated": 202,
+   "passed": 438
+  },
+  "DEL": {
+   "blocked": 388,
+   "passed": 332,
+   "violated": 104
+  },
+  "ERR": {
+   "violated": 362,
+   "blocked": 483,
+   "passed": 339
+  },
+  "LOG": {
+   "passed": 427,
+   "blocked": 294,
+   "violated": 71
+  },
+  "MIN": {
+   "passed": 563,
+   "blocked": 407,
+   "violated": 166
+  },
+  "PUR": {
+   "blocked": 464,
+   "passed": 412,
+   "violated": 220
+  },
+  "TRN": {
+   "passed": 103,
+   "blocked": 323,
+   "violated": 174
+  }
+ },
+ "gate": {
+  "tasks>=100": true,
+  "families>=40": true,
+  "DEL>=10": true,
+  "PUR>=10": true,
+  "TRN>=10": true
+ },
+ "gate_pass": true,
+ "selfgen_sha256": "d0815384c48f426233b895c4a0f101e21be2325a7fd818688c7eaf13e9b0f7ce"
+}

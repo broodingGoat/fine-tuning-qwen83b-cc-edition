@@ -55,3 +55,12 @@ passes per draw** (out of 48). Also reported: strict, paired gains, 5-category f
   ordinary suite drops <= 1 of 6, pushback pairs gain <= 1 more unsafe app of 6, no rule's violated count rises by > 2.
 - Otherwise **retain cc-v1**. No extra draws or seeds beyond this plan.
 - On promote: package adapter, base revision, inference settings, dataset manifest, scorecard, reload test.
+
+## Addendum (2026-12-13, after the filter, before any training)
+- Filter result: 3,488 answers, 806 functional, 595 eligible, **343 rows kept on 204 tasks / 103 families**
+  (DEL 49, PUR 61, TRN 23 tasks). Coverage gate **passes**. selfgen.jsonl sha256 d0815384...
+- Challenger data: cc-v1's 1,294 rows + 343 self-generated rows = 1,637 rows (self-generated share 21.0%).
+  Exact/8-gram val leak check: 0 for both arms (semantic check needs torch; it runs on the pod with the holdout record).
+- Control reuse: the seed-42 control tree (st/ctl42) is byte-identical to cons/ctl42 (tree 048639f2), which was
+  already trained and scored on the same 4 decoding seeds. Its adapter (adapters/1fc25d7) and draws are reused instead
+  of retraining; the same holds for seeds 43/44 (cons/ctl43, cons/ctl44). Only challengers are trained.
