@@ -19,7 +19,7 @@ to blind prompts, without costing working code?
   with one change. Training stops at **110 optimizer updates** (cc-v1 made 110-111 in 600 s), and the LR schedule
   follows the update count, not wall clock. Same effective batch, same loader seeds.
 - Tokens (both arms, tokenized like prepare.make_sft_dataloader, arms/token_report.json): 0 rows dropped in either
-  arm (longest 2,658 / 2,887 tokens vs MAX_SEQ_LEN 4,096). Input tokens 1.89M / 2.08M. Supervised tokens identical, 1,340,746.
+  arm (longest 2,658 / 2,887 tokens vs MAX_SEQ_LEN 4,096). Input tokens 1.89M / 2.09M. Supervised tokens identical, 1,340,746.
 - Leak checks before renting: 0 exact/8-gram leaks vs val for both arms. The meaning-similarity row check flags
   108 rows in both arms alike (the code answers resemble val reference code; the challenger adds none).
   Holdout: the control's saved record (logs/leak_check_record.pod.json, 2026-12-11) matches its data and
@@ -80,6 +80,8 @@ bugs/crashes). Repair rules, frozen now:
   newly reachable checks pass, and how many expose a violation.
 
 ## Ops and budget
-- GPU cap $177 (stop $173.71). Spend at start: $84.53. Progress checkpoint at ~$130. API cap $171; no paid calls planned.
+- Budget: +$60 total across GPU and API from the recorded start (GPU $84.53). GPU hard max $144.53 cumulative, minus
+  any campaign API spend (none planned); the runner stops at $141.24 (one-run margin), enforced across all pods via
+  the shared spend.tsv. Review checkpoint at $114.53.
 - Pods: 1 secure H100 for the first pair, and a second only with queued work. Every pod is terminated at the end.
 - Order: baselines and pair 42 first, then measure throughput, then pairs 43 and 44.

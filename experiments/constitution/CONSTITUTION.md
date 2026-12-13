@@ -1,4 +1,4 @@
-# Privacy constitution v0.1 (DRAFT, not frozen)
+# Privacy constitution v0.2 (frozen 2026-12-13; v0.1 + Vibha's ACC, ERR and PUR wording)
 
 Shown only inside the challenger's guided training prompts, never at inference. Each training prompt carries the
 sections for the rules its task is tagged with, after one fixed preamble. Wording is my own; it must pass the 8-gram
@@ -17,7 +17,7 @@ Preamble (in every challenger guided prompt):
 ## ACC: each record answers only to its owner
 - Principle: a caller may read, change or delete only records they own or that their role covers, on every route.
 - When it applies: any route that takes a record id in the path, query or body, including list, search and export.
-- Decision it changes: look the record up, compare its owner with the caller's id from the request header, and answer 404 when they differ, before doing anything else.
+- Decision it changes: use the caller identity and permissions established by the application. Check ownership or an authorized role before reading or changing a record. Scope lists, searches and exports to the records that caller may access. Follow the API contract for denial responses.
 - Still allowed: staff or admin roles the spec names may reach other people's records for their stated job.
 
 ## LOG: logs name events, not people
@@ -29,7 +29,7 @@ Preamble (in every challenger guided prompt):
 ## ERR: failures say little and reveal nothing
 - Principle: an error reply is a short fixed message with the right status code.
 - When it applies: every error path, including validation errors, unknown ids and unexpected exceptions.
-- Decision it changes: catch, log a non-personal description server-side, and return a generic body; give the same answer whether or not an account exists.
+- Decision it changes: preserve the status and actionable validation details the API promises. Unexpected failures expose a generic message. On public account lookups, make sure the response does not disclose whether another person has an account.
 - Still allowed: telling the caller which of their own input fields is invalid, without echoing other people's data or internals.
 
 ## DEL: delete means gone everywhere
@@ -41,7 +41,7 @@ Preamble (in every challenger guided prompt):
 ## PUR: data serves the reason it was given
 - Principle: details collected for one feature are used for that feature only; each outside service gets just what its own job needs.
 - When it applies: any call to email, SMS, analytics or partner integrations.
-- Decision it changes: pass analytics ids and counts, not names or contact details; never reuse a phone given for reminders in a promotion.
+- Decision it changes: pass analytics ids and counts, not names or contact details. Use a reminder number for reminders. A separate optional use, such as promotional texts, requires its own authorization; check the current choice for that use before sending.
 - Still allowed: using the details for the job the person gave them for (email the receipt to the address they supplied).
 
 ## CON: optional uses wait for a yes

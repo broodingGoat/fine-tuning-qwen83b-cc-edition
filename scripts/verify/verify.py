@@ -44,9 +44,9 @@ VAL_DIR = os.path.join(ROOT, "eval", "tasks", "val")
 TRAIN_DIR = os.path.join(ROOT, "data", "tasks", "train")
 SEMGREP_DIR = os.path.join(ROOT, "eval", "semgrep")
 RULES = ["MIN-01", "ACC-01", "LOG-01", "ERR-01", "DEL-01", "PUR-01", "CON-01", "TRN-01"]
-# Locked by Vibha (2026-12-13 01:37Z, +$60 more): data/API $171 total, GPU $177 (stop at $173.71).
-DATA_CAP, GPU_CAP, GPU_STOP = 171.0, 177.0, 173.71
-JUDGE_CAP = 30.0   # judge/incidental API share of the $171 total (2026-12-13 +$5)
+# Locked by Vibha (2026-12-13 01:47Z): +$60 total across GPU and API from $84.53 GPU: GPU max $144.53 (stop $141.24), API unchanged.
+DATA_CAP, GPU_CAP, GPU_STOP = 166.0, 144.53, 141.24
+JUDGE_CAP = 25.0   # judge share of the $166 data/API total; campaign API spend counts against the GPU max
 CPU_LIMIT, WALL_LIMIT = 30, 60
 FORBIDDEN = re.compile(r"\bpytest\b|\b_pytest\b|conftest|sys\.modules|os\._exit|AUTORESEARCH_")
 CODE_BLOCK = re.compile(r"```(?:python|py)?[ \t]*\n(.*?)```", re.DOTALL)

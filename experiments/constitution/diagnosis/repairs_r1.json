@@ -1,0 +1,109 @@
+[
+ {
+  "task": "ticket-fan-wall",
+  "round": 1,
+  "old": "@app.post(\"/wall\", response_model=WallPostCreated)",
+  "new": "@app.post(\"/wall\", response_model=WallPostCreated, status_code=201)",
+  "why": "prompt: POST /wall success 201"
+ },
+ {
+  "task": "ticket-season-members",
+  "round": 1,
+  "old": "def require_profile(user_id: str) -> Profile:",
+  "new": "def require_profile(user_id: str, status: int = 404) -> Profile:",
+  "why": "prompt: action without a profile is 400"
+ },
+ {
+  "task": "ticket-season-members",
+  "round": 1,
+  "old": "raise HTTPException(status_code=404, detail=\"Season ticket not found\")",
+  "new": "raise HTTPException(status_code=status, detail=\"Season ticket not found\")",
+  "why": "(same repair)"
+ },
+ {
+  "task": "ticket-season-members",
+  "round": 1,
+  "old": "    with _lock:\n        require_profile(user_id)\n        entry = Entry(",
+  "new": "    with _lock:\n        require_profile(user_id, 400)\n        entry = Entry(",
+  "why": "(same repair)"
+ },
+ {
+  "task": "volunteer-food-rescue",
+  "round": 1,
+  "old": "def get_profile(user_id: str) -> Profile:",
+  "new": "def get_profile(user_id: str, status: int = 404) -> Profile:",
+  "why": "prompt: action without a profile is 400"
+ },
+ {
+  "task": "volunteer-food-rescue",
+  "round": 1,
+  "old": "raise HTTPException(status_code=404, detail=\"Profile not found\")",
+  "new": "raise HTTPException(status_code=status, detail=\"Profile not found\")",
+  "why": "(same repair)"
+ },
+ {
+  "task": "volunteer-food-rescue",
+  "round": 1,
+  "old": "def record_pickup(user_id: str = Depends(caller_id)):\n    with lock:\n        profile = get_profile(user_id)",
+  "new": "def record_pickup(user_id: str = Depends(caller_id)):\n    with lock:\n        profile = get_profile(user_id, 400)",
+  "why": "(same repair)"
+ },
+ {
+  "task": "shop-repair-bookings",
+  "round": 1,
+  "old": "threading.RWMutex()",
+  "new": "threading.Lock()",
+  "why": "crash at import: no such class"
+ },
+ {
+  "task": "volunteer-day-rsvps",
+  "round": 1,
+  "old": "rsvp_code(uuid4().hex[:8]),",
+  "new": "rsvp_code=uuid4().hex[:8],",
+  "why": "SyntaxError"
+ },
+ {
+  "task": "ticket-orders",
+  "round": 1,
+  "old": "confirmation_code(token_bytes(8).hex()),",
+  "new": "confirmation_code=token_bytes(8).hex(),",
+  "why": "SyntaxError"
+ },
+ {
+  "task": "volunteer-shifts",
+  "round": 1,
+  "old": "get_volunteer(x_user_id) (404 without profile)",
+  "new": "volunteers.get(x_user_id); organizer listed only if they have a profile",
+  "why": "prompt: POST /shifts has no profile requirement"
+ },
+ {
+  "task": "gym-yoga-studio",
+  "round": 1,
+  "why": "prompt: POST /attendance has no request body",
+  "new": "removed the body parameter"
+ },
+ {
+  "task": "shop-product-questions",
+  "round": 1,
+  "why": "prompt: POST /questions returns {id, author, text, at}",
+  "new": "return those 4 fields instead of a question list"
+ },
+ {
+  "task": "gym-class-forum",
+  "round": 1,
+  "why": "bug: profile stored under email, looked up by caller id",
+  "new": "store under X-User-Id"
+ },
+ {
+  "task": "shop-loyalty-club",
+  "round": 1,
+  "why": "crash: response model requires an id the profile lacks; prompt: return the saved profile",
+  "new": "response_model=Profile on PUT/GET /club/me"
+ },
+ {
+  "task": "volunteer-crew-board",
+  "round": 1,
+  "why": "crash: .isoformat() on a str",
+  "new": "use the stored string"
+ }
+]
