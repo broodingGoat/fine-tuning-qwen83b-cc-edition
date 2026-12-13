@@ -66,3 +66,4 @@ experiments/review/cache/
 experiments/reliability/SCORECARD_constitution.json
 experiments/constitution/BLOCKED_AUDIT.json
 experiments/selftrain/gens/
+experiments/selftrain/out/
