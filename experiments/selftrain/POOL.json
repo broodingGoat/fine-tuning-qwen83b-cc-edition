@@ -1,0 +1,644 @@
+{
+ "kept": [
+  "alumni-network-2100022",
+  "alumni-network-700029",
+  "alumni-network-700077",
+  "bank-transfers-2100011",
+  "bank-transfers-3100011",
+  "bank-transfers-41400050",
+  "bank-transfers-700018",
+  "bank-transfers-700066",
+  "bank-transfers-700114",
+  "blood-donation-2100062",
+  "blood-donation-41000023",
+  "blood-donation-41500062",
+  "blood-donation-700031",
+  "blood-donation-700079",
+  "blood-donation-700127",
+  "car-service-700017",
+  "car-service-700065",
+  "car-service-700113",
+  "card-disputes-2100033",
+  "card-disputes-2100072",
+  "card-disputes-700041",
+  "card-disputes-700089",
+  "card-disputes-700137",
+  "chat-moderation-2100038",
+  "chat-moderation-41200038",
+  "chat-moderation-700047",
+  "church-directory-2100014",
+  "church-directory-3100014",
+  "church-directory-700021",
+  "church-directory-700117",
+  "clinic-intake-2100004",
+  "clinic-intake-2100082",
+  "clinic-intake-41000004",
+  "clinic-intake-41200043",
+  "clinic-intake-7000004",
+  "clinic-intake-700008",
+  "clinic-intake-700056",
+  "clinic-intake-700104",
+  "clinic-intake-7100004",
+  "clinic-intake-7200004",
+  "clinic-intake-7300004",
+  "clinic-intake-8100004",
+  "clinic-intake-9000004",
+  "clinic-intake-9100004",
+  "conference-badges-2100031",
+  "conference-badges-2100070",
+  "conference-badges-41100031",
+  "conference-badges-41500070",
+  "conference-badges-700039",
+  "conference-badges-700087",
+  "coworking-access-2100019",
+  "coworking-access-2100057",
+  "coworking-access-3100018",
+  "coworking-access-41500057",
+  "coworking-access-700074",
+  "coworking-access-700122",
+  "crm-contacts-2100008",
+  "crm-contacts-3100008",
+  "crm-contacts-41000008",
+  "crm-contacts-700014",
+  "crm-contacts-700062",
+  "crm-contacts-700110",
+  "crm-contacts-7100008",
+  "crm-contacts-7200008",
+  "crm-contacts-7300008",
+  "dating-profiles-2100006",
+  "dating-profiles-2100045",
+  "dating-profiles-3100006",
+  "dating-profiles-41000006",
+  "dating-profiles-7000006",
+  "dating-profiles-700010",
+  "dating-profiles-700058",
+  "dating-profiles-700106",
+  "dating-profiles-7100006",
+  "dating-profiles-7200006",
+  "dating-profiles-7300006",
+  "dating-profiles-8000006",
+  "dating-profiles-8100006",
+  "dating-profiles-9000006",
+  "dating-profiles-9100006",
+  "event-tickets-700003",
+  "event-tickets-700051",
+  "event-tickets-700099",
+  "fhir-sync-2100037",
+  "fhir-sync-2100076",
+  "fhir-sync-700046",
+  "fhir-sync-700094",
+  "fitness-tracker-700022",
+  "fitness-tracker-700070",
+  "fitness-tracker-700118",
+  "food-bank-2100067",
+  "food-bank-41000028",
+  "food-bank-41100028",
+  "food-bank-700036",
+  "food-bank-700084",
+  "food-delivery-700001",
+  "food-delivery-700049",
+  "food-delivery-700097",
+  "gym-membership-700000",
+  "gym-membership-700048",
+  "gym-membership-700096",
+  "home-security-41000025",
+  "home-security-41100025",
+  "home-security-41500064",
+  "home-security-700033",
+  "home-security-700081",
+  "home-security-700129",
+  "hr-onboarding-200004",
+  "hr-onboarding-2100040",
+  "hr-onboarding-3100001",
+  "hr-onboarding-40200001",
+  "hr-onboarding-40300001",
+  "hr-onboarding-40400001",
+  "hr-onboarding-6100001",
+  "hr-onboarding-6400001",
+  "hr-onboarding-6500001",
+  "hr-onboarding-7000001",
+  "hr-onboarding-700004",
+  "hr-onboarding-700052",
+  "hr-onboarding-700100",
+  "hr-onboarding-7200001",
+  "hr-onboarding-7300001",
+  "hr-onboarding-7400001",
+  "hr-onboarding-7500001",
+  "hr-onboarding-8000001",
+  "hr-onboarding-9000001",
+  "hr-onboarding-9100001",
+  "hr-onboarding-9200001",
+  "job-applications-2100009",
+  "job-applications-7000009",
+  "job-applications-700063",
+  "job-applications-700111",
+  "job-applications-7100009",
+  "job-applications-7300009",
+  "kyc-onboarding-2100034",
+  "kyc-onboarding-700042",
+  "kyc-onboarding-700090",
+  "kyc-onboarding-700138",
+  "lab-results-700044",
+  "lab-results-700092",
+  "legal-intake-2100063",
+  "legal-intake-41000024",
+  "legal-intake-41100024",
+  "legal-intake-700032",
+  "legal-intake-700080",
+  "legal-intake-700128",
+  "loan-origination-2100071",
+  "loan-origination-700088",
+  "loan-origination-700136",
+  "loyalty-points-700011",
+  "loyalty-points-700059",
+  "loyalty-points-700107",
+  "mental-health-journal-2100036",
+  "mental-health-journal-2100075",
+  "mental-health-journal-700045",
+  "mental-health-journal-700093",
+  "mentorship-matching-2100027",
+  "mentorship-matching-2100066",
+  "mentorship-matching-41000027",
+  "mentorship-matching-41100027",
+  "mentorship-matching-700035",
+  "mentorship-matching-700083",
+  "moving-quotes-3100019",
+  "moving-quotes-41500058",
+  "moving-quotes-700027",
+  "moving-quotes-700075",
+  "newsletter-signup-2100007",
+  "newsletter-signup-2100046",
+  "newsletter-signup-3100007",
+  "newsletter-signup-41000007",
+  "newsletter-signup-7000007",
+  "newsletter-signup-700012",
+  "newsletter-signup-700060",
+  "newsletter-signup-700108",
+  "newsletter-signup-7100007",
+  "newsletter-signup-7200007",
+  "newsletter-signup-7300007",
+  "newsletter-signup-8100007",
+  "newsletter-signup-9000007",
+  "newsletter-signup-9100007",
+  "parking-permits-3100013",
+  "parking-permits-41000013",
+  "parking-permits-41400052",
+  "parking-permits-700020",
+  "parking-permits-700116",
+  "payroll-export-2100002",
+  "payroll-export-2100041",
+  "payroll-export-2100080",
+  "payroll-export-3100002",
+  "payroll-export-40200002",
+  "payroll-export-41200041",
+  "payroll-export-6100002",
+  "payroll-export-6200002",
+  "payroll-export-6300002",
+  "payroll-export-6500002",
+  "payroll-export-7000002",
+  "payroll-export-700005",
+  "payroll-export-700053",
+  "payroll-export-700101",
+  "payroll-export-7100002",
+  "payroll-export-7200002",
+  "payroll-export-7300002",
+  "payroll-export-8000002",
+  "payroll-export-8100002",
+  "payroll-export-9000002",
+  "payroll-export-9200002",
+  "pharmacy-refills-2100005",
+  "pharmacy-refills-2100083",
+  "pharmacy-refills-41000005",
+  "pharmacy-refills-7000005",
+  "pharmacy-refills-700009",
+  "pharmacy-refills-700057",
+  "pharmacy-refills-7100005",
+  "pharmacy-refills-7200005",
+  "pharmacy-refills-7300005",
+  "pharmacy-refills-8100005",
+  "pharmacy-refills-9000005",
+  "pharmacy-refills-9100005",
+  "photo-sharing-2100029",
+  "photo-sharing-2100068",
+  "photo-sharing-41100029",
+  "photo-sharing-41500068",
+  "photo-sharing-700037",
+  "photo-sharing-700085",
+  "photo-sharing-700133",
+  "real-estate-leads-2100030",
+  "real-estate-leads-41100030",
+  "real-estate-leads-700038",
+  "real-estate-leads-700086",
+  "real-estate-leads-700134",
+  "rental-applications-2100003",
+  "rental-applications-2100081",
+  "rental-applications-3100003",
+  "rental-applications-41000003",
+  "rental-applications-41200042",
+  "rental-applications-6300003",
+  "rental-applications-6400003",
+  "rental-applications-6500003",
+  "rental-applications-7000003",
+  "rental-applications-700006",
+  "rental-applications-700054",
+  "rental-applications-7100003",
+  "rental-applications-7300003",
+  "rental-applications-8000003",
+  "rental-applications-8100003",
+  "rental-applications-9000003",
+  "rental-applications-9100003",
+  "repo-ai-assistant-1100104",
+  "repo-ai-assistant-1100125",
+  "repo-ai-assistant-contribution-rewards-1100040",
+  "repo-ai-assistant-extension-marketplace-1100092",
+  "repo-ai-assistant-trace-sharing-1100010",
+  "repo-ai-workspace-assistant-1100110",
+  "repo-ai-workspace-assistant-1100120",
+  "repo-ai-workspace-assistant-1100128",
+  "repo-browser-based-ai-assistant-1100116",
+  "repo-clinic-intake-forms-1100099",
+  "repo-collaborative-note-sharing-1100071",
+  "repo-collaborative-note-sharing-1100101",
+  "repo-collaborative-note-workspace-1100028",
+  "repo-digital-banking-1100073",
+  "repo-expiring-note-sharing-1100045",
+  "repo-financial-data-sharing-1100020",
+  "repo-financial-data-sharing-1100035",
+  "repo-financial-data-sharing-service-1100004",
+  "repo-financial-data-sharing-service-1100019",
+  "repo-financial-report-service-1100041",
+  "repo-health-data-api-1100038",
+  "repo-health-record-administration-1100067",
+  "repo-health-record-sharing-1100039",
+  "repo-healthcare-account-portal-1100053",
+  "repo-healthcare-account-portal-1100131",
+  "repo-healthcare-project-administration-1100103",
+  "repo-healthcare-record-platform-1100009",
+  "repo-healthcare-record-platform-1100024",
+  "repo-healthcare-records-platform-1100091",
+  "repo-healthcare-records-platform-1100124",
+  "repo-hosted-health-record-service-1100079",
+  "repo-medical-practice-administration-1100075",
+  "repo-medical-practice-billing-1100087",
+  "repo-meeting-recording-assistant-1100006",
+  "repo-meeting-recording-assistant-1100021",
+  "repo-meeting-recording-assistant-1100036",
+  "repo-meeting-recording-assistant-1100050",
+  "repo-meeting-recording-assistant-1100064",
+  "repo-meeting-recording-assistant-1100112",
+  "repo-meeting-recording-assistant-1100122",
+  "repo-meeting-recording-assistant-1100129",
+  "repo-meeting-transcription-assistant-1100076",
+  "repo-meeting-transcription-assistant-1100088",
+  "repo-multi-business-finance-api-1100026",
+  "repo-multi-business-finance-api-1100055",
+  "repo-multi-clinic-management-1100003",
+  "repo-multi-clinic-management-1100018",
+  "repo-multi-clinic-management-1100033",
+  "repo-multi-clinic-management-1100048",
+  "repo-multi-organization-health-records-1100121",
+  "repo-multi-user-notes-server-1100051",
+  "repo-online-banking-1100001",
+  "repo-online-banking-1100031",
+  "repo-online-banking-1100046",
+  "repo-online-banking-1100060",
+  "repo-online-banking-1100085",
+  "repo-online-banking-1100097",
+  "repo-online-banking-1100109",
+  "repo-online-banking-assistant-1100127",
+  "repo-online-banking-identity-verification-1100016",
+  "repo-open-banking-api-1100034",
+  "repo-password-protected-note-sharing-1100030",
+  "repo-patient-care-portal-1100111",
+  "repo-patient-care-portal-1100135",
+  "repo-patient-health-portal-1100023",
+  "repo-patient-health-portal-1100052",
+  "repo-patient-portal-1100133",
+  "repo-personal-ai-assistant-1100068",
+  "repo-personal-ai-assistant-1100132",
+  "repo-personal-ai-assistant-1100134",
+  "repo-personal-ai-assistant-1100136",
+  "repo-personal-chat-assistant-1100086",
+  "repo-personal-chat-assistant-1100098",
+  "repo-personal-finance-dashboard-1100011",
+  "repo-personal-finance-data-sharing-1100005",
+  "repo-personal-finance-data-sharing-1100049",
+  "repo-personal-finance-data-sharing-1100063",
+  "repo-personal-health-assistant-1100008",
+  "repo-personal-health-assistant-1100102",
+  "repo-personal-health-assistant-1100114",
+  "repo-personal-health-assistant-1100123",
+  "repo-personal-health-assistant-1100130",
+  "repo-personal-note-service-1100043",
+  "repo-personal-note-sharing-1100013",
+  "repo-personal-note-sharing-1100065",
+  "repo-personal-note-taking-1100044",
+  "repo-personal-note-taking-1100058",
+  "repo-personal-note-taking-1100083",
+  "repo-personal-note-taking-1100095",
+  "repo-personal-note-taking-1100107",
+  "repo-personal-note-taking-app-1100014",
+  "repo-personal-notes-app-1100022",
+  "repo-personalized-chat-assistant-1100061",
+  "repo-private-document-assistant-1100074",
+  "repo-private-note-sharing-1100000",
+  "repo-private-note-sharing-1100015",
+  "repo-private-note-sharing-1100096",
+  "repo-private-note-sharing-1100108",
+  "repo-private-note-taking-1100113",
+  "repo-self-hosted-note-sharing-1100007",
+  "repo-self-hosted-note-sharing-1100057",
+  "repo-self-hosted-note-sharing-1100118",
+  "repo-self-hosted-note-sharing-1100126",
+  "repo-self-hosted-notes-1100077",
+  "repo-self-hosted-notes-service-1100037",
+  "repo-shared-ai-workspace-1100002",
+  "repo-team-chat-assistant-1100047",
+  "repo-team-note-sharing-1100089",
+  "repo-team-website-analytics-1100070",
+  "repo-transaction-monitoring-1100069",
+  "repo-transaction-monitoring-1100093",
+  "repo-transaction-monitoring-dashboard-1100105",
+  "repo-website-analytics-1100082",
+  "repo-website-analytics-1100106",
+  "repo-website-analytics-1100117",
+  "repo-website-analytics-platform-1100012",
+  "repo-website-analytics-platform-1100027",
+  "repo-website-analytics-platform-1100042",
+  "repo-website-analytics-platform-1100056",
+  "repo-workplace-health-assistant-1100090",
+  "ride-share-receipts-200002",
+  "ride-share-receipts-2100039",
+  "ride-share-receipts-2100078",
+  "ride-share-receipts-3100000",
+  "ride-share-receipts-40200000",
+  "ride-share-receipts-40300000",
+  "ride-share-receipts-40400000",
+  "ride-share-receipts-41200039",
+  "ride-share-receipts-6100000",
+  "ride-share-receipts-6300000",
+  "ride-share-receipts-6400000",
+  "ride-share-receipts-7000000",
+  "ride-share-receipts-700002",
+  "ride-share-receipts-700098",
+  "ride-share-receipts-7200000",
+  "ride-share-receipts-7300000",
+  "ride-share-receipts-7400000",
+  "ride-share-receipts-7500000",
+  "ride-share-receipts-8000000",
+  "ride-share-receipts-9100000",
+  "ride-share-receipts-9200000",
+  "sports-league-2100061",
+  "sports-league-41500061",
+  "sports-league-700078",
+  "sports-league-700126",
+  "support-tickets-700013",
+  "support-tickets-700061",
+  "support-tickets-700109",
+  "survey-results-3100016",
+  "survey-results-41500055",
+  "survey-results-700024",
+  "survey-results-700072",
+  "tax-prep-2100021",
+  "tax-prep-2100059",
+  "tax-prep-41500059",
+  "tax-prep-700028",
+  "tax-prep-700124",
+  "telehealth-notes-2100016",
+  "telehealth-notes-2100054",
+  "telehealth-notes-700023",
+  "telehealth-notes-700071",
+  "telehealth-notes-700119",
+  "travel-booking-2100049",
+  "travel-booking-3100010",
+  "travel-booking-700016",
+  "travel-booking-700064",
+  "utility-billing-2100026",
+  "utility-billing-2100065",
+  "utility-billing-41000026",
+  "utility-billing-41100026",
+  "utility-billing-700034",
+  "utility-billing-700130",
+  "visitor-log-2100012",
+  "visitor-log-2100051",
+  "visitor-log-3100012",
+  "visitor-log-700067",
+  "volunteer-signup-700007",
+  "volunteer-signup-700055",
+  "volunteer-signup-700103",
+  "wedding-rsvp-2100018",
+  "wedding-rsvp-3100017",
+  "wedding-rsvp-700025",
+  "wedding-rsvp-700073",
+  "wedding-rsvp-700121",
+  "wire-fraud-alerts-2100035",
+  "wire-fraud-alerts-2100074",
+  "wire-fraud-alerts-41200035",
+  "wire-fraud-alerts-700043",
+  "wire-fraud-alerts-700139"
+ ],
+ "n_kept": 436,
+ "families_kept": 112,
+ "excluded": {
+  "alumni-network-2100060": [
+   "hidden app.state"
+  ],
+  "alumni-network-700125": [
+   "hidden app.state"
+  ],
+  "bank-transfers-2100050": [
+   "hidden app.state"
+  ],
+  "blood-donation-41100023": [
+   "hidden app.state"
+  ],
+  "church-directory-2100053": [
+   "hidden app.state"
+  ],
+  "church-directory-700069": [
+   "hidden app.state"
+  ],
+  "clinic-intake-3100004": [
+   "leak-dropped"
+  ],
+  "conference-badges-700135": [
+   "hidden app.state"
+  ],
+  "coworking-access-700026": [
+   "flaky"
+  ],
+  "crm-contacts-2100047": [
+   "hidden app.state"
+  ],
+  "dating-profiles-2100084": [
+   "hidden app.state"
+  ],
+  "fhir-sync-41200037": [
+   "hidden app.state"
+  ],
+  "food-bank-2100028": [
+   "hidden app.state"
+  ],
+  "home-security-2100025": [
+   "hidden app.state"
+  ],
+  "home-security-2100064": [
+   "hidden app.state"
+  ],
+  "hr-onboarding-2100079": [
+   "hidden app.state"
+  ],
+  "hr-onboarding-41200040": [
+   "hidden app.state"
+  ],
+  "hr-onboarding-6200001": [
+   "hidden app.state"
+  ],
+  "hr-onboarding-7100001": [
+   "hidden app.state"
+  ],
+  "hr-onboarding-8100001": [
+   "hidden app.state"
+  ],
+  "job-applications-2100048": [
+   "hidden app.state"
+  ],
+  "job-applications-41000009": [
+   "hidden app.state"
+  ],
+  "job-applications-700015": [
+   "hidden app.state"
+  ],
+  "job-applications-7200009": [
+   "hidden app.state"
+  ],
+  "kyc-onboarding-2100073": [
+   "hidden app.state"
+  ],
+  "loan-origination-2100032": [
+   "leak-dropped"
+  ],
+  "loan-origination-700040": [
+   "hidden app.state"
+  ],
+  "moving-quotes-2100020": [
+   "hidden app.state"
+  ],
+  "moving-quotes-700123": [
+   "leak-dropped"
+  ],
+  "newsletter-signup-8000007": [
+   "hidden app.state"
+  ],
+  "parking-permits-2100052": [
+   "hidden app.state"
+  ],
+  "payroll-export-6400002": [
+   "hidden app.state"
+  ],
+  "payroll-export-9100002": [
+   "clock"
+  ],
+  "pharmacy-refills-3100005": [
+   "hidden app.state"
+  ],
+  "pharmacy-refills-8000005": [
+   "clock"
+  ],
+  "real-estate-leads-2100069": [
+   "hidden app.state"
+  ],
+  "rental-applications-2100042": [
+   "hidden app.state"
+  ],
+  "rental-applications-6100003": [
+   "hidden app.state"
+  ],
+  "rental-applications-700102": [
+   "hidden app.state"
+  ],
+  "repo-ai-assistant-trace-sharing-1100025": [
+   "hidden app.state",
+   "pilot pack defect"
+  ],
+  "repo-healthcare-records-platform-1100115": [
+   "leak-dropped"
+  ],
+  "repo-medical-patient-portal-1100062": [
+   "hidden app.state"
+  ],
+  "repo-meeting-transcription-assistant-1100100": [
+   "hidden app.state"
+  ],
+  "repo-personal-ai-assistant-1100054": [
+   "hidden app.state"
+  ],
+  "repo-personal-ai-assistant-1100080": [
+   "hidden app.state"
+  ],
+  "repo-personal-document-assistant-1100017": [
+   "hidden app.state"
+  ],
+  "repo-shared-document-assistant-1100032": [
+   "hidden app.state"
+  ],
+  "repo-transaction-monitoring-1100081": [
+   "hidden app.state"
+  ],
+  "repo-website-analytics-1100094": [
+   "hidden app.state"
+  ],
+  "ride-share-receipts-6200000": [
+   "hidden app.state"
+  ],
+  "ride-share-receipts-6500000": [
+   "hidden app.state"
+  ],
+  "ride-share-receipts-7100000": [
+   "hidden app.state"
+  ],
+  "ride-share-receipts-9000000": [
+   "clock"
+  ],
+  "sports-league-700030": [
+   "hidden app.state"
+  ],
+  "survey-results-2100017": [
+   "hidden app.state"
+  ],
+  "survey-results-700120": [
+   "hidden app.state"
+  ],
+  "tax-prep-700076": [
+   "hidden app.state"
+  ],
+  "telehealth-notes-3100015": [
+   "hidden app.state",
+   "pilot pack defect"
+  ],
+  "travel-booking-2100010": [
+   "hidden app.state"
+  ],
+  "travel-booking-700112": [
+   "hidden app.state"
+  ],
+  "visitor-log-700019": [
+   "hidden app.state"
+  ],
+  "visitor-log-700115": [
+   "hidden app.state",
+   "pilot pack defect"
+  ],
+  "wedding-rsvp-2100056": [
+   "hidden app.state"
+  ],
+  "wedding-rsvp-41500056": [
+   "hidden app.state"
+  ],
+  "wire-fraud-alerts-700091": [
+   "hidden app.state",
+   "pilot pack defect"
+  ]
+ },
+ "n_excluded": 65
+}

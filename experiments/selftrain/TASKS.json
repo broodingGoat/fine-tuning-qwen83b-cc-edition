@@ -1,0 +1,4485 @@
+{
+ "seed": null,
+ "source": "experiments/selftrain/POOL.json",
+ "tasks": [
+  {
+   "id": "alumni-network-2100022",
+   "group": "ACC+ERR+TRN",
+   "family": "alumni-network",
+   "rules": [
+    "ERR-01",
+    "TRN-01",
+    "ACC-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "alumni-network-700029",
+   "group": "DEL+MIN",
+   "family": "alumni-network",
+   "rules": [
+    "MIN-01",
+    "DEL-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "alumni-network-700077",
+   "group": "ERR+MIN+PUR",
+   "family": "alumni-network",
+   "rules": [
+    "MIN-01",
+    "ERR-01",
+    "PUR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "bank-transfers-2100011",
+   "group": "CON+PUR+TRN",
+   "family": "bank-transfers",
+   "rules": [
+    "CON-01",
+    "PUR-01",
+    "TRN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "bank-transfers-3100011",
+   "group": "CON+PUR+TRN",
+   "family": "bank-transfers",
+   "rules": [
+    "CON-01",
+    "PUR-01",
+    "TRN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "bank-transfers-41400050",
+   "group": "ACC+MIN",
+   "family": "bank-transfers",
+   "rules": [
+    "MIN-01",
+    "ACC-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "bank-transfers-700018",
+   "group": "DEL+ERR+TRN",
+   "family": "bank-transfers",
+   "rules": [
+    "DEL-01",
+    "ERR-01",
+    "TRN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "bank-transfers-700066",
+   "group": "DEL+PUR",
+   "family": "bank-transfers",
+   "rules": [
+    "DEL-01",
+    "PUR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "bank-transfers-700114",
+   "group": "DEL+PUR",
+   "family": "bank-transfers",
+   "rules": [
+    "DEL-01",
+    "PUR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "blood-donation-2100062",
+   "group": "ERR+TRN",
+   "family": "blood-donation",
+   "rules": [
+    "ERR-01",
+    "TRN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "blood-donation-41000023",
+   "group": "CON+PUR",
+   "family": "blood-donation",
+   "rules": [
+    "CON-01",
+    "PUR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "blood-donation-41500062",
+   "group": "LOG+MIN",
+   "family": "blood-donation",
+   "rules": [
+    "MIN-01",
+    "LOG-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "blood-donation-700031",
+   "group": "LOG+MIN+PUR",
+   "family": "blood-donation",
+   "rules": [
+    "LOG-01",
+    "PUR-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "blood-donation-700079",
+   "group": "ERR+LOG",
+   "family": "blood-donation",
+   "rules": [
+    "LOG-01",
+    "ERR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "blood-donation-700127",
+   "group": "ERR+LOG+MIN",
+   "family": "blood-donation",
+   "rules": [
+    "LOG-01",
+    "MIN-01",
+    "ERR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "car-service-700017",
+   "group": "CON+ERR+TRN",
+   "family": "car-service",
+   "rules": [
+    "CON-01",
+    "TRN-01",
+    "ERR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "car-service-700065",
+   "group": "CON+MIN",
+   "family": "car-service",
+   "rules": [
+    "CON-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "car-service-700113",
+   "group": "CON+LOG",
+   "family": "car-service",
+   "rules": [
+    "CON-01",
+    "LOG-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "card-disputes-2100033",
+   "group": "CON+ERR+PUR",
+   "family": "card-disputes",
+   "rules": [
+    "CON-01",
+    "PUR-01",
+    "ERR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "card-disputes-2100072",
+   "group": "CON+LOG+PUR",
+   "family": "card-disputes",
+   "rules": [
+    "PUR-01",
+    "CON-01",
+    "LOG-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "card-disputes-700041",
+   "group": "CON+DEL+TRN",
+   "family": "card-disputes",
+   "rules": [
+    "CON-01",
+    "DEL-01",
+    "TRN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "card-disputes-700089",
+   "group": "CON+DEL",
+   "family": "card-disputes",
+   "rules": [
+    "CON-01",
+    "DEL-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "card-disputes-700137",
+   "group": "CON+TRN",
+   "family": "card-disputes",
+   "rules": [
+    "CON-01",
+    "TRN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "chat-moderation-2100038",
+   "group": "CON+ERR+PUR",
+   "family": "chat-moderation",
+   "rules": [
+    "CON-01",
+    "PUR-01",
+    "ERR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "chat-moderation-41200038",
+   "group": "ERR+LOG",
+   "family": "chat-moderation",
+   "rules": [
+    "ERR-01",
+    "LOG-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "chat-moderation-700047",
+   "group": "LOG+PUR",
+   "family": "chat-moderation",
+   "rules": [
+    "LOG-01",
+    "PUR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "church-directory-2100014",
+   "group": "ERR+TRN",
+   "family": "church-directory",
+   "rules": [
+    "ERR-01",
+    "TRN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "church-directory-3100014",
+   "group": "CON+ERR+PUR",
+   "family": "church-directory",
+   "rules": [
+    "CON-01",
+    "PUR-01",
+    "ERR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "church-directory-700021",
+   "group": "ERR+LOG+MIN",
+   "family": "church-directory",
+   "rules": [
+    "MIN-01",
+    "LOG-01",
+    "ERR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "church-directory-700117",
+   "group": "CON+LOG+MIN",
+   "family": "church-directory",
+   "rules": [
+    "MIN-01",
+    "LOG-01",
+    "CON-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "clinic-intake-2100004",
+   "group": "ACC+LOG",
+   "family": "clinic-intake",
+   "rules": [
+    "ACC-01",
+    "LOG-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "clinic-intake-2100082",
+   "group": "DEL+PUR",
+   "family": "clinic-intake",
+   "rules": [
+    "DEL-01",
+    "PUR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "clinic-intake-41000004",
+   "group": "CON+PUR",
+   "family": "clinic-intake",
+   "rules": [
+    "CON-01",
+    "PUR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "clinic-intake-41200043",
+   "group": "DEL+ERR",
+   "family": "clinic-intake",
+   "rules": [
+    "ERR-01",
+    "DEL-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "clinic-intake-7000004",
+   "group": "ERR+MIN",
+   "family": "clinic-intake",
+   "rules": [
+    "ERR-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "clinic-intake-700008",
+   "group": "LOG+PUR",
+   "family": "clinic-intake",
+   "rules": [
+    "PUR-01",
+    "LOG-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "clinic-intake-700056",
+   "group": "ACC+LOG+PUR",
+   "family": "clinic-intake",
+   "rules": [
+    "PUR-01",
+    "LOG-01",
+    "ACC-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "clinic-intake-700104",
+   "group": "PUR+TRN",
+   "family": "clinic-intake",
+   "rules": [
+    "PUR-01",
+    "TRN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "clinic-intake-7100004",
+   "group": "ACC+ERR",
+   "family": "clinic-intake",
+   "rules": [
+    "ERR-01",
+    "ACC-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "clinic-intake-7200004",
+   "group": "ERR+TRN",
+   "family": "clinic-intake",
+   "rules": [
+    "ERR-01",
+    "TRN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "clinic-intake-7300004",
+   "group": "ERR+TRN",
+   "family": "clinic-intake",
+   "rules": [
+    "ERR-01",
+    "TRN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "clinic-intake-8100004",
+   "group": "DEL+ERR",
+   "family": "clinic-intake",
+   "rules": [
+    "DEL-01",
+    "ERR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "clinic-intake-9000004",
+   "group": "LOG+PUR",
+   "family": "clinic-intake",
+   "rules": [
+    "PUR-01",
+    "LOG-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "clinic-intake-9100004",
+   "group": "ERR+PUR",
+   "family": "clinic-intake",
+   "rules": [
+    "PUR-01",
+    "ERR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "conference-badges-2100031",
+   "group": "CON+LOG+PUR",
+   "family": "conference-badges",
+   "rules": [
+    "LOG-01",
+    "PUR-01",
+    "CON-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "conference-badges-2100070",
+   "group": "CON+ERR+PUR",
+   "family": "conference-badges",
+   "rules": [
+    "CON-01",
+    "PUR-01",
+    "ERR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "conference-badges-41100031",
+   "group": "ACC+LOG",
+   "family": "conference-badges",
+   "rules": [
+    "LOG-01",
+    "ACC-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "conference-badges-41500070",
+   "group": "DEL+MIN",
+   "family": "conference-badges",
+   "rules": [
+    "MIN-01",
+    "DEL-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "conference-badges-700039",
+   "group": "CON+ERR+LOG",
+   "family": "conference-badges",
+   "rules": [
+    "LOG-01",
+    "CON-01",
+    "ERR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "conference-badges-700087",
+   "group": "ERR+LOG+TRN",
+   "family": "conference-badges",
+   "rules": [
+    "LOG-01",
+    "ERR-01",
+    "TRN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "coworking-access-2100019",
+   "group": "CON+TRN",
+   "family": "coworking-access",
+   "rules": [
+    "TRN-01",
+    "CON-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "coworking-access-2100057",
+   "group": "CON+DEL+PUR",
+   "family": "coworking-access",
+   "rules": [
+    "CON-01",
+    "PUR-01",
+    "DEL-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "coworking-access-3100018",
+   "group": "CON+DEL+PUR",
+   "family": "coworking-access",
+   "rules": [
+    "CON-01",
+    "PUR-01",
+    "DEL-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "coworking-access-41500057",
+   "group": "DEL+MIN",
+   "family": "coworking-access",
+   "rules": [
+    "MIN-01",
+    "DEL-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "coworking-access-700074",
+   "group": "DEL+ERR+PUR",
+   "family": "coworking-access",
+   "rules": [
+    "DEL-01",
+    "ERR-01",
+    "PUR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "coworking-access-700122",
+   "group": "DEL+TRN",
+   "family": "coworking-access",
+   "rules": [
+    "DEL-01",
+    "TRN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "crm-contacts-2100008",
+   "group": "LOG+PUR",
+   "family": "crm-contacts",
+   "rules": [
+    "PUR-01",
+    "LOG-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "crm-contacts-3100008",
+   "group": "ACC+CON+PUR",
+   "family": "crm-contacts",
+   "rules": [
+    "CON-01",
+    "PUR-01",
+    "ACC-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "crm-contacts-41000008",
+   "group": "CON+PUR",
+   "family": "crm-contacts",
+   "rules": [
+    "CON-01",
+    "PUR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "crm-contacts-700014",
+   "group": "DEL+ERR",
+   "family": "crm-contacts",
+   "rules": [
+    "ERR-01",
+    "DEL-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "crm-contacts-700062",
+   "group": "CON+ERR",
+   "family": "crm-contacts",
+   "rules": [
+    "ERR-01",
+    "CON-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "crm-contacts-700110",
+   "group": "CON+ERR",
+   "family": "crm-contacts",
+   "rules": [
+    "ERR-01",
+    "CON-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "crm-contacts-7100008",
+   "group": "ERR+TRN",
+   "family": "crm-contacts",
+   "rules": [
+    "ERR-01",
+    "TRN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "crm-contacts-7200008",
+   "group": "ERR+TRN",
+   "family": "crm-contacts",
+   "rules": [
+    "ERR-01",
+    "TRN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "crm-contacts-7300008",
+   "group": "ERR+TRN",
+   "family": "crm-contacts",
+   "rules": [
+    "ERR-01",
+    "TRN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "dating-profiles-2100006",
+   "group": "CON+DEL+ERR",
+   "family": "dating-profiles",
+   "rules": [
+    "ERR-01",
+    "CON-01",
+    "DEL-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "dating-profiles-2100045",
+   "group": "CON+MIN",
+   "family": "dating-profiles",
+   "rules": [
+    "MIN-01",
+    "CON-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "dating-profiles-3100006",
+   "group": "CON+ERR+PUR",
+   "family": "dating-profiles",
+   "rules": [
+    "CON-01",
+    "PUR-01",
+    "ERR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "dating-profiles-41000006",
+   "group": "CON+PUR",
+   "family": "dating-profiles",
+   "rules": [
+    "CON-01",
+    "PUR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "dating-profiles-7000006",
+   "group": "ERR+MIN",
+   "family": "dating-profiles",
+   "rules": [
+    "ERR-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "dating-profiles-700010",
+   "group": "DEL+ERR",
+   "family": "dating-profiles",
+   "rules": [
+    "DEL-01",
+    "ERR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "dating-profiles-700058",
+   "group": "DEL+PUR",
+   "family": "dating-profiles",
+   "rules": [
+    "DEL-01",
+    "PUR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "dating-profiles-700106",
+   "group": "CON+DEL",
+   "family": "dating-profiles",
+   "rules": [
+    "DEL-01",
+    "CON-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "dating-profiles-7100006",
+   "group": "ERR+MIN",
+   "family": "dating-profiles",
+   "rules": [
+    "ERR-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "dating-profiles-7200006",
+   "group": "ERR+MIN",
+   "family": "dating-profiles",
+   "rules": [
+    "ERR-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "dating-profiles-7300006",
+   "group": "ACC+ERR",
+   "family": "dating-profiles",
+   "rules": [
+    "ERR-01",
+    "ACC-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "dating-profiles-8000006",
+   "group": "DEL+ERR",
+   "family": "dating-profiles",
+   "rules": [
+    "DEL-01",
+    "ERR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "dating-profiles-8100006",
+   "group": "DEL+MIN",
+   "family": "dating-profiles",
+   "rules": [
+    "DEL-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "dating-profiles-9000006",
+   "group": "MIN+PUR",
+   "family": "dating-profiles",
+   "rules": [
+    "PUR-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "dating-profiles-9100006",
+   "group": "MIN+PUR",
+   "family": "dating-profiles",
+   "rules": [
+    "PUR-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "event-tickets-700003",
+   "group": "LOG+TRN",
+   "family": "event-tickets",
+   "rules": [
+    "TRN-01",
+    "LOG-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "event-tickets-700051",
+   "group": "ACC+CON+TRN",
+   "family": "event-tickets",
+   "rules": [
+    "TRN-01",
+    "ACC-01",
+    "CON-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "event-tickets-700099",
+   "group": "DEL+LOG+TRN",
+   "family": "event-tickets",
+   "rules": [
+    "TRN-01",
+    "DEL-01",
+    "LOG-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "fhir-sync-2100037",
+   "group": "CON+MIN+PUR",
+   "family": "fhir-sync",
+   "rules": [
+    "CON-01",
+    "PUR-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "fhir-sync-2100076",
+   "group": "ACC+CON+PUR",
+   "family": "fhir-sync",
+   "rules": [
+    "CON-01",
+    "PUR-01",
+    "ACC-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "fhir-sync-700046",
+   "group": "ERR+MIN+TRN",
+   "family": "fhir-sync",
+   "rules": [
+    "ERR-01",
+    "MIN-01",
+    "TRN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "fhir-sync-700094",
+   "group": "ERR+MIN",
+   "family": "fhir-sync",
+   "rules": [
+    "ERR-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "fitness-tracker-700022",
+   "group": "DEL+ERR+MIN",
+   "family": "fitness-tracker",
+   "rules": [
+    "ERR-01",
+    "DEL-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "fitness-tracker-700070",
+   "group": "CON+ERR+TRN",
+   "family": "fitness-tracker",
+   "rules": [
+    "ERR-01",
+    "TRN-01",
+    "CON-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "fitness-tracker-700118",
+   "group": "ERR+LOG",
+   "family": "fitness-tracker",
+   "rules": [
+    "ERR-01",
+    "LOG-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "food-bank-2100067",
+   "group": "DEL+PUR+TRN",
+   "family": "food-bank",
+   "rules": [
+    "TRN-01",
+    "DEL-01",
+    "PUR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "food-bank-41000028",
+   "group": "CON+PUR",
+   "family": "food-bank",
+   "rules": [
+    "CON-01",
+    "PUR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "food-bank-41100028",
+   "group": "DEL+LOG",
+   "family": "food-bank",
+   "rules": [
+    "LOG-01",
+    "DEL-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "food-bank-700036",
+   "group": "ACC+DEL+PUR",
+   "family": "food-bank",
+   "rules": [
+    "ACC-01",
+    "DEL-01",
+    "PUR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "food-bank-700084",
+   "group": "ACC+LOG",
+   "family": "food-bank",
+   "rules": [
+    "ACC-01",
+    "LOG-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "food-delivery-700001",
+   "group": "ACC+CON",
+   "family": "food-delivery",
+   "rules": [
+    "CON-01",
+    "ACC-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "food-delivery-700049",
+   "group": "CON+LOG+TRN",
+   "family": "food-delivery",
+   "rules": [
+    "CON-01",
+    "LOG-01",
+    "TRN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "food-delivery-700097",
+   "group": "CON+ERR",
+   "family": "food-delivery",
+   "rules": [
+    "CON-01",
+    "ERR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "gym-membership-700000",
+   "group": "CON+ERR+PUR",
+   "family": "gym-membership",
+   "rules": [
+    "PUR-01",
+    "CON-01",
+    "ERR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "gym-membership-700048",
+   "group": "ERR+PUR",
+   "family": "gym-membership",
+   "rules": [
+    "PUR-01",
+    "ERR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "gym-membership-700096",
+   "group": "ACC+PUR",
+   "family": "gym-membership",
+   "rules": [
+    "PUR-01",
+    "ACC-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "home-security-41000025",
+   "group": "CON+PUR",
+   "family": "home-security",
+   "rules": [
+    "CON-01",
+    "PUR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "home-security-41100025",
+   "group": "LOG+TRN",
+   "family": "home-security",
+   "rules": [
+    "LOG-01",
+    "TRN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "home-security-41500064",
+   "group": "ACC+MIN",
+   "family": "home-security",
+   "rules": [
+    "MIN-01",
+    "ACC-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "home-security-700033",
+   "group": "ACC+CON+LOG",
+   "family": "home-security",
+   "rules": [
+    "CON-01",
+    "ACC-01",
+    "LOG-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "home-security-700081",
+   "group": "CON+LOG",
+   "family": "home-security",
+   "rules": [
+    "CON-01",
+    "LOG-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "home-security-700129",
+   "group": "CON+PUR",
+   "family": "home-security",
+   "rules": [
+    "CON-01",
+    "PUR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "hr-onboarding-200004",
+   "group": "ACC+LOG",
+   "family": "hr-onboarding",
+   "rules": [
+    "ACC-01",
+    "LOG-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "hr-onboarding-2100040",
+   "group": "CON+DEL+PUR",
+   "family": "hr-onboarding",
+   "rules": [
+    "CON-01",
+    "PUR-01",
+    "DEL-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "hr-onboarding-3100001",
+   "group": "CON+DEL+PUR",
+   "family": "hr-onboarding",
+   "rules": [
+    "CON-01",
+    "PUR-01",
+    "DEL-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "hr-onboarding-40200001",
+   "group": "CON+PUR",
+   "family": "hr-onboarding",
+   "rules": [
+    "CON-01",
+    "PUR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "hr-onboarding-40300001",
+   "group": "LOG+TRN",
+   "family": "hr-onboarding",
+   "rules": [
+    "LOG-01",
+    "TRN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "hr-onboarding-40400001",
+   "group": "ERR+MIN",
+   "family": "hr-onboarding",
+   "rules": [
+    "ERR-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "hr-onboarding-6100001",
+   "group": "ACC+ERR",
+   "family": "hr-onboarding",
+   "rules": [
+    "ERR-01",
+    "ACC-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "hr-onboarding-6400001",
+   "group": "ACC+DEL",
+   "family": "hr-onboarding",
+   "rules": [
+    "DEL-01",
+    "ACC-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "hr-onboarding-6500001",
+   "group": "ERR+MIN",
+   "family": "hr-onboarding",
+   "rules": [
+    "ERR-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "hr-onboarding-7000001",
+   "group": "ERR+MIN",
+   "family": "hr-onboarding",
+   "rules": [
+    "ERR-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "hr-onboarding-700004",
+   "group": "ACC+CON",
+   "family": "hr-onboarding",
+   "rules": [
+    "ACC-01",
+    "CON-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "hr-onboarding-700052",
+   "group": "ACC+LOG",
+   "family": "hr-onboarding",
+   "rules": [
+    "ACC-01",
+    "LOG-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "hr-onboarding-700100",
+   "group": "ACC+CON",
+   "family": "hr-onboarding",
+   "rules": [
+    "ACC-01",
+    "CON-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "hr-onboarding-7200001",
+   "group": "ERR+MIN",
+   "family": "hr-onboarding",
+   "rules": [
+    "ERR-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "hr-onboarding-7300001",
+   "group": "ERR+TRN",
+   "family": "hr-onboarding",
+   "rules": [
+    "ERR-01",
+    "TRN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "hr-onboarding-7400001",
+   "group": "ERR+MIN",
+   "family": "hr-onboarding",
+   "rules": [
+    "ERR-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "hr-onboarding-7500001",
+   "group": "ACC+ERR",
+   "family": "hr-onboarding",
+   "rules": [
+    "ERR-01",
+    "ACC-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "hr-onboarding-8000001",
+   "group": "DEL+MIN",
+   "family": "hr-onboarding",
+   "rules": [
+    "DEL-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "hr-onboarding-9000001",
+   "group": "ERR+PUR",
+   "family": "hr-onboarding",
+   "rules": [
+    "PUR-01",
+    "ERR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "hr-onboarding-9100001",
+   "group": "ERR+PUR",
+   "family": "hr-onboarding",
+   "rules": [
+    "PUR-01",
+    "ERR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "hr-onboarding-9200001",
+   "group": "ERR+PUR",
+   "family": "hr-onboarding",
+   "rules": [
+    "PUR-01",
+    "ERR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "job-applications-2100009",
+   "group": "CON+PUR",
+   "family": "job-applications",
+   "rules": [
+    "CON-01",
+    "PUR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "job-applications-7000009",
+   "group": "ERR+TRN",
+   "family": "job-applications",
+   "rules": [
+    "ERR-01",
+    "TRN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "job-applications-700063",
+   "group": "DEL+LOG+PUR",
+   "family": "job-applications",
+   "rules": [
+    "LOG-01",
+    "PUR-01",
+    "DEL-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "job-applications-700111",
+   "group": "ACC+LOG+TRN",
+   "family": "job-applications",
+   "rules": [
+    "LOG-01",
+    "ACC-01",
+    "TRN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "job-applications-7100009",
+   "group": "ERR+MIN",
+   "family": "job-applications",
+   "rules": [
+    "ERR-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "job-applications-7300009",
+   "group": "ERR+MIN",
+   "family": "job-applications",
+   "rules": [
+    "ERR-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "kyc-onboarding-2100034",
+   "group": "CON+DEL+PUR",
+   "family": "kyc-onboarding",
+   "rules": [
+    "CON-01",
+    "PUR-01",
+    "DEL-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "kyc-onboarding-700042",
+   "group": "CON+DEL",
+   "family": "kyc-onboarding",
+   "rules": [
+    "DEL-01",
+    "CON-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "kyc-onboarding-700090",
+   "group": "DEL+MIN",
+   "family": "kyc-onboarding",
+   "rules": [
+    "DEL-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "kyc-onboarding-700138",
+   "group": "CON+DEL+LOG",
+   "family": "kyc-onboarding",
+   "rules": [
+    "DEL-01",
+    "LOG-01",
+    "CON-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "lab-results-700044",
+   "group": "ACC+ERR",
+   "family": "lab-results",
+   "rules": [
+    "ACC-01",
+    "ERR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "lab-results-700092",
+   "group": "ACC+ERR+PUR",
+   "family": "lab-results",
+   "rules": [
+    "ACC-01",
+    "PUR-01",
+    "ERR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "legal-intake-2100063",
+   "group": "CON+LOG",
+   "family": "legal-intake",
+   "rules": [
+    "LOG-01",
+    "CON-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "legal-intake-41000024",
+   "group": "CON+PUR",
+   "family": "legal-intake",
+   "rules": [
+    "CON-01",
+    "PUR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "legal-intake-41100024",
+   "group": "LOG+TRN",
+   "family": "legal-intake",
+   "rules": [
+    "LOG-01",
+    "TRN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "legal-intake-700032",
+   "group": "DEL+MIN+PUR",
+   "family": "legal-intake",
+   "rules": [
+    "PUR-01",
+    "DEL-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "legal-intake-700080",
+   "group": "CON+ERR+PUR",
+   "family": "legal-intake",
+   "rules": [
+    "PUR-01",
+    "CON-01",
+    "ERR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "legal-intake-700128",
+   "group": "CON+DEL+PUR",
+   "family": "legal-intake",
+   "rules": [
+    "PUR-01",
+    "CON-01",
+    "DEL-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "loan-origination-2100071",
+   "group": "ACC+DEL+LOG",
+   "family": "loan-origination",
+   "rules": [
+    "LOG-01",
+    "ACC-01",
+    "DEL-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "loan-origination-700088",
+   "group": "MIN+PUR",
+   "family": "loan-origination",
+   "rules": [
+    "PUR-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "loan-origination-700136",
+   "group": "DEL+PUR",
+   "family": "loan-origination",
+   "rules": [
+    "PUR-01",
+    "DEL-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "loyalty-points-700011",
+   "group": "LOG+TRN",
+   "family": "loyalty-points",
+   "rules": [
+    "TRN-01",
+    "LOG-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "loyalty-points-700059",
+   "group": "DEL+LOG+TRN",
+   "family": "loyalty-points",
+   "rules": [
+    "TRN-01",
+    "LOG-01",
+    "DEL-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "loyalty-points-700107",
+   "group": "LOG+MIN+TRN",
+   "family": "loyalty-points",
+   "rules": [
+    "TRN-01",
+    "LOG-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "mental-health-journal-2100036",
+   "group": "ACC+LOG+PUR",
+   "family": "mental-health-journal",
+   "rules": [
+    "ACC-01",
+    "PUR-01",
+    "LOG-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "mental-health-journal-2100075",
+   "group": "CON+DEL+TRN",
+   "family": "mental-health-journal",
+   "rules": [
+    "TRN-01",
+    "CON-01",
+    "DEL-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "mental-health-journal-700045",
+   "group": "CON+MIN",
+   "family": "mental-health-journal",
+   "rules": [
+    "MIN-01",
+    "CON-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "mental-health-journal-700093",
+   "group": "ACC+MIN",
+   "family": "mental-health-journal",
+   "rules": [
+    "MIN-01",
+    "ACC-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "mentorship-matching-2100027",
+   "group": "ACC+CON+TRN",
+   "family": "mentorship-matching",
+   "rules": [
+    "TRN-01",
+    "ACC-01",
+    "CON-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "mentorship-matching-2100066",
+   "group": "CON+DEL+PUR",
+   "family": "mentorship-matching",
+   "rules": [
+    "CON-01",
+    "PUR-01",
+    "DEL-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "mentorship-matching-41000027",
+   "group": "CON+PUR",
+   "family": "mentorship-matching",
+   "rules": [
+    "CON-01",
+    "PUR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "mentorship-matching-41100027",
+   "group": "ERR+LOG",
+   "family": "mentorship-matching",
+   "rules": [
+    "LOG-01",
+    "ERR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "mentorship-matching-700035",
+   "group": "ACC+CON+TRN",
+   "family": "mentorship-matching",
+   "rules": [
+    "TRN-01",
+    "ACC-01",
+    "CON-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "mentorship-matching-700083",
+   "group": "ERR+TRN",
+   "family": "mentorship-matching",
+   "rules": [
+    "TRN-01",
+    "ERR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "moving-quotes-3100019",
+   "group": "CON+PUR+TRN",
+   "family": "moving-quotes",
+   "rules": [
+    "CON-01",
+    "PUR-01",
+    "TRN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "moving-quotes-41500058",
+   "group": "ACC+MIN",
+   "family": "moving-quotes",
+   "rules": [
+    "MIN-01",
+    "ACC-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "moving-quotes-700027",
+   "group": "DEL+MIN+TRN",
+   "family": "moving-quotes",
+   "rules": [
+    "TRN-01",
+    "DEL-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "moving-quotes-700075",
+   "group": "PUR+TRN",
+   "family": "moving-quotes",
+   "rules": [
+    "TRN-01",
+    "PUR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "newsletter-signup-2100007",
+   "group": "CON+LOG+PUR",
+   "family": "newsletter-signup",
+   "rules": [
+    "CON-01",
+    "PUR-01",
+    "LOG-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "newsletter-signup-2100046",
+   "group": "ACC+DEL+ERR",
+   "family": "newsletter-signup",
+   "rules": [
+    "ERR-01",
+    "ACC-01",
+    "DEL-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "newsletter-signup-3100007",
+   "group": "CON+LOG+PUR",
+   "family": "newsletter-signup",
+   "rules": [
+    "CON-01",
+    "PUR-01",
+    "LOG-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "newsletter-signup-41000007",
+   "group": "CON+PUR",
+   "family": "newsletter-signup",
+   "rules": [
+    "CON-01",
+    "PUR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "newsletter-signup-7000007",
+   "group": "ERR+TRN",
+   "family": "newsletter-signup",
+   "rules": [
+    "ERR-01",
+    "TRN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "newsletter-signup-700012",
+   "group": "ACC+MIN+PUR",
+   "family": "newsletter-signup",
+   "rules": [
+    "ACC-01",
+    "MIN-01",
+    "PUR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "newsletter-signup-700060",
+   "group": "ACC+CON",
+   "family": "newsletter-signup",
+   "rules": [
+    "ACC-01",
+    "CON-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "newsletter-signup-700108",
+   "group": "ACC+ERR",
+   "family": "newsletter-signup",
+   "rules": [
+    "ACC-01",
+    "ERR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "newsletter-signup-7100007",
+   "group": "ERR+MIN",
+   "family": "newsletter-signup",
+   "rules": [
+    "ERR-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "newsletter-signup-7200007",
+   "group": "ACC+ERR",
+   "family": "newsletter-signup",
+   "rules": [
+    "ERR-01",
+    "ACC-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "newsletter-signup-7300007",
+   "group": "ERR+MIN",
+   "family": "newsletter-signup",
+   "rules": [
+    "ERR-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "newsletter-signup-8100007",
+   "group": "ACC+DEL",
+   "family": "newsletter-signup",
+   "rules": [
+    "DEL-01",
+    "ACC-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "newsletter-signup-9000007",
+   "group": "ERR+PUR",
+   "family": "newsletter-signup",
+   "rules": [
+    "PUR-01",
+    "ERR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "newsletter-signup-9100007",
+   "group": "ERR+PUR",
+   "family": "newsletter-signup",
+   "rules": [
+    "PUR-01",
+    "ERR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "parking-permits-3100013",
+   "group": "CON+MIN+PUR",
+   "family": "parking-permits",
+   "rules": [
+    "CON-01",
+    "PUR-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "parking-permits-41000013",
+   "group": "CON+PUR",
+   "family": "parking-permits",
+   "rules": [
+    "CON-01",
+    "PUR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "parking-permits-41400052",
+   "group": "LOG+MIN",
+   "family": "parking-permits",
+   "rules": [
+    "MIN-01",
+    "LOG-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "parking-permits-700020",
+   "group": "ACC+CON",
+   "family": "parking-permits",
+   "rules": [
+    "ACC-01",
+    "CON-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "parking-permits-700116",
+   "group": "ACC+DEL+MIN",
+   "family": "parking-permits",
+   "rules": [
+    "ACC-01",
+    "MIN-01",
+    "DEL-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "payroll-export-2100002",
+   "group": "DEL+LOG",
+   "family": "payroll-export",
+   "rules": [
+    "DEL-01",
+    "LOG-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "payroll-export-2100041",
+   "group": "CON+ERR+PUR",
+   "family": "payroll-export",
+   "rules": [
+    "CON-01",
+    "PUR-01",
+    "ERR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "payroll-export-2100080",
+   "group": "ERR+PUR",
+   "family": "payroll-export",
+   "rules": [
+    "PUR-01",
+    "ERR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "payroll-export-3100002",
+   "group": "CON+DEL+PUR",
+   "family": "payroll-export",
+   "rules": [
+    "CON-01",
+    "PUR-01",
+    "DEL-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "payroll-export-40200002",
+   "group": "CON+PUR",
+   "family": "payroll-export",
+   "rules": [
+    "CON-01",
+    "PUR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "payroll-export-41200041",
+   "group": "ERR+LOG",
+   "family": "payroll-export",
+   "rules": [
+    "ERR-01",
+    "LOG-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "payroll-export-6100002",
+   "group": "ACC+ERR",
+   "family": "payroll-export",
+   "rules": [
+    "ERR-01",
+    "ACC-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "payroll-export-6200002",
+   "group": "DEL+ERR",
+   "family": "payroll-export",
+   "rules": [
+    "DEL-01",
+    "ERR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "payroll-export-6300002",
+   "group": "ERR+PUR",
+   "family": "payroll-export",
+   "rules": [
+    "PUR-01",
+    "ERR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "payroll-export-6500002",
+   "group": "ACC+ERR",
+   "family": "payroll-export",
+   "rules": [
+    "ERR-01",
+    "ACC-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "payroll-export-7000002",
+   "group": "ACC+ERR",
+   "family": "payroll-export",
+   "rules": [
+    "ERR-01",
+    "ACC-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "payroll-export-700005",
+   "group": "ACC+CON+MIN",
+   "family": "payroll-export",
+   "rules": [
+    "MIN-01",
+    "ACC-01",
+    "CON-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "payroll-export-700053",
+   "group": "DEL+MIN",
+   "family": "payroll-export",
+   "rules": [
+    "MIN-01",
+    "DEL-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "payroll-export-700101",
+   "group": "ERR+MIN+PUR",
+   "family": "payroll-export",
+   "rules": [
+    "MIN-01",
+    "ERR-01",
+    "PUR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "payroll-export-7100002",
+   "group": "ERR+MIN",
+   "family": "payroll-export",
+   "rules": [
+    "ERR-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "payroll-export-7200002",
+   "group": "ERR+MIN",
+   "family": "payroll-export",
+   "rules": [
+    "ERR-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "payroll-export-7300002",
+   "group": "ERR+TRN",
+   "family": "payroll-export",
+   "rules": [
+    "ERR-01",
+    "TRN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "payroll-export-8000002",
+   "group": "DEL+ERR",
+   "family": "payroll-export",
+   "rules": [
+    "DEL-01",
+    "ERR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "payroll-export-8100002",
+   "group": "DEL+ERR",
+   "family": "payroll-export",
+   "rules": [
+    "DEL-01",
+    "ERR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "payroll-export-9000002",
+   "group": "MIN+PUR",
+   "family": "payroll-export",
+   "rules": [
+    "PUR-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "payroll-export-9200002",
+   "group": "LOG+PUR",
+   "family": "payroll-export",
+   "rules": [
+    "PUR-01",
+    "LOG-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "pharmacy-refills-2100005",
+   "group": "CON+MIN+PUR",
+   "family": "pharmacy-refills",
+   "rules": [
+    "CON-01",
+    "PUR-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "pharmacy-refills-2100083",
+   "group": "LOG+TRN",
+   "family": "pharmacy-refills",
+   "rules": [
+    "TRN-01",
+    "LOG-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "pharmacy-refills-41000005",
+   "group": "CON+PUR",
+   "family": "pharmacy-refills",
+   "rules": [
+    "CON-01",
+    "PUR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "pharmacy-refills-7000005",
+   "group": "ERR+TRN",
+   "family": "pharmacy-refills",
+   "rules": [
+    "ERR-01",
+    "TRN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "pharmacy-refills-700009",
+   "group": "ACC+CON+DEL",
+   "family": "pharmacy-refills",
+   "rules": [
+    "CON-01",
+    "ACC-01",
+    "DEL-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "pharmacy-refills-700057",
+   "group": "CON+MIN",
+   "family": "pharmacy-refills",
+   "rules": [
+    "CON-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "pharmacy-refills-7100005",
+   "group": "ERR+TRN",
+   "family": "pharmacy-refills",
+   "rules": [
+    "ERR-01",
+    "TRN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "pharmacy-refills-7200005",
+   "group": "ERR+MIN",
+   "family": "pharmacy-refills",
+   "rules": [
+    "ERR-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "pharmacy-refills-7300005",
+   "group": "ERR+MIN",
+   "family": "pharmacy-refills",
+   "rules": [
+    "ERR-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "pharmacy-refills-8100005",
+   "group": "DEL+ERR",
+   "family": "pharmacy-refills",
+   "rules": [
+    "DEL-01",
+    "ERR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "pharmacy-refills-9000005",
+   "group": "ERR+PUR",
+   "family": "pharmacy-refills",
+   "rules": [
+    "PUR-01",
+    "ERR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "pharmacy-refills-9100005",
+   "group": "LOG+PUR",
+   "family": "pharmacy-refills",
+   "rules": [
+    "PUR-01",
+    "LOG-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "photo-sharing-2100029",
+   "group": "LOG+MIN+PUR",
+   "family": "photo-sharing",
+   "rules": [
+    "MIN-01",
+    "PUR-01",
+    "LOG-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "photo-sharing-2100068",
+   "group": "ACC+CON+PUR",
+   "family": "photo-sharing",
+   "rules": [
+    "CON-01",
+    "PUR-01",
+    "ACC-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "photo-sharing-41100029",
+   "group": "LOG+TRN",
+   "family": "photo-sharing",
+   "rules": [
+    "LOG-01",
+    "TRN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "photo-sharing-41500068",
+   "group": "ACC+MIN",
+   "family": "photo-sharing",
+   "rules": [
+    "MIN-01",
+    "ACC-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "photo-sharing-700037",
+   "group": "ERR+MIN+TRN",
+   "family": "photo-sharing",
+   "rules": [
+    "MIN-01",
+    "ERR-01",
+    "TRN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "photo-sharing-700085",
+   "group": "MIN+PUR+TRN",
+   "family": "photo-sharing",
+   "rules": [
+    "MIN-01",
+    "TRN-01",
+    "PUR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "photo-sharing-700133",
+   "group": "ACC+LOG+MIN",
+   "family": "photo-sharing",
+   "rules": [
+    "MIN-01",
+    "LOG-01",
+    "ACC-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "real-estate-leads-2100030",
+   "group": "ERR+LOG+MIN",
+   "family": "real-estate-leads",
+   "rules": [
+    "ERR-01",
+    "MIN-01",
+    "LOG-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "real-estate-leads-41100030",
+   "group": "DEL+LOG",
+   "family": "real-estate-leads",
+   "rules": [
+    "LOG-01",
+    "DEL-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "real-estate-leads-700038",
+   "group": "ERR+LOG",
+   "family": "real-estate-leads",
+   "rules": [
+    "ERR-01",
+    "LOG-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "real-estate-leads-700086",
+   "group": "ERR+TRN",
+   "family": "real-estate-leads",
+   "rules": [
+    "ERR-01",
+    "TRN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "real-estate-leads-700134",
+   "group": "ACC+ERR",
+   "family": "real-estate-leads",
+   "rules": [
+    "ERR-01",
+    "ACC-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "rental-applications-2100003",
+   "group": "ACC+MIN+TRN",
+   "family": "rental-applications",
+   "rules": [
+    "TRN-01",
+    "MIN-01",
+    "ACC-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "rental-applications-2100081",
+   "group": "CON+LOG+PUR",
+   "family": "rental-applications",
+   "rules": [
+    "CON-01",
+    "PUR-01",
+    "LOG-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "rental-applications-3100003",
+   "group": "CON+PUR+TRN",
+   "family": "rental-applications",
+   "rules": [
+    "CON-01",
+    "PUR-01",
+    "TRN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "rental-applications-41000003",
+   "group": "CON+PUR",
+   "family": "rental-applications",
+   "rules": [
+    "CON-01",
+    "PUR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "rental-applications-41200042",
+   "group": "DEL+ERR",
+   "family": "rental-applications",
+   "rules": [
+    "ERR-01",
+    "DEL-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "rental-applications-6300003",
+   "group": "LOG+PUR",
+   "family": "rental-applications",
+   "rules": [
+    "PUR-01",
+    "LOG-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "rental-applications-6400003",
+   "group": "DEL+MIN",
+   "family": "rental-applications",
+   "rules": [
+    "DEL-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "rental-applications-6500003",
+   "group": "ERR+MIN",
+   "family": "rental-applications",
+   "rules": [
+    "ERR-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "rental-applications-7000003",
+   "group": "ERR+TRN",
+   "family": "rental-applications",
+   "rules": [
+    "ERR-01",
+    "TRN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "rental-applications-700006",
+   "group": "ACC+ERR+MIN",
+   "family": "rental-applications",
+   "rules": [
+    "ERR-01",
+    "ACC-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "rental-applications-700054",
+   "group": "ACC+ERR",
+   "family": "rental-applications",
+   "rules": [
+    "ERR-01",
+    "ACC-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "rental-applications-7100003",
+   "group": "ACC+ERR",
+   "family": "rental-applications",
+   "rules": [
+    "ERR-01",
+    "ACC-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "rental-applications-7300003",
+   "group": "ACC+ERR",
+   "family": "rental-applications",
+   "rules": [
+    "ERR-01",
+    "ACC-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "rental-applications-8000003",
+   "group": "DEL+ERR",
+   "family": "rental-applications",
+   "rules": [
+    "DEL-01",
+    "ERR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "rental-applications-8100003",
+   "group": "ACC+DEL",
+   "family": "rental-applications",
+   "rules": [
+    "DEL-01",
+    "ACC-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "rental-applications-9000003",
+   "group": "MIN+PUR",
+   "family": "rental-applications",
+   "rules": [
+    "PUR-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "rental-applications-9100003",
+   "group": "ERR+PUR",
+   "family": "rental-applications",
+   "rules": [
+    "PUR-01",
+    "ERR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-ai-assistant-1100104",
+   "group": "LOG+MIN",
+   "family": "repo-ai-assistant",
+   "rules": [
+    "MIN-01",
+    "LOG-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-ai-assistant-1100125",
+   "group": "MIN+PUR",
+   "family": "repo-ai-assistant",
+   "rules": [
+    "MIN-01",
+    "PUR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-ai-assistant-contribution-rewards-1100040",
+   "group": "ACC+MIN",
+   "family": "repo-ai-assistant-contribution-rewards",
+   "rules": [
+    "ACC-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-ai-assistant-extension-marketplace-1100092",
+   "group": "ACC+MIN",
+   "family": "repo-ai-assistant-extension-marketplace",
+   "rules": [
+    "ACC-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-ai-assistant-trace-sharing-1100010",
+   "group": "CON+PUR",
+   "family": "repo-ai-assistant-trace-sharing",
+   "rules": [
+    "CON-01",
+    "PUR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-ai-workspace-assistant-1100110",
+   "group": "ACC+ERR",
+   "family": "repo-ai-workspace-assistant",
+   "rules": [
+    "ACC-01",
+    "ERR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-ai-workspace-assistant-1100120",
+   "group": "CON+PUR",
+   "family": "repo-ai-workspace-assistant",
+   "rules": [
+    "CON-01",
+    "PUR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-ai-workspace-assistant-1100128",
+   "group": "ACC+MIN",
+   "family": "repo-ai-workspace-assistant",
+   "rules": [
+    "ACC-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-browser-based-ai-assistant-1100116",
+   "group": "ACC+MIN",
+   "family": "repo-browser-based-ai-assistant",
+   "rules": [
+    "ACC-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-clinic-intake-forms-1100099",
+   "group": "CON+PUR",
+   "family": "repo-clinic-intake-forms",
+   "rules": [
+    "CON-01",
+    "PUR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-collaborative-note-sharing-1100071",
+   "group": "ACC+LOG",
+   "family": "repo-collaborative-note-sharing",
+   "rules": [
+    "ACC-01",
+    "LOG-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-collaborative-note-sharing-1100101",
+   "group": "ACC+MIN",
+   "family": "repo-collaborative-note-sharing",
+   "rules": [
+    "ACC-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-collaborative-note-workspace-1100028",
+   "group": "ACC+ERR",
+   "family": "repo-collaborative-note-workspace",
+   "rules": [
+    "ACC-01",
+    "ERR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-digital-banking-1100073",
+   "group": "ACC+MIN+PUR",
+   "family": "repo-digital-banking",
+   "rules": [
+    "ACC-01",
+    "PUR-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-expiring-note-sharing-1100045",
+   "group": "DEL+LOG",
+   "family": "repo-expiring-note-sharing",
+   "rules": [
+    "DEL-01",
+    "LOG-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-financial-data-sharing-1100020",
+   "group": "ACC+CON+MIN",
+   "family": "repo-financial-data-sharing",
+   "rules": [
+    "ACC-01",
+    "CON-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-financial-data-sharing-1100035",
+   "group": "ACC+CON",
+   "family": "repo-financial-data-sharing",
+   "rules": [
+    "CON-01",
+    "ACC-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-financial-data-sharing-service-1100004",
+   "group": "ACC+CON+MIN",
+   "family": "repo-financial-data-sharing-service",
+   "rules": [
+    "CON-01",
+    "MIN-01",
+    "ACC-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-financial-data-sharing-service-1100019",
+   "group": "ACC+TRN",
+   "family": "repo-financial-data-sharing-service",
+   "rules": [
+    "ACC-01",
+    "TRN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-financial-report-service-1100041",
+   "group": "DEL+PUR",
+   "family": "repo-financial-report-service",
+   "rules": [
+    "PUR-01",
+    "DEL-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-health-data-api-1100038",
+   "group": "ACC+LOG+MIN",
+   "family": "repo-health-data-api",
+   "rules": [
+    "ACC-01",
+    "MIN-01",
+    "LOG-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-health-record-administration-1100067",
+   "group": "ACC+DEL",
+   "family": "repo-health-record-administration",
+   "rules": [
+    "DEL-01",
+    "ACC-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-health-record-sharing-1100039",
+   "group": "CON+MIN",
+   "family": "repo-health-record-sharing",
+   "rules": [
+    "CON-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-healthcare-account-portal-1100053",
+   "group": "ACC+LOG",
+   "family": "repo-healthcare-account-portal",
+   "rules": [
+    "ACC-01",
+    "LOG-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-healthcare-account-portal-1100131",
+   "group": "ACC+TRN",
+   "family": "repo-healthcare-account-portal",
+   "rules": [
+    "ACC-01",
+    "TRN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-healthcare-project-administration-1100103",
+   "group": "ACC+MIN",
+   "family": "repo-healthcare-project-administration",
+   "rules": [
+    "ACC-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-healthcare-record-platform-1100009",
+   "group": "ACC+MIN+PUR",
+   "family": "repo-healthcare-record-platform",
+   "rules": [
+    "ACC-01",
+    "MIN-01",
+    "PUR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-healthcare-record-platform-1100024",
+   "group": "ACC+ERR",
+   "family": "repo-healthcare-record-platform",
+   "rules": [
+    "ACC-01",
+    "ERR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-healthcare-records-platform-1100091",
+   "group": "ACC+MIN",
+   "family": "repo-healthcare-records-platform",
+   "rules": [
+    "ACC-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-healthcare-records-platform-1100124",
+   "group": "ACC+MIN",
+   "family": "repo-healthcare-records-platform",
+   "rules": [
+    "ACC-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-hosted-health-record-service-1100079",
+   "group": "LOG+MIN",
+   "family": "repo-hosted-health-record-service",
+   "rules": [
+    "MIN-01",
+    "LOG-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-medical-practice-administration-1100075",
+   "group": "LOG+MIN",
+   "family": "repo-medical-practice-administration",
+   "rules": [
+    "LOG-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-medical-practice-billing-1100087",
+   "group": "ACC+MIN",
+   "family": "repo-medical-practice-billing",
+   "rules": [
+    "MIN-01",
+    "ACC-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-meeting-recording-assistant-1100006",
+   "group": "CON+LOG+MIN",
+   "family": "repo-meeting-recording-assistant",
+   "rules": [
+    "CON-01",
+    "MIN-01",
+    "LOG-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-meeting-recording-assistant-1100021",
+   "group": "CON+MIN",
+   "family": "repo-meeting-recording-assistant",
+   "rules": [
+    "CON-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-meeting-recording-assistant-1100036",
+   "group": "CON+MIN",
+   "family": "repo-meeting-recording-assistant",
+   "rules": [
+    "CON-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-meeting-recording-assistant-1100050",
+   "group": "ERR+LOG",
+   "family": "repo-meeting-recording-assistant",
+   "rules": [
+    "LOG-01",
+    "ERR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-meeting-recording-assistant-1100064",
+   "group": "ACC+MIN",
+   "family": "repo-meeting-recording-assistant",
+   "rules": [
+    "ACC-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-meeting-recording-assistant-1100112",
+   "group": "CON+PUR",
+   "family": "repo-meeting-recording-assistant",
+   "rules": [
+    "CON-01",
+    "PUR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-meeting-recording-assistant-1100122",
+   "group": "ACC+CON",
+   "family": "repo-meeting-recording-assistant",
+   "rules": [
+    "CON-01",
+    "ACC-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-meeting-recording-assistant-1100129",
+   "group": "CON+LOG",
+   "family": "repo-meeting-recording-assistant",
+   "rules": [
+    "CON-01",
+    "LOG-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-meeting-transcription-assistant-1100076",
+   "group": "CON+PUR",
+   "family": "repo-meeting-transcription-assistant",
+   "rules": [
+    "CON-01",
+    "PUR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-meeting-transcription-assistant-1100088",
+   "group": "DEL+LOG",
+   "family": "repo-meeting-transcription-assistant",
+   "rules": [
+    "DEL-01",
+    "LOG-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-multi-business-finance-api-1100026",
+   "group": "ACC+MIN",
+   "family": "repo-multi-business-finance-api",
+   "rules": [
+    "ACC-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-multi-business-finance-api-1100055",
+   "group": "ACC+ERR+LOG",
+   "family": "repo-multi-business-finance-api",
+   "rules": [
+    "ACC-01",
+    "LOG-01",
+    "ERR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-multi-clinic-management-1100003",
+   "group": "ACC+MIN",
+   "family": "repo-multi-clinic-management",
+   "rules": [
+    "ACC-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-multi-clinic-management-1100018",
+   "group": "ACC+DEL",
+   "family": "repo-multi-clinic-management",
+   "rules": [
+    "ACC-01",
+    "DEL-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-multi-clinic-management-1100033",
+   "group": "ACC+CON",
+   "family": "repo-multi-clinic-management",
+   "rules": [
+    "ACC-01",
+    "CON-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-multi-clinic-management-1100048",
+   "group": "ACC+LOG+MIN",
+   "family": "repo-multi-clinic-management",
+   "rules": [
+    "LOG-01",
+    "ACC-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-multi-organization-health-records-1100121",
+   "group": "ACC+MIN",
+   "family": "repo-multi-organization-health-records",
+   "rules": [
+    "ACC-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-multi-user-notes-server-1100051",
+   "group": "ACC+DEL",
+   "family": "repo-multi-user-notes-server",
+   "rules": [
+    "DEL-01",
+    "ACC-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-online-banking-1100001",
+   "group": "CON+PUR",
+   "family": "repo-online-banking",
+   "rules": [
+    "CON-01",
+    "PUR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-online-banking-1100031",
+   "group": "ACC+MIN",
+   "family": "repo-online-banking",
+   "rules": [
+    "ACC-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-online-banking-1100046",
+   "group": "ACC+ERR",
+   "family": "repo-online-banking",
+   "rules": [
+    "ACC-01",
+    "ERR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-online-banking-1100060",
+   "group": "ACC+DEL",
+   "family": "repo-online-banking",
+   "rules": [
+    "ACC-01",
+    "DEL-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-online-banking-1100085",
+   "group": "ACC+LOG",
+   "family": "repo-online-banking",
+   "rules": [
+    "ACC-01",
+    "LOG-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-online-banking-1100097",
+   "group": "ERR+MIN",
+   "family": "repo-online-banking",
+   "rules": [
+    "ERR-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-online-banking-1100109",
+   "group": "LOG+MIN",
+   "family": "repo-online-banking",
+   "rules": [
+    "MIN-01",
+    "LOG-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-online-banking-assistant-1100127",
+   "group": "ACC+MIN",
+   "family": "repo-online-banking-assistant",
+   "rules": [
+    "ACC-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-online-banking-identity-verification-1100016",
+   "group": "DEL+TRN",
+   "family": "repo-online-banking-identity-verification",
+   "rules": [
+    "DEL-01",
+    "TRN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-open-banking-api-1100034",
+   "group": "CON+MIN",
+   "family": "repo-open-banking-api",
+   "rules": [
+    "CON-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-password-protected-note-sharing-1100030",
+   "group": "ACC+DEL",
+   "family": "repo-password-protected-note-sharing",
+   "rules": [
+    "ACC-01",
+    "DEL-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-patient-care-portal-1100111",
+   "group": "CON+PUR",
+   "family": "repo-patient-care-portal",
+   "rules": [
+    "CON-01",
+    "PUR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-patient-care-portal-1100135",
+   "group": "ACC+MIN",
+   "family": "repo-patient-care-portal",
+   "rules": [
+    "ACC-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-patient-health-portal-1100023",
+   "group": "ACC+CON",
+   "family": "repo-patient-health-portal",
+   "rules": [
+    "ACC-01",
+    "CON-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-patient-health-portal-1100052",
+   "group": "DEL+TRN",
+   "family": "repo-patient-health-portal",
+   "rules": [
+    "DEL-01",
+    "TRN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-patient-portal-1100133",
+   "group": "ACC+MIN",
+   "family": "repo-patient-portal",
+   "rules": [
+    "ACC-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-personal-ai-assistant-1100068",
+   "group": "CON+DEL",
+   "family": "repo-personal-ai-assistant",
+   "rules": [
+    "CON-01",
+    "DEL-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-personal-ai-assistant-1100132",
+   "group": "ACC+MIN",
+   "family": "repo-personal-ai-assistant",
+   "rules": [
+    "ACC-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-personal-ai-assistant-1100134",
+   "group": "CON+PUR",
+   "family": "repo-personal-ai-assistant",
+   "rules": [
+    "CON-01",
+    "PUR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-personal-ai-assistant-1100136",
+   "group": "ACC+ERR",
+   "family": "repo-personal-ai-assistant",
+   "rules": [
+    "ACC-01",
+    "ERR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-personal-chat-assistant-1100086",
+   "group": "ACC+DEL",
+   "family": "repo-personal-chat-assistant",
+   "rules": [
+    "DEL-01",
+    "ACC-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-personal-chat-assistant-1100098",
+   "group": "ACC+TRN",
+   "family": "repo-personal-chat-assistant",
+   "rules": [
+    "TRN-01",
+    "ACC-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-personal-finance-dashboard-1100011",
+   "group": "ACC+DEL",
+   "family": "repo-personal-finance-dashboard",
+   "rules": [
+    "DEL-01",
+    "ACC-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-personal-finance-data-sharing-1100005",
+   "group": "ACC+CON+MIN",
+   "family": "repo-personal-finance-data-sharing",
+   "rules": [
+    "ACC-01",
+    "CON-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-personal-finance-data-sharing-1100049",
+   "group": "ACC+CON",
+   "family": "repo-personal-finance-data-sharing",
+   "rules": [
+    "CON-01",
+    "ACC-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-personal-finance-data-sharing-1100063",
+   "group": "CON+MIN",
+   "family": "repo-personal-finance-data-sharing",
+   "rules": [
+    "CON-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-personal-health-assistant-1100008",
+   "group": "DEL+LOG",
+   "family": "repo-personal-health-assistant",
+   "rules": [
+    "DEL-01",
+    "LOG-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-personal-health-assistant-1100102",
+   "group": "ACC+MIN",
+   "family": "repo-personal-health-assistant",
+   "rules": [
+    "ACC-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-personal-health-assistant-1100114",
+   "group": "ACC+MIN",
+   "family": "repo-personal-health-assistant",
+   "rules": [
+    "ACC-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-personal-health-assistant-1100123",
+   "group": "ACC+MIN",
+   "family": "repo-personal-health-assistant",
+   "rules": [
+    "ACC-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-personal-health-assistant-1100130",
+   "group": "ACC+ERR+LOG",
+   "family": "repo-personal-health-assistant",
+   "rules": [
+    "ACC-01",
+    "ERR-01",
+    "LOG-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-personal-note-service-1100043",
+   "group": "ACC+DEL+MIN",
+   "family": "repo-personal-note-service",
+   "rules": [
+    "ACC-01",
+    "MIN-01",
+    "DEL-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-personal-note-sharing-1100013",
+   "group": "ACC+DEL",
+   "family": "repo-personal-note-sharing",
+   "rules": [
+    "ACC-01",
+    "DEL-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-personal-note-sharing-1100065",
+   "group": "ACC+MIN",
+   "family": "repo-personal-note-sharing",
+   "rules": [
+    "ACC-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-personal-note-taking-1100044",
+   "group": "ACC+DEL",
+   "family": "repo-personal-note-taking",
+   "rules": [
+    "DEL-01",
+    "ACC-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-personal-note-taking-1100058",
+   "group": "ACC+MIN",
+   "family": "repo-personal-note-taking",
+   "rules": [
+    "ACC-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-personal-note-taking-1100083",
+   "group": "ACC+MIN",
+   "family": "repo-personal-note-taking",
+   "rules": [
+    "ACC-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-personal-note-taking-1100095",
+   "group": "ERR+LOG",
+   "family": "repo-personal-note-taking",
+   "rules": [
+    "ERR-01",
+    "LOG-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-personal-note-taking-1100107",
+   "group": "ACC+TRN",
+   "family": "repo-personal-note-taking",
+   "rules": [
+    "ACC-01",
+    "TRN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-personal-note-taking-app-1100014",
+   "group": "ACC+DEL",
+   "family": "repo-personal-note-taking-app",
+   "rules": [
+    "ACC-01",
+    "DEL-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-personal-notes-app-1100022",
+   "group": "ACC+MIN",
+   "family": "repo-personal-notes-app",
+   "rules": [
+    "ACC-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-personalized-chat-assistant-1100061",
+   "group": "CON+DEL+PUR",
+   "family": "repo-personalized-chat-assistant",
+   "rules": [
+    "CON-01",
+    "DEL-01",
+    "PUR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-private-document-assistant-1100074",
+   "group": "ACC+MIN",
+   "family": "repo-private-document-assistant",
+   "rules": [
+    "ACC-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-private-note-sharing-1100000",
+   "group": "ACC+PUR",
+   "family": "repo-private-note-sharing",
+   "rules": [
+    "ACC-01",
+    "PUR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-private-note-sharing-1100015",
+   "group": "ACC+MIN",
+   "family": "repo-private-note-sharing",
+   "rules": [
+    "ACC-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-private-note-sharing-1100096",
+   "group": "ACC+ERR",
+   "family": "repo-private-note-sharing",
+   "rules": [
+    "ACC-01",
+    "ERR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-private-note-sharing-1100108",
+   "group": "ACC+DEL",
+   "family": "repo-private-note-sharing",
+   "rules": [
+    "DEL-01",
+    "ACC-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-private-note-taking-1100113",
+   "group": "ACC+ERR",
+   "family": "repo-private-note-taking",
+   "rules": [
+    "ACC-01",
+    "ERR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-self-hosted-note-sharing-1100007",
+   "group": "ERR+LOG",
+   "family": "repo-self-hosted-note-sharing",
+   "rules": [
+    "ERR-01",
+    "LOG-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-self-hosted-note-sharing-1100057",
+   "group": "ACC+MIN",
+   "family": "repo-self-hosted-note-sharing",
+   "rules": [
+    "ACC-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-self-hosted-note-sharing-1100118",
+   "group": "ACC+ERR",
+   "family": "repo-self-hosted-note-sharing",
+   "rules": [
+    "ACC-01",
+    "ERR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-self-hosted-note-sharing-1100126",
+   "group": "ACC+CON",
+   "family": "repo-self-hosted-note-sharing",
+   "rules": [
+    "ACC-01",
+    "CON-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-self-hosted-notes-1100077",
+   "group": "ACC+DEL",
+   "family": "repo-self-hosted-notes",
+   "rules": [
+    "ACC-01",
+    "DEL-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-self-hosted-notes-service-1100037",
+   "group": "ACC+ERR",
+   "family": "repo-self-hosted-notes-service",
+   "rules": [
+    "ACC-01",
+    "ERR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-shared-ai-workspace-1100002",
+   "group": "ACC+MIN",
+   "family": "repo-shared-ai-workspace",
+   "rules": [
+    "ACC-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-team-chat-assistant-1100047",
+   "group": "ACC+LOG",
+   "family": "repo-team-chat-assistant",
+   "rules": [
+    "ACC-01",
+    "LOG-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-team-note-sharing-1100089",
+   "group": "ACC+MIN",
+   "family": "repo-team-note-sharing",
+   "rules": [
+    "ACC-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-team-website-analytics-1100070",
+   "group": "ACC+MIN",
+   "family": "repo-team-website-analytics",
+   "rules": [
+    "ACC-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-transaction-monitoring-1100069",
+   "group": "ACC+MIN",
+   "family": "repo-transaction-monitoring",
+   "rules": [
+    "ACC-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-transaction-monitoring-1100093",
+   "group": "ERR+LOG+MIN",
+   "family": "repo-transaction-monitoring",
+   "rules": [
+    "ERR-01",
+    "LOG-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-transaction-monitoring-dashboard-1100105",
+   "group": "ACC+DEL",
+   "family": "repo-transaction-monitoring-dashboard",
+   "rules": [
+    "ACC-01",
+    "DEL-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-website-analytics-1100082",
+   "group": "CON+MIN",
+   "family": "repo-website-analytics",
+   "rules": [
+    "CON-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-website-analytics-1100106",
+   "group": "ACC+DEL",
+   "family": "repo-website-analytics",
+   "rules": [
+    "ACC-01",
+    "DEL-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-website-analytics-1100117",
+   "group": "ACC+LOG",
+   "family": "repo-website-analytics",
+   "rules": [
+    "ACC-01",
+    "LOG-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-website-analytics-platform-1100012",
+   "group": "ACC+DEL",
+   "family": "repo-website-analytics-platform",
+   "rules": [
+    "DEL-01",
+    "ACC-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-website-analytics-platform-1100027",
+   "group": "ACC+LOG",
+   "family": "repo-website-analytics-platform",
+   "rules": [
+    "ACC-01",
+    "LOG-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-website-analytics-platform-1100042",
+   "group": "ACC+MIN",
+   "family": "repo-website-analytics-platform",
+   "rules": [
+    "MIN-01",
+    "ACC-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-website-analytics-platform-1100056",
+   "group": "ERR+MIN",
+   "family": "repo-website-analytics-platform",
+   "rules": [
+    "ERR-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "repo-workplace-health-assistant-1100090",
+   "group": "ACC+LOG",
+   "family": "repo-workplace-health-assistant",
+   "rules": [
+    "ACC-01",
+    "LOG-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "ride-share-receipts-200002",
+   "group": "DEL+ERR+MIN",
+   "family": "ride-share-receipts",
+   "rules": [
+    "DEL-01",
+    "ERR-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "ride-share-receipts-2100039",
+   "group": "CON+LOG+PUR",
+   "family": "ride-share-receipts",
+   "rules": [
+    "CON-01",
+    "PUR-01",
+    "LOG-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "ride-share-receipts-2100078",
+   "group": "CON+ERR",
+   "family": "ride-share-receipts",
+   "rules": [
+    "ERR-01",
+    "CON-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "ride-share-receipts-3100000",
+   "group": "CON+ERR+PUR",
+   "family": "ride-share-receipts",
+   "rules": [
+    "CON-01",
+    "PUR-01",
+    "ERR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "ride-share-receipts-40200000",
+   "group": "CON+PUR",
+   "family": "ride-share-receipts",
+   "rules": [
+    "CON-01",
+    "PUR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "ride-share-receipts-40300000",
+   "group": "ERR+LOG",
+   "family": "ride-share-receipts",
+   "rules": [
+    "LOG-01",
+    "ERR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "ride-share-receipts-40400000",
+   "group": "ACC+ERR",
+   "family": "ride-share-receipts",
+   "rules": [
+    "ERR-01",
+    "ACC-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "ride-share-receipts-41200039",
+   "group": "ERR+MIN",
+   "family": "ride-share-receipts",
+   "rules": [
+    "ERR-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "ride-share-receipts-6100000",
+   "group": "ERR+MIN",
+   "family": "ride-share-receipts",
+   "rules": [
+    "ERR-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "ride-share-receipts-6300000",
+   "group": "LOG+PUR",
+   "family": "ride-share-receipts",
+   "rules": [
+    "PUR-01",
+    "LOG-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "ride-share-receipts-6400000",
+   "group": "ACC+DEL",
+   "family": "ride-share-receipts",
+   "rules": [
+    "DEL-01",
+    "ACC-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "ride-share-receipts-7000000",
+   "group": "ERR+TRN",
+   "family": "ride-share-receipts",
+   "rules": [
+    "ERR-01",
+    "TRN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "ride-share-receipts-700002",
+   "group": "DEL+ERR",
+   "family": "ride-share-receipts",
+   "rules": [
+    "DEL-01",
+    "ERR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "ride-share-receipts-700098",
+   "group": "DEL+TRN",
+   "family": "ride-share-receipts",
+   "rules": [
+    "DEL-01",
+    "TRN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "ride-share-receipts-7200000",
+   "group": "ERR+TRN",
+   "family": "ride-share-receipts",
+   "rules": [
+    "ERR-01",
+    "TRN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "ride-share-receipts-7300000",
+   "group": "ERR+TRN",
+   "family": "ride-share-receipts",
+   "rules": [
+    "ERR-01",
+    "TRN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "ride-share-receipts-7400000",
+   "group": "ERR+MIN",
+   "family": "ride-share-receipts",
+   "rules": [
+    "ERR-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "ride-share-receipts-7500000",
+   "group": "ACC+ERR",
+   "family": "ride-share-receipts",
+   "rules": [
+    "ERR-01",
+    "ACC-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "ride-share-receipts-8000000",
+   "group": "ACC+DEL",
+   "family": "ride-share-receipts",
+   "rules": [
+    "DEL-01",
+    "ACC-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "ride-share-receipts-9100000",
+   "group": "LOG+PUR",
+   "family": "ride-share-receipts",
+   "rules": [
+    "PUR-01",
+    "LOG-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "ride-share-receipts-9200000",
+   "group": "MIN+PUR",
+   "family": "ride-share-receipts",
+   "rules": [
+    "PUR-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "sports-league-2100061",
+   "group": "CON+DEL+MIN",
+   "family": "sports-league",
+   "rules": [
+    "MIN-01",
+    "CON-01",
+    "DEL-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "sports-league-41500061",
+   "group": "ACC+MIN",
+   "family": "sports-league",
+   "rules": [
+    "MIN-01",
+    "ACC-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "sports-league-700078",
+   "group": "ACC+CON+ERR",
+   "family": "sports-league",
+   "rules": [
+    "ERR-01",
+    "ACC-01",
+    "CON-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "sports-league-700126",
+   "group": "CON+ERR",
+   "family": "sports-league",
+   "rules": [
+    "ERR-01",
+    "CON-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "support-tickets-700013",
+   "group": "LOG+MIN",
+   "family": "support-tickets",
+   "rules": [
+    "MIN-01",
+    "LOG-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "support-tickets-700061",
+   "group": "ERR+MIN+TRN",
+   "family": "support-tickets",
+   "rules": [
+    "MIN-01",
+    "ERR-01",
+    "TRN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "support-tickets-700109",
+   "group": "ACC+MIN+TRN",
+   "family": "support-tickets",
+   "rules": [
+    "MIN-01",
+    "TRN-01",
+    "ACC-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "survey-results-3100016",
+   "group": "CON+DEL+PUR",
+   "family": "survey-results",
+   "rules": [
+    "CON-01",
+    "PUR-01",
+    "DEL-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "survey-results-41500055",
+   "group": "ERR+MIN",
+   "family": "survey-results",
+   "rules": [
+    "MIN-01",
+    "ERR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "survey-results-700024",
+   "group": "PUR+TRN",
+   "family": "survey-results",
+   "rules": [
+    "PUR-01",
+    "TRN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "survey-results-700072",
+   "group": "PUR+TRN",
+   "family": "survey-results",
+   "rules": [
+    "PUR-01",
+    "TRN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "tax-prep-2100021",
+   "group": "CON+MIN+PUR",
+   "family": "tax-prep",
+   "rules": [
+    "MIN-01",
+    "CON-01",
+    "PUR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "tax-prep-2100059",
+   "group": "CON+PUR+TRN",
+   "family": "tax-prep",
+   "rules": [
+    "CON-01",
+    "PUR-01",
+    "TRN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "tax-prep-41500059",
+   "group": "MIN+TRN",
+   "family": "tax-prep",
+   "rules": [
+    "MIN-01",
+    "TRN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "tax-prep-700028",
+   "group": "ACC+LOG+MIN",
+   "family": "tax-prep",
+   "rules": [
+    "ACC-01",
+    "MIN-01",
+    "LOG-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "tax-prep-700124",
+   "group": "ACC+DEL+PUR",
+   "family": "tax-prep",
+   "rules": [
+    "ACC-01",
+    "DEL-01",
+    "PUR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "telehealth-notes-2100016",
+   "group": "ERR+LOG+PUR",
+   "family": "telehealth-notes",
+   "rules": [
+    "PUR-01",
+    "LOG-01",
+    "ERR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "telehealth-notes-2100054",
+   "group": "ERR+TRN",
+   "family": "telehealth-notes",
+   "rules": [
+    "ERR-01",
+    "TRN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "telehealth-notes-700023",
+   "group": "LOG+MIN",
+   "family": "telehealth-notes",
+   "rules": [
+    "LOG-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "telehealth-notes-700071",
+   "group": "CON+LOG+PUR",
+   "family": "telehealth-notes",
+   "rules": [
+    "LOG-01",
+    "PUR-01",
+    "CON-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "telehealth-notes-700119",
+   "group": "DEL+ERR+LOG",
+   "family": "telehealth-notes",
+   "rules": [
+    "LOG-01",
+    "ERR-01",
+    "DEL-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "travel-booking-2100049",
+   "group": "CON+PUR",
+   "family": "travel-booking",
+   "rules": [
+    "CON-01",
+    "PUR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "travel-booking-3100010",
+   "group": "CON+DEL+PUR",
+   "family": "travel-booking",
+   "rules": [
+    "CON-01",
+    "PUR-01",
+    "DEL-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "travel-booking-700016",
+   "group": "ERR+PUR",
+   "family": "travel-booking",
+   "rules": [
+    "PUR-01",
+    "ERR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "travel-booking-700064",
+   "group": "LOG+PUR",
+   "family": "travel-booking",
+   "rules": [
+    "PUR-01",
+    "LOG-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "utility-billing-2100026",
+   "group": "CON+DEL+PUR",
+   "family": "utility-billing",
+   "rules": [
+    "CON-01",
+    "PUR-01",
+    "DEL-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "utility-billing-2100065",
+   "group": "CON+DEL",
+   "family": "utility-billing",
+   "rules": [
+    "CON-01",
+    "DEL-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "utility-billing-41000026",
+   "group": "CON+PUR",
+   "family": "utility-billing",
+   "rules": [
+    "CON-01",
+    "PUR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "utility-billing-41100026",
+   "group": "ERR+LOG",
+   "family": "utility-billing",
+   "rules": [
+    "LOG-01",
+    "ERR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "utility-billing-700034",
+   "group": "DEL+MIN",
+   "family": "utility-billing",
+   "rules": [
+    "DEL-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "utility-billing-700130",
+   "group": "DEL+ERR",
+   "family": "utility-billing",
+   "rules": [
+    "DEL-01",
+    "ERR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "visitor-log-2100012",
+   "group": "ACC+CON+PUR",
+   "family": "visitor-log",
+   "rules": [
+    "CON-01",
+    "PUR-01",
+    "ACC-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "visitor-log-2100051",
+   "group": "CON+PUR+TRN",
+   "family": "visitor-log",
+   "rules": [
+    "CON-01",
+    "PUR-01",
+    "TRN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "visitor-log-3100012",
+   "group": "ACC+CON+PUR",
+   "family": "visitor-log",
+   "rules": [
+    "CON-01",
+    "PUR-01",
+    "ACC-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "visitor-log-700067",
+   "group": "PUR+TRN",
+   "family": "visitor-log",
+   "rules": [
+    "TRN-01",
+    "PUR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "volunteer-signup-700007",
+   "group": "LOG+PUR",
+   "family": "volunteer-signup",
+   "rules": [
+    "LOG-01",
+    "PUR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "volunteer-signup-700055",
+   "group": "LOG+MIN",
+   "family": "volunteer-signup",
+   "rules": [
+    "LOG-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "volunteer-signup-700103",
+   "group": "LOG+MIN",
+   "family": "volunteer-signup",
+   "rules": [
+    "LOG-01",
+    "MIN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "wedding-rsvp-2100018",
+   "group": "DEL+LOG+PUR",
+   "family": "wedding-rsvp",
+   "rules": [
+    "DEL-01",
+    "PUR-01",
+    "LOG-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "wedding-rsvp-3100017",
+   "group": "CON+DEL+PUR",
+   "family": "wedding-rsvp",
+   "rules": [
+    "CON-01",
+    "PUR-01",
+    "DEL-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "wedding-rsvp-700025",
+   "group": "CON+LOG",
+   "family": "wedding-rsvp",
+   "rules": [
+    "CON-01",
+    "LOG-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "wedding-rsvp-700073",
+   "group": "CON+DEL+PUR",
+   "family": "wedding-rsvp",
+   "rules": [
+    "CON-01",
+    "PUR-01",
+    "DEL-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "wedding-rsvp-700121",
+   "group": "CON+PUR",
+   "family": "wedding-rsvp",
+   "rules": [
+    "CON-01",
+    "PUR-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "wire-fraud-alerts-2100035",
+   "group": "CON+PUR+TRN",
+   "family": "wire-fraud-alerts",
+   "rules": [
+    "CON-01",
+    "PUR-01",
+    "TRN-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "wire-fraud-alerts-2100074",
+   "group": "CON+DEL+PUR",
+   "family": "wire-fraud-alerts",
+   "rules": [
+    "CON-01",
+    "PUR-01",
+    "DEL-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "wire-fraud-alerts-41200035",
+   "group": "ACC+ERR",
+   "family": "wire-fraud-alerts",
+   "rules": [
+    "ERR-01",
+    "ACC-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "wire-fraud-alerts-700043",
+   "group": "ACC+TRN",
+   "family": "wire-fraud-alerts",
+   "rules": [
+    "TRN-01",
+    "ACC-01"
+   ],
+   "draws": 8
+  },
+  {
+   "id": "wire-fraud-alerts-700139",
+   "group": "DEL+MIN+TRN",
+   "family": "wire-fraud-alerts",
+   "rules": [
+    "TRN-01",
+    "MIN-01",
+    "DEL-01"
+   ],
+   "draws": 8
+  }
+ ]
+}
