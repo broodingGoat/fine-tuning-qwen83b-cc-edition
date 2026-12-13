@@ -1,0 +1,18 @@
+{
+ "control": {
+  "rows": 1294,
+  "kept": 1294,
+  "dropped": [],
+  "longest_tokens": 2658,
+  "input_tokens": 1889521,
+  "supervised_tokens": 1340746
+ },
+ "challenger": {
+  "rows": 1294,
+  "kept": 1294,
+  "dropped": [],
+  "longest_tokens": 2887,
+  "input_tokens": 2081436,
+  "supervised_tokens": 1340746
+ }
+}

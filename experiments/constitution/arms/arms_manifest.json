@@ -1,0 +1,9 @@
+{
+ "rows": 1294,
+ "guided_rows_changed": 691,
+ "blind_rows_identical": 603,
+ "control_sha256": "d84b468f3543c9550f7ada154337ebd00700863504a79131f85ccf3db920bb6d",
+ "challenger_sha256": "5bc0bbda9c5f160d939b1093ab003d0b2508c20118361cebecbd6fdb63824875",
+ "source_sha256": "d84b468f3543c9550f7ada154337ebd00700863504a79131f85ccf3db920bb6d",
+ "constitution_sha256": "0a33e99c80b47328f46279f32ab3dad8fd5c6297417aeda2a3961e2b82347b85"
+}
