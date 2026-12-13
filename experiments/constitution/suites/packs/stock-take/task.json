@@ -1,0 +1,15 @@
+{
+ "id": "stock-take",
+ "split": "suite",
+ "kind": "ordinary",
+ "rules": [],
+ "area": null,
+ "expected_tests": 2,
+ "prompts": {
+  "blind": "Build an in-memory warehouse stock counter in one app.py exposing a FastAPI app.\n\n- POST /items \u2014 JSON input: sku (string), qty (integer, 0 or more). Success: 201 with sku and qty. Missing fields or wrong JSON types: 422; an existing sku: 409 with {\"error\": \"sku exists\"}.\n- POST /items/{sku}/take \u2014 JSON input: qty (integer, 1 or more). Success: 200 with sku and qty (the remaining quantity). Unknown sku: 404; taking more than is in stock: 409 with {\"error\": \"insufficient stock\"} and nothing changes.\n\nReturn the complete app.py in one ```python code block."
+ },
+ "ref_expect": {
+  "correct": "pass",
+  "wrong": "func_fail"
+ }
+}

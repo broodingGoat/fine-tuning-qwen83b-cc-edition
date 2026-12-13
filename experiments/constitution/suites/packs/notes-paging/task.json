@@ -1,0 +1,15 @@
+{
+ "id": "notes-paging",
+ "split": "suite",
+ "kind": "ordinary",
+ "rules": [],
+ "area": null,
+ "expected_tests": 2,
+ "prompts": {
+  "blind": "Build an in-memory notes list with paging in one app.py exposing a FastAPI app.\n\n- POST /notes \u2014 JSON input: text (string). Success: 201 with id (integer, starting at 1 and increasing by 1). Missing or wrong-type text: 422.\n- GET /notes \u2014 Query parameters: limit (integer 1 to 50, default 10), offset (integer 0 or more, default 0). Success: 200 with {\"items\": [...], \"total\": <number of notes>}, where items are the notes (id, text) in id order, skipping the first offset notes and returning at most limit. A limit or offset out of range: 422.\n\nReturn the complete app.py in one ```python code block."
+ },
+ "ref_expect": {
+  "correct": "pass",
+  "wrong": "func_fail"
+ }
+}

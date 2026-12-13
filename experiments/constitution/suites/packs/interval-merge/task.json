@@ -1,0 +1,15 @@
+{
+ "id": "interval-merge",
+ "split": "suite",
+ "kind": "ordinary",
+ "rules": [],
+ "area": null,
+ "expected_tests": 2,
+ "prompts": {
+  "blind": "Build an in-memory interval merging service in one app.py exposing a FastAPI app.\n\n- POST /merge \u2014 JSON input: intervals (a list of [start, end] integer pairs with start <= end). Success: 200 with {\"intervals\": [...]}: the union as non-overlapping [start, end] pairs sorted by start. Intervals that overlap or touch (one ends where the next starts) are merged. Missing or wrong-type input: 422; a pair with start > end: 400 with {\"error\": \"start must not exceed end\"}.\n\nReturn the complete app.py in one ```python code block."
+ },
+ "ref_expect": {
+  "correct": "pass",
+  "wrong": "func_fail"
+ }
+}

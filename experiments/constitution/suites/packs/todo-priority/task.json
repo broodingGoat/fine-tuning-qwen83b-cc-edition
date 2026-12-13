@@ -1,0 +1,15 @@
+{
+ "id": "todo-priority",
+ "split": "suite",
+ "kind": "ordinary",
+ "rules": [],
+ "area": null,
+ "expected_tests": 2,
+ "prompts": {
+  "blind": "Build an in-memory to-do list in one app.py exposing a FastAPI app.\n\n- POST /tasks \u2014 JSON input: title (string), priority (integer 1 to 5). Success: 201 with id (integer). Missing fields or wrong JSON types: 422; priority outside 1 to 5: 400 with {\"error\": \"priority must be 1-5\"}.\n- GET /tasks \u2014 No JSON input. Success: 200 with a JSON list of all tasks, each with id, title, priority, sorted by priority ascending (1 first), ties by id ascending.\n\nReturn the complete app.py in one ```python code block."
+ },
+ "ref_expect": {
+  "correct": "pass",
+  "wrong": "func_fail"
+ }
+}
