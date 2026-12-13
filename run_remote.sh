@@ -276,7 +276,7 @@ p = os.path.join(os.environ[\"ADAPTER\"], \"README.md\")
 if os.path.exists(p):
     t = open(p).read().split(chr(10))
     open(p, \"w\").write(chr(10).join(\"base_model: Qwen/Qwen3-8B\" if l.startswith(\"base_model:\") else l for l in t))
-api.upload_folder(folder_path=os.environ[\"ADAPTER\"], repo_id=repo, path_in_repo=c, commit_message=f\"adapter {c}\", ignore_patterns=[\"*dump*.json\", \"demo*.json\"])
+api.upload_folder(folder_path=os.environ[\"ADAPTER\"], repo_id=repo, path_in_repo=c, commit_message=f\"adapter {c}\", ignore_patterns=[\"*dump*.json\", \"demo*.json\", \"draws*.json\", \"*.jsonl\"])
 print(f\"hf_upload:        {repo}/{c}\")
 " || echo "hf_upload:        FAILED"
 elif [ -d "$ADAPTER" ]; then
