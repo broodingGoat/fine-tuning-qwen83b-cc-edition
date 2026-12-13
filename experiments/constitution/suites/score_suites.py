@@ -10,7 +10,7 @@ from multiprocessing import Pool
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..")))
 import prepare
 
-PACKS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "packs")
+PACKS = os.path.join(os.path.dirname(os.path.abspath(__file__)), os.environ.get("SUITE_PACKS", "packs"))
 
 
 def packs():

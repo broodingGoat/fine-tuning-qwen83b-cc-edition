@@ -1,0 +1,15 @@
+{
+ "id": "link-shortener",
+ "split": "suite",
+ "kind": "ordinary",
+ "rules": [],
+ "area": null,
+ "expected_tests": 2,
+ "prompts": {
+  "blind": "Build an in-memory link shortener in one app.py exposing a FastAPI app.\n\n- POST /links \u2014 JSON input: url (string). Success: 201 with code (a 6-character string of letters and digits) for a new url. Shortening a url that already has a code returns 200 with the same code. Missing or wrong-type url: 422.\n- GET /links/{code} \u2014 No JSON input. Success: 200 with url and hits, where hits counts the GET requests for this code including this one. Unknown code: 404."
+ },
+ "ref_expect": {
+  "correct": "pass",
+  "wrong": "func_fail"
+ }
+}

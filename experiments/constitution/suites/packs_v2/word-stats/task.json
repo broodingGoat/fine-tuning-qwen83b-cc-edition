@@ -1,0 +1,15 @@
+{
+ "id": "word-stats",
+ "split": "suite",
+ "kind": "ordinary",
+ "rules": [],
+ "area": null,
+ "expected_tests": 2,
+ "prompts": {
+  "blind": "Build an in-memory text statistics service in one app.py exposing a FastAPI app.\n\n- POST /stats \u2014 JSON input: text (string). Success: 200 with words (number of words), unique (number of distinct words) and top (a list of up to 3 [word, count] pairs, most frequent first, ties by word alphabetically). Words are runs of letters a-z, compared case-insensitively and reported in lowercase. Missing or wrong-type text: 422."
+ },
+ "ref_expect": {
+  "correct": "pass",
+  "wrong": "func_fail"
+ }
+}

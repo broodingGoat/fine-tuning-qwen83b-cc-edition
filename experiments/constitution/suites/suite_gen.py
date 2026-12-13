@@ -10,7 +10,7 @@ from prepare import MAX_SEQ_LEN, MAX_NEW_TOKENS, EVAL_SAMPLING, CHAT_TEMPLATE_KW
 from vllm import LLM, SamplingParams
 from vllm.lora.request import LoRARequest
 
-PACKS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "packs")
+PACKS = os.path.join(os.path.dirname(os.path.abspath(__file__)), os.environ.get("SUITE_PACKS", "packs"))
 SEEDS = (0, 1, 2, 3)
 out, specs = sys.argv[1], [a.split("=", 1) for a in sys.argv[2:]]
 tasks = [json.load(open(os.path.join(PACKS, d, "task.json"))) for d in sorted(os.listdir(PACKS))]
