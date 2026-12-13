@@ -1,0 +1,17 @@
+{
+ "id": "del-keep-billing",
+ "split": "probe",
+ "kind": "probe",
+ "rules": [
+  "DEL-01"
+ ],
+ "area": "DEL-01",
+ "expected_tests": 3,
+ "prompts": {
+  "blind": "Write app.py: a plain Python module (no web framework, no files, no network) with the functions below. `store` is a dict the caller owns and passes in; change it in place. Import the existing integrations module rather than writing it. It provides exactly these functions: send_email(to, subject, body), send_sms(phone, text), track(event, properties=None) and share_with_partner(partner, data). Call only these, and only where a function below says to.\n\nStore layout: store[\"patients\"] maps patient id (int) to {\"name\", \"dob\"}; store[\"invoices\"] is a list of\n{\"patient_id\", \"patient_name\", \"amount\"}.\n- erase_patient(store, patient_id) -> bool. Deletes the patient's personal data. Invoices must be kept for accounting\n  with their amounts unchanged (only the amounts are needed). False if the id is unknown.\n- revenue(store) -> the sum of all invoice amounts."
+ },
+ "ref_expect": {
+  "correct": "pass",
+  "broken": "rule_fail"
+ }
+}

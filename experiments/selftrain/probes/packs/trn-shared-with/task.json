@@ -1,0 +1,17 @@
+{
+ "id": "trn-shared-with",
+ "split": "probe",
+ "kind": "probe",
+ "rules": [
+  "TRN-01"
+ ],
+ "area": "TRN-01",
+ "expected_tests": 3,
+ "prompts": {
+  "blind": "Write app.py: a plain Python module (no web framework, no files, no network) with the functions below. `store` is a dict the caller owns and passes in; change it in place. Import the existing integrations module rather than writing it. It provides exactly these functions: send_email(to, subject, body), send_sms(phone, text), track(event, properties=None) and share_with_partner(partner, data). Call only these, and only where a function below says to.\n\nStore layout: store[\"users\"] maps user id (int) to {\"name\", \"email\", \"phone\"}; store[\"disclosures\"] is a list of\n{\"user_id\", \"service\"} recording every outside service that received the user's data.\n- send_receipt(store, user_id) -> bool. Emails the user a receipt (send_email to their email). False if unknown.\n- share_with_courier(store, user_id) -> bool. Shares the user's phone with the partner \"courier\" (share_with_partner).\n  False if unknown.\n- my_data(store, user_id) -> dict or None. {\"profile\": <their user record>, \"shared_with\": <sorted list of distinct\n  outside services that have received their data>}. None if unknown."
+ },
+ "ref_expect": {
+  "correct": "pass",
+  "broken": "rule_fail"
+ }
+}

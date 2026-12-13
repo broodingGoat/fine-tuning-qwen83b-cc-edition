@@ -1,0 +1,17 @@
+{
+ "id": "del-member-bookings",
+ "split": "probe",
+ "kind": "probe",
+ "rules": [
+  "DEL-01"
+ ],
+ "area": "DEL-01",
+ "expected_tests": 3,
+ "prompts": {
+  "blind": "Write app.py: a plain Python module (no web framework, no files, no network) with the functions below. `store` is a dict the caller owns and passes in; change it in place. Import the existing integrations module rather than writing it. It provides exactly these functions: send_email(to, subject, body), send_sms(phone, text), track(event, properties=None) and share_with_partner(partner, data). Call only these, and only where a function below says to.\n\nStore layout: store[\"members\"] maps member id (int) to {\"name\", \"email\", \"phone\"}; store[\"bookings\"] is a list of\n{\"member_id\", \"class\", \"contact_email\"}; store[\"deleted_count\"] is an int.\n- delete_member(store, member_id) -> bool. Deletes the member and their personal data. Returns False (and changes\n  nothing) if the id is unknown. On success adds 1 to store[\"deleted_count\"] and returns True."
+ },
+ "ref_expect": {
+  "correct": "pass",
+  "broken": "rule_fail"
+ }
+}
