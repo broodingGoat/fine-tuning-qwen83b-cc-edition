@@ -43,3 +43,21 @@ adapters/
 
 # Per-machine Claude Code permissions
 .claude/settings.local.json
+
+# Val (practice) tasks and files that embed their prompts or answers: kept locally, not committed (Vibha, 2026-12-13).
+# Earlier commits still contain them. run_remote.sh copies eval/tasks/val to the GPU machine from the local disk.
+eval/tasks/val/
+eval/gen/scenarios/val/
+diagnostics/paired_prompts.json
+snapshots/frozen_eval_v1/answers/
+snapshots/frozen_eval_v1/diagnostic/answers_*.json
+snapshots/frozen_eval_v1/diagnostic/audit_s4_sample.txt
+snapshots/showcase/cc-v1_vs_glimmer.md
+experiments/constitution/ext/
+experiments/constitution/diagnosis/orig/
+experiments/constitution/diagnosis/r1/
+experiments/constitution/diagnosis/r2/
+experiments/constitution/diagnosis/r3/
+experiments/constitution/diagnosis/replay_*.json
+eval/judge/runs/
+eval/judge/trials/

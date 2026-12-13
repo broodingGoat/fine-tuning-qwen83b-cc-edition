@@ -244,6 +244,10 @@ SSH=(ssh -p "$RUNPOD_PORT" -i "$RUNPOD_KEY" -o StrictHostKeyChecking=accept-new 
 STAGE="$(mktemp -d)"
 trap 'rm -rf -- "$STAGE"' EXIT
 git archive HEAD | tar -x -C "$STAGE"
+# The val packs are kept out of git (gitignored, 2026-12-13) but the GPU machine still needs them to score.
+if [ ! -d "$STAGE/eval/tasks/val" ] && [ -d eval/tasks/val ]; then
+  mkdir -p "$STAGE/eval/tasks/val" && cp -a eval/tasks/val/. "$STAGE/eval/tasks/val/"
+fi
 if { [ "$MODE" = setup ] || [ "$MODE" = holdout ]; } && [ -n "$(ls -A eval/tasks/holdout 2>/dev/null)" ]; then
   mkdir -p "$STAGE/eval/tasks/holdout" && cp -a eval/tasks/holdout/. "$STAGE/eval/tasks/holdout/"
 fi
