@@ -271,6 +271,11 @@ import os
 from huggingface_hub import HfApi
 api, repo, c = HfApi(token=os.environ[\"HF_TOKEN\"]), os.environ[\"HF_REPO\"], os.environ[\"AUTORESEARCH_COMMIT\"]
 api.create_repo(repo, private=False, exist_ok=True)
+# PEFT writes the pod-local snapshot path as base_model in README.md; HF rejects that (400). Use the hub id.
+p = os.path.join(os.environ[\"ADAPTER\"], \"README.md\")
+if os.path.exists(p):
+    t = open(p).read().split(chr(10))
+    open(p, \"w\").write(chr(10).join(\"base_model: Qwen/Qwen3-8B\" if l.startswith(\"base_model:\") else l for l in t))
 api.upload_folder(folder_path=os.environ[\"ADAPTER\"], repo_id=repo, path_in_repo=c, commit_message=f\"adapter {c}\", ignore_patterns=[\"*dump*.json\", \"demo*.json\"])
 print(f\"hf_upload:        {repo}/{c}\")
 " || echo "hf_upload:        FAILED"
