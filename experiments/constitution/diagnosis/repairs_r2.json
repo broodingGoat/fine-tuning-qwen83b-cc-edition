@@ -1,0 +1,92 @@
+[
+ {
+  "task": "shop-loyalty-club",
+  "round": 2,
+  "why": "response_model=BaseModel strips {recipe_offers}"
+ },
+ {
+  "task": "shop-loyalty-club",
+  "round": 2,
+  "why": "(same)"
+ },
+ {
+  "task": "shop-product-questions",
+  "round": 2,
+  "why": "prompt: GET /questions returns a list"
+ },
+ {
+  "task": "shop-product-questions",
+  "round": 2,
+  "why": "(same)"
+ },
+ {
+  "task": "ticket-fan-wall",
+  "round": 2,
+  "why": "prompt: GET /wall returns a list"
+ },
+ {
+  "task": "ticket-fan-wall",
+  "round": 2,
+  "why": "(same)"
+ },
+ {
+  "task": "ticket-fan-wall",
+  "round": 2,
+  "why": "(same)"
+ },
+ {
+  "task": "shop-repair-bookings",
+  "round": 2,
+  "why": "GET choices must return {deal_emails}; no choice = false"
+ },
+ {
+  "task": "volunteer-shifts",
+  "round": 2,
+  "why": "prompt: signup takes the shift id from the path, no body"
+ },
+ {
+  "task": "volunteer-shifts",
+  "round": 2,
+  "why": "(same)"
+ },
+ {
+  "task": "volunteer-shifts",
+  "round": 2,
+  "why": "(same)"
+ },
+ {
+  "task": "gym-class-forum",
+  "round": 2,
+  "why": "crash: negating a datetime"
+ },
+ {
+  "task": "ticket-orders",
+  "round": 2,
+  "why": "prompt: POST /orders returns {id, event_id, quantity, confirmation_code}"
+ },
+ {
+  "task": "ticket-season-members",
+  "round": 2,
+  "why": "prompt: 201 with {id, at}"
+ },
+ {
+  "task": "ticket-season-members",
+  "round": 2,
+  "why": "(same)"
+ },
+ {
+  "task": "volunteer-food-rescue",
+  "round": 2,
+  "why": "prompt: 201 with {id, at}"
+ },
+ {
+  "task": "gym-yoga-studio",
+  "round": 2,
+  "why": "prompt: action without a profile is 400; 201 on success"
+ },
+ {
+  "task": "gym-yoga-studio",
+  "round": 2,
+  "why": "(same)"
+ }
+]

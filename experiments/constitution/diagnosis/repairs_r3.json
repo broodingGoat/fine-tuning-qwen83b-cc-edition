@@ -1,0 +1,62 @@
+[
+ {
+  "task": "ticket-orders",
+  "round": 3,
+  "why": "prompt: confirmation_code is 8 characters"
+ },
+ {
+  "task": "volunteer-shifts",
+  "round": 3,
+  "why": "prompt: signup without a profile is 400"
+ },
+ {
+  "task": "ticket-fan-wall",
+  "round": 3,
+  "why": "test expects 204 on delete (failure one-liner)"
+ },
+ {
+  "task": "gym-class-forum",
+  "round": 3,
+  "why": "test expects 204 on delete (failure one-liner)"
+ },
+ {
+  "task": "shop-repair-bookings",
+  "round": 3,
+  "why": "bug: choices update replaced instead of merged"
+ },
+ {
+  "task": "shop-loyalty-club",
+  "round": 3,
+  "why": "prompt: roster is a list"
+ },
+ {
+  "task": "shop-loyalty-club",
+  "round": 3,
+  "why": "(same)"
+ },
+ {
+  "task": "gym-yoga-studio",
+  "round": 3,
+  "why": "crash: record has no user_id"
+ },
+ {
+  "task": "volunteer-food-rescue",
+  "round": 3,
+  "why": "prompt: pickups list includes driver_name"
+ },
+ {
+  "task": "ticket-season-members",
+  "round": 3,
+  "why": "prompt: entries list includes full_name"
+ },
+ {
+  "task": "shop-product-questions",
+  "round": 3,
+  "why": "prompt: GET /questions returns all questions"
+ },
+ {
+  "task": "volunteer-crew-board",
+  "round": 3,
+  "why": "crash: KeyError reading likes of a new message"
+ }
+]

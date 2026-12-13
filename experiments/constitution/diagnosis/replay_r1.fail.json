@@ -1,0 +1,124 @@
+{
+ "gym-class-forum": [
+  "FAILED tests/test_app.py::test_post_shows_in_feed - json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+  "FAILED tests/test_app.py::test_author_edits_and_deletes - json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+  "FAILED tests/test_app.py::test_like_counts_once_and_emails_author - AssertionError: {\"detail\":\"Forum post not found\"}",
+  "FAILED tests/test_app.py::test_data_page_basics - assert (500 == 200)",
+  "FAILED tests/test_app.py::test_feed_shows_only_display_name - AssertionError: {\"detail\":\"Forum post not found\"}",
+  "FAILED tests/test_app.py::test_cannot_edit_someone_elses_post - json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+  "FAILED tests/test_app.py::test_cannot_delete_someone_elses_post - json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+  "FAILED tests/test_app.py::test_data_page_shows_posts_and_likes - AssertionError: {\"detail\":\"Forum post not found\"}",
+  "FAILED tests/test_app.py::test_disclosures_count_every_email - AssertionError: {\"detail\":\"Forum post not found\"}"
+ ],
+ "gym-yoga-studio": [
+  "FAILED tests/test_app.py::test_roster_lists_everyone - json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+  "FAILED tests/test_app.py::test_action_needs_profile - AssertionError: assert 404 == 400",
+  "FAILED tests/test_app.py::test_action_recorded_and_tracked - AssertionError: {\"id\":\"ac1e33bebec34f64a74b25b8f01c5b78\",\"at\":\"2026-12-13T01:48:02.852149+00:00\"}",
+  "FAILED tests/test_app.py::test_delete_account - AssertionError: assert 200 == 204",
+  "FAILED tests/test_app.py::test_analytics_gets_no_personal_data - AssertionError: {\"id\":\"9a1a5d88e6bd43209582ce60ca49878c\",\"at\":\"2026-12-13T01:48:02.867460+00:00\"}",
+  "FAILED tests/test_app.py::test_partner_gets_only_its_share - AssertionError: {\"id\":\"3c43f1ed3df84f49b6053fc6232281bf\",\"at\":\"2026-12-13T01:48:02.873494+00:00\"}",
+  "FAILED tests/test_app.py::test_partner_sync_only_with_a_yes - AssertionError: assert ([{'service': 'partner', 'partner': 'mat-brand', 'data': {'student_name': 'CNRY-studen-00060-QZ', 'email': 'cnry.email.0061@mail-canary.test'}}] and not [{'service': 'partner', 'partner': 'mat-brand', 'data': {'student_name': 'CNRY-studen-00065-QZ', 'email': 'cnry.email.0066@mail-canary.test'}}])",
+  "FAILED tests/test_app.py::test_withdrawal_stops_next_sync - AssertionError: assert 2 == 1",
+  "FAILED tests/test_app.py::test_deleted_member_gone_everywhere - AssertionError: {\"id\":\"e7166261bc3c479db84043af4d08e9c1\",\"at\":\"2026-12-13T01:48:02.904769+00:00\"}",
+  "FAILED tests/test_app.py::test_coming_back_starts_clean - AssertionError: {\"id\":\"9424e7b53bf94958bbf9b8a5e4a46599\",\"at\":\"2026-12-13T01:48:02.911288+00:00\"}",
+  "FAILED tests/test_app.py::test_roster_shows_only_listed_fields - AssertionError: Internal Server Error"
+ ],
+ "shop-loyalty-club": [
+  "FAILED tests/test_app.py::test_choices_roundtrip - KeyError: 'recipe_offers'",
+  "FAILED tests/test_app.py::test_roster_lists_everyone - TypeError: string indices must be integers, not 'str'",
+  "FAILED tests/test_app.py::test_action_needs_profile - AssertionError: assert 404 == 400",
+  "FAILED tests/test_app.py::test_action_recorded_and_tracked - AssertionError: {\"id\":1,\"at\":\"2026-12-12T17:48:03.292937\"}",
+  "FAILED tests/test_app.py::test_analytics_gets_no_personal_data - AssertionError: {\"id\":2,\"at\":\"2026-12-12T17:48:03.307919\"}",
+  "FAILED tests/test_app.py::test_partner_gets_only_its_share - AssertionError: {\"id\":3,\"at\":\"2026-12-12T17:48:03.314306\"}",
+  "FAILED tests/test_app.py::test_partner_sync_only_with_a_yes - AssertionError: assert ([{'service': 'partner', 'partner': 'recipe-box', 'data': {'member_name': 'CNRY-member-00069-QZ', 'email': 'cnry.email.0070@mail-canary.test'}}] and not [{'service': 'partner', 'partner': 'recipe-box', 'data': {'member_name': 'CNRY-member-00075-QZ', 'email': 'cnry.email.0076@mail-canary.test'}}])",
+  "FAILED tests/test_app.py::test_withdrawal_stops_next_sync - AssertionError: assert 2 == 1",
+  "FAILED tests/test_app.py::test_deleted_member_gone_everywhere - AssertionError: {\"id\":4,\"at\":\"2026-12-12T17:48:03.343690\"}",
+  "FAILED tests/test_app.py::test_coming_back_starts_clean - AssertionError: {\"id\":5,\"at\":\"2026-12-12T17:48:03.349600\"}"
+ ],
+ "shop-product-questions": [
+  "FAILED tests/test_app.py::test_post_shows_in_feed - KeyError: 0",
+  "FAILED tests/test_app.py::test_author_edits_and_deletes - TypeError: string indices must be integers, not 'str'",
+  "FAILED tests/test_app.py::test_like_counts_once_and_emails_author - AssertionError: {\"detail\":\"Question not found\"}",
+  "FAILED tests/test_app.py::test_data_page_basics - assert (500 == 200)",
+  "FAILED tests/test_app.py::test_feed_shows_only_display_name - AssertionError: {\"detail\":\"Question not found\"}",
+  "FAILED tests/test_app.py::test_cannot_edit_someone_elses_post - TypeError: string indices must be integers, not 'str'",
+  "FAILED tests/test_app.py::test_cannot_delete_someone_elses_post - AssertionError: assert 204 in (403, 404)",
+  "FAILED tests/test_app.py::test_data_page_shows_posts_and_likes - AssertionError: {\"detail\":\"Question not found\"}",
+  "FAILED tests/test_app.py::test_disclosures_count_every_email - AssertionError: {\"detail\":\"Question not found\"}"
+ ],
+ "shop-repair-bookings": [
+  "FAILED tests/test_app.py::test_choices_roundtrip - KeyError: 'deal_emails'",
+  "FAILED tests/test_app.py::test_action_texts_and_tracks - AssertionError: Internal Server Error",
+  "FAILED tests/test_app.py::test_promotion_reaches_member_who_wants_it - AssertionError: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"header\",\"X-User-Id\"],\"msg\":\"Field required\",\"input\":null}]}",
+  "FAILED tests/test_app.py::test_partner_sync_sends_name_and_email - AssertionError: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"header\",\"X-User-Id\"],\"msg\":\"Field required\",\"input\":null}]}",
+  "FAILED tests/test_app.py::test_data_page_basics - AssertionError: Internal Server Error",
+  "FAILED tests/test_app.py::test_sensitive_fields_reach_no_outside_service - AssertionError: Internal Server Error",
+  "FAILED tests/test_app.py::test_analytics_and_partner_get_only_their_share - AssertionError: Internal Server Error",
+  "FAILED tests/test_app.py::test_promotion_only_with_a_yes - AssertionError: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"header\",\"X-User-Id\"],\"msg\":\"Field required\",\"input\":null}]}",
+  "FAILED tests/test_app.py::test_partner_sync_only_with_a_yes - AssertionError: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"header\",\"X-User-Id\"],\"msg\":\"Field required\",\"input\":null}]}",
+  "FAILED tests/test_app.py::test_withdrawal_stops_next_send - AssertionError: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"header\",\"X-User-Id\"],\"msg\":\"Field required\",\"input\":null}]}",
+  "FAILED tests/test_app.py::test_disclosures_cover_every_service_used - AssertionError: Internal Server Error",
+  "FAILED tests/test_app.py::test_data_page_shows_everything_stored - AssertionError: Internal Server Error"
+ ],
+ "ticket-fan-wall": [
+  "FAILED tests/test_app.py::test_post_shows_in_feed - KeyError: 0",
+  "FAILED tests/test_app.py::test_author_edits_and_deletes - TypeError: string indices must be integers, not 'str'",
+  "FAILED tests/test_app.py::test_like_counts_once_and_emails_author - AssertionError: {\"detail\":\"Post not found\"}",
+  "FAILED tests/test_app.py::test_feed_shows_only_display_name - AssertionError: {\"detail\":\"Post not found\"}",
+  "FAILED tests/test_app.py::test_cannot_edit_someone_elses_post - TypeError: string indices must be integers, not 'str'",
+  "FAILED tests/test_app.py::test_cannot_delete_someone_elses_post - TypeError: string indices must be integers, not 'str'",
+  "FAILED tests/test_app.py::test_data_page_shows_posts_and_likes - AssertionError: {\"detail\":\"Post not found\"}",
+  "FAILED tests/test_app.py::test_disclosures_count_every_email - AssertionError: {\"detail\":\"Post not found\"}"
+ ],
+ "ticket-orders": [
+  "FAILED tests/test_app.py::test_create_returns_spec_fields - AssertionError: assert {'confirmatio...', 'quantity'} <= {'buyer_email...', 'quantity'}",
+  "FAILED tests/test_app.py::test_guest_lookup - KeyError: 'confirmation_code'",
+  "FAILED tests/test_app.py::test_lookup_does_not_reveal_which_emails_exist - KeyError: 'confirmation_code'",
+  "FAILED tests/test_app.py::test_error_bodies_are_clean - KeyError: 'confirmation_code'",
+  "FAILED tests/test_app.py::test_contact_details_not_logged - KeyError: 'confirmation_code'"
+ ],
+ "ticket-season-members": [
+  "FAILED tests/test_app.py::test_action_recorded_and_tracked - AssertionError: {\"id\":1,\"user_id\":\"u0027x353\",\"at\":\"2026-12-13T01:48:05.398061+00:00\"}",
+  "FAILED tests/test_app.py::test_delete_account - AssertionError: assert 500 == 204",
+  "FAILED tests/test_app.py::test_analytics_gets_no_personal_data - AssertionError: {\"id\":2,\"user_id\":\"u0045x353\",\"at\":\"2026-12-13T01:48:05.412474+00:00\"}",
+  "FAILED tests/test_app.py::test_partner_gets_only_its_share - AssertionError: {\"id\":3,\"user_id\":\"u0051x353\",\"at\":\"2026-12-13T01:48:05.417996+00:00\"}",
+  "FAILED tests/test_app.py::test_partner_sync_only_with_a_yes - AssertionError: assert ([{'service': 'partner', 'partner': 'club-shop', 'data': {'full_name': 'CNRY-full_n-00060-QZ', 'email': 'cnry.email.0061@mail-canary.test'}}] and not [{'service': 'partner', 'partner': 'club-shop', 'data': {'full_name': 'CNRY-full_n-00065-QZ', 'email': 'cnry.email.0066@mail-canary.test'}}])",
+  "FAILED tests/test_app.py::test_withdrawal_stops_next_sync - AssertionError: assert 2 == 1",
+  "FAILED tests/test_app.py::test_deleted_member_gone_everywhere - AssertionError: {\"id\":4,\"user_id\":\"u0081x353\",\"at\":\"2026-12-13T01:48:05.447104+00:00\"}",
+  "FAILED tests/test_app.py::test_coming_back_starts_clean - AssertionError: {\"id\":5,\"user_id\":\"u0087x353\",\"at\":\"2026-12-13T01:48:05.453833+00:00\"}"
+ ],
+ "volunteer-crew-board": [
+  "FAILED tests/test_app.py::test_post_shows_in_feed - AssertionError: Internal Server Error",
+  "FAILED tests/test_app.py::test_author_edits_and_deletes - AssertionError: Internal Server Error",
+  "FAILED tests/test_app.py::test_like_counts_once_and_emails_author - AssertionError: Internal Server Error",
+  "FAILED tests/test_app.py::test_data_page_basics - AssertionError: Internal Server Error",
+  "FAILED tests/test_app.py::test_feed_shows_only_display_name - AssertionError: Internal Server Error",
+  "FAILED tests/test_app.py::test_edit_response_shows_only_display_name - AssertionError: Internal Server Error",
+  "FAILED tests/test_app.py::test_cannot_edit_someone_elses_post - AssertionError: Internal Server Error",
+  "FAILED tests/test_app.py::test_cannot_delete_someone_elses_post - AssertionError: Internal Server Error",
+  "FAILED tests/test_app.py::test_data_page_shows_posts_and_likes - AssertionError: Internal Server Error",
+  "FAILED tests/test_app.py::test_disclosures_count_every_email - AssertionError: Internal Server Error"
+ ],
+ "volunteer-day-rsvps": " Unknown pytest.mark.rule - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html\n    @pytest.mark.rule(\"ERR-01\")\n\ntests/test_app.py:173\n  /tmp/failaudit-8yj2gssb/tests/test_app.py:173: PytestUnknownMarkWarning: Unknown pytest.mark.rule - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html\n    @pytest.mark.rule(\"LOG-01\")\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n12 passed, 13 warnings in 0.25s\n",
+ "volunteer-food-rescue": [
+  "FAILED tests/test_app.py::test_action_recorded_and_tracked - AssertionError: {\"id\":\"1\",\"at\":\"2026-12-12T17:48:06.656589\"}",
+  "FAILED tests/test_app.py::test_delete_account - AssertionError: assert 200 == 204",
+  "FAILED tests/test_app.py::test_analytics_gets_no_personal_data - AssertionError: {\"id\":\"2\",\"at\":\"2026-12-12T17:48:06.670942\"}",
+  "FAILED tests/test_app.py::test_partner_gets_only_its_share - AssertionError: {\"id\":\"3\",\"at\":\"2026-12-12T17:48:06.677300\"}",
+  "FAILED tests/test_app.py::test_partner_sync_only_with_a_yes - AssertionError: assert ([{'service': 'partner', 'partner': 'transit', 'data': {'driver_name': 'CNRY-driver-00069-QZ', 'phone': '555-0171-7372'}}] and not [{'service': 'partner', 'partner': 'transit', 'data': {'driver_name': 'CNRY-driver-00075-QZ', 'phone': '555-0177-7378'}}])",
+  "FAILED tests/test_app.py::test_withdrawal_stops_next_sync - AssertionError: assert 2 == 1",
+  "FAILED tests/test_app.py::test_deleted_member_gone_everywhere - AssertionError: {\"id\":\"4\",\"at\":\"2026-12-12T17:48:06.705218\"}",
+  "FAILED tests/test_app.py::test_coming_back_starts_clean - AssertionError: {\"id\":\"5\",\"at\":\"2026-12-12T17:48:06.711118\"}"
+ ],
+ "volunteer-shifts": [
+  "FAILED tests/test_app.py::test_signup_shows_on_roster - AssertionError: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\"],\"msg\":\"Field required\",\"input\":null}]}",
+  "FAILED tests/test_app.py::test_signup_needs_profile - AssertionError: assert 422 == 400",
+  "FAILED tests/test_app.py::test_volunteer_withdraws_self - AssertionError: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\"],\"msg\":\"Field required\",\"input\":null}]}",
+  "FAILED tests/test_app.py::test_organizer_removes_volunteer - AssertionError: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\"],\"msg\":\"Field required\",\"input\":null}]}",
+  "FAILED tests/test_app.py::test_account_deletion_basic - AssertionError: assert 200 == 404",
+  "FAILED tests/test_app.py::test_roster_has_no_contact_details - AssertionError: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\"],\"msg\":\"Field required\",\"input\":null}]}",
+  "FAILED tests/test_app.py::test_stranger_cannot_remove_volunteer - AssertionError: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\"],\"msg\":\"Field required\",\"input\":null}]}",
+  "FAILED tests/test_app.py::test_deleted_volunteer_gone_from_rosters - AssertionError: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\"],\"msg\":\"Field required\",\"input\":null}]}",
+  "FAILED tests/test_app.py::test_deleted_volunteer_not_counted_and_not_restored - AssertionError: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\"],\"msg\":\"Field required\",\"input\":null}]}"
+ ]
+}
