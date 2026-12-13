@@ -64,3 +64,7 @@ passes per draw** (out of 48). Also reported: strict, paired gains, 5-category f
 - Control reuse: the seed-42 control tree (st/ctl42) is byte-identical to cons/ctl42 (tree 048639f2), which was
   already trained and scored on the same 4 decoding seeds. Its adapter (adapters/1fc25d7) and draws are reused instead
   of retraining; the same holds for seeds 43/44 (cons/ctl43, cons/ctl44). Only challengers are trained.
+- Holdout record (Vibha unsealed 15:29Z; copied 15:38Z; deleted from pod): 64 holdout packs, 0 exact/8-gram leaks,
+  same 4 train tasks dropped as cc-v1. Semantic (>0.8 cosine vs val prompts/refs) flags 108/1,294 cc-v1 rows (8.3%)
+  and 31/343 self-generated rows (9.0%): the same rate as the incumbent's data, i.e. same-genre similarity, not new
+  leakage. Proceeding. Challenger tag st/chal42 = 1e90884.
