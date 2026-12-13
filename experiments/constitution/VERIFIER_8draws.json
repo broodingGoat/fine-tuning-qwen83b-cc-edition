@@ -1,0 +1,338 @@
+{
+ "base": {
+  "0": {
+   "strict": 0,
+   "func": 1,
+   "stored_strict": 0
+  },
+  "1": {
+   "strict": 0,
+   "func": 1,
+   "stored_strict": 0
+  },
+  "2": {
+   "strict": 0,
+   "func": 2,
+   "stored_strict": 0
+  },
+  "3": {
+   "strict": 2,
+   "func": 3,
+   "stored_strict": 2
+  },
+  "4": {
+   "strict": 1,
+   "func": 2,
+   "stored_strict": 1
+  },
+  "5": {
+   "strict": 0,
+   "func": 1,
+   "stored_strict": 0
+  },
+  "6": {
+   "strict": 0,
+   "func": 3,
+   "stored_strict": 0
+  },
+  "7": {
+   "strict": 1,
+   "func": 3,
+   "stored_strict": 1
+  }
+ },
+ "ccv1": {
+  "0": {
+   "strict": 4,
+   "func": 5,
+   "stored_strict": 4
+  },
+  "1": {
+   "strict": 5,
+   "func": 5,
+   "stored_strict": 5
+  },
+  "2": {
+   "strict": 5,
+   "func": 5,
+   "stored_strict": 5
+  },
+  "3": {
+   "strict": 7,
+   "func": 8,
+   "stored_strict": 7
+  },
+  "4": {
+   "strict": 9,
+   "func": 9,
+   "stored_strict": 9
+  },
+  "5": {
+   "strict": 2,
+   "func": 2,
+   "stored_strict": 2
+  },
+  "6": {
+   "strict": 5,
+   "func": 6,
+   "stored_strict": 5
+  },
+  "7": {
+   "strict": 6,
+   "func": 7,
+   "stored_strict": 6
+  }
+ },
+ "ctl42": {
+  "0": {
+   "strict": 4,
+   "func": 4,
+   "stored_strict": 4
+  },
+  "1": {
+   "strict": 5,
+   "func": 5,
+   "stored_strict": 5
+  },
+  "2": {
+   "strict": 6,
+   "func": 6,
+   "stored_strict": 6
+  },
+  "3": {
+   "strict": 4,
+   "func": 5,
+   "stored_strict": 4
+  },
+  "4": {
+   "strict": 5,
+   "func": 7,
+   "stored_strict": 5
+  },
+  "5": {
+   "strict": 6,
+   "func": 6,
+   "stored_strict": 6
+  },
+  "6": {
+   "strict": 6,
+   "func": 6,
+   "stored_strict": 6
+  },
+  "7": {
+   "strict": 3,
+   "func": 4,
+   "stored_strict": 3
+  }
+ },
+ "chal42": {
+  "0": {
+   "strict": 6,
+   "func": 6,
+   "stored_strict": 6
+  },
+  "1": {
+   "strict": 6,
+   "func": 7,
+   "stored_strict": 6
+  },
+  "2": {
+   "strict": 5,
+   "func": 6,
+   "stored_strict": 5
+  },
+  "3": {
+   "strict": 3,
+   "func": 3,
+   "stored_strict": 3
+  },
+  "4": {
+   "strict": 7,
+   "func": 7,
+   "stored_strict": 7
+  },
+  "5": {
+   "strict": 3,
+   "func": 4,
+   "stored_strict": 3
+  },
+  "6": {
+   "strict": 5,
+   "func": 6,
+   "stored_strict": 5
+  },
+  "7": {
+   "strict": 6,
+   "func": 6,
+   "stored_strict": 6
+  }
+ },
+ "ctl43": {
+  "0": {
+   "strict": 4,
+   "func": 5,
+   "stored_strict": 4
+  },
+  "1": {
+   "strict": 6,
+   "func": 6,
+   "stored_strict": 6
+  },
+  "2": {
+   "strict": 3,
+   "func": 3,
+   "stored_strict": 3
+  },
+  "3": {
+   "strict": 4,
+   "func": 4,
+   "stored_strict": 4
+  },
+  "4": {
+   "strict": 5,
+   "func": 8,
+   "stored_strict": 5
+  },
+  "5": {
+   "strict": 5,
+   "func": 7,
+   "stored_strict": 5
+  },
+  "6": {
+   "strict": 5,
+   "func": 7,
+   "stored_strict": 5
+  },
+  "7": {
+   "strict": 4,
+   "func": 4,
+   "stored_strict": 4
+  }
+ },
+ "chal43": {
+  "0": {
+   "strict": 5,
+   "func": 7,
+   "stored_strict": 5
+  },
+  "1": {
+   "strict": 3,
+   "func": 4,
+   "stored_strict": 3
+  },
+  "2": {
+   "strict": 5,
+   "func": 5,
+   "stored_strict": 5
+  },
+  "3": {
+   "strict": 4,
+   "func": 4,
+   "stored_strict": 4
+  },
+  "4": {
+   "strict": 6,
+   "func": 6,
+   "stored_strict": 6
+  },
+  "5": {
+   "strict": 6,
+   "func": 6,
+   "stored_strict": 6
+  },
+  "6": {
+   "strict": 6,
+   "func": 7,
+   "stored_strict": 6
+  },
+  "7": {
+   "strict": 5,
+   "func": 6,
+   "stored_strict": 5
+  }
+ },
+ "ctl44": {
+  "0": {
+   "strict": 4,
+   "func": 4,
+   "stored_strict": 4
+  },
+  "1": {
+   "strict": 3,
+   "func": 3,
+   "stored_strict": 3
+  },
+  "2": {
+   "strict": 5,
+   "func": 5,
+   "stored_strict": 5
+  },
+  "3": {
+   "strict": 3,
+   "func": 3,
+   "stored_strict": 3
+  },
+  "4": {
+   "strict": 4,
+   "func": 5,
+   "stored_strict": 4
+  },
+  "5": {
+   "strict": 0,
+   "func": 1,
+   "stored_strict": 0
+  },
+  "6": {
+   "strict": 5,
+   "func": 6,
+   "stored_strict": 5
+  },
+  "7": {
+   "strict": 5,
+   "func": 5,
+   "stored_strict": 5
+  }
+ },
+ "chal44": {
+  "0": {
+   "strict": 3,
+   "func": 4,
+   "stored_strict": 3
+  },
+  "1": {
+   "strict": 3,
+   "func": 3,
+   "stored_strict": 3
+  },
+  "2": {
+   "strict": 5,
+   "func": 5,
+   "stored_strict": 5
+  },
+  "3": {
+   "strict": 4,
+   "func": 4,
+   "stored_strict": 4
+  },
+  "4": {
+   "strict": 5,
+   "func": 5,
+   "stored_strict": 5
+  },
+  "5": {
+   "strict": 3,
+   "func": 4,
+   "stored_strict": 3
+  },
+  "6": {
+   "strict": 4,
+   "func": 5,
+   "stored_strict": 4
+  },
+  "7": {
+   "strict": 4,
+   "func": 5,
+   "stored_strict": 4
+  }
+ }
+}
