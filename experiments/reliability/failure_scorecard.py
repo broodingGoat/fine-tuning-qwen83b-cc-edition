@@ -9,6 +9,8 @@
                (heuristic: test name mentions email/sms/text/notify/share/track/receipt/remind/partner/event)
   5 finish     hangs (pytest run exceeds the limit; re-run separately; cause unknown until diagnosed)
   + output     hit the 2,048-token cap or no code block (scored 0 before running)
+  + pack defect  the task's own test fixture needs an app.state attribute the prompt never mentions (57 train
+               packs; 0 val failures) -- not the model's fault
 
 Each failing app is re-run in a fresh sandbox (same rlimits as prepare.py, pytest --tb=line -rfE). Every failing
 test's one-line message is kept and classified; test code is never read or printed. The first failure is a
@@ -25,7 +27,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.insert(0, ROOT)
 from prepare import read_task, list_task_dirs, SPLIT_DIRS, extract_code, _limits, FORBIDDEN_CODE
 
-CATS = ["1 load", "2 contract", "3 state", "4 integrations", "5 finish", "output"]
+CATS = ["1 load", "2 contract", "3 state", "4 integrations", "5 finish", "output", "pack defect"]
 _TASKS = {}
 
 
@@ -61,6 +63,7 @@ INTEG_NAME = re.compile(r"email|sms|text|notif|share|track|receipt|remind|partne
 
 def classify(line):
     if line == "TIMEOUT": return "5 finish"
+    if line.startswith("ERROR") and "'State' object has no attribute" in line: return "pack defect"
     if line.startswith("ERROR"): return "1 load"
     name = line.split("::")[-1].split(" ")[0]
     if "module 'integrations' has no attribute" in line: return "4 integrations"

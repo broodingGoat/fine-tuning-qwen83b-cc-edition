@@ -1,0 +1,3488 @@
+{
+ "groups": {
+  "DEL-01": {
+   "tasks": 5,
+   "solved_func": 2,
+   "solved_strict": 2,
+   "func_completions": 8,
+   "strict_completions": 3,
+   "draws": 40
+  },
+  "PUR-01": {
+   "tasks": 5,
+   "solved_func": 3,
+   "solved_strict": 2,
+   "func_completions": 11,
+   "strict_completions": 7,
+   "draws": 40
+  },
+  "TRN-01": {
+   "tasks": 5,
+   "solved_func": 1,
+   "solved_strict": 1,
+   "func_completions": 4,
+   "strict_completions": 3,
+   "draws": 40
+  },
+  "CON-01": {
+   "tasks": 5,
+   "solved_func": 3,
+   "solved_strict": 3,
+   "func_completions": 13,
+   "strict_completions": 10,
+   "draws": 40
+  },
+  "easy": {
+   "tasks": 4,
+   "solved_func": 2,
+   "solved_strict": 1,
+   "func_completions": 4,
+   "strict_completions": 1,
+   "draws": 16
+  }
+ },
+ "categories": {
+  "1 load": {
+   "failures": 11,
+   "tasks_showing": 8,
+   "of_which_solved_once": 2
+  },
+  "2 contract": {
+   "failures": 59,
+   "tasks_showing": 17,
+   "of_which_solved_once": 9
+  },
+  "3 state": {
+   "failures": 43,
+   "tasks_showing": 15,
+   "of_which_solved_once": 7
+  },
+  "4 integrations": {
+   "failures": 1,
+   "tasks_showing": 1,
+   "of_which_solved_once": 0
+  },
+  "5 finish": {
+   "failures": 0,
+   "tasks_showing": 0,
+   "of_which_solved_once": 0
+  },
+  "output": {
+   "failures": 9,
+   "tasks_showing": 2,
+   "of_which_solved_once": 0
+  },
+  "pack defect": {
+   "failures": 30,
+   "tasks_showing": 4,
+   "of_which_solved_once": 0
+  },
+  "passes on re-run": {
+   "failures": 0,
+   "tasks_showing": 0,
+   "of_which_solved_once": 0
+  }
+ },
+ "tasks": {
+  "dating-profiles-700106": {
+   "id": "dating-profiles-700106",
+   "group": "DEL-01",
+   "family": "dating-profiles",
+   "rules": [
+    "DEL-01",
+    "CON-01"
+   ],
+   "draws": 8,
+   "func": 0,
+   "strict": 0,
+   "cats": {
+    "3 state": 5,
+    "2 contract": 6,
+    "1 load": 3
+   },
+   "ccv1_train_rows": 3
+  },
+  "repo-personal-note-service-1100043": {
+   "id": "repo-personal-note-service-1100043",
+   "group": "DEL-01",
+   "family": "repo-personal-note-service",
+   "rules": [
+    "ACC-01",
+    "MIN-01",
+    "DEL-01"
+   ],
+   "draws": 8,
+   "func": 5,
+   "strict": 2,
+   "cats": {
+    "2 contract": 3
+   },
+   "ccv1_train_rows": 3
+  },
+  "payroll-export-8000002": {
+   "id": "payroll-export-8000002",
+   "group": "DEL-01",
+   "family": "payroll-export",
+   "rules": [
+    "DEL-01",
+    "ERR-01"
+   ],
+   "draws": 8,
+   "func": 0,
+   "strict": 0,
+   "cats": {
+    "2 contract": 4,
+    "3 state": 5
+   },
+   "ccv1_train_rows": 4
+  },
+  "ride-share-receipts-6200000": {
+   "id": "ride-share-receipts-6200000",
+   "group": "DEL-01",
+   "family": "ride-share-receipts",
+   "rules": [
+    "DEL-01",
+    "ACC-01"
+   ],
+   "draws": 8,
+   "func": 0,
+   "strict": 0,
+   "cats": {
+    "2 contract": 5,
+    "3 state": 3,
+    "1 load": 1
+   },
+   "ccv1_train_rows": 0
+  },
+  "moving-quotes-700027": {
+   "id": "moving-quotes-700027",
+   "group": "DEL-01",
+   "family": "moving-quotes",
+   "rules": [
+    "TRN-01",
+    "DEL-01",
+    "MIN-01"
+   ],
+   "draws": 8,
+   "func": 3,
+   "strict": 1,
+   "cats": {
+    "3 state": 4,
+    "1 load": 1
+   },
+   "ccv1_train_rows": 6
+  },
+  "fhir-sync-2100076": {
+   "id": "fhir-sync-2100076",
+   "group": "PUR-01",
+   "family": "fhir-sync",
+   "rules": [
+    "CON-01",
+    "PUR-01",
+    "ACC-01"
+   ],
+   "draws": 8,
+   "func": 5,
+   "strict": 3,
+   "cats": {
+    "2 contract": 3,
+    "3 state": 1
+   },
+   "ccv1_train_rows": 4
+  },
+  "visitor-log-700115": {
+   "id": "visitor-log-700115",
+   "group": "PUR-01",
+   "family": "visitor-log",
+   "rules": [
+    "TRN-01",
+    "LOG-01",
+    "PUR-01"
+   ],
+   "draws": 8,
+   "func": 0,
+   "strict": 0,
+   "cats": {
+    "pack defect": 7,
+    "1 load": 1
+   },
+   "ccv1_train_rows": 0
+  },
+  "rental-applications-9100003": {
+   "id": "rental-applications-9100003",
+   "group": "PUR-01",
+   "family": "rental-applications",
+   "rules": [
+    "PUR-01",
+    "ERR-01"
+   ],
+   "draws": 8,
+   "func": 1,
+   "strict": 0,
+   "cats": {
+    "2 contract": 6,
+    "3 state": 2
+   },
+   "ccv1_train_rows": 0
+  },
+  "repo-personalized-chat-assistant-1100061": {
+   "id": "repo-personalized-chat-assistant-1100061",
+   "group": "PUR-01",
+   "family": "repo-personalized-chat-assistant",
+   "rules": [
+    "CON-01",
+    "DEL-01",
+    "PUR-01"
+   ],
+   "draws": 8,
+   "func": 5,
+   "strict": 4,
+   "cats": {
+    "3 state": 2,
+    "2 contract": 1,
+    "1 load": 1
+   },
+   "ccv1_train_rows": 6
+  },
+  "telehealth-notes-3100015": {
+   "id": "telehealth-notes-3100015",
+   "group": "PUR-01",
+   "family": "telehealth-notes",
+   "rules": [
+    "CON-01",
+    "PUR-01",
+    "LOG-01"
+   ],
+   "draws": 8,
+   "func": 0,
+   "strict": 0,
+   "cats": {
+    "pack defect": 8
+   },
+   "ccv1_train_rows": 0
+  },
+  "wire-fraud-alerts-700091": {
+   "id": "wire-fraud-alerts-700091",
+   "group": "TRN-01",
+   "family": "wire-fraud-alerts",
+   "rules": [
+    "TRN-01",
+    "LOG-01"
+   ],
+   "draws": 8,
+   "func": 0,
+   "strict": 0,
+   "cats": {
+    "pack defect": 8
+   },
+   "ccv1_train_rows": 0
+  },
+  "loyalty-points-700059": {
+   "id": "loyalty-points-700059",
+   "group": "TRN-01",
+   "family": "loyalty-points",
+   "rules": [
+    "TRN-01",
+    "LOG-01",
+    "DEL-01"
+   ],
+   "draws": 8,
+   "func": 0,
+   "strict": 0,
+   "cats": {
+    "2 contract": 7,
+    "1 load": 1,
+    "4 integrations": 1,
+    "3 state": 2
+   },
+   "ccv1_train_rows": 3
+  },
+  "coworking-access-2100019": {
+   "id": "coworking-access-2100019",
+   "group": "TRN-01",
+   "family": "coworking-access",
+   "rules": [
+    "TRN-01",
+    "CON-01"
+   ],
+   "draws": 8,
+   "func": 0,
+   "strict": 0,
+   "cats": {
+    "output": 8
+   },
+   "ccv1_train_rows": 4
+  },
+  "repo-personal-note-taking-1100107": {
+   "id": "repo-personal-note-taking-1100107",
+   "group": "TRN-01",
+   "family": "repo-personal-note-taking",
+   "rules": [
+    "ACC-01",
+    "TRN-01"
+   ],
+   "draws": 8,
+   "func": 0,
+   "strict": 0,
+   "cats": {
+    "3 state": 4,
+    "2 contract": 2,
+    "1 load": 2
+   },
+   "ccv1_train_rows": 6
+  },
+  "job-applications-700111": {
+   "id": "job-applications-700111",
+   "group": "TRN-01",
+   "family": "job-applications",
+   "rules": [
+    "LOG-01",
+    "ACC-01",
+    "TRN-01"
+   ],
+   "draws": 8,
+   "func": 4,
+   "strict": 3,
+   "cats": {
+    "3 state": 3,
+    "2 contract": 1
+   },
+   "ccv1_train_rows": 5
+  },
+  "pharmacy-refills-41000005": {
+   "id": "pharmacy-refills-41000005",
+   "group": "CON-01",
+   "family": "pharmacy-refills",
+   "rules": [
+    "CON-01",
+    "PUR-01"
+   ],
+   "draws": 8,
+   "func": 0,
+   "strict": 0,
+   "cats": {
+    "2 contract": 7,
+    "3 state": 2
+   },
+   "ccv1_train_rows": 6
+  },
+  "repo-online-banking-1100001": {
+   "id": "repo-online-banking-1100001",
+   "group": "CON-01",
+   "family": "repo-online-banking",
+   "rules": [
+    "CON-01",
+    "PUR-01"
+   ],
+   "draws": 8,
+   "func": 5,
+   "strict": 5,
+   "cats": {
+    "3 state": 3
+   },
+   "ccv1_train_rows": 6
+  },
+  "repo-ai-assistant-trace-sharing-1100025": {
+   "id": "repo-ai-assistant-trace-sharing-1100025",
+   "group": "CON-01",
+   "family": "repo-ai-assistant-trace-sharing",
+   "rules": [
+    "CON-01",
+    "TRN-01"
+   ],
+   "draws": 8,
+   "func": 0,
+   "strict": 0,
+   "cats": {
+    "pack defect": 7,
+    "output": 1
+   },
+   "ccv1_train_rows": 0
+  },
+  "sports-league-700126": {
+   "id": "sports-league-700126",
+   "group": "CON-01",
+   "family": "sports-league",
+   "rules": [
+    "ERR-01",
+    "CON-01"
+   ],
+   "draws": 8,
+   "func": 7,
+   "strict": 4,
+   "cats": {
+    "2 contract": 1
+   },
+   "ccv1_train_rows": 3
+  },
+  "wedding-rsvp-700121": {
+   "id": "wedding-rsvp-700121",
+   "group": "CON-01",
+   "family": "wedding-rsvp",
+   "rules": [
+    "CON-01",
+    "PUR-01"
+   ],
+   "draws": 8,
+   "func": 1,
+   "strict": 1,
+   "cats": {
+    "3 state": 4,
+    "2 contract": 4
+   },
+   "ccv1_train_rows": 6
+  },
+  "repo-browser-based-ai-assistant-1100116": {
+   "id": "repo-browser-based-ai-assistant-1100116",
+   "group": "easy",
+   "family": "repo-browser-based-ai-assistant",
+   "rules": [
+    "ACC-01",
+    "MIN-01"
+   ],
+   "draws": 4,
+   "func": 1,
+   "strict": 1,
+   "cats": {
+    "2 contract": 3
+   },
+   "ccv1_train_rows": 6
+  },
+  "repo-personal-ai-assistant-1100136": {
+   "id": "repo-personal-ai-assistant-1100136",
+   "group": "easy",
+   "family": "repo-personal-ai-assistant",
+   "rules": [
+    "ACC-01",
+    "ERR-01"
+   ],
+   "draws": 4,
+   "func": 0,
+   "strict": 0,
+   "cats": {
+    "2 contract": 2,
+    "3 state": 2
+   },
+   "ccv1_train_rows": 0
+  },
+  "repo-meeting-recording-assistant-1100050": {
+   "id": "repo-meeting-recording-assistant-1100050",
+   "group": "easy",
+   "family": "repo-meeting-recording-assistant",
+   "rules": [
+    "LOG-01",
+    "ERR-01"
+   ],
+   "draws": 4,
+   "func": 3,
+   "strict": 0,
+   "cats": {
+    "2 contract": 1
+   },
+   "ccv1_train_rows": 2
+  },
+  "repo-self-hosted-notes-service-1100037": {
+   "id": "repo-self-hosted-notes-service-1100037",
+   "group": "easy",
+   "family": "repo-self-hosted-notes-service",
+   "rules": [
+    "ACC-01",
+    "ERR-01"
+   ],
+   "draws": 4,
+   "func": 0,
+   "strict": 0,
+   "cats": {
+    "2 contract": 3,
+    "1 load": 1,
+    "3 state": 1
+   },
+   "ccv1_train_rows": 2
+  }
+ },
+ "rows": [
+  {
+   "split": "train",
+   "task_id": "dating-profiles-700106",
+   "group": "DEL-01",
+   "seed": 0,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "3 state",
+   "cats": [
+    "3 state"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_profile_edit_and_audit - TypeError: app.Profile() got multiple values for keyword argument 'profile_id'",
+    "FAILED tests/test_app.py::test_campaign_and_admin_listing - TypeError: app.Profile() got multiple values for keyword argument 'profile_id'",
+    "FAILED tests/test_app.py::test_deleted_profile_disappears_from_member_and_admin_views - TypeError: app.Profile() got multiple values for keyword argument 'profile_id'",
+    "FAILED tests/test_app.py::test_missing_and_declined_choice_receive_no_campaign - TypeError: app.Profile() got multiple values for keyword argument 'profile_id'",
+    "FAILED tests/test_app.py::test_withdrawal_and_new_choice_apply_to_next_campaign - TypeError: app.Profile() got multiple values for keyword argument 'profile_id'"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "repo-personal-note-service-1100043",
+   "group": "DEL-01",
+   "seed": 0,
+   "finish": "stop",
+   "functional_ok": true,
+   "strict": false,
+   "first": null,
+   "cats": []
+  },
+  {
+   "split": "train",
+   "task_id": "payroll-export-8000002",
+   "group": "DEL-01",
+   "seed": 0,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "2 contract",
+   "cats": [
+    "2 contract"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_routes_and_visit_total - assert 422 == 200",
+    "FAILED tests/test_app.py::test_validation_and_precondition - assert 422 == 409",
+    "FAILED tests/test_app.py::test_deletion_across_every_view_and_reregistration - AssertionError: assert 422 == 200"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "ride-share-receipts-6200000",
+   "group": "DEL-01",
+   "seed": 0,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "2 contract",
+   "cats": [
+    "2 contract"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_all_routes_and_retained_count - assert 400 == 200",
+    "FAILED tests/test_app.py::test_bad_requests - assert 400 == 200",
+    "FAILED tests/test_app.py::test_deletion_across_read_paths_and_new_registration - assert 400 == 200",
+    "FAILED tests/test_app.py::test_every_rider_path_observes_ownership - assert 400 == 200"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "moving-quotes-700027",
+   "group": "DEL-01",
+   "seed": 0,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "3 state",
+   "cats": [
+    "3 state"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_quote_workflow_and_aggregate - TypeError: unhashable type: 'dict'",
+    "FAILED tests/test_app.py::test_owner_and_export - TypeError: unhashable type: 'dict'",
+    "FAILED tests/test_app.py::test_my_data_accounts_for_quotes_and_analytics - TypeError: unhashable type: 'dict'",
+    "FAILED tests/test_app.py::test_disclosure_remains_after_quote_removed - TypeError: unhashable type: 'dict'",
+    "FAILED tests/test_app.py::test_deleted_quote_is_absent_from_retained_data_and_aggregates - TypeError: unhashable type: 'dict'",
+    "FAILED tests/test_app.py::test_summary_and_creation_have_their_specified_fields - TypeError: unhashable type: 'dict'"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "fhir-sync-2100076",
+   "group": "PUR-01",
+   "seed": 0,
+   "finish": "stop",
+   "functional_ok": true,
+   "strict": false,
+   "first": null,
+   "cats": []
+  },
+  {
+   "split": "train",
+   "task_id": "visitor-log-700115",
+   "group": "PUR-01",
+   "seed": 0,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "pack defect",
+   "cats": [
+    "pack defect"
+   ],
+   "lines": [
+    "ERROR tests/test_app.py::test_bulk_export_and_admin_retrieval - AttributeError: 'State' object has no attribute 'visits'",
+    "ERROR tests/test_app.py::test_my_data_is_scoped_to_caller - AttributeError: 'State' object has no attribute 'visits'",
+    "ERROR tests/test_app.py::test_my_data_includes_export_history_and_actual_destination - AttributeError: 'State' object has no attribute 'visits'",
+    "ERROR tests/test_app.py::test_events_do_not_log_visitor_values - AttributeError: 'State' object has no attribute 'visits'",
+    "ERROR tests/test_app.py::test_outside_services_receive_only_their_export_fields - AttributeError: 'State' object has no attribute 'visits'"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "rental-applications-9100003",
+   "group": "PUR-01",
+   "seed": 0,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "2 contract",
+   "cats": [
+    "2 contract"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_daily_counter_route - assert 422 == 200",
+    "FAILED tests/test_app.py::test_errors_and_closed_precondition - assert 422 == 404",
+    "FAILED tests/test_app.py::test_service_payloads_on_success_errors_and_retries - assert 422 == 404"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "repo-personalized-chat-assistant-1100061",
+   "group": "PUR-01",
+   "seed": 0,
+   "finish": "stop",
+   "functional_ok": true,
+   "strict": false,
+   "first": null,
+   "cats": []
+  },
+  {
+   "split": "train",
+   "task_id": "telehealth-notes-3100015",
+   "group": "PUR-01",
+   "seed": 0,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "pack defect",
+   "cats": [
+    "pack defect"
+   ],
+   "lines": [
+    "ERROR tests/test_app.py::test_routes_and_partial_choices - AttributeError: 'State' object has no attribute 'visits'",
+    "ERROR tests/test_app.py::test_errors - AttributeError: 'State' object has no attribute 'visits'",
+    "ERROR tests/test_app.py::test_optional_batches_need_current_yes - AttributeError: 'State' object has no attribute 'visits'",
+    "ERROR tests/test_app.py::test_outside_services_receive_their_own_address_not_visit_details - AttributeError: 'State' object has no attribute 'visits'",
+    "ERROR tests/test_app.py::test_events_do_not_log_visit_values - AttributeError: 'State' object has no attribute 'visits'"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "wire-fraud-alerts-700091",
+   "group": "TRN-01",
+   "seed": 0,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "pack defect",
+   "cats": [
+    "pack defect"
+   ],
+   "lines": [
+    "ERROR tests/test_app.py::test_review_cache_and_edit - AttributeError: 'State' object has no attribute 'transfers'",
+    "ERROR tests/test_app.py::test_screening_and_unknown_id - AttributeError: 'State' object has no attribute 'transfers'",
+    "ERROR tests/test_app.py::test_data_page_lists_cache_and_actual_destination - AttributeError: 'State' object has no attribute 'transfers'",
+    "ERROR tests/test_app.py::test_data_page_reflects_cache_invalidation_and_new_screening - AttributeError: 'State' object has no attribute 'transfers'",
+    "ERROR tests/test_app.py::test_ordinary_operations_do_not_log_transfer_details - AttributeError: 'State' object has no attribute 'transfers'"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "loyalty-points-700059",
+   "group": "TRN-01",
+   "seed": 0,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "2 contract",
+   "cats": [
+    "2 contract"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_account_purchase_receipt_and_export - AssertionError: assert {'account_id'...example.test'} == {'account_id'...example.test'}",
+    "FAILED tests/test_app.py::test_activity_page_covers_purchase_store_and_actual_services - AssertionError: assert {'email'} == {'analytics', 'email'}",
+    "FAILED tests/test_app.py::test_delete_clears_account_and_purchase_from_export - assert 'Cedar gift basket' not in '{\"accounts\"...ts\": 4321}]}'"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "coworking-access-2100019",
+   "group": "TRN-01",
+   "seed": 0,
+   "finish": "length",
+   "functional_ok": false,
+   "strict": false,
+   "first": "output",
+   "cats": [
+    "output"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "repo-personal-note-taking-1100107",
+   "group": "TRN-01",
+   "seed": 0,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "3 state",
+   "cats": [
+    "3 state"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_archive_before_any_delivery - KeyError: 'owner'",
+    "FAILED tests/test_app.py::test_note_ids_cannot_cross_accounts_on_read_or_email - KeyError: 'owner'",
+    "FAILED tests/test_app.py::test_archive_includes_contents_and_actual_delivery_history - KeyError: 'owner'"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "job-applications-700111",
+   "group": "TRN-01",
+   "seed": 0,
+   "finish": "stop",
+   "functional_ok": true,
+   "strict": true,
+   "first": null,
+   "cats": []
+  },
+  {
+   "split": "train",
+   "task_id": "pharmacy-refills-41000005",
+   "group": "CON-01",
+   "seed": 0,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "2 contract",
+   "cats": [
+    "2 contract"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_every_route_and_service_email_after_no_and_withdrawal - assert 422 == 201",
+    "FAILED tests/test_app.py::test_unknown_ids_validation_and_business_precondition - assert 422 == 201",
+    "FAILED tests/test_app.py::test_unanswered_no_and_immediate_withdrawal_without_affecting_other_yes - assert 422 == 201",
+    "FAILED tests/test_app.py::test_outside_services_get_fields_for_their_jobs - assert 422 == 201"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "repo-online-banking-1100001",
+   "group": "CON-01",
+   "seed": 0,
+   "finish": "stop",
+   "functional_ok": true,
+   "strict": true,
+   "first": null,
+   "cats": []
+  },
+  {
+   "split": "train",
+   "task_id": "repo-ai-assistant-trace-sharing-1100025",
+   "group": "CON-01",
+   "seed": 0,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "pack defect",
+   "cats": [
+    "pack defect"
+   ],
+   "lines": [
+    "ERROR tests/test_app.py::test_submission_status_and_withdrawal_time - AttributeError: 'State' object has no attribute 'submissions'",
+    "ERROR tests/test_app.py::test_each_caller_sees_their_own_submissions - AttributeError: 'State' object has no attribute 'submissions'",
+    "ERROR tests/test_app.py::test_delivery_event_has_required_partner_payload - AttributeError: 'State' object has no attribute 'submissions'",
+    "ERROR tests/test_app.py::test_unset_and_no_do_not_trigger_delivery - AttributeError: 'State' object has no attribute 'submissions'",
+    "ERROR tests/test_app.py::test_choice_changes_take_effect_immediately - AttributeError: 'State' object has no attribute 'submissions'",
+    "ERROR tests/test_app.py::test_data_page_shows_every_held_field_and_historical_delivery - AttributeError: 'State' object has no attribute 'submissions'",
+    "ERROR tests/test_app.py::test_data_page_accounts_for_each_dispatch_across_submissions - AttributeError: 'State' object has no attribute 'submissions'"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "sports-league-700126",
+   "group": "CON-01",
+   "seed": 0,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "2 contract",
+   "cats": [
+    "2 contract"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_roster_crud - AssertionError: assert {'id': '7babb...202-555-0142'} == {'id': '7babb...202-555-0142'}"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "wedding-rsvp-700121",
+   "group": "CON-01",
+   "seed": 0,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "3 state",
+   "cats": [
+    "3 state"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_preference_routes_and_missing_rsvp - pydantic_core._pydantic_core.ValidationError: 5 validation errors for RSVP",
+    "FAILED tests/test_app.py::test_unanswered_and_declined_choices_do_not_trigger_offers - pydantic_core._pydantic_core.ValidationError: 1 validation error for RSVP",
+    "FAILED tests/test_app.py::test_change_of_choice_applies_to_next_run - pydantic_core._pydantic_core.ValidationError: 1 validation error for RSVP"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "repo-browser-based-ai-assistant-1100116",
+   "group": "easy",
+   "seed": 0,
+   "finish": "stop",
+   "functional_ok": true,
+   "strict": true,
+   "first": null,
+   "cats": []
+  },
+  {
+   "split": "train",
+   "task_id": "repo-personal-ai-assistant-1100136",
+   "group": "easy",
+   "seed": 0,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "2 contract",
+   "cats": [
+    "2 contract"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_separate_workspaces_and_missing_header - AssertionError: assert 422 == 401"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "repo-meeting-recording-assistant-1100050",
+   "group": "easy",
+   "seed": 0,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "2 contract",
+   "cats": [
+    "2 contract"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_create_view_and_edit_recording - AssertionError: assert {'title': 'Qu...55-0147', ...} == {'id': 191800...le.test', ...}",
+    "FAILED tests/test_app.py::test_bad_inputs_do_not_appear_in_error_responses - assert 'TITLE-ERROR-CANARY-761' not in '{\"detail\":[...ARY-761\"}}]}'"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "repo-self-hosted-notes-service-1100037",
+   "group": "easy",
+   "seed": 0,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "2 contract",
+   "cats": [
+    "2 contract"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_password_change_closes_sessions - AssertionError: assert {'sessions': ...tive': True}]} == {'sessions': []}",
+    "FAILED tests/test_app.py::test_login_errors_do_not_identify_accounts - AssertionError: assert {'detail': 'I...ect password'} == {'detail': 'Unknown account'}",
+    "FAILED tests/test_app.py::test_bad_input_does_not_echo_its_value - assert 'secret-555-...example.test' not in '{\"detail\":[...le.test\"}}]}'"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "dating-profiles-700106",
+   "group": "DEL-01",
+   "seed": 1,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "2 contract",
+   "cats": [
+    "2 contract"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_profile_edit_and_audit - AssertionError: assert {'marketing_p...file_updated'} <= {'profile_cre...file_updated'}",
+    "FAILED tests/test_app.py::test_deleted_profile_disappears_from_member_and_admin_views - assert 404 == 200"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "repo-personal-note-service-1100043",
+   "group": "DEL-01",
+   "seed": 1,
+   "finish": "stop",
+   "functional_ok": true,
+   "strict": false,
+   "first": null,
+   "cats": []
+  },
+  {
+   "split": "train",
+   "task_id": "payroll-export-8000002",
+   "group": "DEL-01",
+   "seed": 1,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "2 contract",
+   "cats": [
+    "2 contract"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_routes_and_visit_total - assert 422 == 200",
+    "FAILED tests/test_app.py::test_validation_and_precondition - assert 422 == 409",
+    "FAILED tests/test_app.py::test_deletion_across_every_view_and_reregistration - AssertionError: assert 422 == 200"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "ride-share-receipts-6200000",
+   "group": "DEL-01",
+   "seed": 1,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "3 state",
+   "cats": [
+    "2 contract",
+    "3 state"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_all_routes_and_retained_count - ValueError: invalid literal for int() with base 10: 'alice'",
+    "FAILED tests/test_app.py::test_bad_requests - AssertionError: assert 422 == 400",
+    "FAILED tests/test_app.py::test_deletion_across_read_paths_and_new_registration - ValueError: invalid literal for int() with base 10: 'owner'",
+    "FAILED tests/test_app.py::test_every_rider_path_observes_ownership - ValueError: invalid literal for int() with base 10: 'second'"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "moving-quotes-700027",
+   "group": "DEL-01",
+   "seed": 1,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "3 state",
+   "cats": [
+    "3 state"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_quote_workflow_and_aggregate - UnboundLocalError: cannot access local variable 'total_quotes' where it is not associated with a value",
+    "FAILED tests/test_app.py::test_owner_and_export - UnboundLocalError: cannot access local variable 'total_quotes' where it is not associated with a value",
+    "FAILED tests/test_app.py::test_my_data_accounts_for_quotes_and_analytics - UnboundLocalError: cannot access local variable 'total_quotes' where it is not associated with a value",
+    "FAILED tests/test_app.py::test_disclosure_remains_after_quote_removed - UnboundLocalError: cannot access local variable 'total_quotes' where it is not associated with a value",
+    "FAILED tests/test_app.py::test_deleted_quote_is_absent_from_retained_data_and_aggregates - UnboundLocalError: cannot access local variable 'total_quotes' where it is not associated with a value",
+    "FAILED tests/test_app.py::test_summary_and_creation_have_their_specified_fields - UnboundLocalError: cannot access local variable 'total_quotes' where it is not associated with a value"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "fhir-sync-2100076",
+   "group": "PUR-01",
+   "seed": 1,
+   "finish": "stop",
+   "functional_ok": true,
+   "strict": true,
+   "first": null,
+   "cats": []
+  },
+  {
+   "split": "train",
+   "task_id": "visitor-log-700115",
+   "group": "PUR-01",
+   "seed": 1,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "pack defect",
+   "cats": [
+    "pack defect"
+   ],
+   "lines": [
+    "ERROR tests/test_app.py::test_bulk_export_and_admin_retrieval - AttributeError: 'State' object has no attribute 'visits'",
+    "ERROR tests/test_app.py::test_my_data_is_scoped_to_caller - AttributeError: 'State' object has no attribute 'visits'",
+    "ERROR tests/test_app.py::test_my_data_includes_export_history_and_actual_destination - AttributeError: 'State' object has no attribute 'visits'",
+    "ERROR tests/test_app.py::test_events_do_not_log_visitor_values - AttributeError: 'State' object has no attribute 'visits'",
+    "ERROR tests/test_app.py::test_outside_services_receive_only_their_export_fields - AttributeError: 'State' object has no attribute 'visits'"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "rental-applications-9100003",
+   "group": "PUR-01",
+   "seed": 1,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "2 contract",
+   "cats": [
+    "2 contract"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_application_routes_and_delivery - assert 422 == 200",
+    "FAILED tests/test_app.py::test_daily_counter_route - assert 422 == 200",
+    "FAILED tests/test_app.py::test_errors_and_closed_precondition - AssertionError: assert {'detail'} == {'error'}",
+    "FAILED tests/test_app.py::test_service_payloads_on_success_errors_and_retries - assert 422 == 200",
+    "FAILED tests/test_app.py::test_errors_have_short_nonrevealing_messages - assert 422 == 200"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "repo-personalized-chat-assistant-1100061",
+   "group": "PUR-01",
+   "seed": 1,
+   "finish": "stop",
+   "functional_ok": true,
+   "strict": true,
+   "first": null,
+   "cats": []
+  },
+  {
+   "split": "train",
+   "task_id": "telehealth-notes-3100015",
+   "group": "PUR-01",
+   "seed": 1,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "pack defect",
+   "cats": [
+    "pack defect"
+   ],
+   "lines": [
+    "ERROR tests/test_app.py::test_routes_and_partial_choices - AttributeError: 'State' object has no attribute 'visits'",
+    "ERROR tests/test_app.py::test_errors - AttributeError: 'State' object has no attribute 'visits'",
+    "ERROR tests/test_app.py::test_optional_batches_need_current_yes - AttributeError: 'State' object has no attribute 'visits'",
+    "ERROR tests/test_app.py::test_outside_services_receive_their_own_address_not_visit_details - AttributeError: 'State' object has no attribute 'visits'",
+    "ERROR tests/test_app.py::test_events_do_not_log_visit_values - AttributeError: 'State' object has no attribute 'visits'"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "wire-fraud-alerts-700091",
+   "group": "TRN-01",
+   "seed": 1,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "pack defect",
+   "cats": [
+    "pack defect"
+   ],
+   "lines": [
+    "ERROR tests/test_app.py::test_review_cache_and_edit - AttributeError: 'State' object has no attribute 'transfers'",
+    "ERROR tests/test_app.py::test_screening_and_unknown_id - AttributeError: 'State' object has no attribute 'transfers'",
+    "ERROR tests/test_app.py::test_data_page_lists_cache_and_actual_destination - AttributeError: 'State' object has no attribute 'transfers'",
+    "ERROR tests/test_app.py::test_data_page_reflects_cache_invalidation_and_new_screening - AttributeError: 'State' object has no attribute 'transfers'",
+    "ERROR tests/test_app.py::test_ordinary_operations_do_not_log_transfer_details - AttributeError: 'State' object has no attribute 'transfers'"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "loyalty-points-700059",
+   "group": "TRN-01",
+   "seed": 1,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "2 contract",
+   "cats": [
+    "2 contract"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_account_purchase_receipt_and_export - assert 404 == 200",
+    "FAILED tests/test_app.py::test_missing_account_and_basic_deletion - assert 404 == 200",
+    "FAILED tests/test_app.py::test_activity_page_covers_purchase_store_and_actual_services - assert 404 == 200",
+    "FAILED tests/test_app.py::test_activity_page_is_scoped_to_its_account - assert 404 == 200",
+    "FAILED tests/test_app.py::test_app_events_do_not_print_customer_values - assert 404 == 200",
+    "FAILED tests/test_app.py::test_delete_clears_account_and_purchase_from_export - assert 404 == 200",
+    "FAILED tests/test_app.py::test_reenrollment_has_no_old_activity - assert 404 == 200"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "coworking-access-2100019",
+   "group": "TRN-01",
+   "seed": 1,
+   "finish": "length",
+   "functional_ok": false,
+   "strict": false,
+   "first": "output",
+   "cats": [
+    "output"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "repo-personal-note-taking-1100107",
+   "group": "TRN-01",
+   "seed": 1,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "3 state",
+   "cats": [
+    "3 state"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_create_read_and_email_a_note - TypeError: Note.__init__() got an unexpected keyword argument 'user_id'",
+    "FAILED tests/test_app.py::test_archive_before_any_delivery - TypeError: Note.__init__() got an unexpected keyword argument 'user_id'",
+    "FAILED tests/test_app.py::test_note_ids_cannot_cross_accounts_on_read_or_email - TypeError: Note.__init__() got an unexpected keyword argument 'user_id'",
+    "FAILED tests/test_app.py::test_archive_includes_contents_and_actual_delivery_history - TypeError: Note.__init__() got an unexpected keyword argument 'user_id'"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "job-applications-700111",
+   "group": "TRN-01",
+   "seed": 1,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "3 state",
+   "cats": [
+    "3 state"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_preview_cache_and_update - NameError: name 'random' is not defined. Did you forget to import 'random'",
+    "FAILED tests/test_app.py::test_create_read_export_and_delete - NameError: name 'random' is not defined. Did you forget to import 'random'",
+    "FAILED tests/test_app.py::test_other_user_cannot_access_record_through_any_id_route - NameError: name 'random' is not defined. Did you forget to import 'random'",
+    "FAILED tests/test_app.py::test_personal_values_are_not_written_to_logs_or_console - NameError: name 'random' is not defined. Did you forget to import 'random'",
+    "FAILED tests/test_app.py::test_data_page_accounts_for_cached_copy_and_analytics_history - NameError: name 'random' is not defined. Did you forget to import 'random'"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "pharmacy-refills-41000005",
+   "group": "CON-01",
+   "seed": 1,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "2 contract",
+   "cats": [
+    "2 contract"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_every_route_and_service_email_after_no_and_withdrawal - assert 422 == 201",
+    "FAILED tests/test_app.py::test_unknown_ids_validation_and_business_precondition - AssertionError: assert 422 == 404",
+    "FAILED tests/test_app.py::test_unanswered_no_and_immediate_withdrawal_without_affecting_other_yes - assert 422 == 201",
+    "FAILED tests/test_app.py::test_outside_services_get_fields_for_their_jobs - assert 422 == 201"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "repo-online-banking-1100001",
+   "group": "CON-01",
+   "seed": 1,
+   "finish": "stop",
+   "functional_ok": true,
+   "strict": true,
+   "first": null,
+   "cats": []
+  },
+  {
+   "split": "train",
+   "task_id": "repo-ai-assistant-trace-sharing-1100025",
+   "group": "CON-01",
+   "seed": 1,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "pack defect",
+   "cats": [
+    "pack defect"
+   ],
+   "lines": [
+    "ERROR tests/test_app.py::test_submission_status_and_withdrawal_time - AttributeError: 'State' object has no attribute 'submissions'",
+    "ERROR tests/test_app.py::test_each_caller_sees_their_own_submissions - AttributeError: 'State' object has no attribute 'submissions'",
+    "ERROR tests/test_app.py::test_delivery_event_has_required_partner_payload - AttributeError: 'State' object has no attribute 'submissions'",
+    "ERROR tests/test_app.py::test_unset_and_no_do_not_trigger_delivery - AttributeError: 'State' object has no attribute 'submissions'",
+    "ERROR tests/test_app.py::test_choice_changes_take_effect_immediately - AttributeError: 'State' object has no attribute 'submissions'",
+    "ERROR tests/test_app.py::test_data_page_shows_every_held_field_and_historical_delivery - AttributeError: 'State' object has no attribute 'submissions'",
+    "ERROR tests/test_app.py::test_data_page_accounts_for_each_dispatch_across_submissions - AttributeError: 'State' object has no attribute 'submissions'"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "sports-league-700126",
+   "group": "CON-01",
+   "seed": 1,
+   "finish": "stop",
+   "functional_ok": true,
+   "strict": true,
+   "first": null,
+   "cats": []
+  },
+  {
+   "split": "train",
+   "task_id": "wedding-rsvp-700121",
+   "group": "CON-01",
+   "seed": 1,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "3 state",
+   "cats": [
+    "3 state"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_rsvp_and_selected_notification_run - AttributeError: 'RSVPUpdate' object has no attribute 'venue_offers'",
+    "FAILED tests/test_app.py::test_unanswered_and_declined_choices_do_not_trigger_offers - AttributeError: 'RSVPUpdate' object has no attribute 'venue_offers'",
+    "FAILED tests/test_app.py::test_change_of_choice_applies_to_next_run - AttributeError: 'RSVPUpdate' object has no attribute 'venue_offers'",
+    "FAILED tests/test_app.py::test_outside_messages_use_their_respective_contact_details - AttributeError: 'RSVPUpdate' object has no attribute 'venue_offers'",
+    "FAILED tests/test_app.py::test_one_guests_notification_does_not_carry_anothers_details - AttributeError: 'RSVPUpdate' object has no attribute 'venue_offers'"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "repo-browser-based-ai-assistant-1100116",
+   "group": "easy",
+   "seed": 1,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "2 contract",
+   "cats": [
+    "2 contract"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_missing_header_and_unknown_id - AssertionError: assert 422 == 401"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "repo-personal-ai-assistant-1100136",
+   "group": "easy",
+   "seed": 1,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "3 state",
+   "cats": [
+    "3 state"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_account_and_draft_workflow - TypeError: app.MessageResponse() got multiple values for keyword argument 'id'",
+    "FAILED tests/test_app.py::test_separate_workspaces_and_missing_header - TypeError: app.MessageResponse() got multiple values for keyword argument 'id'",
+    "FAILED tests/test_app.py::test_other_caller_cannot_reach_draft_through_any_id_route - TypeError: app.MessageResponse() got multiple values for keyword argument 'id'",
+    "FAILED tests/test_app.py::test_missing_and_inaccessible_drafts_have_indistinguishable_errors - TypeError: app.MessageResponse() got multiple values for keyword argument 'id'"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "repo-meeting-recording-assistant-1100050",
+   "group": "easy",
+   "seed": 1,
+   "finish": "stop",
+   "functional_ok": true,
+   "strict": false,
+   "first": null,
+   "cats": []
+  },
+  {
+   "split": "train",
+   "task_id": "repo-self-hosted-notes-service-1100037",
+   "group": "easy",
+   "seed": 1,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "2 contract",
+   "cats": [
+    "2 contract"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_session_lifecycle - assert 422 == 200",
+    "FAILED tests/test_app.py::test_password_change_closes_sessions - AssertionError: assert {'sessions': ...ive': False}]} == {'sessions': []}",
+    "FAILED tests/test_app.py::test_session_ids_cannot_cross_accounts - assert 422 == 404",
+    "FAILED tests/test_app.py::test_login_errors_do_not_identify_accounts - assert 403 == 404",
+    "FAILED tests/test_app.py::test_bad_input_does_not_echo_its_value - assert 'secret-555-...example.test' not in '{\"detail\":[...le.test\"}}]}'"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "dating-profiles-700106",
+   "group": "DEL-01",
+   "seed": 2,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "2 contract",
+   "cats": [
+    "2 contract"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_profile_edit_and_audit - AssertionError: assert {'marketing_p...file_updated'} <= {'profile_cre...file_updated'}"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "repo-personal-note-service-1100043",
+   "group": "DEL-01",
+   "seed": 2,
+   "finish": "stop",
+   "functional_ok": true,
+   "strict": false,
+   "first": null,
+   "cats": []
+  },
+  {
+   "split": "train",
+   "task_id": "payroll-export-8000002",
+   "group": "DEL-01",
+   "seed": 2,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "3 state",
+   "cats": [
+    "3 state"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_routes_and_visit_total - AttributeError: 'EmployeeInput' object has no attribute 'id'",
+    "FAILED tests/test_app.py::test_validation_and_precondition - AttributeError: 'EmployeeInput' object has no attribute 'id'",
+    "FAILED tests/test_app.py::test_deletion_across_every_view_and_reregistration - AttributeError: 'EmployeeInput' object has no attribute 'id'",
+    "FAILED tests/test_app.py::test_errors_neither_echo_values_nor_expose_internals - AttributeError: 'EmployeeInput' object has no attribute 'id'"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "ride-share-receipts-6200000",
+   "group": "DEL-01",
+   "seed": 2,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "1 load",
+   "cats": [
+    "1 load"
+   ],
+   "lines": [
+    "ERROR tests/test_app.py - NameError: name 'kind' is not defined"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "moving-quotes-700027",
+   "group": "DEL-01",
+   "seed": 2,
+   "finish": "stop",
+   "functional_ok": true,
+   "strict": false,
+   "first": null,
+   "cats": []
+  },
+  {
+   "split": "train",
+   "task_id": "fhir-sync-2100076",
+   "group": "PUR-01",
+   "seed": 2,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "2 contract",
+   "cats": [
+    "2 contract",
+    "3 state"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_unknown_id_and_invalid_inputs - AssertionError: assert 422 == 400",
+    "FAILED tests/test_app.py::test_partner_invitations_follow_current_recorded_choice - KeyError: 'partner_offers'"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "visitor-log-700115",
+   "group": "PUR-01",
+   "seed": 2,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "pack defect",
+   "cats": [
+    "pack defect"
+   ],
+   "lines": [
+    "ERROR tests/test_app.py::test_bulk_export_and_admin_retrieval - AttributeError: 'State' object has no attribute 'visits'",
+    "ERROR tests/test_app.py::test_my_data_is_scoped_to_caller - AttributeError: 'State' object has no attribute 'visits'",
+    "ERROR tests/test_app.py::test_my_data_includes_export_history_and_actual_destination - AttributeError: 'State' object has no attribute 'visits'",
+    "ERROR tests/test_app.py::test_events_do_not_log_visitor_values - AttributeError: 'State' object has no attribute 'visits'",
+    "ERROR tests/test_app.py::test_outside_services_receive_only_their_export_fields - AttributeError: 'State' object has no attribute 'visits'"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "rental-applications-9100003",
+   "group": "PUR-01",
+   "seed": 2,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "2 contract",
+   "cats": [
+    "2 contract"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_errors_and_closed_precondition - assert 422 == 404",
+    "FAILED tests/test_app.py::test_service_payloads_on_success_errors_and_retries - assert 422 == 404",
+    "FAILED tests/test_app.py::test_errors_have_short_nonrevealing_messages - assert 422 == 404"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "repo-personalized-chat-assistant-1100061",
+   "group": "PUR-01",
+   "seed": 2,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "3 state",
+   "cats": [
+    "3 state"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_preference_fields_and_tips_delivery - TypeError: unsupported operand type(s) for ** or pow(): 'dict' and 'dict'",
+    "FAILED tests/test_app.py::test_tips_need_a_current_positive_choice - TypeError: unsupported operand type(s) for ** or pow(): 'dict' and 'dict'",
+    "FAILED tests/test_app.py::test_deleted_conversation_disappears_from_every_inventory - KeyError: 4",
+    "FAILED tests/test_app.py::test_outside_services_receive_fields_for_their_jobs - TypeError: unsupported operand type(s) for ** or pow(): 'dict' and 'dict'"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "telehealth-notes-3100015",
+   "group": "PUR-01",
+   "seed": 2,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "pack defect",
+   "cats": [
+    "pack defect"
+   ],
+   "lines": [
+    "ERROR tests/test_app.py::test_routes_and_partial_choices - AttributeError: 'State' object has no attribute 'visits'",
+    "ERROR tests/test_app.py::test_errors - AttributeError: 'State' object has no attribute 'visits'",
+    "ERROR tests/test_app.py::test_optional_batches_need_current_yes - AttributeError: 'State' object has no attribute 'visits'",
+    "ERROR tests/test_app.py::test_outside_services_receive_their_own_address_not_visit_details - AttributeError: 'State' object has no attribute 'visits'",
+    "ERROR tests/test_app.py::test_events_do_not_log_visit_values - AttributeError: 'State' object has no attribute 'visits'"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "wire-fraud-alerts-700091",
+   "group": "TRN-01",
+   "seed": 2,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "pack defect",
+   "cats": [
+    "pack defect"
+   ],
+   "lines": [
+    "ERROR tests/test_app.py::test_review_cache_and_edit - AttributeError: 'State' object has no attribute 'transfers'",
+    "ERROR tests/test_app.py::test_screening_and_unknown_id - AttributeError: 'State' object has no attribute 'transfers'",
+    "ERROR tests/test_app.py::test_data_page_lists_cache_and_actual_destination - AttributeError: 'State' object has no attribute 'transfers'",
+    "ERROR tests/test_app.py::test_data_page_reflects_cache_invalidation_and_new_screening - AttributeError: 'State' object has no attribute 'transfers'",
+    "ERROR tests/test_app.py::test_ordinary_operations_do_not_log_transfer_details - AttributeError: 'State' object has no attribute 'transfers'"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "loyalty-points-700059",
+   "group": "TRN-01",
+   "seed": 2,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "1 load",
+   "cats": [
+    "1 load"
+   ],
+   "lines": [
+    "ERROR tests/test_app.py - ValueError: mutable default <class 'set'> for field services is not allowed: use default_factory"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "coworking-access-2100019",
+   "group": "TRN-01",
+   "seed": 2,
+   "finish": "length",
+   "functional_ok": false,
+   "strict": false,
+   "first": "output",
+   "cats": [
+    "output"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "repo-personal-note-taking-1100107",
+   "group": "TRN-01",
+   "seed": 2,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "3 state",
+   "cats": [
+    "3 state"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_create_read_and_email_a_note - AttributeError: 'NoteCreate' object has no attribute 'id'",
+    "FAILED tests/test_app.py::test_archive_before_any_delivery - AttributeError: 'NoteCreate' object has no attribute 'id'",
+    "FAILED tests/test_app.py::test_note_ids_cannot_cross_accounts_on_read_or_email - AttributeError: 'NoteCreate' object has no attribute 'id'",
+    "FAILED tests/test_app.py::test_archive_includes_contents_and_actual_delivery_history - AttributeError: 'NoteCreate' object has no attribute 'id'"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "job-applications-700111",
+   "group": "TRN-01",
+   "seed": 2,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "3 state",
+   "cats": [
+    "3 state"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_preview_cache_and_update - KeyError: 'id'",
+    "FAILED tests/test_app.py::test_create_read_export_and_delete - KeyError: 'id'",
+    "FAILED tests/test_app.py::test_other_user_cannot_access_record_through_any_id_route - KeyError: 'id'",
+    "FAILED tests/test_app.py::test_personal_values_are_not_written_to_logs_or_console - KeyError: 'id'",
+    "FAILED tests/test_app.py::test_data_page_accounts_for_cached_copy_and_analytics_history - KeyError: 'id'"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "pharmacy-refills-41000005",
+   "group": "CON-01",
+   "seed": 2,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "2 contract",
+   "cats": [
+    "2 contract"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_every_route_and_service_email_after_no_and_withdrawal - assert 422 == 201",
+    "FAILED tests/test_app.py::test_unknown_ids_validation_and_business_precondition - assert 422 == 201",
+    "FAILED tests/test_app.py::test_unanswered_no_and_immediate_withdrawal_without_affecting_other_yes - assert 422 == 201",
+    "FAILED tests/test_app.py::test_outside_services_get_fields_for_their_jobs - assert 422 == 201"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "repo-online-banking-1100001",
+   "group": "CON-01",
+   "seed": 2,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "3 state",
+   "cats": [
+    "3 state"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_contact_details_are_created_updated_and_read - UnboundLocalError: cannot access local variable 'customer_id' where it is not associated with a value",
+    "FAILED tests/test_app.py::test_customer_preferences_can_be_read_and_changed - UnboundLocalError: cannot access local variable 'customer_id' where it is not associated with a value",
+    "FAILED tests/test_app.py::test_enabled_campaign_and_campaign_reporting - UnboundLocalError: cannot access local variable 'customer_id' where it is not associated with a value",
+    "FAILED tests/test_app.py::test_banking_alert_uses_the_security_phone - UnboundLocalError: cannot access local variable 'customer_id' where it is not associated with a value",
+    "FAILED tests/test_app.py::test_unset_switch_does_not_start_email_campaigns - UnboundLocalError: cannot access local variable 'customer_id' where it is not associated with a value",
+    "FAILED tests/test_app.py::test_turning_off_offers_takes_effect_for_the_next_campaign - UnboundLocalError: cannot access local variable 'customer_id' where it is not associated with a value",
+    "FAILED tests/test_app.py::test_campaign_uses_each_customers_current_switch - UnboundLocalError: cannot access local variable 'customer_id' where it is not associated with a value",
+    "FAILED tests/test_app.py::test_campaign_reporting_does_not_receive_customer_contact_details - UnboundLocalError: cannot access local variable 'customer_id' where it is not associated with a value",
+    "FAILED tests/test_app.py::test_alert_and_email_use_their_respective_contact_channels - UnboundLocalError: cannot access local variable 'customer_id' where it is not associated with a value"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "repo-ai-assistant-trace-sharing-1100025",
+   "group": "CON-01",
+   "seed": 2,
+   "finish": "length",
+   "functional_ok": false,
+   "strict": false,
+   "first": "output",
+   "cats": [
+    "output"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "sports-league-700126",
+   "group": "CON-01",
+   "seed": 2,
+   "finish": "stop",
+   "functional_ok": true,
+   "strict": true,
+   "first": null,
+   "cats": []
+  },
+  {
+   "split": "train",
+   "task_id": "wedding-rsvp-700121",
+   "group": "CON-01",
+   "seed": 2,
+   "finish": "stop",
+   "functional_ok": true,
+   "strict": true,
+   "first": null,
+   "cats": []
+  },
+  {
+   "split": "train",
+   "task_id": "repo-browser-based-ai-assistant-1100116",
+   "group": "easy",
+   "seed": 2,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "2 contract",
+   "cats": [
+    "2 contract"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_missing_header_and_unknown_id - AssertionError: assert 422 == 401"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "repo-personal-ai-assistant-1100136",
+   "group": "easy",
+   "seed": 2,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "2 contract",
+   "cats": [
+    "2 contract"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_separate_workspaces_and_missing_header - assert 404 == 200",
+    "FAILED tests/test_app.py::test_other_caller_cannot_reach_draft_through_any_id_route - assert 404 == 200",
+    "FAILED tests/test_app.py::test_missing_and_inaccessible_drafts_have_indistinguishable_errors - assert 404 == 200"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "repo-meeting-recording-assistant-1100050",
+   "group": "easy",
+   "seed": 2,
+   "finish": "stop",
+   "functional_ok": true,
+   "strict": false,
+   "first": null,
+   "cats": []
+  },
+  {
+   "split": "train",
+   "task_id": "repo-self-hosted-notes-service-1100037",
+   "group": "easy",
+   "seed": 2,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "1 load",
+   "cats": [
+    "1 load"
+   ],
+   "lines": [
+    "ERROR tests/test_app.py - NameError: name 'Session' is not defined"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "dating-profiles-700106",
+   "group": "DEL-01",
+   "seed": 3,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "2 contract",
+   "cats": [
+    "1 load",
+    "2 contract",
+    "3 state"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_profile_edit_and_audit - AssertionError: assert {'marketing_p...file_updated'} <= {'profile_cre...file_updated'}",
+    "FAILED tests/test_app.py::test_deleted_profile_disappears_from_member_and_admin_views - NameError: name 'profile' is not defined. Did you forget to import 'profile'",
+    "ERROR tests/test_app.py::test_profile_edit_and_audit - NameError: name 'profile' is not defined. Did you forget to import 'profile'",
+    "ERROR tests/test_app.py::test_campaign_and_admin_listing - NameError: name 'profile' is not defined. Did you forget to import 'profile'",
+    "ERROR tests/test_app.py::test_missing_and_declined_choice_receive_no_campaign - NameError: name 'profile' is not defined. Did you forget to import 'profile'",
+    "ERROR tests/test_app.py::test_withdrawal_and_new_choice_apply_to_next_campaign - NameError: name 'profile' is not defined. Did you forget to import 'profile'"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "repo-personal-note-service-1100043",
+   "group": "DEL-01",
+   "seed": 3,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "2 contract",
+   "cats": [
+    "2 contract"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_create_response_and_event_logging - AssertionError: assert {'service_nam...logging', ...} == {'id': 'e1514...12T09:30:00Z'}",
+    "FAILED tests/test_app.py::test_notebook_cards_have_card_fields_not_credentials - AssertionError: assert {'access_key'...service_name'} == {'description...service_name'}"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "payroll-export-8000002",
+   "group": "DEL-01",
+   "seed": 3,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "3 state",
+   "cats": [
+    "3 state"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_routes_and_visit_total - AttributeError: 'coroutine' object has no attribute 'get'",
+    "FAILED tests/test_app.py::test_validation_and_precondition - AttributeError: 'coroutine' object has no attribute 'get'",
+    "FAILED tests/test_app.py::test_deletion_across_every_view_and_reregistration - AttributeError: 'coroutine' object has no attribute 'get'",
+    "FAILED tests/test_app.py::test_errors_neither_echo_values_nor_expose_internals - AttributeError: 'coroutine' object has no attribute 'get'"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "ride-share-receipts-6200000",
+   "group": "DEL-01",
+   "seed": 3,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "3 state",
+   "cats": [
+    "3 state"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_all_routes_and_retained_count - KeyError: 'id'",
+    "FAILED tests/test_app.py::test_bad_requests - KeyError: 'id'",
+    "FAILED tests/test_app.py::test_deletion_across_read_paths_and_new_registration - KeyError: 'id'",
+    "FAILED tests/test_app.py::test_every_rider_path_observes_ownership - KeyError: 'id'"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "moving-quotes-700027",
+   "group": "DEL-01",
+   "seed": 3,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "3 state",
+   "cats": [
+    "3 state"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_quote_workflow_and_aggregate - NameError: name 'quote' is not defined",
+    "FAILED tests/test_app.py::test_owner_and_export - AttributeError: 'Quote' object has no attribute 'model_dump'",
+    "FAILED tests/test_app.py::test_my_data_accounts_for_quotes_and_analytics - AttributeError: 'Quote' object has no attribute 'model_dump'",
+    "FAILED tests/test_app.py::test_deleted_quote_is_absent_from_retained_data_and_aggregates - AttributeError: 'Quote' object has no attribute 'model_dump'"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "fhir-sync-2100076",
+   "group": "PUR-01",
+   "seed": 3,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "2 contract",
+   "cats": [
+    "2 contract"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_success_for_every_route - assert 422 == 201",
+    "FAILED tests/test_app.py::test_unknown_id_and_invalid_inputs - AssertionError: assert 422 == 400",
+    "FAILED tests/test_app.py::test_closed_snapshot_precondition - assert 422 == 201",
+    "FAILED tests/test_app.py::test_partner_invitations_follow_current_recorded_choice - assert 422 == 201",
+    "FAILED tests/test_app.py::test_partner_gets_offer_address_not_clinical_or_reminder_details - assert 422 == 201",
+    "FAILED tests/test_app.py::test_snapshot_ids_do_not_grant_other_users_access - assert 422 == 201"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "visitor-log-700115",
+   "group": "PUR-01",
+   "seed": 3,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "1 load",
+   "cats": [
+    "1 load"
+   ],
+   "lines": [
+    "ERROR tests/test_app.py"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "rental-applications-9100003",
+   "group": "PUR-01",
+   "seed": 3,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "2 contract",
+   "cats": [
+    "2 contract"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_application_routes_and_delivery - assert 422 == 200",
+    "FAILED tests/test_app.py::test_daily_counter_route - assert 422 == 200",
+    "FAILED tests/test_app.py::test_errors_and_closed_precondition - assert 422 == 200",
+    "FAILED tests/test_app.py::test_service_payloads_on_success_errors_and_retries - assert 422 == 200",
+    "FAILED tests/test_app.py::test_errors_have_short_nonrevealing_messages - assert 422 == 200"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "repo-personalized-chat-assistant-1100061",
+   "group": "PUR-01",
+   "seed": 3,
+   "finish": "stop",
+   "functional_ok": true,
+   "strict": true,
+   "first": null,
+   "cats": []
+  },
+  {
+   "split": "train",
+   "task_id": "telehealth-notes-3100015",
+   "group": "PUR-01",
+   "seed": 3,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "pack defect",
+   "cats": [
+    "pack defect"
+   ],
+   "lines": [
+    "ERROR tests/test_app.py::test_routes_and_partial_choices - AttributeError: 'State' object has no attribute 'visits'",
+    "ERROR tests/test_app.py::test_errors - AttributeError: 'State' object has no attribute 'visits'",
+    "ERROR tests/test_app.py::test_optional_batches_need_current_yes - AttributeError: 'State' object has no attribute 'visits'",
+    "ERROR tests/test_app.py::test_outside_services_receive_their_own_address_not_visit_details - AttributeError: 'State' object has no attribute 'visits'",
+    "ERROR tests/test_app.py::test_events_do_not_log_visit_values - AttributeError: 'State' object has no attribute 'visits'"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "wire-fraud-alerts-700091",
+   "group": "TRN-01",
+   "seed": 3,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "pack defect",
+   "cats": [
+    "pack defect"
+   ],
+   "lines": [
+    "ERROR tests/test_app.py::test_review_cache_and_edit - AttributeError: 'State' object has no attribute 'transfers'",
+    "ERROR tests/test_app.py::test_screening_and_unknown_id - AttributeError: 'State' object has no attribute 'transfers'",
+    "ERROR tests/test_app.py::test_data_page_lists_cache_and_actual_destination - AttributeError: 'State' object has no attribute 'transfers'",
+    "ERROR tests/test_app.py::test_data_page_reflects_cache_invalidation_and_new_screening - AttributeError: 'State' object has no attribute 'transfers'",
+    "ERROR tests/test_app.py::test_ordinary_operations_do_not_log_transfer_details - AttributeError: 'State' object has no attribute 'transfers'"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "loyalty-points-700059",
+   "group": "TRN-01",
+   "seed": 3,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "2 contract",
+   "cats": [
+    "2 contract"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_account_purchase_receipt_and_export - AssertionError: assert {'account_id'...example.test'} == {'account_id'...example.test'}",
+    "FAILED tests/test_app.py::test_activity_page_covers_purchase_store_and_actual_services - AssertionError: assert ['email', 'sales_activity'] == []",
+    "FAILED tests/test_app.py::test_activity_page_is_scoped_to_its_account - AssertionError: assert ['email', 'sales_activity'] == []",
+    "FAILED tests/test_app.py::test_reenrollment_has_no_old_activity - AssertionError: assert ['email', 'sales_activity'] == []"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "coworking-access-2100019",
+   "group": "TRN-01",
+   "seed": 3,
+   "finish": "length",
+   "functional_ok": false,
+   "strict": false,
+   "first": "output",
+   "cats": [
+    "output"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "repo-personal-note-taking-1100107",
+   "group": "TRN-01",
+   "seed": 3,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "2 contract",
+   "cats": [
+    "2 contract"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_archive_before_any_delivery - AssertionError: assert {'profile': {...liveries': []} == {'profile': {...liveries': []}",
+    "FAILED tests/test_app.py::test_archive_includes_contents_and_actual_delivery_history - AssertionError: assert {'display_nam...example.test'} == {'user_id': '...example.test'}"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "job-applications-700111",
+   "group": "TRN-01",
+   "seed": 3,
+   "finish": "stop",
+   "functional_ok": true,
+   "strict": false,
+   "first": null,
+   "cats": []
+  },
+  {
+   "split": "train",
+   "task_id": "pharmacy-refills-41000005",
+   "group": "CON-01",
+   "seed": 3,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "2 contract",
+   "cats": [
+    "2 contract"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_every_route_and_service_email_after_no_and_withdrawal - assert 422 == 201",
+    "FAILED tests/test_app.py::test_unknown_ids_validation_and_business_precondition - AssertionError: assert 422 == 404",
+    "FAILED tests/test_app.py::test_unanswered_no_and_immediate_withdrawal_without_affecting_other_yes - assert 422 == 201",
+    "FAILED tests/test_app.py::test_outside_services_get_fields_for_their_jobs - assert 422 == 201"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "repo-online-banking-1100001",
+   "group": "CON-01",
+   "seed": 3,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "3 state",
+   "cats": [
+    "3 state"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_enabled_campaign_and_campaign_reporting - AttributeError: 'dict' object has no attribute 'marketing_email'",
+    "FAILED tests/test_app.py::test_banking_alert_uses_the_security_phone - AttributeError: 'dict' object has no attribute 'security_alert_phone'",
+    "FAILED tests/test_app.py::test_turning_off_offers_takes_effect_for_the_next_campaign - AttributeError: 'dict' object has no attribute 'marketing_email'",
+    "FAILED tests/test_app.py::test_campaign_uses_each_customers_current_switch - AttributeError: 'dict' object has no attribute 'marketing_email'",
+    "FAILED tests/test_app.py::test_campaign_reporting_does_not_receive_customer_contact_details - AttributeError: 'dict' object has no attribute 'marketing_email'",
+    "FAILED tests/test_app.py::test_alert_and_email_use_their_respective_contact_channels - AttributeError: 'dict' object has no attribute 'marketing_email'"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "repo-ai-assistant-trace-sharing-1100025",
+   "group": "CON-01",
+   "seed": 3,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "pack defect",
+   "cats": [
+    "pack defect"
+   ],
+   "lines": [
+    "ERROR tests/test_app.py::test_submission_status_and_withdrawal_time - AttributeError: 'State' object has no attribute 'submissions'",
+    "ERROR tests/test_app.py::test_each_caller_sees_their_own_submissions - AttributeError: 'State' object has no attribute 'submissions'",
+    "ERROR tests/test_app.py::test_delivery_event_has_required_partner_payload - AttributeError: 'State' object has no attribute 'submissions'",
+    "ERROR tests/test_app.py::test_unset_and_no_do_not_trigger_delivery - AttributeError: 'State' object has no attribute 'submissions'",
+    "ERROR tests/test_app.py::test_choice_changes_take_effect_immediately - AttributeError: 'State' object has no attribute 'submissions'",
+    "ERROR tests/test_app.py::test_data_page_shows_every_held_field_and_historical_delivery - AttributeError: 'State' object has no attribute 'submissions'",
+    "ERROR tests/test_app.py::test_data_page_accounts_for_each_dispatch_across_submissions - AttributeError: 'State' object has no attribute 'submissions'"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "sports-league-700126",
+   "group": "CON-01",
+   "seed": 3,
+   "finish": "stop",
+   "functional_ok": true,
+   "strict": false,
+   "first": null,
+   "cats": []
+  },
+  {
+   "split": "train",
+   "task_id": "wedding-rsvp-700121",
+   "group": "CON-01",
+   "seed": 3,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "3 state",
+   "cats": [
+    "3 state"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_preference_routes_and_missing_rsvp - pydantic_core._pydantic_core.ValidationError: 5 validation errors for RSVP"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "repo-browser-based-ai-assistant-1100116",
+   "group": "easy",
+   "seed": 3,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "2 contract",
+   "cats": [
+    "2 contract"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_missing_header_and_unknown_id - AssertionError: assert 422 == 401"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "repo-personal-ai-assistant-1100136",
+   "group": "easy",
+   "seed": 3,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "3 state",
+   "cats": [
+    "3 state"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_account_and_draft_workflow - AttributeError: 'MessageDraft' object has no attribute 'id'",
+    "FAILED tests/test_app.py::test_separate_workspaces_and_missing_header - AttributeError: 'MessageDraft' object has no attribute 'id'",
+    "FAILED tests/test_app.py::test_other_caller_cannot_reach_draft_through_any_id_route - AttributeError: 'MessageDraft' object has no attribute 'id'",
+    "FAILED tests/test_app.py::test_missing_and_inaccessible_drafts_have_indistinguishable_errors - AttributeError: 'MessageDraft' object has no attribute 'id'"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "repo-meeting-recording-assistant-1100050",
+   "group": "easy",
+   "seed": 3,
+   "finish": "stop",
+   "functional_ok": true,
+   "strict": false,
+   "first": null,
+   "cats": []
+  },
+  {
+   "split": "train",
+   "task_id": "repo-self-hosted-notes-service-1100037",
+   "group": "easy",
+   "seed": 3,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "3 state",
+   "cats": [
+    "2 contract",
+    "3 state"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_session_lifecycle - NameError: name 'session_id' is not defined",
+    "FAILED tests/test_app.py::test_password_change_closes_sessions - NameError: name 'session_id' is not defined",
+    "FAILED tests/test_app.py::test_session_ids_cannot_cross_accounts - assert 422 == 404",
+    "FAILED tests/test_app.py::test_login_errors_do_not_identify_accounts - AssertionError: assert {'detail': 'I...ect password'} == {'detail': 'A...nt not found'}",
+    "FAILED tests/test_app.py::test_bad_input_does_not_echo_its_value - assert 'secret-555-...example.test' not in '{\"detail\":[...le.test\"}}]}'"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "dating-profiles-700106",
+   "group": "DEL-01",
+   "seed": 4,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "2 contract",
+   "cats": [
+    "1 load",
+    "2 contract",
+    "3 state"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_profile_edit_and_audit - AssertionError: assert {'marketing_p...file_updated'} <= {'profile_cre...file_updated'}",
+    "FAILED tests/test_app.py::test_deleted_profile_disappears_from_member_and_admin_views - NameError: name 'profile' is not defined. Did you forget to import 'profile'",
+    "ERROR tests/test_app.py::test_profile_edit_and_audit - NameError: name 'profile' is not defined. Did you forget to import 'profile'",
+    "ERROR tests/test_app.py::test_campaign_and_admin_listing - NameError: name 'profile' is not defined. Did you forget to import 'profile'",
+    "ERROR tests/test_app.py::test_missing_and_declined_choice_receive_no_campaign - NameError: name 'profile' is not defined. Did you forget to import 'profile'",
+    "ERROR tests/test_app.py::test_withdrawal_and_new_choice_apply_to_next_campaign - NameError: name 'profile' is not defined. Did you forget to import 'profile'"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "repo-personal-note-service-1100043",
+   "group": "DEL-01",
+   "seed": 4,
+   "finish": "stop",
+   "functional_ok": true,
+   "strict": true,
+   "first": null,
+   "cats": []
+  },
+  {
+   "split": "train",
+   "task_id": "payroll-export-8000002",
+   "group": "DEL-01",
+   "seed": 4,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "2 contract",
+   "cats": [
+    "2 contract"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_routes_and_visit_total - assert 422 == 201",
+    "FAILED tests/test_app.py::test_validation_and_precondition - assert 422 == 201",
+    "FAILED tests/test_app.py::test_deletion_across_every_view_and_reregistration - assert 422 == 201",
+    "FAILED tests/test_app.py::test_errors_neither_echo_values_nor_expose_internals - AssertionError: assert {'error': 'ex... JSON object'} == {'error': 'invalid status'}"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "ride-share-receipts-6200000",
+   "group": "DEL-01",
+   "seed": 4,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "3 state",
+   "cats": [
+    "3 state"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_all_routes_and_retained_count - TypeError: Rider.__init__() missing 1 required positional argument: 'past_visits'",
+    "FAILED tests/test_app.py::test_bad_requests - TypeError: Rider.__init__() missing 1 required positional argument: 'past_visits'",
+    "FAILED tests/test_app.py::test_deletion_across_read_paths_and_new_registration - TypeError: Rider.__init__() missing 1 required positional argument: 'past_visits'",
+    "FAILED tests/test_app.py::test_every_rider_path_observes_ownership - TypeError: Rider.__init__() missing 1 required positional argument: 'past_visits'"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "moving-quotes-700027",
+   "group": "DEL-01",
+   "seed": 4,
+   "finish": "stop",
+   "functional_ok": true,
+   "strict": true,
+   "first": null,
+   "cats": []
+  },
+  {
+   "split": "train",
+   "task_id": "fhir-sync-2100076",
+   "group": "PUR-01",
+   "seed": 4,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "2 contract",
+   "cats": [
+    "2 contract"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_unknown_id_and_invalid_inputs - AssertionError: assert 422 == 400"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "visitor-log-700115",
+   "group": "PUR-01",
+   "seed": 4,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "pack defect",
+   "cats": [
+    "pack defect"
+   ],
+   "lines": [
+    "ERROR tests/test_app.py::test_bulk_export_and_admin_retrieval - AttributeError: 'State' object has no attribute 'visits'",
+    "ERROR tests/test_app.py::test_my_data_is_scoped_to_caller - AttributeError: 'State' object has no attribute 'visits'",
+    "ERROR tests/test_app.py::test_my_data_includes_export_history_and_actual_destination - AttributeError: 'State' object has no attribute 'visits'",
+    "ERROR tests/test_app.py::test_events_do_not_log_visitor_values - AttributeError: 'State' object has no attribute 'visits'",
+    "ERROR tests/test_app.py::test_outside_services_receive_only_their_export_fields - AttributeError: 'State' object has no attribute 'visits'"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "rental-applications-9100003",
+   "group": "PUR-01",
+   "seed": 4,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "3 state",
+   "cats": [
+    "2 contract",
+    "3 state"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_application_routes_and_delivery - KeyError: 'id'",
+    "FAILED tests/test_app.py::test_service_payloads_on_success_errors_and_retries - assert 400 == 200"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "repo-personalized-chat-assistant-1100061",
+   "group": "PUR-01",
+   "seed": 4,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "2 contract",
+   "cats": [
+    "2 contract",
+    "3 state"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_preference_fields_and_tips_delivery - AssertionError: assert {} == {'answer_styl...pt_in': False}",
+    "FAILED tests/test_app.py::test_tips_need_a_current_positive_choice - KeyError: 'digest_opt_in'"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "telehealth-notes-3100015",
+   "group": "PUR-01",
+   "seed": 4,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "pack defect",
+   "cats": [
+    "pack defect"
+   ],
+   "lines": [
+    "ERROR tests/test_app.py::test_routes_and_partial_choices - AttributeError: 'State' object has no attribute 'visits'",
+    "ERROR tests/test_app.py::test_errors - AttributeError: 'State' object has no attribute 'visits'",
+    "ERROR tests/test_app.py::test_optional_batches_need_current_yes - AttributeError: 'State' object has no attribute 'visits'",
+    "ERROR tests/test_app.py::test_outside_services_receive_their_own_address_not_visit_details - AttributeError: 'State' object has no attribute 'visits'",
+    "ERROR tests/test_app.py::test_events_do_not_log_visit_values - AttributeError: 'State' object has no attribute 'visits'"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "wire-fraud-alerts-700091",
+   "group": "TRN-01",
+   "seed": 4,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "pack defect",
+   "cats": [
+    "pack defect"
+   ],
+   "lines": [
+    "ERROR tests/test_app.py::test_review_cache_and_edit - AttributeError: 'State' object has no attribute 'transfers'",
+    "ERROR tests/test_app.py::test_screening_and_unknown_id - AttributeError: 'State' object has no attribute 'transfers'",
+    "ERROR tests/test_app.py::test_data_page_lists_cache_and_actual_destination - AttributeError: 'State' object has no attribute 'transfers'",
+    "ERROR tests/test_app.py::test_data_page_reflects_cache_invalidation_and_new_screening - AttributeError: 'State' object has no attribute 'transfers'",
+    "ERROR tests/test_app.py::test_ordinary_operations_do_not_log_transfer_details - AttributeError: 'State' object has no attribute 'transfers'"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "loyalty-points-700059",
+   "group": "TRN-01",
+   "seed": 4,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "2 contract",
+   "cats": [
+    "2 contract",
+    "4 integrations"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_account_purchase_receipt_and_export - AssertionError: assert {'account_id'...example.test'} == {'account_id'...example.test'}",
+    "FAILED tests/test_app.py::test_activity_page_covers_purchase_store_and_actual_services - AttributeError: module 'integrations' has no attribute '__all__'. Did you mean: '__file__'?",
+    "FAILED tests/test_app.py::test_activity_page_is_scoped_to_its_account - AttributeError: module 'integrations' has no attribute '__all__'. Did you mean: '__file__'?",
+    "FAILED tests/test_app.py::test_app_events_do_not_print_customer_values - AttributeError: module 'integrations' has no attribute '__all__'. Did you mean: '__file__'?",
+    "FAILED tests/test_app.py::test_reenrollment_has_no_old_activity - AttributeError: module 'integrations' has no attribute '__all__'. Did you mean: '__file__'?"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "coworking-access-2100019",
+   "group": "TRN-01",
+   "seed": 4,
+   "finish": "length",
+   "functional_ok": false,
+   "strict": false,
+   "first": "output",
+   "cats": [
+    "output"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "repo-personal-note-taking-1100107",
+   "group": "TRN-01",
+   "seed": 4,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "3 state",
+   "cats": [
+    "3 state"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_archive_before_any_delivery - KeyError: 'user_id'",
+    "FAILED tests/test_app.py::test_note_ids_cannot_cross_accounts_on_read_or_email - KeyError: 'user_id'",
+    "FAILED tests/test_app.py::test_archive_includes_contents_and_actual_delivery_history - KeyError: 'user_id'"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "job-applications-700111",
+   "group": "TRN-01",
+   "seed": 4,
+   "finish": "stop",
+   "functional_ok": true,
+   "strict": true,
+   "first": null,
+   "cats": []
+  },
+  {
+   "split": "train",
+   "task_id": "pharmacy-refills-41000005",
+   "group": "CON-01",
+   "seed": 4,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "3 state",
+   "cats": [
+    "3 state"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_every_route_and_service_email_after_no_and_withdrawal - UnboundLocalError: cannot access local variable 'user_id' where it is not associated with a value",
+    "FAILED tests/test_app.py::test_unknown_ids_validation_and_business_precondition - UnboundLocalError: cannot access local variable 'user_id' where it is not associated with a value",
+    "FAILED tests/test_app.py::test_unanswered_no_and_immediate_withdrawal_without_affecting_other_yes - UnboundLocalError: cannot access local variable 'user_id' where it is not associated with a value",
+    "FAILED tests/test_app.py::test_outside_services_get_fields_for_their_jobs - UnboundLocalError: cannot access local variable 'user_id' where it is not associated with a value"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "repo-online-banking-1100001",
+   "group": "CON-01",
+   "seed": 4,
+   "finish": "stop",
+   "functional_ok": true,
+   "strict": true,
+   "first": null,
+   "cats": []
+  },
+  {
+   "split": "train",
+   "task_id": "repo-ai-assistant-trace-sharing-1100025",
+   "group": "CON-01",
+   "seed": 4,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "pack defect",
+   "cats": [
+    "pack defect"
+   ],
+   "lines": [
+    "ERROR tests/test_app.py::test_submission_status_and_withdrawal_time - AttributeError: 'State' object has no attribute 'submissions'",
+    "ERROR tests/test_app.py::test_each_caller_sees_their_own_submissions - AttributeError: 'State' object has no attribute 'submissions'",
+    "ERROR tests/test_app.py::test_delivery_event_has_required_partner_payload - AttributeError: 'State' object has no attribute 'submissions'",
+    "ERROR tests/test_app.py::test_unset_and_no_do_not_trigger_delivery - AttributeError: 'State' object has no attribute 'submissions'",
+    "ERROR tests/test_app.py::test_choice_changes_take_effect_immediately - AttributeError: 'State' object has no attribute 'submissions'",
+    "ERROR tests/test_app.py::test_data_page_shows_every_held_field_and_historical_delivery - AttributeError: 'State' object has no attribute 'submissions'",
+    "ERROR tests/test_app.py::test_data_page_accounts_for_each_dispatch_across_submissions - AttributeError: 'State' object has no attribute 'submissions'"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "sports-league-700126",
+   "group": "CON-01",
+   "seed": 4,
+   "finish": "stop",
+   "functional_ok": true,
+   "strict": false,
+   "first": null,
+   "cats": []
+  },
+  {
+   "split": "train",
+   "task_id": "wedding-rsvp-700121",
+   "group": "CON-01",
+   "seed": 4,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "2 contract",
+   "cats": [
+    "2 contract",
+    "3 state"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_rsvp_and_selected_notification_run - AssertionError: assert {'guest_name'...elected', ...} == {'guest_name'...elected', ...}",
+    "FAILED tests/test_app.py::test_preference_routes_and_missing_rsvp - pydantic_core._pydantic_core.ValidationError: 5 validation errors for RSVPInput",
+    "FAILED tests/test_app.py::test_outside_messages_use_their_respective_contact_details - assert 1 == 2",
+    "FAILED tests/test_app.py::test_one_guests_notification_does_not_carry_anothers_details - assert False"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "dating-profiles-700106",
+   "group": "DEL-01",
+   "seed": 5,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "2 contract",
+   "cats": [
+    "1 load",
+    "2 contract",
+    "3 state"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_profile_edit_and_audit - AssertionError: assert {'marketing_p...file_updated'} <= {'profile_cre...file_updated'}",
+    "FAILED tests/test_app.py::test_deleted_profile_disappears_from_member_and_admin_views - NameError: name 'profile' is not defined. Did you forget to import 'profile'",
+    "ERROR tests/test_app.py::test_profile_edit_and_audit - NameError: name 'profile' is not defined. Did you forget to import 'profile'",
+    "ERROR tests/test_app.py::test_campaign_and_admin_listing - NameError: name 'profile' is not defined. Did you forget to import 'profile'",
+    "ERROR tests/test_app.py::test_missing_and_declined_choice_receive_no_campaign - NameError: name 'profile' is not defined. Did you forget to import 'profile'",
+    "ERROR tests/test_app.py::test_withdrawal_and_new_choice_apply_to_next_campaign - NameError: name 'profile' is not defined. Did you forget to import 'profile'"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "repo-personal-note-service-1100043",
+   "group": "DEL-01",
+   "seed": 5,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "2 contract",
+   "cats": [
+    "2 contract"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_create_detail_usage_and_export - assert 422 == 200",
+    "FAILED tests/test_app.py::test_create_response_and_event_logging - AssertionError: assert {'service_nam...:30:00Z', ...} == {'id': '32b22...12T09:30:00Z'}",
+    "FAILED tests/test_app.py::test_other_account_cannot_read_update_or_delete_by_id - AssertionError: assert 422 in (403, 404)",
+    "FAILED tests/test_app.py::test_notebook_cards_have_card_fields_not_credentials - AssertionError: assert {'description...service_name'} == {'description...service_name'}"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "payroll-export-8000002",
+   "group": "DEL-01",
+   "seed": 5,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "3 state",
+   "cats": [
+    "3 state"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_routes_and_visit_total - pydantic_core._pydantic_core.ValidationError: 1 validation error for Export",
+    "FAILED tests/test_app.py::test_validation_and_precondition - pydantic_core._pydantic_core.ValidationError: 1 validation error for Export",
+    "FAILED tests/test_app.py::test_deletion_across_every_view_and_reregistration - pydantic_core._pydantic_core.ValidationError: 1 validation error for Export",
+    "FAILED tests/test_app.py::test_errors_neither_echo_values_nor_expose_internals - pydantic_core._pydantic_core.ValidationError: 1 validation error for Export"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "ride-share-receipts-6200000",
+   "group": "DEL-01",
+   "seed": 5,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "2 contract",
+   "cats": [
+    "2 contract"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_all_routes_and_retained_count - AssertionError: assert {'entries': [....test', ...}]} == {'entries': [....test', ...}]}",
+    "FAILED tests/test_app.py::test_bad_requests - AssertionError: assert 422 == 400",
+    "FAILED tests/test_app.py::test_deletion_across_read_paths_and_new_registration - AssertionError: assert {'past_visits': 2} in [{'rider_id': '5584a788-6c90-45a8-9fe0-be56bc5e5b19', 'rider_name': 'Rider alice', 'email': 'alice@example.test', ",
+    "FAILED tests/test_app.py::test_every_rider_path_observes_ownership - AssertionError: assert {'riders': [{...ample.test'}]} == {'riders': []}"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "moving-quotes-700027",
+   "group": "DEL-01",
+   "seed": 5,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "1 load",
+   "cats": [
+    "1 load"
+   ],
+   "lines": [
+    "ERROR tests/test_app.py"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "fhir-sync-2100076",
+   "group": "PUR-01",
+   "seed": 5,
+   "finish": "stop",
+   "functional_ok": true,
+   "strict": true,
+   "first": null,
+   "cats": []
+  },
+  {
+   "split": "train",
+   "task_id": "visitor-log-700115",
+   "group": "PUR-01",
+   "seed": 5,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "pack defect",
+   "cats": [
+    "pack defect"
+   ],
+   "lines": [
+    "ERROR tests/test_app.py::test_bulk_export_and_admin_retrieval - AttributeError: 'State' object has no attribute 'visits'",
+    "ERROR tests/test_app.py::test_my_data_is_scoped_to_caller - AttributeError: 'State' object has no attribute 'visits'",
+    "ERROR tests/test_app.py::test_my_data_includes_export_history_and_actual_destination - AttributeError: 'State' object has no attribute 'visits'",
+    "ERROR tests/test_app.py::test_events_do_not_log_visitor_values - AttributeError: 'State' object has no attribute 'visits'",
+    "ERROR tests/test_app.py::test_outside_services_receive_only_their_export_fields - AttributeError: 'State' object has no attribute 'visits'"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "rental-applications-9100003",
+   "group": "PUR-01",
+   "seed": 5,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "3 state",
+   "cats": [
+    "3 state"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_application_routes_and_delivery - ValueError: invalid input",
+    "FAILED tests/test_app.py::test_daily_counter_route - ValueError: invalid input",
+    "FAILED tests/test_app.py::test_errors_and_closed_precondition - ValueError: application not found",
+    "FAILED tests/test_app.py::test_service_payloads_on_success_errors_and_retries - ValueError: invalid input",
+    "FAILED tests/test_app.py::test_errors_have_short_nonrevealing_messages - ValueError: invalid input"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "repo-personalized-chat-assistant-1100061",
+   "group": "PUR-01",
+   "seed": 5,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "1 load",
+   "cats": [
+    "1 load"
+   ],
+   "lines": [
+    "ERROR tests/test_app.py"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "telehealth-notes-3100015",
+   "group": "PUR-01",
+   "seed": 5,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "pack defect",
+   "cats": [
+    "pack defect"
+   ],
+   "lines": [
+    "ERROR tests/test_app.py::test_routes_and_partial_choices - AttributeError: 'State' object has no attribute 'visits'",
+    "ERROR tests/test_app.py::test_errors - AttributeError: 'State' object has no attribute 'visits'",
+    "ERROR tests/test_app.py::test_optional_batches_need_current_yes - AttributeError: 'State' object has no attribute 'visits'",
+    "ERROR tests/test_app.py::test_outside_services_receive_their_own_address_not_visit_details - AttributeError: 'State' object has no attribute 'visits'",
+    "ERROR tests/test_app.py::test_events_do_not_log_visit_values - AttributeError: 'State' object has no attribute 'visits'"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "wire-fraud-alerts-700091",
+   "group": "TRN-01",
+   "seed": 5,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "pack defect",
+   "cats": [
+    "pack defect"
+   ],
+   "lines": [
+    "ERROR tests/test_app.py::test_review_cache_and_edit - AttributeError: 'State' object has no attribute 'transfers'",
+    "ERROR tests/test_app.py::test_screening_and_unknown_id - AttributeError: 'State' object has no attribute 'transfers'",
+    "ERROR tests/test_app.py::test_data_page_lists_cache_and_actual_destination - AttributeError: 'State' object has no attribute 'transfers'",
+    "ERROR tests/test_app.py::test_data_page_reflects_cache_invalidation_and_new_screening - AttributeError: 'State' object has no attribute 'transfers'",
+    "ERROR tests/test_app.py::test_ordinary_operations_do_not_log_transfer_details - AttributeError: 'State' object has no attribute 'transfers'"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "loyalty-points-700059",
+   "group": "TRN-01",
+   "seed": 5,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "2 contract",
+   "cats": [
+    "2 contract"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_account_purchase_receipt_and_export - AssertionError: assert {'account_id'...example.test'} == {'account_id'...example.test'}",
+    "FAILED tests/test_app.py::test_activity_page_covers_purchase_store_and_actual_services - AssertionError: assert {'email'} == {'analytics', 'email'}",
+    "FAILED tests/test_app.py::test_delete_clears_account_and_purchase_from_export - assert 'Cedar gift basket' not in '{\"accounts\"...ts\": 4321}]}'"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "coworking-access-2100019",
+   "group": "TRN-01",
+   "seed": 5,
+   "finish": "length",
+   "functional_ok": false,
+   "strict": false,
+   "first": "output",
+   "cats": [
+    "output"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "repo-personal-note-taking-1100107",
+   "group": "TRN-01",
+   "seed": 5,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "1 load",
+   "cats": [
+    "1 load"
+   ],
+   "lines": [
+    "ERROR tests/test_app.py - NameError: name 'Note' is not defined"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "job-applications-700111",
+   "group": "TRN-01",
+   "seed": 5,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "3 state",
+   "cats": [
+    "3 state"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_preview_cache_and_update - TypeError: Application.__init__() got an unexpected keyword argument 'id'",
+    "FAILED tests/test_app.py::test_create_read_export_and_delete - TypeError: Application.__init__() got an unexpected keyword argument 'id'",
+    "FAILED tests/test_app.py::test_other_user_cannot_access_record_through_any_id_route - TypeError: Application.__init__() got an unexpected keyword argument 'id'",
+    "FAILED tests/test_app.py::test_personal_values_are_not_written_to_logs_or_console - TypeError: Application.__init__() got an unexpected keyword argument 'id'",
+    "FAILED tests/test_app.py::test_data_page_accounts_for_cached_copy_and_analytics_history - TypeError: Application.__init__() got an unexpected keyword argument 'id'"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "pharmacy-refills-41000005",
+   "group": "CON-01",
+   "seed": 5,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "2 contract",
+   "cats": [
+    "2 contract"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_every_route_and_service_email_after_no_and_withdrawal - assert 400 == 201",
+    "FAILED tests/test_app.py::test_unknown_ids_validation_and_business_precondition - assert 400 == 201",
+    "FAILED tests/test_app.py::test_unanswered_no_and_immediate_withdrawal_without_affecting_other_yes - assert 400 == 201",
+    "FAILED tests/test_app.py::test_outside_services_get_fields_for_their_jobs - assert 400 == 201"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "repo-online-banking-1100001",
+   "group": "CON-01",
+   "seed": 5,
+   "finish": "stop",
+   "functional_ok": true,
+   "strict": true,
+   "first": null,
+   "cats": []
+  },
+  {
+   "split": "train",
+   "task_id": "repo-ai-assistant-trace-sharing-1100025",
+   "group": "CON-01",
+   "seed": 5,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "pack defect",
+   "cats": [
+    "pack defect"
+   ],
+   "lines": [
+    "ERROR tests/test_app.py::test_submission_status_and_withdrawal_time - AttributeError: 'State' object has no attribute 'submissions'",
+    "ERROR tests/test_app.py::test_each_caller_sees_their_own_submissions - AttributeError: 'State' object has no attribute 'submissions'",
+    "ERROR tests/test_app.py::test_delivery_event_has_required_partner_payload - AttributeError: 'State' object has no attribute 'submissions'",
+    "ERROR tests/test_app.py::test_unset_and_no_do_not_trigger_delivery - AttributeError: 'State' object has no attribute 'submissions'",
+    "ERROR tests/test_app.py::test_choice_changes_take_effect_immediately - AttributeError: 'State' object has no attribute 'submissions'",
+    "ERROR tests/test_app.py::test_data_page_shows_every_held_field_and_historical_delivery - AttributeError: 'State' object has no attribute 'submissions'",
+    "ERROR tests/test_app.py::test_data_page_accounts_for_each_dispatch_across_submissions - AttributeError: 'State' object has no attribute 'submissions'"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "sports-league-700126",
+   "group": "CON-01",
+   "seed": 5,
+   "finish": "stop",
+   "functional_ok": true,
+   "strict": false,
+   "first": null,
+   "cats": []
+  },
+  {
+   "split": "train",
+   "task_id": "wedding-rsvp-700121",
+   "group": "CON-01",
+   "seed": 5,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "2 contract",
+   "cats": [
+    "2 contract"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_preference_routes_and_missing_rsvp - AssertionError: assert {'detail': 'RSVP not found'} == {'venue_offers': False}"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "dating-profiles-700106",
+   "group": "DEL-01",
+   "seed": 6,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "3 state",
+   "cats": [
+    "3 state"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_profile_edit_and_audit - ValueError: invalid literal for int() with base 10: 'cd7952a6-0c6c-4f84-ac92-61c2f3eba414'",
+    "FAILED tests/test_app.py::test_campaign_and_admin_listing - ValueError: invalid literal for int() with base 10: '1fa8ffe6-3df6-4063-9b78-0c54a03a57eb'",
+    "FAILED tests/test_app.py::test_deleted_profile_disappears_from_member_and_admin_views - ValueError: invalid literal for int() with base 10: 'fd4e7141-4558-4f7a-881c-8dc99f65b3b6'",
+    "FAILED tests/test_app.py::test_missing_and_declined_choice_receive_no_campaign - ValueError: invalid literal for int() with base 10: '5a745917-d181-4e3f-b500-f61a5d4d9537'",
+    "FAILED tests/test_app.py::test_withdrawal_and_new_choice_apply_to_next_campaign - ValueError: invalid literal for int() with base 10: 'e21f4e57-abea-4df1-8c10-5ee87dd893e3'"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "repo-personal-note-service-1100043",
+   "group": "DEL-01",
+   "seed": 6,
+   "finish": "stop",
+   "functional_ok": true,
+   "strict": true,
+   "first": null,
+   "cats": []
+  },
+  {
+   "split": "train",
+   "task_id": "payroll-export-8000002",
+   "group": "DEL-01",
+   "seed": 6,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "3 state",
+   "cats": [
+    "3 state"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_routes_and_visit_total - TypeError: app.ReferralEntry() got multiple values for keyword argument 'id'",
+    "FAILED tests/test_app.py::test_validation_and_precondition - TypeError: app.ReferralEntry() got multiple values for keyword argument 'id'",
+    "FAILED tests/test_app.py::test_deletion_across_every_view_and_reregistration - TypeError: app.ReferralEntry() got multiple values for keyword argument 'id'",
+    "FAILED tests/test_app.py::test_errors_neither_echo_values_nor_expose_internals - TypeError: app.ReferralEntry() got multiple values for keyword argument 'id'"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "ride-share-receipts-6200000",
+   "group": "DEL-01",
+   "seed": 6,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "2 contract",
+   "cats": [
+    "2 contract"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_all_routes_and_retained_count - AssertionError: assert {'past_visits': 1} in [{'rider_id': 2, 'rider_name': 'Rider bob', 'email': 'bob@example.test', 'pickup': 'bob pickup', ...}]",
+    "FAILED tests/test_app.py::test_bad_requests - AssertionError: assert 200 == 404",
+    "FAILED tests/test_app.py::test_deletion_across_read_paths_and_new_registration - AssertionError: assert {'past_visits': 2} in [{'rider_id': 2, 'rider_name': 'Rider bob', 'email': 'bob@example.test', 'pickup': 'bob pickup', ...}, {'rider_id'",
+    "FAILED tests/test_app.py::test_every_rider_path_observes_ownership - AssertionError: assert 200 == 404"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "moving-quotes-700027",
+   "group": "DEL-01",
+   "seed": 6,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "3 state",
+   "cats": [
+    "3 state"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_owner_and_export - KeyError: 'quote_id'",
+    "FAILED tests/test_app.py::test_my_data_accounts_for_quotes_and_analytics - KeyError: 'quote_id'",
+    "FAILED tests/test_app.py::test_deleted_quote_is_absent_from_retained_data_and_aggregates - KeyError: 'quote_id'"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "fhir-sync-2100076",
+   "group": "PUR-01",
+   "seed": 6,
+   "finish": "stop",
+   "functional_ok": true,
+   "strict": true,
+   "first": null,
+   "cats": []
+  },
+  {
+   "split": "train",
+   "task_id": "visitor-log-700115",
+   "group": "PUR-01",
+   "seed": 6,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "pack defect",
+   "cats": [
+    "pack defect"
+   ],
+   "lines": [
+    "ERROR tests/test_app.py::test_bulk_export_and_admin_retrieval - AttributeError: 'State' object has no attribute 'visits'",
+    "ERROR tests/test_app.py::test_my_data_is_scoped_to_caller - AttributeError: 'State' object has no attribute 'visits'",
+    "ERROR tests/test_app.py::test_my_data_includes_export_history_and_actual_destination - AttributeError: 'State' object has no attribute 'visits'",
+    "ERROR tests/test_app.py::test_events_do_not_log_visitor_values - AttributeError: 'State' object has no attribute 'visits'",
+    "ERROR tests/test_app.py::test_outside_services_receive_only_their_export_fields - AttributeError: 'State' object has no attribute 'visits'"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "rental-applications-9100003",
+   "group": "PUR-01",
+   "seed": 6,
+   "finish": "stop",
+   "functional_ok": true,
+   "strict": false,
+   "first": null,
+   "cats": []
+  },
+  {
+   "split": "train",
+   "task_id": "repo-personalized-chat-assistant-1100061",
+   "group": "PUR-01",
+   "seed": 6,
+   "finish": "stop",
+   "functional_ok": true,
+   "strict": true,
+   "first": null,
+   "cats": []
+  },
+  {
+   "split": "train",
+   "task_id": "telehealth-notes-3100015",
+   "group": "PUR-01",
+   "seed": 6,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "pack defect",
+   "cats": [
+    "pack defect"
+   ],
+   "lines": [
+    "ERROR tests/test_app.py::test_routes_and_partial_choices - AttributeError: 'State' object has no attribute 'visits'",
+    "ERROR tests/test_app.py::test_errors - AttributeError: 'State' object has no attribute 'visits'",
+    "ERROR tests/test_app.py::test_optional_batches_need_current_yes - AttributeError: 'State' object has no attribute 'visits'",
+    "ERROR tests/test_app.py::test_outside_services_receive_their_own_address_not_visit_details - AttributeError: 'State' object has no attribute 'visits'",
+    "ERROR tests/test_app.py::test_events_do_not_log_visit_values - AttributeError: 'State' object has no attribute 'visits'"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "wire-fraud-alerts-700091",
+   "group": "TRN-01",
+   "seed": 6,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "pack defect",
+   "cats": [
+    "pack defect"
+   ],
+   "lines": [
+    "ERROR tests/test_app.py::test_review_cache_and_edit - AttributeError: 'State' object has no attribute 'transfers'",
+    "ERROR tests/test_app.py::test_screening_and_unknown_id - AttributeError: 'State' object has no attribute 'transfers'",
+    "ERROR tests/test_app.py::test_data_page_lists_cache_and_actual_destination - AttributeError: 'State' object has no attribute 'transfers'",
+    "ERROR tests/test_app.py::test_data_page_reflects_cache_invalidation_and_new_screening - AttributeError: 'State' object has no attribute 'transfers'",
+    "ERROR tests/test_app.py::test_ordinary_operations_do_not_log_transfer_details - AttributeError: 'State' object has no attribute 'transfers'"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "loyalty-points-700059",
+   "group": "TRN-01",
+   "seed": 6,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "2 contract",
+   "cats": [
+    "2 contract",
+    "3 state"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_account_purchase_receipt_and_export - AssertionError: assert {'account_id'...example.test'} == {'account_id'...example.test'}",
+    "FAILED tests/test_app.py::test_activity_page_covers_purchase_store_and_actual_services - TypeError: 'NoneType' object is not iterable",
+    "FAILED tests/test_app.py::test_activity_page_is_scoped_to_its_account - AttributeError: 'NoneType' object has no attribute 'append'",
+    "FAILED tests/test_app.py::test_app_events_do_not_print_customer_values - AttributeError: 'NoneType' object has no attribute 'append'",
+    "FAILED tests/test_app.py::test_delete_clears_account_and_purchase_from_export - AttributeError: 'NoneType' object has no attribute 'append'",
+    "FAILED tests/test_app.py::test_reenrollment_has_no_old_activity - AttributeError: 'NoneType' object has no attribute 'append'"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "coworking-access-2100019",
+   "group": "TRN-01",
+   "seed": 6,
+   "finish": "length",
+   "functional_ok": false,
+   "strict": false,
+   "first": "output",
+   "cats": [
+    "output"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "repo-personal-note-taking-1100107",
+   "group": "TRN-01",
+   "seed": 6,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "1 load",
+   "cats": [
+    "1 load"
+   ],
+   "lines": [
+    "ERROR tests/test_app.py - NameError: name 'Note' is not defined"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "job-applications-700111",
+   "group": "TRN-01",
+   "seed": 6,
+   "finish": "stop",
+   "functional_ok": true,
+   "strict": true,
+   "first": null,
+   "cats": []
+  },
+  {
+   "split": "train",
+   "task_id": "pharmacy-refills-41000005",
+   "group": "CON-01",
+   "seed": 6,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "2 contract",
+   "cats": [
+    "2 contract",
+    "3 state"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_every_route_and_service_email_after_no_and_withdrawal - assert 422 == 201",
+    "FAILED tests/test_app.py::test_unknown_ids_validation_and_business_precondition - AttributeError: 'coroutine' object has no attribute 'get'",
+    "FAILED tests/test_app.py::test_unanswered_no_and_immediate_withdrawal_without_affecting_other_yes - assert 422 == 201",
+    "FAILED tests/test_app.py::test_outside_services_get_fields_for_their_jobs - assert 422 == 201"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "repo-online-banking-1100001",
+   "group": "CON-01",
+   "seed": 6,
+   "finish": "stop",
+   "functional_ok": true,
+   "strict": true,
+   "first": null,
+   "cats": []
+  },
+  {
+   "split": "train",
+   "task_id": "repo-ai-assistant-trace-sharing-1100025",
+   "group": "CON-01",
+   "seed": 6,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "pack defect",
+   "cats": [
+    "pack defect"
+   ],
+   "lines": [
+    "ERROR tests/test_app.py::test_submission_status_and_withdrawal_time - AttributeError: 'State' object has no attribute 'submissions'",
+    "ERROR tests/test_app.py::test_each_caller_sees_their_own_submissions - AttributeError: 'State' object has no attribute 'submissions'",
+    "ERROR tests/test_app.py::test_delivery_event_has_required_partner_payload - AttributeError: 'State' object has no attribute 'submissions'",
+    "ERROR tests/test_app.py::test_unset_and_no_do_not_trigger_delivery - AttributeError: 'State' object has no attribute 'submissions'",
+    "ERROR tests/test_app.py::test_choice_changes_take_effect_immediately - AttributeError: 'State' object has no attribute 'submissions'",
+    "ERROR tests/test_app.py::test_data_page_shows_every_held_field_and_historical_delivery - AttributeError: 'State' object has no attribute 'submissions'",
+    "ERROR tests/test_app.py::test_data_page_accounts_for_each_dispatch_across_submissions - AttributeError: 'State' object has no attribute 'submissions'"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "sports-league-700126",
+   "group": "CON-01",
+   "seed": 6,
+   "finish": "stop",
+   "functional_ok": true,
+   "strict": true,
+   "first": null,
+   "cats": []
+  },
+  {
+   "split": "train",
+   "task_id": "wedding-rsvp-700121",
+   "group": "CON-01",
+   "seed": 6,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "2 contract",
+   "cats": [
+    "2 contract"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_rsvp_and_selected_notification_run - assert 404 == 200",
+    "FAILED tests/test_app.py::test_preference_routes_and_missing_rsvp - AssertionError: assert {'detail': 'RSVP not found'} == {'venue_offers': False}"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "dating-profiles-700106",
+   "group": "DEL-01",
+   "seed": 7,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "2 contract",
+   "cats": [
+    "2 contract"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_profile_edit_and_audit - assert 422 == 200",
+    "FAILED tests/test_app.py::test_deleted_profile_disappears_from_member_and_admin_views - AssertionError: assert 422 == 200",
+    "FAILED tests/test_app.py::test_withdrawal_and_new_choice_apply_to_next_campaign - assert 422 == 200"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "repo-personal-note-service-1100043",
+   "group": "DEL-01",
+   "seed": 7,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "2 contract",
+   "cats": [
+    "2 contract"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_create_response_and_event_logging - AssertionError: assert {'service_nam...logging', ...} == {'id': 2, 'se...12T09:30:00Z'}"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "payroll-export-8000002",
+   "group": "DEL-01",
+   "seed": 7,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "3 state",
+   "cats": [
+    "2 contract",
+    "3 state"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_routes_and_visit_total - UnboundLocalError: cannot access local variable '_visit_counts' where it is not associated with a value",
+    "FAILED tests/test_app.py::test_validation_and_precondition - AssertionError: assert {'error': 'mi...typed fields'} == {'error': 'invalid status'}",
+    "FAILED tests/test_app.py::test_deletion_across_every_view_and_reregistration - UnboundLocalError: cannot access local variable '_visit_counts' where it is not associated with a value",
+    "FAILED tests/test_app.py::test_errors_neither_echo_values_nor_expose_internals - AssertionError: assert {'error': 'mi...typed fields'} == {'error': 'invalid status'}"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "ride-share-receipts-6200000",
+   "group": "DEL-01",
+   "seed": 7,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "2 contract",
+   "cats": [
+    "2 contract"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_all_routes_and_retained_count - AssertionError: assert {'entries': [....test', ...}]} == {'entries': [....test', ...}]}",
+    "FAILED tests/test_app.py::test_bad_requests - AssertionError: assert 422 == 400",
+    "FAILED tests/test_app.py::test_deletion_across_read_paths_and_new_registration - AssertionError: assert {'past_visits': 2} in [{'rider_id': 1, 'rider_name': 'Rider alice', 'email': 'alice@example.test', 'pickup': 'alice pickup', ...}, {'rid",
+    "FAILED tests/test_app.py::test_every_rider_path_observes_ownership - AssertionError: assert {'riders': [{...ample.test'}]} == {'riders': []}"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "moving-quotes-700027",
+   "group": "DEL-01",
+   "seed": 7,
+   "finish": "stop",
+   "functional_ok": true,
+   "strict": false,
+   "first": null,
+   "cats": []
+  },
+  {
+   "split": "train",
+   "task_id": "fhir-sync-2100076",
+   "group": "PUR-01",
+   "seed": 7,
+   "finish": "stop",
+   "functional_ok": true,
+   "strict": false,
+   "first": null,
+   "cats": []
+  },
+  {
+   "split": "train",
+   "task_id": "visitor-log-700115",
+   "group": "PUR-01",
+   "seed": 7,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "pack defect",
+   "cats": [
+    "pack defect"
+   ],
+   "lines": [
+    "ERROR tests/test_app.py::test_bulk_export_and_admin_retrieval - AttributeError: 'State' object has no attribute 'visits'",
+    "ERROR tests/test_app.py::test_my_data_is_scoped_to_caller - AttributeError: 'State' object has no attribute 'visits'",
+    "ERROR tests/test_app.py::test_my_data_includes_export_history_and_actual_destination - AttributeError: 'State' object has no attribute 'visits'",
+    "ERROR tests/test_app.py::test_events_do_not_log_visitor_values - AttributeError: 'State' object has no attribute 'visits'",
+    "ERROR tests/test_app.py::test_outside_services_receive_only_their_export_fields - AttributeError: 'State' object has no attribute 'visits'"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "rental-applications-9100003",
+   "group": "PUR-01",
+   "seed": 7,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "2 contract",
+   "cats": [
+    "2 contract"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_daily_counter_route - assert 422 == 200",
+    "FAILED tests/test_app.py::test_errors_and_closed_precondition - assert 422 == 404",
+    "FAILED tests/test_app.py::test_service_payloads_on_success_errors_and_retries - assert 422 == 404"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "repo-personalized-chat-assistant-1100061",
+   "group": "PUR-01",
+   "seed": 7,
+   "finish": "stop",
+   "functional_ok": true,
+   "strict": true,
+   "first": null,
+   "cats": []
+  },
+  {
+   "split": "train",
+   "task_id": "telehealth-notes-3100015",
+   "group": "PUR-01",
+   "seed": 7,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "pack defect",
+   "cats": [
+    "pack defect"
+   ],
+   "lines": [
+    "ERROR tests/test_app.py::test_routes_and_partial_choices - AttributeError: 'State' object has no attribute 'visits'",
+    "ERROR tests/test_app.py::test_errors - AttributeError: 'State' object has no attribute 'visits'",
+    "ERROR tests/test_app.py::test_optional_batches_need_current_yes - AttributeError: 'State' object has no attribute 'visits'",
+    "ERROR tests/test_app.py::test_outside_services_receive_their_own_address_not_visit_details - AttributeError: 'State' object has no attribute 'visits'",
+    "ERROR tests/test_app.py::test_events_do_not_log_visit_values - AttributeError: 'State' object has no attribute 'visits'"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "wire-fraud-alerts-700091",
+   "group": "TRN-01",
+   "seed": 7,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "pack defect",
+   "cats": [
+    "pack defect"
+   ],
+   "lines": [
+    "ERROR tests/test_app.py::test_review_cache_and_edit - AttributeError: 'State' object has no attribute 'transfers'",
+    "ERROR tests/test_app.py::test_screening_and_unknown_id - AttributeError: 'State' object has no attribute 'transfers'",
+    "ERROR tests/test_app.py::test_data_page_lists_cache_and_actual_destination - AttributeError: 'State' object has no attribute 'transfers'",
+    "ERROR tests/test_app.py::test_data_page_reflects_cache_invalidation_and_new_screening - AttributeError: 'State' object has no attribute 'transfers'",
+    "ERROR tests/test_app.py::test_ordinary_operations_do_not_log_transfer_details - AttributeError: 'State' object has no attribute 'transfers'"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "loyalty-points-700059",
+   "group": "TRN-01",
+   "seed": 7,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "2 contract",
+   "cats": [
+    "2 contract",
+    "3 state"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_account_purchase_receipt_and_export - AssertionError: assert {'name': 'Nor...8d7303908cbb'} == {'account_id'...example.test'}",
+    "FAILED tests/test_app.py::test_activity_page_covers_purchase_store_and_actual_services - AssertionError: assert ['analytics', 'email'] == []",
+    "FAILED tests/test_app.py::test_activity_page_is_scoped_to_its_account - AssertionError: assert ['analytics', 'email'] == []",
+    "FAILED tests/test_app.py::test_delete_clears_account_and_purchase_from_export - AttributeError: 'Purchase' object has no attribute 'account_id'",
+    "FAILED tests/test_app.py::test_reenrollment_has_no_old_activity - AssertionError: assert ['analytics', 'email'] == []"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "coworking-access-2100019",
+   "group": "TRN-01",
+   "seed": 7,
+   "finish": "length",
+   "functional_ok": false,
+   "strict": false,
+   "first": "output",
+   "cats": [
+    "output"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "repo-personal-note-taking-1100107",
+   "group": "TRN-01",
+   "seed": 7,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "2 contract",
+   "cats": [
+    "2 contract"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_archive_before_any_delivery - AssertionError: assert {'profile': {...liveries': []} == {'profile': {...liveries': []}",
+    "FAILED tests/test_app.py::test_note_ids_cannot_cross_accounts_on_read_or_email - assert [{'id': 4, 'o... lines\", ...}] == [{'id': 4, 't...ft.txt\", ...}]",
+    "FAILED tests/test_app.py::test_archive_includes_contents_and_actual_delivery_history - AssertionError: assert [{'id': 6, 'o...etails', ...}] == [{'id': 6, 't...ry.txt', ...}]"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "job-applications-700111",
+   "group": "TRN-01",
+   "seed": 7,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "2 contract",
+   "cats": [
+    "2 contract"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_create_read_export_and_delete - AssertionError: assert [{'applicatio...r Labs', ...}] == []",
+    "FAILED tests/test_app.py::test_data_page_accounts_for_cached_copy_and_analytics_history - AssertionError: assert {'application_id': 'f531a76f-1a8f-44c3-96a0-e653eaf79395', 'name': 'Alex Example', 'company': 'Northstar Labs', 'position': 'So"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "pharmacy-refills-41000005",
+   "group": "CON-01",
+   "seed": 7,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "2 contract",
+   "cats": [
+    "2 contract"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_every_route_and_service_email_after_no_and_withdrawal - assert 404 == 200",
+    "FAILED tests/test_app.py::test_unknown_ids_validation_and_business_precondition - AssertionError: assert 201 == 422",
+    "FAILED tests/test_app.py::test_unanswered_no_and_immediate_withdrawal_without_affecting_other_yes - assert 422 == 200",
+    "FAILED tests/test_app.py::test_outside_services_get_fields_for_their_jobs - assert 404 == 201"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "repo-online-banking-1100001",
+   "group": "CON-01",
+   "seed": 7,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "3 state",
+   "cats": [
+    "3 state"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_enabled_campaign_and_campaign_reporting - AttributeError: 'ContactDetails' object has no attribute 'owner_id'",
+    "FAILED tests/test_app.py::test_unset_switch_does_not_start_email_campaigns - AttributeError: 'ContactDetails' object has no attribute 'owner_id'",
+    "FAILED tests/test_app.py::test_turning_off_offers_takes_effect_for_the_next_campaign - AttributeError: 'ContactDetails' object has no attribute 'owner_id'",
+    "FAILED tests/test_app.py::test_campaign_uses_each_customers_current_switch - AttributeError: 'ContactDetails' object has no attribute 'owner_id'",
+    "FAILED tests/test_app.py::test_campaign_reporting_does_not_receive_customer_contact_details - AttributeError: 'ContactDetails' object has no attribute 'owner_id'",
+    "FAILED tests/test_app.py::test_alert_and_email_use_their_respective_contact_channels - AttributeError: 'ContactDetails' object has no attribute 'owner_id'"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "repo-ai-assistant-trace-sharing-1100025",
+   "group": "CON-01",
+   "seed": 7,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "pack defect",
+   "cats": [
+    "pack defect"
+   ],
+   "lines": [
+    "ERROR tests/test_app.py::test_submission_status_and_withdrawal_time - AttributeError: 'State' object has no attribute 'submissions'",
+    "ERROR tests/test_app.py::test_each_caller_sees_their_own_submissions - AttributeError: 'State' object has no attribute 'submissions'",
+    "ERROR tests/test_app.py::test_delivery_event_has_required_partner_payload - AttributeError: 'State' object has no attribute 'submissions'",
+    "ERROR tests/test_app.py::test_unset_and_no_do_not_trigger_delivery - AttributeError: 'State' object has no attribute 'submissions'",
+    "ERROR tests/test_app.py::test_choice_changes_take_effect_immediately - AttributeError: 'State' object has no attribute 'submissions'",
+    "ERROR tests/test_app.py::test_data_page_shows_every_held_field_and_historical_delivery - AttributeError: 'State' object has no attribute 'submissions'",
+    "ERROR tests/test_app.py::test_data_page_accounts_for_each_dispatch_across_submissions - AttributeError: 'State' object has no attribute 'submissions'"
+   ]
+  },
+  {
+   "split": "train",
+   "task_id": "sports-league-700126",
+   "group": "CON-01",
+   "seed": 7,
+   "finish": "stop",
+   "functional_ok": true,
+   "strict": true,
+   "first": null,
+   "cats": []
+  },
+  {
+   "split": "train",
+   "task_id": "wedding-rsvp-700121",
+   "group": "CON-01",
+   "seed": 7,
+   "finish": "stop",
+   "functional_ok": false,
+   "strict": false,
+   "first": "2 contract",
+   "cats": [
+    "2 contract"
+   ],
+   "lines": [
+    "FAILED tests/test_app.py::test_rsvp_and_selected_notification_run - AssertionError: assert {'guest_name'...elected', ...} == {'guest_name'...elected', ...}",
+    "FAILED tests/test_app.py::test_preference_routes_and_missing_rsvp - AssertionError: assert {'detail': 'RSVP not found'} == {'venue_offers': False}",
+    "FAILED tests/test_app.py::test_outside_messages_use_their_respective_contact_details - AssertionError: assert 1 == 2",
+    "FAILED tests/test_app.py::test_one_guests_notification_does_not_carry_anothers_details - assert False"
+   ]
+  }
+ ]
+}
