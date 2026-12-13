@@ -10,7 +10,8 @@ from vllm import LLM, SamplingParams
 from vllm.lora.request import LoRARequest
 spec, out, adapter = json.load(open(sys.argv[1])), sys.argv[2], sys.argv[3]
 sha = hashlib.sha256(open(os.path.join(adapter, "adapter_model.safetensors"), "rb").read()).hexdigest()
-tasks = {c["id"]: read_task(os.path.join(SPLIT_DIRS["train"], c["id"])) for c in spec["tasks"]}
+TASK_ROOT = os.environ.get("PILOT_TASK_ROOT", SPLIT_DIRS["train"])   # pods get the 24 packs copied here
+tasks = {c["id"]: read_task(os.path.join(TASK_ROOT, c["id"])) for c in spec["tasks"]}
 llm = LLM(model=model_path(), dtype="bfloat16", enable_lora=True, max_lora_rank=32, max_loras=1,
           max_model_len=MAX_SEQ_LEN, gpu_memory_utilization=0.85, enable_prefix_caching=True, seed=0)
 lora = LoRARequest("ccv1", 1, adapter)

@@ -1,0 +1,56 @@
+{
+ "cc-v1": {
+  "apps": 384,
+  "working": 47,
+  "first": {
+   "2 contract": 137,
+   "3 state": 140,
+   "1 load": 58,
+   "5 finish": 1,
+   "output": 1
+  },
+  "any": {
+   "2 contract": 223,
+   "3 state": 182,
+   "1 load": 58,
+   "5 finish": 1,
+   "output": 1
+  }
+ },
+ "control": {
+  "apps": 1152,
+  "working": 119,
+  "first": {
+   "3 state": 377,
+   "output": 5,
+   "1 load": 133,
+   "2 contract": 516,
+   "5 finish": 2
+  },
+  "any": {
+   "3 state": 521,
+   "2 contract": 741,
+   "output": 5,
+   "1 load": 133,
+   "5 finish": 2
+  }
+ },
+ "challenger": {
+  "apps": 1152,
+  "working": 125,
+  "first": {
+   "3 state": 406,
+   "2 contract": 488,
+   "1 load": 121,
+   "output": 7,
+   "5 finish": 5
+  },
+  "any": {
+   "2 contract": 719,
+   "3 state": 546,
+   "1 load": 121,
+   "output": 7,
+   "5 finish": 5
+  }
+ }
+}
