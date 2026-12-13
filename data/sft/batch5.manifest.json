@@ -97,5 +97,10 @@
   "input": 218,
   "kept": 218,
   "dropped": {}
+ },
+ "excluded_2026_12_13": {
+  "task_id": "payroll-export-9100002",
+  "rows": 3,
+  "why": "answers depend on the clock (UTC vs local date): pass when generated, fail after midnight UTC (verifier log logs/verify/pairs-20261213T005851Z.log)"
  }
 }
