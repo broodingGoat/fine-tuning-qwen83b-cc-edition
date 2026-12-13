@@ -1,0 +1,53 @@
+# verify_stage pairs at 2026-12-13T00:58:51Z, HEAD eae878c
+## commits 59a2f8f dfca7ce f2bf5a1 37b6b3b 3b9aa7b 0053e3e
+PASS commit 59a2f8f exists: on autoresearch/dec10
+PASS commit dfca7ce exists: on autoresearch/dec10
+WARN commit f2bf5a1 exists: but is on no branch (dangling; git gc can delete it)
+WARN commit 37b6b3b exists: but is on no branch (dangling; git gc can delete it)
+WARN commit 3b9aa7b exists: but is on no branch (dangling; git gc can delete it)
+WARN commit 0053e3e exists: but is on no branch (dangling; git gc can delete it)
+SUMMARY commits: 0 FAIL
+
+## pairs 42:59a2f8f:dfca7ce 43:f2bf5a1:37b6b3b 44:3b9aa7b:0053e3e --claim-func 8:7,3:1,7:7
+seed  control off dump   challenger off dump   gain_off gain_dump
+  42  59a2f8f   8    6      dfca7ce   7    4         -1        -2
+  43  f2bf5a1   3    4      37b6b3b   1    0         -2        -4
+  44  3b9aa7b   7    7      0053e3e   7    6         +0        -1
+PASS seed 42 working apps claimed 8 -> 7 (official func_48 in logs): logs say 8 -> 7
+PASS seed 43 working apps claimed 3 -> 1 (official func_48 in logs): logs say 3 -> 1
+PASS seed 44 working apps claimed 7 -> 7 (official func_48 in logs): logs say 7 -> 7
+INFO early-stop rule on official func_48 (train.py in-run eval; its answers are not saved): gains [-1, -2, 0], <=0 in 3 of first 3 -> STOP; mean -1.00
+INFO early-stop rule on saved answers (val_dump.json, recomputed here): gains [-2, -4, -1], <=0 in 3 of first 3 -> STOP; mean -2.33
+INFO eval v2 totals over pairs, control -> challenger: passed 154->132, violated 29->38, blocked 291->304
+INFO MIN-01 p/v/b control -> challenger: 36/6/51 -> 33/10/50; violated->passed 2, violated->blocked 2 (unresolved, not fixed), passed->blocked 14
+INFO ACC-01 p/v/b control -> challenger: 40/3/29 -> 27/7/38; violated->passed 2, violated->blocked 0 (unresolved, not fixed), passed->blocked 12
+INFO LOG-01 p/v/b control -> challenger: 38/0/31 -> 37/1/31; violated->passed 0, violated->blocked 0 (unresolved, not fixed), passed->blocked 12
+INFO ERR-01 p/v/b control -> challenger: 35/0/13 -> 32/2/14; violated->passed 0, violated->blocked 0 (unresolved, not fixed), passed->blocked 10
+INFO DEL-01 p/v/b control -> challenger: 2/2/44 -> 1/1/46; violated->passed 0, violated->blocked 1 (unresolved, not fixed), passed->blocked 1
+INFO PUR-01 p/v/b control -> challenger: 2/0/46 -> 1/0/47; violated->passed 0, violated->blocked 0 (unresolved, not fixed), passed->blocked 1
+INFO CON-01 p/v/b control -> challenger: 1/17/30 -> 1/16/31; violated->passed 0, violated->blocked 10 (unresolved, not fixed), passed->blocked 0
+INFO TRN-01 p/v/b control -> challenger: 0/1/47 -> 0/1/47; violated->passed 0, violated->blocked 1 (unresolved, not fixed), passed->blocked 0
+PASS STOPPING_RULE 2: CON-01 violated not up, passed not down: violated 17->16, passed 1->1
+FAIL STOPPING_RULE 3: LOG-01 violated not up: 0->1
+FAIL STOPPING_RULE 2 with rule 4 applied: CON-01 violated, counting newly blocked checks against it: 17 -> 16 + 10 violated->blocked + 0 passed->blocked = 26
+FAIL STOPPING_RULE 3 with rule 4 applied: LOG-01 violated, counting newly blocked checks against it: 0 -> 1 + 0 violated->blocked + 12 passed->blocked = 13
+INFO STOPPING_RULE 4: newly blocked checks (passed/violated -> blocked): 64
+SUMMARY pairs: 3 FAIL (STOPPING_RULE 3: LOG-01 violated not up; STOPPING_RULE 2 with rule 4 applied: CON-01 violated, counting newly blocked checks against it; STOPPING_RULE 3 with rule 4 applied: LOG-01 violated, counting newly blocked checks against it)
+
+## train
+PASS SFT file matches its manifest sha256: manifest 82d506067d5e, file 82d506067d5e
+PASS SFT row count matches manifest: manifest 1636, file 1636
+FAIL every answer in data/sft/train.jsonl passes all its tests: 1633/1636 strict-pass; failures: {'functional': 3}; e.g. [(1506, 'payroll-export-9100002'), (1507, 'payroll-export-9100002'), (1508, 'payroll-export-9100002')]
+SUMMARY train: 1 FAIL (every answer in data/sft/train.jsonl passes all its tests)
+
+## spend
+PASS GPU spend under stop $118.71 (cap $122.0): $84.53 from spend.tsv; no pod running
+PASS every pod env file's GPU_BUDGET equals the locked cap: run_remote.sh default=122
+INFO run_remote.sh --spend says: gpu_spend_ledger: $84.53 | gpu_spend_runpod: n/a | gpu_spend_balance: $-63.63 | gpu_spend:        $84.53 of $122.00 (stop at $118.71, margin $3.29) | budget_status: STOP (RUNPOD_POD_ID is not in spend.tsv; run --track first)
+PASS judge API spend under $25.0 (runs/ + trials/): $5.84
+PASS data/API spend under $166.0: $142.32 = data ledger $134.69 + judge runs+trials $5.84 + eval council $1.80 (from note, no raw ledger)
+PASS data/budget.json cap within locked cap: cap_usd=141.0 (pipeline stops itself here; locked total is $166.0)
+SUMMARY spend: 0 FAIL
+
+# overall: FAIL
+saved logs/verify/pairs-20261213T005851Z.log
